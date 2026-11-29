@@ -29,15 +29,56 @@ output:
 
 ### Como são classificadas as variáveis?
 
--   Quanto à informação: quantitativa e qualitativa.[@Ali2016; @vetter2017; @Dettori2018; @kaliyadan2019]
+-   Quanto à natureza da informação, variáveis podem ser quantitativas, quando expressam quantidades, ou categóricas, quando classificam observações em grupos.[@Ali2016; @vetter2017; @Dettori2018; @kaliyadan2019; @Kim2017]
 
--   Quanto ao conteúdo: contínua (intervalo ou discreta) ou categórica (ordinal ou nominal).[@barkan2015; @Ali2016; @vetter2017; @Dettori2018; @kaliyadan2019]
+-   Variáveis quantitativas podem ser contínuas, quando podem assumir valores em um intervalo, ou discretas, quando resultam de contagens e assumem valores separados, como o número de consultas.[@Kim2017; @mishra2019]
+
+-   Variáveis categóricas podem ser nominais, quando suas categorias não têm ordem natural, ou ordinais, quando representam categorias ordenadas sem que a distância entre níveis seja necessariamente igual.[@Kim2017; @mishra2019]
+
+-   Variáveis dicotômicas ou binárias são categóricas com duas categorias, como presença/ausência, e podem ser registradas com rótulos ou códigos numéricos sem se tornarem quantitativas.[@Kim2017; @kaliyadan2019]
+
+-   A escala de medida e o papel analítico são dimensões diferentes: uma variável pode ser categórica ou quantitativa e, conforme a pergunta, atuar como desfecho, preditora ou covariável.[@Kim2017; @vetter2017]
+
+-   A distribuição de uma variável contínua também importa para resumir os dados e escolher métodos, mas não altera sua classificação como contínua.[@Kim2017]
 
 -   Quanto à interpretação: dependente (desfecho); independente (preditora, covariável, confundidora, controle); moderadora (interação); mediadora; auxiliar; indicadora; latente.[@Ali2016; @vetter2017; @Dettori2018; @kaliyadan2019]
 
 -   Em estudos causais, uma variável instrumental é uma variável associada à escolha ou ao recebimento de uma intervenção, sem causas comuns não controladas com o desfecho e cujo efeito sobre o desfecho ocorre apenas por meio da intervenção.[@Walker2024]
 
 - Variável instrumental não é simplesmente mais uma variável preditora: sua validade depende de pressupostos causais que precisam ser defendidos para cada pergunta de pesquisa.[@Walker2024]
+
+<br>
+
+### Como distinguir a escala da variável de sua representação no R?
+
+-   A escala descreve o significado dos valores, enquanto a classe do objeto descreve como o R armazena e trata esses valores.[@Kim2017; @base]
+
+-   Um código numérico atribuído a categorias, como 0 para controle e 1 para tratamento, não transforma essas categorias em uma medida quantitativa.[@Kim2017]
+
+-   Um fator do R representa categorias por níveis, e sua conversão direta para números retorna códigos internos que não devem ser interpretados como quantidades ou magnitudes.[@base; @Kim2017]
+
+<br>
+
+```{r tipos-variaveis, echo=FALSE, warning=FALSE, message=FALSE}
+# Exemplos de variáveis com diferentes escalas de medida.
+dados_tipos <- data.frame(
+  idade = c(22, 35, 41, 29),
+  consultas = c(0L, 2L, 1L, 4L),
+  grupo = factor(c("Controle", "Intervenção", "Controle", "Intervenção")),
+  resposta_binaria = factor(c("Não", "Sim", "Sim", "Não")),
+  dor_ordinal = ordered(
+    c("Leve", "Moderada", "Leve", "Intensa"),
+    levels = c("Leve", "Moderada", "Intensa")
+  )
+)
+
+# Veja a classe computacional de cada coluna.
+str(dados_tipos)
+
+# Os níveis são rótulos; os códigos internos não são medidas quantitativas.
+levels(dados_tipos$grupo)
+as.integer(dados_tipos$grupo)
+```
 
 <br>
 
@@ -48,7 +89,7 @@ O pacote *base*[@base] fornece a função `class` para identificar qual é o tip
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece as funções `as.numeric` e `as.character` para criar objetos numéricos e categóricos, respectivamente.
+O pacote *base*[@base] fornece as funções `as.numeric`, `as.character` e `as.factor` para converter valores em vetores numéricos, de caracteres e fatores, respectivamente.
 :::
 
 <br>
@@ -621,11 +662,13 @@ O pacote *stats*[@stats] fornece a função `model.matrix` para expandir variáv
 
 ### O que são fatores?
 
--   Na modelagem, fator é sinônimo de variável preditora, em particular quando se refere à modelagem de efeitos fixos e aleatórios -- os fatores (variáveis) são fatores fixos ou fatores aleatórios.[@REF]
+-   Na linguagem do R, fator é uma representação de variável categórica cujas categorias são armazenadas como níveis, e não é sinônimo de toda variável preditora.[@base; @Kim2017]
 
--   Fatores são variáveis controladas pelos pesquisadores em um experimento para determinar seu efeito na(s) variável(ies) de resposta.[@REF]
+-   Em um modelo, uma variável categórica pode atuar como fator explicativo, enquanto uma variável quantitativa também pode ser preditora sem ser convertida em fator.[@Kim2017]
 
-- Os fatores podem ser uma variável categórica ou baseados em uma variável contínua, mas usam apenas um número limitado de valores escolhidos pelos experimentadores.[@REF]
+-   Em experimentos, os níveis de um fator podem corresponder às condições definidas pelo pesquisador, enquanto em estudos observacionais as categorias não precisam ter sido manipuladas.[@Kim2017]
+
+-   Transformar uma variável contínua em fator cria categorias e pode descartar informação, por isso essa escolha requer uma justificativa substantiva e não deve ser feita apenas por conveniência analítica.[@MacCallum2002; @Royston2006; @Collins2016]
 
 <br>
 
@@ -647,9 +690,9 @@ O pacote *base*[@base] fornece a função `as.factor` para converter uma variáv
 
 ### O que são níveis de um fator?
 
--   Níveis de um fator são as possíveis categorias que descrevem um fator.[@REF]
+-   Níveis de um fator são as categorias possíveis da variável, como “controle” e “intervenção” em um fator grupo.[@base; @Kim2017]
 
-- Um fator pode assumir apenas um pequeno número de valores, conhecidos como níveis.[@REF]
+-   Em um fator ordinal, os níveis também têm uma ordem definida, embora isso não implique distâncias iguais entre as categorias.[@base; @Kim2017]
 
 <br>
 

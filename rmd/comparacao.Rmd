@@ -793,6 +793,71 @@ posthoc_dunn %>%
 
 <br>
 
+## Análise de variância por postos para medidas repetidas (Friedman)
+
+<br>
+
+```{r friedman, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Reprodutibilidade
+base::set.seed(1234)
+
+# Três condições medidas nas mesmas pessoas
+n <- 30L
+trial_friedman <- tibble::tibble(
+  Participante = base::seq_len(n),
+  Controle = stats::rnorm(n, mean = 50, sd = 10)
+) %>%
+  dplyr::mutate(
+    Intervencao_1 = Controle - 2 + stats::rnorm(n, sd = 5),
+    Intervencao_2 = Controle - 5 + stats::rnorm(n, sd = 5)
+  )
+
+# A matriz tem participantes nas linhas e condições nas colunas
+respostas <- base::as.matrix(
+  dplyr::select(trial_friedman, -Participante)
+)
+resultado_friedman <- stats::friedman.test(respostas)
+p_friedman <- if (resultado_friedman$p.value < 0.001) {
+  "<0,001"
+} else {
+  base::sub("\\.", ",", base::sprintf("%.3f", resultado_friedman$p.value))
+}
+
+# Resumos por condição e tamanho de efeito Kendall W
+n_condicoes <- base::ncol(respostas)
+kendall_w <- base::as.numeric(resultado_friedman$statistic) /
+  (n * (n_condicoes - 1))
+
+resumo_friedman <- base::data.frame(
+  Condicao = base::colnames(respostas),
+  Mediana = base::apply(respostas, 2, stats::median),
+  Q1 = base::apply(respostas, 2, stats::quantile, probs = 0.25),
+  Q3 = base::apply(respostas, 2, stats::quantile, probs = 0.75)
+)
+
+resumo_friedman %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::tab_caption("Resumo das respostas por condição") %>%
+  gt::cols_label(
+    Condicao = "Condição",
+    Mediana = "Mediana",
+    Q1 = "Q1",
+    Q3 = "Q3"
+  ) %>%
+  gt::fmt_number(columns = c("Mediana", "Q1", "Q3"), decimals = 2) %>%
+  gt::tab_source_note(
+    base::paste0(
+      "Teste de Friedman: Q(", resultado_friedman$parameter,
+      ") = ", base::round(resultado_friedman$statistic, 3),
+      "; p = ", p_friedman,
+      "; W de Kendall = ", base::round(kendall_w, 3)
+    )
+  )
+```
+
+<br>
+
 ```{r, echo=FALSE, warning=FALSE, results='asis', eval=knitr::is_html_output()}
 cat(readLines("citation.html"), sep = "\n")
 ```

@@ -20,25 +20,71 @@
 
 -   As decisões para especificação das análises estatísticas podem ser tão minuciosas que muitas vezes nem sequer são registradas como decisões e, assim, podem impactar negativamente na reprodutibilidade do estudo.[@Breznau2022]
 
+-   Um programa executa os procedimentos que o pesquisador especifica, mas não reconhece sozinho qual pergunta científica, estrutura dos dados ou estimando torna um procedimento apropriado.[@shankar2014; @Kim2017]
+
 <br>
 
 ### Como selecionar os testes para a análise estatística inferencial?
 
--   .[@dwivedi2019]
+-   Comece definindo o objetivo inferencial — descrever, estimar uma diferença, avaliar associação, explicar uma resposta ou prever um desfecho — porque objetivos distintos podem exigir métodos distintos para os mesmos dados.[@dwivedi2019; @Dwivedi2022; @Kim2017]
 
--   .[@Dwivedi2022]
+-   Identifique o tipo e a escala das variáveis, incluindo se a resposta é contínua, ordinal, binária, nominal, de contagem ou de tempo até um evento.[@Kim2017; @mishra2019; @ray2021]
 
--   .[@Kim2017]
+-   Determine como as observações se relacionam — independentes, pareadas, repetidas ao longo do tempo ou agrupadas — antes de escolher uma comparação ou modelo.[@marusteri2010; @mishra2019; @nayak2011; @shankar2014]
 
--   .[@marusteri2010]
+-   Para comparações entre grupos, registre quantos grupos existem, se são independentes ou relacionados e qual medida de efeito responde à pergunta.[@marusteri2010; @ray2021]
 
--   .[@mishra2019]
+-   Considere o desenho, a amostragem, os dados ausentes e as condições do modelo, pois a escolha não depende apenas da distribuição observada ou do tamanho da amostra.[@mishra2019; @Kim2017; @Dwivedi2022]
 
--   .[@ray2021]
+-   Use tabelas de decisão como ponto de partida e confira se o método corresponde ao estimando e às características do estudo, pois algoritmos resumidos não cobrem todas as situações.[@Kim2017; @marusteri2010; @ray2021]
 
--   .[@nayak2011]
+-   Planeje e registre as decisões analíticas antes de examinar os resultados sempre que possível, sobretudo escolhas de desfecho, exclusões, covariáveis e direção do teste.[@Breznau2022; @Steegen2016]
 
--   .[@shankar2014]
+-   Relate o método, a justificativa, as estimativas de efeito e seus intervalos de confiança, em vez de apresentar apenas um p-valor.[@ray2021; @Lakens2021]
+
+<br>
+
+### Que informações devo organizar antes de escolher um teste?
+
+-   Escreva a pergunta em termos de população, desfecho, exposição ou grupos comparados, tempo de seguimento e medida de efeito de interesse.[@Kim2017; @Dwivedi2022]
+
+-   Classifique cada variável pelo papel na pergunta e pela escala em que foi medida, pois uma variável contínua, ordinal ou de contagem não deve ser tratada como intercambiável.[@Kim2017; @mishra2019]
+
+-   Confirme se cada linha representa uma unidade independente ou uma medida vinculada à mesma pessoa, par, família, escola, clínica ou unidade experimental.[@marusteri2010; @mishra2019; @shankar2014]
+
+-   Diferencie o número de grupos do número de observações e registre se a comparação envolve uma amostra, dois grupos ou vários grupos.[@marusteri2010; @nayak2011]
+
+-   Examine a distribuição e a qualidade dos dados por gráficos, resumos e diagnósticos adequados ao modelo, sem transformar um teste preliminar de normalidade em regra automática de seleção.[@Kim2017; @mishra2019; @ray2021]
+
+<br>
+
+### Por que a relação entre as observações muda a análise?
+
+-   Medidas da mesma pessoa tendem a compartilhar características, de modo que uma comparação pareada usa a ligação entre os valores e não deve ser substituída por uma comparação de grupos independentes.[@marusteri2010; @mishra2019; @shankar2014]
+
+-   Em dados pareados, o teste t pareado avalia a média das diferenças individuais, enquanto o teste t para amostras independentes responde a outra estrutura de comparação.[@marusteri2010; @nayak2011]
+
+<br>
+
+### Como escolher entre testes paramétricos e não paramétricos?
+
+-   A decisão deve considerar o estimando, a escala, o desenho e as condições do método, porque “não paramétrico” não significa automaticamente “sem suposições” nem garante um teste de medianas.[@marusteri2010; @mishra2019; @ray2021]
+
+-   O teste t de Welch é uma opção para comparar médias de dois grupos independentes quando não se deseja impor igualdade das variâncias, e a escolha deve ser justificada pelo desenho e pelo alvo da análise.[@nayak2011; @ray2021]
+
+-   Testes de postos, como Mann–Whitney, avaliam diferenças na distribuição ou na ordenação dos valores e só podem ser interpretados como comparação de medianas sob condições adicionais.[@marusteri2010; @ray2021]
+
+<br>
+
+### O que devo relatar para que a escolha seja reproduzível?
+
+-   Descreva a pergunta, o desfecho, a exposição ou grupos, a unidade de análise, o método e a justificativa, além de como foram tratados dados ausentes e observações influentes.[@Kim2017; @mishra2019; @ray2021]
+
+-   Apresente estimativas e intervalos de confiança junto com a medida de incerteza e descreva todas as análises planejadas relevantes para interpretar a conclusão.[@ray2021; @Lakens2021]
+
+-   Registre alterações feitas após examinar os dados e identifique análises exploratórias como tais, para distinguir decisões prévias de escolhas motivadas pelos resultados.[@Breznau2022; @Steegen2016; @DelGiudice2021Multiverse]
+
+-   Consulte apoio estatístico quando a estrutura amostral, o desfecho ou o objetivo científico exigir métodos que não estejam contemplados em uma tabela introdutória.[@Kim2017; @mishra2019]
 
 <br>
 
@@ -803,6 +849,359 @@ if (knitr::is_html_output()) {
 ```
 
 \elandscape
+
+<br>
+
+## Análise da curva de especificações
+
+<br>
+
+### O que é a análise da curva de especificações?
+
+-   A análise da curva de especificações (*Specification Curve Analysis*, SCA) estima o efeito de interesse sob um conjunto de especificações analíticas justificáveis e apresenta as estimativas e escolhas de cada especificação em uma curva.[@Simonsohn2020]
+
+-   A curva permite examinar como as estimativas variam entre especificações razoáveis, e sua interpretação deve considerar magnitudes e incerteza, não apenas quantos resultados cruzam um limiar de significância.[@Simonsohn2020]
+
+<br>
+
+### Quais são as etapas da análise da curva de especificações?
+
+- Defina o conjunto de especificações teoricamente justificadas, estatisticamente válidas e não redundantes que será estimado.[@Simonsohn2020]
+
+- Estime todas as especificações e apresente os resultados em uma curva descritiva que permita relacionar cada estimativa às decisões analíticas correspondentes.[@Simonsohn2020]
+
+- Conduza testes estatísticos conjuntos para avaliar os resultados entre as especificações, levando em conta a dependência entre elas.[@Simonsohn2020]
+
+<br>
+
+### Quais especificações devem entrar na curva?
+
+-   Inclua alternativas defensáveis para a mesma pergunta de pesquisa e explique por que cada uma é razoável antes de interpretar a distribuição dos resultados.[@DelGiudice2021Multiverse; @Simonsohn2020]
+
+-   Decidir se uma covariável deve ser ajustada pode mudar o estimando e a pergunta respondida, portanto essas versões não devem ser tratadas automaticamente como especificações intercambiáveis de uma mesma análise.[@DelGiudice2021Multiverse]
+
+<br>
+
+```{r curva-especificacoes-exemplo, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, fig.cap="Curva de especificações: estimativas do efeito de x sobre y sob diferentes formas de ajuste para z e métodos de erro-padrão."}
+# Dados simulados para um exemplo reproduzível
+base::set.seed(2026)
+n <- 300L
+dados_sca <- base::data.frame(
+  z = stats::rnorm(n),
+  x = stats::rnorm(n)
+)
+dados_sca$x <- 0.7 * dados_sca$z + dados_sca$x
+dados_sca$y <- 0.5 * dados_sca$x + 2 * sin(dados_sca$z) +
+  stats::rnorm(n, sd = 1.5)
+
+# Especificações justificáveis: quatro formas de modelar o mesmo ajuste por z
+formas_ajuste <- c(
+  "Linear" = "z",
+  "Quadrática" = "z + I(z^2)",
+  "Spline (2 gl)" = "splines::ns(z, df = 2)",
+  "Spline (3 gl)" = "splines::ns(z, df = 3)"
+)
+especificacoes <- base::expand.grid(
+  forma_ajuste = base::names(formas_ajuste),
+  erro_padrao = c("Convencional", "HC3"),
+  stringsAsFactors = FALSE
+)
+
+# Estimar cada especificação e obter intervalos de confiança de 95%
+resultados_sca <- base::vector("list", base::nrow(especificacoes))
+for (i in base::seq_len(base::nrow(especificacoes))) {
+  formula_texto <- base::paste(
+    "y ~ x +", formas_ajuste[especificacoes$forma_ajuste[i]]
+  )
+  ajuste <- stats::lm(
+    stats::as.formula(formula_texto),
+    data = dados_sca
+  )
+  matriz_x <- stats::model.matrix(ajuste)
+
+  if (especificacoes$erro_padrao[i] == "HC3") {
+    residuos_corrigidos <- stats::residuals(ajuste) /
+      (1 - stats::hatvalues(ajuste))
+    inversa_xtx <- base::solve(base::crossprod(matriz_x))
+    matriz_hc3 <- base::crossprod(
+      matriz_x,
+      matriz_x * residuos_corrigidos^2
+    )
+    matriz_covariancia <- inversa_xtx %*% matriz_hc3 %*% inversa_xtx
+  } else {
+    matriz_covariancia <- stats::vcov(ajuste)
+  }
+
+  estimativa <- base::unname(stats::coef(ajuste)["x"])
+  erro <- base::sqrt(matriz_covariancia["x", "x"])
+  critico <- stats::qt(0.975, df = stats::df.residual(ajuste))
+
+  resultados_sca[[i]] <- base::data.frame(
+    forma_ajuste = especificacoes$forma_ajuste[i],
+    erro_padrao = especificacoes$erro_padrao[i],
+    estimativa = estimativa,
+    limite_inferior = estimativa - critico * erro,
+    limite_superior = estimativa + critico * erro
+  )
+}
+
+curva_sca <- base::do.call(base::rbind, resultados_sca)
+curva_sca <- curva_sca[base::order(curva_sca$estimativa), ]
+curva_sca$ordem <- base::seq_len(base::nrow(curva_sca))
+
+# Painel superior: efeito estimado e intervalo de confiança por especificação
+grafico_curva <- ggplot2::ggplot(
+  curva_sca,
+  ggplot2::aes(x = ordem, y = estimativa)
+) +
+  ggplot2::geom_hline(yintercept = 0, linetype = 2, color = "gray45") +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(ymin = limite_inferior, ymax = limite_superior),
+    width = 0.15
+  ) +
+  ggplot2::geom_point(size = 2.4, color = "navy") +
+  ggplot2::scale_x_continuous(breaks = curva_sca$ordem) +
+  ggplot2::labs(
+    x = NULL,
+    y = "Efeito estimado de x sobre y",
+    title = "Estimativas ordenadas por magnitude"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(axis.text.x = ggplot2::element_blank())
+
+# Painel inferior: decisões que definem cada especificação
+decisoes_sca <- base::rbind(
+  base::data.frame(
+    ordem = curva_sca$ordem,
+    decisao = "Forma de ajuste para z",
+    escolha = curva_sca$forma_ajuste
+  ),
+  base::data.frame(
+    ordem = curva_sca$ordem,
+    decisao = "Erro-padrão",
+    escolha = curva_sca$erro_padrao
+  )
+)
+
+grafico_decisoes <- ggplot2::ggplot(
+  decisoes_sca,
+  ggplot2::aes(x = ordem, y = decisao, fill = escolha)
+) +
+  ggplot2::geom_tile(color = "white") +
+  ggplot2::scale_x_continuous(
+    breaks = curva_sca$ordem,
+    labels = curva_sca$ordem
+  ) +
+  ggplot2::labs(x = "Especificação ordenada", y = NULL, fill = "Escolha") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+
+# A saída do chunk é apenas a figura composta da curva
+gridExtra::grid.arrange(
+  grafico_curva,
+  grafico_decisoes,
+  ncol = 1,
+  heights = c(3, 1.2)
+)
+```
+
+<br>
+
+## Análise multiverso
+
+<br>
+
+### O que é uma análise multiverso?
+
+-   A análise multiverso organiza alternativas analíticas plausíveis para tornar visível como decisões incertas — por exemplo, sobre mensuração, exclusões ou tratamento de valores extremos — afetam as estimativas.[@Steegen2016; @DelGiudice2021Multiverse]
+
+-   A SCA é uma abordagem relacionada que resume e apresenta graficamente resultados de especificações, enquanto “análise multiverso” designa uma família mais ampla de estratégias para explorar decisões analíticas.[@DelGiudice2021Multiverse; @Simonsohn2020]
+
+-   Uma análise de sensibilidade avalia a dependência das conclusões em relação a alternativas justificáveis e pode ser conduzida sem enumerar um multiverso completo.[@DelGiudice2021Multiverse]
+
+<br>
+
+### Como construir um exemplo de análise multiverso?
+
+-   O exemplo abaixo combina cinco regras para classificar dias férteis, três codificações do status de relacionamento e critérios alternativos de exclusão por duração do ciclo e certeza da data, dimensões de processamento discutidas por Steegen et al. (2016), usando dados simulados e sem reproduzir os resultados do artigo.[@Steegen2016]
+
+```{r analise-multiverso-exemplo, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, fig.cap="Exemplo didático de análise multiverso com dados simulados: cada célula mostra o p-valor da interação entre fertilidade e relacionamento para uma combinação de regras de classificação e exclusão, inspirado em Steegen et al. (2016)."}
+# Dados simulados para ilustrar decisões de processamento semelhantes às
+# consideradas por Steegen et al. (2016); não são os dados do artigo.
+base::set.seed(2016)
+n_multiverso <- 800L
+dados_brutos <- base::data.frame(
+  dia_ciclo = base::sample(1:28, n_multiverso, replace = TRUE),
+  ciclo_calculado = base::pmax(
+    18, base::pmin(40, base::round(stats::rnorm(n_multiverso, 28, 4)))
+  ),
+  ciclo_relatado = base::pmax(
+    18, base::pmin(40, base::round(stats::rnorm(n_multiverso, 28, 3)))
+  ),
+  certeza_inicio = base::sample(
+    c("Alta", "Baixa"), n_multiverso, replace = TRUE,
+    prob = c(0.85, 0.15)
+  ),
+  status = base::sample(
+    1:4, n_multiverso, replace = TRUE,
+    prob = c(0.25, 0.20, 0.25, 0.30)
+  )
+)
+
+# O desfecho simulado inclui uma interação para ilustrar a variação dos p-valores.
+fertilidade_latente <- as.integer(dados_brutos$dia_ciclo %in% 11:16)
+relacionamento_latente <- as.integer(dados_brutos$status %in% c(3, 4))
+dados_brutos$religiosidade <- 3 + 0.25 * fertilidade_latente +
+  0.4 * relacionamento_latente +
+  0.7 * fertilidade_latente * relacionamento_latente +
+  stats::rnorm(n_multiverso, sd = 1)
+
+# Cinco classificações alternativas de dias de alta e baixa fertilidade.
+regras_fertilidade <- base::list(
+  F1 = base::list(alta = 7:14, baixa = 17:25),
+  F2 = base::list(alta = 6:14, baixa = 17:27),
+  F3 = base::list(alta = 9:17, baixa = 18:25),
+  F4 = base::list(alta = 8:14, baixa = c(1:7, 15:28)),
+  F5 = base::list(alta = 9:17, baixa = c(1:8, 18:28))
+)
+
+# Três codificações alternativas para as quatro categorias de relacionamento.
+codificar_relacionamento <- function(status, regra) {
+  resultado <- base::rep(NA_character_, base::length(status))
+  if (regra == "R1") {
+    resultado[status %in% c(1, 2)] <- "Solteira"
+    resultado[status %in% c(3, 4)] <- "Relacionamento"
+  } else if (regra == "R2") {
+    resultado[status == 1] <- "Solteira"
+    resultado[status %in% c(2, 3, 4)] <- "Relacionamento"
+  } else {
+    resultado[status == 1] <- "Solteira"
+    resultado[status %in% c(3, 4)] <- "Relacionamento"
+  }
+  base::factor(resultado, levels = c("Solteira", "Relacionamento"))
+}
+
+# Enumerar as 5 x 3 x 3 x 2 combinações de processamento.
+especificacoes_multiverso <- base::expand.grid(
+  fertilidade = base::names(regras_fertilidade),
+  relacionamento = c("R1", "R2", "R3"),
+  exclusao_ciclo = c("Nenhuma", "Calculado", "Relatado"),
+  exclusao_incerteza = c("Nenhuma", "Baixa"),
+  stringsAsFactors = FALSE
+)
+resultados_multiverso <- base::vector(
+  "list", base::nrow(especificacoes_multiverso)
+)
+
+for (i in base::seq_len(base::nrow(especificacoes_multiverso))) {
+  especificacao <- especificacoes_multiverso[i, ]
+  dados <- dados_brutos
+  regra <- regras_fertilidade[[especificacao$fertilidade]]
+
+  classe_fertilidade <- base::rep(NA_character_, base::nrow(dados))
+  classe_fertilidade[dados$dia_ciclo %in% regra$alta] <- "Alta"
+  classe_fertilidade[dados$dia_ciclo %in% regra$baixa] <- "Baixa"
+  dados$fertilidade <- base::factor(
+    classe_fertilidade, levels = c("Baixa", "Alta")
+  )
+  dados$relacionamento <- codificar_relacionamento(
+    dados$status, especificacao$relacionamento
+  )
+
+  if (especificacao$exclusao_ciclo == "Calculado") {
+    dados <- dados[dados$ciclo_calculado >= 25 & dados$ciclo_calculado <= 35, ]
+  } else if (especificacao$exclusao_ciclo == "Relatado") {
+    dados <- dados[dados$ciclo_relatado >= 25 & dados$ciclo_relatado <= 35, ]
+  }
+  if (especificacao$exclusao_incerteza == "Baixa") {
+    dados <- dados[dados$certeza_inicio == "Alta", ]
+  }
+
+  ajuste <- stats::lm(
+    religiosidade ~ fertilidade * relacionamento,
+    data = dados
+  )
+  tabela_anova <- stats::anova(ajuste)
+  p_interacao <- tabela_anova[
+    "fertilidade:relacionamento", "Pr(>F)"
+  ]
+  resultados_multiverso[[i]] <- base::cbind(
+    especificacao,
+    p = base::unname(p_interacao)
+  )
+}
+
+resultados_multiverso <- base::do.call(
+  base::rbind, resultados_multiverso
+)
+resultados_multiverso$fertilidade <- base::factor(
+  resultados_multiverso$fertilidade,
+  levels = c("F1", "F2", "F3", "F4", "F5"),
+  labels = c(
+    "F1: 7–14 / 17–25", "F2: 6–14 / 17–27", "F3: 9–17 / 18–25",
+    "F4: 8–14 / 1–7, 15–28", "F5: 9–17 / 1–8, 18–28"
+  )
+)
+resultados_multiverso$relacionamento <- base::factor(
+  resultados_multiverso$relacionamento,
+  levels = c("R1", "R2", "R3")
+)
+resultados_multiverso$exclusao_ciclo <- base::factor(
+  resultados_multiverso$exclusao_ciclo,
+  levels = c("Nenhuma", "Calculado", "Relatado"),
+  labels = c("Sem exclusão por ciclo", "Ciclo calculado", "Ciclo relatado")
+)
+resultados_multiverso$exclusao_incerteza <- base::factor(
+  resultados_multiverso$exclusao_incerteza,
+  levels = c("Nenhuma", "Baixa"),
+  labels = c("Todas as datas", "Somente alta certeza")
+)
+resultados_multiverso$significativo <- resultados_multiverso$p < 0.05
+resultados_multiverso$p_rotulado <- ifelse(
+  resultados_multiverso$p < 0.001,
+  "<0,001",
+  base::sub("\\.", ",", base::sprintf("%.3f", resultados_multiverso$p))
+)
+
+grafico_multiverso <- ggplot2::ggplot(
+  resultados_multiverso,
+  ggplot2::aes(x = relacionamento, y = fertilidade, fill = significativo)
+) +
+  ggplot2::geom_tile(color = "white", linewidth = 0.4) +
+  ggplot2::geom_text(ggplot2::aes(label = p_rotulado), size = 2.8) +
+  ggplot2::facet_grid(exclusao_incerteza ~ exclusao_ciclo) +
+  ggplot2::scale_fill_manual(
+    values = c(`FALSE` = "#D9D9D9", `TRUE` = "#D95F02"),
+    breaks = c(FALSE, TRUE),
+    labels = c("P >= 0,05", "P < 0,05"),
+    name = NULL
+  ) +
+  ggplot2::labs(
+    x = "Regra de relacionamento",
+    y = "Regra de fertilidade",
+    caption = paste(
+      "R1: 1+2 vs. 3+4; R2: 1 vs. 2+3+4; R3: 1 vs. 3+4 (categoria 2 excluída).",
+      "F1–F5 correspondem às janelas descritas no código; dados simulados."
+    )
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    axis.text.x = ggplot2::element_text(size = 8),
+    plot.caption = ggplot2::element_text(hjust = 0)
+  )
+
+# A saída do chunk é somente o gráfico com os resultados das 90 especificações.
+grafico_multiverso
+```
+
+<br>
+
+### Como evitar interpretações enganosas do multiverso?
+
+-   Incluir alternativas claramente inferiores ou que respondem a perguntas diferentes pode distorcer o conjunto de resultados e levar a conclusões equivocadas sobre robustez.[@DelGiudice2021Multiverse]
+
+-   Não selecione a especificação por produzir o menor p-valor, pois escolhas feitas após observar os resultados ampliam a flexibilidade analítica e dificultam avaliar a evidência.[@Breznau2022; @Steegen2016; @Simonsohn2020]
 
 <br>
 
