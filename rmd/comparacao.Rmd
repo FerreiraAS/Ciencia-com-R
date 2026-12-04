@@ -793,6 +793,70 @@ posthoc_dunn %>%
 
 <br>
 
+## Teste de Jonckheere–Terpstra
+
+<br>
+
+```{r jonckheere-terpstra, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+library(dplyr)
+
+# Valores ilustrativos com sobreposição entre níveis de dose
+trial_jt <- tibble::tibble(
+  Dose = base::factor(
+    base::rep(c("Controle", "Baixa", "Média", "Alta"), each = 10),
+    levels = c("Controle", "Baixa", "Média", "Alta"),
+    ordered = TRUE
+  ),
+  Desfecho = c(
+    2, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+    4, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    6, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+    8, 10, 11, 12, 13, 14, 15, 16, 17, 18
+  )
+)
+
+# Função de p-valor para gtsummary::add_p()
+.jonckheere_p <- function(data, variable, by, ...) {
+  dados_teste <-
+    data %>%
+    dplyr::select(dplyr::all_of(c(variable, by))) %>%
+    dplyr::filter(!base::is.na(.data[[variable]]), !base::is.na(.data[[by]]))
+
+  resultado <- clinfun::jonckheere.test(
+    x = dados_teste[[variable]],
+    g = dados_teste[[by]],
+    alternative = "increasing",
+    nperm = 10000
+  )
+
+  tibble::tibble(p.value = resultado$p.value)
+}
+
+trial_jt %>%
+  gtsummary::tbl_summary(
+    by = Dose,
+    statistic = base::list(Desfecho ~ "{median} [{p25}, {p75}]"),
+    digits = base::list(Desfecho ~ 1)
+  ) %>%
+  gtsummary::add_p(
+    test = base::list(Desfecho ~ .jonckheere_p),
+    pvalue_fun = ~ gtsummary::style_pvalue(.x, digits = 3)
+  ) %>%
+  gtsummary::modify_footnote(
+    p.value ~ "Teste de Jonckheere–Terpstra por permutação; alternativa crescente"
+  ) %>%
+  gtsummary::modify_header(
+    label = "",
+    p.value = "**P-valor**"
+  ) %>%
+  gtsummary::bold_labels() %>%
+  gtsummary::modify_caption("Teste de Jonckheere–Terpstra") %>%
+  gtsummary::as_gt() %>%
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
 ## Análise de variância por postos para medidas repetidas (Friedman)
 
 <br>

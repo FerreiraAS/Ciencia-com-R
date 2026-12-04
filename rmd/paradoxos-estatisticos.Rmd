@@ -124,7 +124,78 @@ gtsummary::tbl_stack(
 
 ### O que é o paradoxo de Freedman?
 
--   .[@freedman1983; @freedman1989]
+-   O paradoxo de Freedman descreve como a busca entre muitas variáveis explicativas pode produzir um modelo aparentemente convincente mesmo quando nenhuma delas tem relação real com o desfecho.[@freedman1983; @freedman1989]
+
+- Em uma amostra pequena, algumas variáveis de puro acaso tendem a se associar ao desfecho; selecionar as que parecem mais promissoras e avaliá-las nos mesmos dados favorece estimativas extremas, valores de *p* pequenos e um $R^2$ otimista.[@freedman1983; @freedman1989]
+
+-   O problema não é uma contradição matemática: os testes e intervalos usuais pressupõem que o modelo tenha sido definido sem usar os mesmos dados para escolher preditores.[@freedman1983]
+
+Depois da seleção, esses resultados deixam de refletir adequadamente a incerteza introduzida pela busca. Assim, um modelo selecionado pode ajustar bem a amostra e prever mal novos dados.[@freedman1983]
+
+<br>
+
+```{r paradoxo-freedman, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Associação selecionada entre variáveis sem relação verdadeira."}
+
+set.seed(2026)
+
+n_treino <- 40
+n_teste <- 2000
+n_preditoras <- 100
+
+# Todas as preditoras e o desfecho são gerados independentemente.
+x_treino <- matrix(rnorm(n_treino * n_preditoras), nrow = n_treino)
+y_treino <- rnorm(n_treino)
+
+# Seleciona, entre 100 candidatas, a associação mais forte na amostra de treino.
+correlacoes <- apply(x_treino, 2, cor, y = y_treino)
+selecionada <- which.max(abs(correlacoes))
+
+dados_treino <- data.frame(y = y_treino, x = x_treino[, selecionada])
+modelo <- lm(y ~ x, data = dados_treino)
+
+# Avalia o modelo em dados independentes, sem repetir a seleção.
+x_teste <- rnorm(n_teste)
+y_teste <- rnorm(n_teste)
+previsoes <- predict(modelo, newdata = data.frame(x = x_teste))
+
+resultado <- tibble::tibble(
+  Medida = c("Preditor selecionado", "Correlação na amostra de treino",
+             "Valor de p nominal", "R² na amostra de treino",
+             "R² na amostra de teste"),
+  Resultado = c(
+    paste0("X", selecionada),
+    sprintf("%.2f", correlacoes[selecionada]),
+    format.pval(coef(summary(modelo))[2, "Pr(>|t|)"], digits = 2),
+    sprintf("%.2f", summary(modelo)$r.squared),
+    sprintf("%.2f", 1 - sum((y_teste - previsoes)^2) /
+              sum((y_teste - mean(y_teste))^2))
+  )
+)
+
+knitr::kable(
+  resultado,
+  col.names = c("Medida", "Resultado"),
+  align = c("l", "c"),
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  linesep = "",
+  escape = FALSE,
+  caption = knitr::opts_current$get("tab.cap")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("HOLD_position"),
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(
+    0,
+    bold = TRUE,
+    extra_css = "border-top: 1px solid; border-bottom: 1px solid"
+  ) %>%
+  kableExtra::column_spec(1, bold = TRUE) %>%
+  kableExtra::row_spec(nrow(resultado), extra_css = "border-bottom: 1px solid")
+```
 
 <br>
 
