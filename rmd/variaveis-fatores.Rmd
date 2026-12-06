@@ -1,8 +1,3 @@
----
-output:
-  pdf_document: default
-  html_document: default
----
 ```{=openxml}
 <w:p>
   <w:r>
@@ -509,9 +504,102 @@ O pacote *questionr*[@questionr] fornece a função `irec` para executar uma int
 
 -   Quando a distribuição da variável contínua é muito assimétrica, de modo que uma grande quantidade de observações está em um dos extremos da escala.[@MacCallum2002]
 
--   Em simulações de delineamentos experimentais ortogonais, dividir uma variável contínua pela mediana não gerou efeitos espúrios nos demais fatores ou nas interações.[@Iacobucci2015]
+-   A divisão pela mediana reduz a associação aparente entre a variável dicotomizada e o desfecho, mas não produz efeitos espúrios nos outros fatores ou na interação quando usado em um delineamento experimental ortogonal.[@Iacobucci2015]
 
-- Essa exceção não justifica dicotomizar rotineiramente variáveis contínuas, sobretudo quando elas são correlacionadas com outros preditores; nesse cenário, a divisão pode reduzir informação e afetar as estimativas.[@Iacobucci2015]
+-   Em modelos com preditores correlacionados, a dicotomização de um deles pode alterar as estimativas dos demais: parte da associação que deixa de ser atribuída ao preditor dicotomizado pode ser atribuída a outro preditor correlacionado.[@Iacobucci2015]
+
+-  A ANOVA com grupos criados pela mediana não parece ser superior à regressão com variáveis contínuas.[@Iacobucci2015] 
+
+<br>
+
+```{r exemplo-dicotomizacao-mediana, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, fig.cap='A dicotomização pela mediana substitui os valores contínuos por dois grupos. Pontos próximos ao corte podem ficar em grupos diferentes, enquanto valores bastante distintos dentro de cada grupo passam a receber a mesma categoria.', out.width='100%', fig.width=9, fig.height=5, dpi=300}
+set.seed(2026)
+
+dados_dicotomizacao <- tibble::tibble(
+  x = rnorm(120),
+  y = 0.65 * x + rnorm(120, sd = 0.9)
+) %>%
+  dplyr::mutate(
+    grupo = ifelse(x <= median(x), "Abaixo ou igual à mediana", "Acima da mediana")
+  )
+
+mediana_x <- median(dados_dicotomizacao$x)
+medias_grupo <-
+  dados_dicotomizacao %>%
+  dplyr::group_by(grupo) %>%
+  dplyr::summarise(
+    xmin = min(x),
+    xmax = max(x),
+    media_y = mean(y),
+    .groups = "drop"
+  )
+
+ggplot2::ggplot(dados_dicotomizacao, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_point(
+    ggplot2::aes(color = grupo),
+    alpha = 0.7,
+    size = 2
+  ) +
+  ggplot2::geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    color = "#263238",
+    linewidth = 0.9
+  ) +
+  ggplot2::geom_segment(
+    data = medias_grupo,
+    ggplot2::aes(x = xmin, xend = xmax, y = media_y, yend = media_y),
+    inherit.aes = FALSE,
+    color = "#D55E00",
+    linewidth = 1.2
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mediana_x,
+    linetype = "dashed",
+    color = "#555555"
+  ) +
+  ggplot2::scale_color_manual(
+    values = c("Abaixo ou igual à mediana" = "#0072B2", "Acima da mediana" = "#CC79A7")
+  ) +
+  ggplot2::labs(
+    x = "Valor contínuo de X (linha tracejada = mediana)",
+    y = "Desfecho Y",
+    color = "Grupo após a divisão",
+    caption = "Linha escura: tendência linear com X contínuo. Segmentos laranja: média de Y em cada grupo."
+  ) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+<br>
+
+```{r histograma-dicotomizacao-mediana, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, fig.cap='Histograma da variável contínua com a mediana como ponto de corte e os dois grupos resultantes da dicotomização.', out.width='100%', fig.width=8, fig.height=4.5, dpi=300}
+ggplot2::ggplot(dados_dicotomizacao, ggplot2::aes(x = x, fill = grupo)) +
+  ggplot2::geom_histogram(
+    bins = 18,
+    color = "white",
+    linewidth = 0.3,
+    boundary = mediana_x
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mediana_x,
+    linetype = "dashed",
+    color = "#263238",
+    linewidth = 1
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("Abaixo ou igual à mediana" = "#0072B2", "Acima da mediana" = "#CC79A7")
+  ) +
+  ggplot2::labs(
+    x = "Valor contínuo de X",
+    y = "Frequência",
+    fill = "Grupo após a divisão",
+    caption = paste0("Linha tracejada: mediana = ", round(mediana_x, 2))
+  ) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "bottom")
+```
 
 <br>
 

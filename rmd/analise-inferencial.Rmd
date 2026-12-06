@@ -5,6 +5,7 @@
   </w:r>
 </w:p>
 ```
+
 # **Análise inferencial** {#analise-inferencial}
 
 <br>
@@ -267,6 +268,26 @@ ggplot2::ggplot() +
     panel.grid.minor = ggplot2::element_blank()
   )
 ```
+
+<br>
+
+### Escolha e desempenho do teste
+
+<br>
+
+#### O teste deve corresponder ao parâmetro de interesse?
+
+- Sim. Use um teste de médias quando a hipótese se refere à diferença entre médias; Mann–Whitney não é um substituto automático.[@Tsagris2020; @marusteri2010; @ray2021]
+
+#### O que o estudo de Tsagris et al. encontrou?
+
+- Nas simulações, Welch teve desempenho favorável em muitos cenários, enquanto Mann–Whitney apresentou inflação do erro tipo I.[@Tsagris2020]
+
+<br>
+
+#### O que acontece com o P-valor exato de Mann–Whitney quando há empates?
+
+- O cálculo convencional do P-valor exato pode não ser viável na presença de empates.[@Tsagris2020]
 
 <br>
 
@@ -783,11 +804,9 @@ p_ic / p_dist+
 
 ### Como ajustar a análise inferencial para hipóteses múltiplas?
 
-- Defina previamente a família de hipóteses (ou seja, quais testes fazem parte do mesmo ajuste) e estabeleça a hierarquia dos desfechos (primários e secundários).
+- Selecione o método de ajuste de acordo com o objetivo da análise: controle da taxa de erro familiar (FWER), com procedimentos como Bonferroni, Holm, Hochberg ou Dunnett (quando há comparações múltiplas contra um controle); ou controle da taxa de descobertas falsas (FDR), como no método de Benjamini–Hochberg, mais adequado em contextos exploratórios.[@Holm1979]
 
-- Selecione o método de ajuste de acordo com o objetivo da análise: controle da taxa de erro familiar (FWER), com procedimentos como Bonferroni, Holm, Hochberg ou Dunnett (quando há comparações múltiplas contra um controle); ou controle da taxa de descobertas falsas (FDR), como no método de Benjamini–Hochberg, mais adequado em contextos exploratórios.
-
-- Em análises confirmatórias, utilize estratégias de hierarquização: os testes são realizados em sequência, e o nível de significância ($\alpha$) só é “transferido” para as hipóteses subsequentes caso haja significância na etapa anterior.
+- No procedimento de Holm, ordene os P-valores do menor para o maior e compare cada um, nessa ordem, com limites crescentes: $\alpha/m$, $\alpha/(m-1)$, até $\alpha$. Pare na primeira hipótese que não puder ser rejeitada. O método controla fortemente a FWER para qualquer combinação de hipóteses verdadeiras e é pelo menos tão poderoso quanto Bonferroni.[@Holm1979]
 
 <br>
 

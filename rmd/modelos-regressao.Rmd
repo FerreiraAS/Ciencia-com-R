@@ -1497,7 +1497,9 @@ ggplot2::ggplot(data, ggplot2::aes(x, y)) +
 
 ### O que é efeito principal?
 
--   .[@Bours2023]
+-   O efeito principal descreve a associação de um preditor com o desfecho, considerando os demais termos do modelo.[@Bours2023; @Kim2014]
+
+- Em modelos sem interação, os efeitos podem ser interpretados como aditivos; quando há interação, o efeito de um preditor depende do nível ou valor do outro.[@Bours2023; @Kim2014]
 
 <br>
 
@@ -1505,7 +1507,21 @@ ggplot2::ggplot(data, ggplot2::aes(x, y)) +
 
 -   A interação (representada pelo símbolo \*) é o termo estatístico empregado para representar a heterogeneidade de um determinado efeito.[@Altman1996]
 
--   .[@Bours2023]
+- A interação indica que a diferença entre níveis de um fator varia conforme o nível do outro. Sem interação, o modelo é aditivo: estima uma diferença para cada fator que se assume constante nos níveis do outro.[@Kim2014]
+
+-   O modelo pode ser escrito como $Y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$, em que $\alpha_i$ e $\beta_j$ são os efeitos principais e $(\alpha\beta)_{ij}$ é a interação. Na fórmula do R, `FatorA * FatorB` inclui os efeitos principais e a interação; `FatorA + FatorB` representa o modelo sem interação.
+
+-   Evite substituir o modelo fatorial por ANOVAs de um fator repetidas em cada nível do outro fator: essas análises não testam diretamente se existe interação entre os fatores.[@Kim2014]
+
+-   Verifique a normalidade dos resíduos e a homogeneidade das variâncias entre as combinações dos fatores. A independência depende do delineamento; em medidas repetidas, o modelo deve considerar que observações da mesma pessoa são relacionadas. A discussão de Senn sobre os dados de Cushny e Peebles ilustra como a estrutura pareada e a variação entre pessoas e tratamentos afetam a análise.[@Kim2014; @Senn2008]
+
+-   Se a interação for relevante, interprete as comparações entre combinações dos fatores ou os efeitos simples, em vez de descrever cada efeito principal como uniforme em todos os níveis do outro fator. No exemplo de Kim, o efeito do tipo de resina sobre a força de adesão dependia da fonte de luz usada na polimerização.[@Kim2014]
+
+-   Se o teste de interação não for significativo, isso não prova que a interação inexiste. Considere a precisão e o poder do estudo, a plausibilidade científica e o plano analítico antes de optar por um modelo sem interação.[@Kim2014; @Altman2003]
+
+-   Quando a interação é relevante, não interprete os efeitos principais isoladamente como efeitos uniformes em todos os níveis do outro fator. Relate as comparações específicas pertinentes à pergunta e apresente estimativas com intervalos de confiança.[@Kim2014; @Bours2023]
+
+<br>
 
 ```{r efeito-interacao-direta, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Análise de efeito de interação (direta) entre grupos e tempo. Retas paralelas sugerem ausência de efeito de interação."}
 # Simulate data

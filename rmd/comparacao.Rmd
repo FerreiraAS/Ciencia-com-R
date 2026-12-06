@@ -402,6 +402,156 @@ tbl_bm
 
 <br>
 
+## Teste F de Fisher para comparação de variâncias
+
+<br>
+
+```{r fisher-f-variancias, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='Teste F de Fisher para a razão entre as variâncias de duas populações normais.'}
+base::set.seed(2026)
+
+amostra_f1 <- stats::rnorm(40, mean = 0, sd = 1)
+amostra_f2 <- stats::rnorm(40, mean = 0, sd = 1.7)
+teste_f_variancias <- stats::var.test(amostra_f1, amostra_f2)
+
+tibble::tibble(
+  `Razão das variâncias (A/B)` = base::unname(teste_f_variancias$estimate),
+  `IC 95% inferior` = teste_f_variancias$conf.int[1],
+  `IC 95% superior` = teste_f_variancias$conf.int[2],
+  `P-valor` = base::ifelse(teste_f_variancias$p.value < 0.001, "<0.001", base::sprintf("%.3f", teste_f_variancias$p.value))
+) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::fmt_number(columns = c(`Razão das variâncias (A/B)`, `IC 95% inferior`, `IC 95% superior`), decimals = 2)
+```
+
+<br>
+
+## Teste de Kolmogorov–Smirnov para duas amostras
+
+<br>
+
+```{r kolmogorov-smirnov-duas-amostras, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='Teste de Kolmogorov–Smirnov para comparar duas distribuições contínuas.'}
+base::set.seed(2026)
+
+amostra_ks_a <- stats::rnorm(80, mean = 0, sd = 1)
+amostra_ks_b <- stats::rnorm(80, mean = 0, sd = 1.5)
+teste_ks <- stats::ks.test(amostra_ks_a, amostra_ks_b, exact = FALSE)
+
+tibble::tibble(
+  `Estatística D` = base::unname(teste_ks$statistic),
+  `P-valor` = base::ifelse(teste_ks$p.value < 0.001, "<0.001", base::sprintf("%.3f", teste_ks$p.value))
+) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::fmt_number(columns = `Estatística D`, decimals = 3)
+```
+
+<br>
+
+## Teste Tukey–Duckworth
+
+<br>
+
+```{r tukey-duckworth, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='Exemplo do teste Tukey–Duckworth para comparar o deslocamento entre duas amostras independentes.'}
+amostra_td_a <- c(2.05, 2.2, 2.5, 2.8, 3.0, 3.1, 3.4, 3.7)
+amostra_td_b <- c(1.0, 1.3, 1.6, 1.8, 2.0, 2.1, 2.3, 2.6)
+
+estatistica_td <- function(grupos_ordenados) {
+  pos_a <- which(grupos_ordenados == "A")
+  pos_b <- which(grupos_ordenados == "B")
+  n_total <- length(grupos_ordenados)
+  if (grupos_ordenados[1] == grupos_ordenados[n_total]) return(0L)
+  if (grupos_ordenados[1] == "B") {
+    return(sum(pos_a > max(pos_b)) + sum(pos_b < min(pos_a)))
+  }
+  sum(pos_b > max(pos_a)) + sum(pos_a < min(pos_b))
+}
+
+valores_td <- c(amostra_td_a, amostra_td_b)
+grupos_td <- c(rep("A", length(amostra_td_a)), rep("B", length(amostra_td_b)))
+grupos_ordenados_td <- grupos_td[order(valores_td)]
+estatistica_observada_td <- estatistica_td(grupos_ordenados_td)
+alocacoes_td <- utils::combn(length(valores_td), length(amostra_td_a))
+estatisticas_permutadas_td <- vapply(
+  seq_len(ncol(alocacoes_td)),
+  function(i) {
+    grupos_permutados <- rep("B", length(valores_td))
+    grupos_permutados[alocacoes_td[, i]] <- "A"
+    estatistica_td(grupos_permutados)
+  },
+  numeric(1)
+)
+p_exato_td <- mean(estatisticas_permutadas_td >= estatistica_observada_td)
+
+tibble::tibble(
+  `Tukey–Duckworth T` = estatistica_observada_td,
+  `P-valor exato` = base::ifelse(p_exato_td < 0.001, "<0.001", base::sprintf("%.3f", p_exato_td)),
+  `n por amostra` = length(amostra_td_a)
+) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::fmt_number(columns = `Tukey–Duckworth T`, decimals = 0)
+```
+
+<br>
+
+## Teste $T^2$ de Hotelling
+
+<br>
+
+```{r hotellings-t2-duas-amostras, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='Teste T de Hotelling ao quadrado para comparar os vetores de médias de duas amostras.'}
+base::set.seed(2026)
+
+n_hotelling <- 40
+sigma_hotelling <- matrix(c(1, 0.5, 0.5, 1.5), nrow = 2)
+amostra_hotelling_a <- matrix(stats::rnorm(n_hotelling * 2), ncol = 2) %*% chol(sigma_hotelling)
+amostra_hotelling_b <- sweep(
+  matrix(stats::rnorm(n_hotelling * 2), ncol = 2) %*% chol(sigma_hotelling),
+  2, c(0.7, 0.8), `+`
+)
+teste_hotelling <- ICSNP::HotellingsT2(amostra_hotelling_a, Y = amostra_hotelling_b)
+
+tibble::tibble(
+  `T-quadrado de Hotelling` = base::unname(teste_hotelling$statistic),
+  `Graus de liberdade` = base::paste(teste_hotelling$parameter, collapse = ", "),
+  `P-valor` = base::ifelse(teste_hotelling$p.value < 0.001, "<0.001", base::sprintf("%.3f", teste_hotelling$p.value))
+) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::fmt_number(columns = `T-quadrado de Hotelling`, decimals = 2)
+```
+
+<br>
+
+## Teste de Baringhaus–Franz
+
+<br>
+
+```{r baringhaus-franz, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='Teste de igualdade de distribuições multivariadas de Baringhaus–Franz, por permutação.'}
+base::set.seed(2026)
+
+n_bf <- 40
+amostra_bf_a <- matrix(stats::rnorm(n_bf * 2), ncol = 2)
+amostra_bf_b <- matrix(stats::rnorm(n_bf * 2, sd = 1.7), ncol = 2)
+dados_bf <- rbind(amostra_bf_a, amostra_bf_b)
+teste_bf <- energy::eqdist.etest(
+  dados_bf,
+  sizes = c(nrow(amostra_bf_a), nrow(amostra_bf_b)),
+  R = 499
+)
+
+tibble::tibble(
+  `Estatística de energia` = base::unname(teste_bf$statistic),
+  `P-valor por permutação` = base::ifelse(teste_bf$p.value < 0.001, "<0.001", base::sprintf("%.3f", teste_bf$p.value)),
+  `Permutações` = 499
+) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::fmt_number(columns = `Estatística de energia`, decimals = 3)
+```
+
+<br>
+
 ## Teste de Wilcoxon
 
 <br>
@@ -473,7 +623,7 @@ tbl_wilcox
 
 <br>
 
-## Análise de variância
+## Análise de variância de um fator
 
 <br>
 
@@ -572,6 +722,89 @@ tukey_tbl %>%
   ) %>%
   gt::fmt_number(columns = c("diff", "lwr", "upr"), decimals = 2) %>%
   gt::fmt(columns = "p_adj", fns = format_p)
+```
+
+<br>
+
+## Análise de variância de dois fatores
+
+<br>
+
+```{r anova-dois-fatores, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, tab.cap='ANOVA fatorial com os efeitos dos fatores e sua interação.'}
+base::set.seed(2026)
+
+trial_anova2 <-
+  expand.grid(
+    FatorA = c("Controle", "Intervenção"),
+    FatorB = c("Dose 1", "Dose 2", "Dose 3"),
+    Replicação = seq_len(24),
+    KEEP.OUT.ATTRS = FALSE,
+    stringsAsFactors = FALSE
+  ) %>%
+  dplyr::mutate(
+    FatorA = base::factor(FatorA, levels = c("Controle", "Intervenção")),
+    FatorB = base::factor(FatorB, levels = c("Dose 1", "Dose 2", "Dose 3")),
+    media = dplyr::case_when(
+      FatorA == "Controle" & FatorB == "Dose 1" ~ 10,
+      FatorA == "Controle" & FatorB == "Dose 2" ~ 12,
+      FatorA == "Controle" & FatorB == "Dose 3" ~ 14,
+      FatorA == "Intervenção" & FatorB == "Dose 1" ~ 10,
+      FatorA == "Intervenção" & FatorB == "Dose 2" ~ 16,
+      TRUE ~ 22
+    ),
+    Desfecho = stats::rnorm(dplyr::n(), mean = media, sd = 3)
+  ) %>%
+  dplyr::select(FatorA, FatorB, Desfecho)
+
+modelo_anova2 <- stats::aov(Desfecho ~ FatorA * FatorB, data = trial_anova2)
+resultado_anova2 <- base::as.data.frame(stats::anova(modelo_anova2))
+resultado_anova2$Termo <- base::rownames(resultado_anova2)
+base::rownames(resultado_anova2) <- NULL
+
+resultado_anova2 %>%
+  tibble::as_tibble() %>%
+  dplyr::select(Termo, Df, `F value`, `Pr(>F)`) %>%
+  gt::gt() %>%
+  gt::tab_options(latex.tbl.pos = "H") %>%
+  gt::cols_label(
+    Termo = "Termo do modelo",
+    Df = "Graus de liberdade",
+    `F value` = "Estatística F",
+    `Pr(>F)` = "P-valor"
+  ) %>%
+  gt::fmt_number(columns = `F value`, decimals = 2) %>%
+  gt::fmt(columns = `Pr(>F)`, fns = format_p)
+```
+
+<br>
+
+```{r grafico-interacao-anova-dois-fatores, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.fullwidth=TRUE, fig.cap='Exemplo simulado de interação em ANOVA de dois fatores. O efeito do fator dose varia conforme o grupo; o gráfico é descritivo e complementa o teste formal da interação.', out.width='100%', fig.width=8, fig.height=5, dpi=300}
+resumo_anova2 <-
+  trial_anova2 %>%
+  dplyr::group_by(FatorA, FatorB) %>%
+  dplyr::summarise(
+    media = mean(Desfecho),
+    erro_padrao = stats::sd(Desfecho) / sqrt(dplyr::n()),
+    .groups = "drop"
+  )
+
+ggplot2::ggplot(
+  resumo_anova2,
+  ggplot2::aes(x = FatorB, y = media, color = FatorA, group = FatorA)
+) +
+  ggplot2::geom_line(linewidth = 0.9) +
+  ggplot2::geom_point(size = 2.8) +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(ymin = media - 1.96 * erro_padrao, ymax = media + 1.96 * erro_padrao),
+    width = 0.12
+  ) +
+  ggplot2::labs(
+    x = "Dose",
+    y = "Média do desfecho (IC 95% aproximado)",
+    color = "Grupo"
+  ) +
+  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme(legend.position = "bottom")
 ```
 
 <br>
@@ -793,7 +1026,7 @@ posthoc_dunn %>%
 
 <br>
 
-## Teste de Jonckheere–Terpstra
+## Teste de Jonckheere-Terpstra
 
 <br>
 

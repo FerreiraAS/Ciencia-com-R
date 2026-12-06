@@ -70,21 +70,7 @@
 
 -   A decisão deve considerar o estimando, a escala, o desenho e as condições do método, porque “não paramétrico” não significa automaticamente “sem suposições” nem garante um teste de medianas.[@marusteri2010; @mishra2019; @ray2021]
 
--   O teste t de Welch é uma opção para comparar médias de dois grupos independentes quando não se deseja impor igualdade das variâncias, e a escolha deve ser justificada pelo desenho e pelo alvo da análise.[@nayak2011; @ray2021]
-
 -   Testes de postos, como Mann–Whitney, avaliam diferenças na distribuição ou na ordenação dos valores e só podem ser interpretados como comparação de medianas sob condições adicionais.[@marusteri2010; @ray2021]
-
-<br>
-
-### O que devo relatar para que a escolha seja reproduzível?
-
--   Descreva a pergunta, o desfecho, a exposição ou grupos, a unidade de análise, o método e a justificativa, além de como foram tratados dados ausentes e observações influentes.[@Kim2017; @mishra2019; @ray2021]
-
--   Apresente estimativas e intervalos de confiança junto com a medida de incerteza e descreva todas as análises planejadas relevantes para interpretar a conclusão.[@ray2021; @Lakens2021]
-
--   Registre alterações feitas após examinar os dados e identifique análises exploratórias como tais, para distinguir decisões prévias de escolhas motivadas pelos resultados.[@Breznau2022; @Steegen2016; @DelGiudice2021Multiverse]
-
--   Consulte apoio estatístico quando a estrutura amostral, o desfecho ou o objetivo científico exigir métodos que não estejam contemplados em uma tabela introdutória.[@Kim2017; @mishra2019]
 
 <br>
 
@@ -110,7 +96,10 @@ df_comparacao <- data.frame(
     "Longitudinal","Experimental / observacional","Longitudinal",
     "Experimental / observacional",
     "Experimental / observacional",
-    "Transversal","Transversal"
+    "Transversal","Transversal",
+    "Transversal","Transversal","Transversal",
+    "Transversal","Transversal",
+    "Experimental / observacional"
   ),
   `Qtd. de variáveis / fatores` = c(
     "1 variável","1 variável","1 variável",
@@ -119,21 +108,29 @@ df_comparacao <- data.frame(
     "1 fator + 1 resposta","1 fator + 1 resposta","1 fator + 1 resposta",
     "1 fator + ≥ 2 respostas",
     "1 fator + 1 resposta",
-    "2 correlações","≥ 3 variáveis contínuas"
+    "2 correlações","≥ 3 variáveis contínuas",
+    "1 fator + 1 resposta","1 fator + 1 resposta","1 fator + 1 resposta",
+    "1 fator + ≥ 2 respostas","1 fator + ≥ 2 respostas",
+    "1 fator ordenado + 1 resposta"
   ),
   `Níveis do fator` = c(
     "–","≥ 2","–",
     "2","2","≥ 3","≥ 2",
     "≥ 3","2","≥ 3",
     "≥ 2","2",
-    "–","–"
+    "–","–",
+    "2","2","2","2","2",
+    "≥ 3 (ordenados)"
   ),
   `Relação entre amostras` = c(
     "–","–","–",
     "Independentes","Dependentes","Independentes","Independentes",
     "Dependentes","Independentes","Dependentes",
     "Independentes","Independentes",
-    "Independentes","Dependentes"
+    "Independentes","Dependentes",
+    "Independentes","Independentes","Independentes",
+    "Independentes","Independentes",
+    "Independentes"
   ),
   `Tipo de variáveis` = c(
     "Contínua","Categórica","Categórica dicotômica",
@@ -142,7 +139,10 @@ df_comparacao <- data.frame(
     "Contínua ~ categórica","Ordinal / não normal","Ordinal / não normal",
     "Contínuas múltiplas",
     "Contínua / ordinal",
-    "Contínua × contínua","Contínua × contínua"
+    "Contínua × contínua","Contínua × contínua",
+    "Contínua","Contínua","Contínua",
+    "Contínuas múltiplas","Contínuas múltiplas",
+    "Ordinal / contínua"
   ),
   `Teste estatístico` = c(
     "t de Student (1 amostra) / Wilcoxon one-sample",
@@ -158,16 +158,22 @@ df_comparacao <- data.frame(
     "MANOVA",
     "Brunner–Munzel",
     "Fisher r-to-z (correlações independentes)",
-    "Steiger / Meng–Rosenthal–Rubin (correlações dependentes)"
+    "Steiger / Meng–Rosenthal–Rubin (correlações dependentes)",
+    "Teste F de Fisher (variâncias)",
+    "Kolmogorov–Smirnov (distribuições contínuas)",
+    "Tukey–Duckworth (deslocamento)",
+    "T-quadrado de Hotelling (vetores de médias)",
+    "Baringhaus–Franz (distribuições multivariadas)",
+    "Jonckheere–Terpstra (tendência ordenada)"
   ),
   stringsAsFactors = FALSE
 )
 
 df_associacao <- data.frame(
-  `Delineamento do estudo` = rep("Transversal", 8),
-  `Qtd. de variáveis / fatores` = rep("2 variáveis", 8),
-  `Níveis do fator` = rep("–", 8),
-  `Relação entre amostras` = rep("–", 8),
+  `Delineamento do estudo` = rep("Transversal", 9),
+  `Qtd. de variáveis / fatores` = rep("2 variáveis", 9),
+  `Níveis do fator` = c(rep("–", 8), "≥ 2"),
+  `Relação entre amostras` = rep("–", 9),
   `Tipo de variáveis` = c(
     "Contínua × contínua",
     "Ordinal / não normal",
@@ -176,7 +182,8 @@ df_associacao <- data.frame(
     "Ordinal × ordinal",
     "Categórica × categórica (2×2)",
     "Categórica × categórica (freq. pequenas)",
-    "Categórica × categórica (R×C)"
+    "Categórica × categórica (R×C)",
+    "Categórica × categórica (zeros estruturais)"
   ),
   `Teste estatístico` = c(
     "Correlação de Pearson",
@@ -186,7 +193,8 @@ df_associacao <- data.frame(
     "Somers’ D",
     "Qui-quadrado / Fisher + Phi (φ)",
     "Exato de Fisher",
-    "Qui-quadrado + V de Cramér"
+    "Qui-quadrado + V de Cramér",
+    "Teste exato generalizado de Fisher (aylmer)"
   ),
   stringsAsFactors = FALSE
 )
