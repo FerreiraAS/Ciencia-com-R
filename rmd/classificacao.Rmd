@@ -1,0 +1,503 @@
+```{=openxml}
+<w:p>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+
+# **Classificação** {#classificacao}
+
+<br>
+
+## Tabela de confusão 2×2
+
+<br>
+
+```{r tabela-confusao-2x2-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+library(dplyr)
+
+set.seed(123)
+n_condicao_presente <- 120
+n_condicao_ausente <- 258
+
+condicao <- factor(
+  c(
+    rep("Condição presente", n_condicao_presente),
+    rep("Condição ausente", n_condicao_ausente)
+  ),
+  levels = c("Condição presente", "Condição ausente")
+)
+
+prob_teste_positivo <- ifelse(
+  condicao == "Condição presente",
+  105 / 120,
+  1 - 87 / 258
+)
+teste_positivo <- stats::rbinom(
+  n = length(condicao),
+  size = 1,
+  prob = prob_teste_positivo
+)
+
+dados_confusao <- tibble::tibble(
+  Teste = factor(
+    ifelse(teste_positivo == 1, "Teste positivo", "Teste negativo"),
+    levels = c("Teste positivo", "Teste negativo")
+  ),
+  Condicao = condicao
+)
+tab_confusao <- table(dados_confusao$Teste, dados_confusao$Condicao)
+
+gtsummary::tbl_cross(
+  data = dados_confusao,
+  row = Teste,
+  col = Condicao,
+  percent = "column",
+  digits = c(0, 1),
+  margin = c("row", "column"),
+  label = list(
+    Teste = "Resultado do teste",
+    Condicao = "Condição de referência"
+  )
+) %>%
+  gtsummary::modify_caption(
+    "Tabela de confusão simulada: contagens e percentuais por condição de referência."
+  ) %>%
+  gtsummary::as_gt() %>%
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Medidas de desempenho de tabela 2×2
+
+<br>
+
+```{r medidas-confusao-2x2-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Medidas de desempenho calculadas a partir da tabela de confusão simulada."}
+tp <- tab_confusao["Teste positivo", "Condição presente"]
+fp <- tab_confusao["Teste positivo", "Condição ausente"]
+fn <- tab_confusao["Teste negativo", "Condição presente"]
+tn <- tab_confusao["Teste negativo", "Condição ausente"]
+n_total <- sum(tab_confusao)
+
+sensibilidade <- tp / (tp + fn)
+especificidade <- tn / (tn + fp)
+vpp <- tp / (tp + fp)
+vpn <- tn / (tn + fn)
+lr_mais <- sensibilidade / (1 - especificidade)
+lr_menos <- (1 - sensibilidade) / especificidade
+dor <- (tp * tn) / (fp * fn)
+ccr <- (tp + tn) / n_total
+mcr <- (fp + fn) / n_total
+youden <- sensibilidade + especificidade - 1
+
+formatar_numero <- function(x, digitos = 3) {
+  formatC(x, format = "f", digits = digitos, decimal.mark = ",")
+}
+
+medidas_confusao <- tibble::tibble(
+  Medida = c(
+    "Sensibilidade (SEN)",
+    "Especificidade (ESP)",
+    "Valor preditivo positivo (VPP)",
+    "Valor preditivo negativo (VPN)",
+    "Razão de verossimilhança positiva (LR+)",
+    "Razão de verossimilhança negativa (LR−)",
+    "Razão de chances diagnóstica (DOR)",
+    "Acurácia / taxa de classificação correta (ACU/CCR)",
+    "Taxa de classificação incorreta (MCR)",
+    "Índice de Youden"
+  ),
+  Cálculo = c(
+    sprintf("%d / (%d + %d)", tp, tp, fn),
+    sprintf("%d / (%d + %d)", tn, tn, fp),
+    sprintf("%d / (%d + %d)", tp, tp, fp),
+    sprintf("%d / (%d + %d)", tn, tn, fn),
+    sprintf("(%d/%d) / (%d/%d)", tp, tp + fn, fp, tn + fp),
+    sprintf("(%d/%d) / (%d/%d)", fn, tp + fn, tn, tn + fp),
+    sprintf("(%d × %d) / (%d × %d)", tp, tn, fp, fn),
+    sprintf("(%d + %d) / %d", tp, tn, n_total),
+    sprintf("(%d + %d) / %d", fp, fn, n_total),
+    sprintf("%d/%d + %d/%d − 1", tp, tp + fn, tn, tn + fp)
+  ),
+  Resultado = c(
+    paste0(formatar_numero(sensibilidade), " (", formatar_numero(100 * sensibilidade, 1), "%)"),
+    paste0(formatar_numero(especificidade), " (", formatar_numero(100 * especificidade, 1), "%)"),
+    paste0(formatar_numero(vpp), " (", formatar_numero(100 * vpp, 1), "%)"),
+    paste0(formatar_numero(vpn), " (", formatar_numero(100 * vpn, 1), "%)"),
+    formatar_numero(lr_mais, 2),
+    formatar_numero(lr_menos, 2),
+    formatar_numero(dor, 2),
+    paste0(formatar_numero(ccr), " (", formatar_numero(100 * ccr, 1), "%)"),
+    paste0(formatar_numero(mcr), " (", formatar_numero(100 * mcr, 1), "%)"),
+    paste0(formatar_numero(youden), " (≈ ", formatar_numero(youden, 2), ")")
+  )
+)
+
+knitr::kable(
+  medidas_confusao,
+  align = c("l", "l", "r"),
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  linesep = "",
+  col.names = c("Medida", "Cálculo", "Resultado")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "HOLD_position",
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(0, bold = TRUE) %>%
+  kableExtra::column_spec(1, bold = TRUE)
+```
+
+<br>
+
+## Curva ROC
+
+<br>
+
+```{r curva-roc-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Curva ROC empírica de um teste com escores simulados para casos e controles.", fig.width=7, fig.height=6, dpi=300, out.width="80%"}
+library(dplyr)
+
+set.seed(123)
+n <- 500
+desfecho <- factor(
+  c(rep("Controle", n), rep("Caso", n)),
+  levels = c("Controle", "Caso")
+)
+escore <- c(
+  stats::rnorm(n, mean = 0, sd = 1),
+  stats::rnorm(n, mean = 1.2, sd = 1)
+)
+
+roc_obj <- pROC::roc(
+  response = desfecho,
+  predictor = escore,
+  levels = c("Controle", "Caso"),
+  direction = "<",
+  quiet = TRUE
+)
+
+roc_pontos <- tibble::tibble(
+  FPR = 1 - as.numeric(roc_obj$specificities),
+  Sensibilidade = as.numeric(roc_obj$sensitivities)
+) %>%
+  dplyr::distinct(FPR, Sensibilidade) %>%
+  dplyr::arrange(FPR, Sensibilidade)
+
+ggplot2::ggplot(roc_pontos, ggplot2::aes(x = FPR, y = Sensibilidade)) +
+  ggplot2::geom_line(linewidth = 1, color = "steelblue") +
+  ggplot2::geom_abline(
+    intercept = 0, slope = 1,
+    linetype = "dashed", color = "gray50"
+  ) +
+  ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  ggplot2::scale_x_continuous(
+    name = "Taxa de falso-positivo (1 - especificidade)",
+    limits = c(0, 1), expand = c(0, 0)
+  ) +
+  ggplot2::scale_y_continuous(
+    name = "Sensibilidade",
+    limits = c(0, 1), expand = c(0, 0)
+  ) +
+  ggplot2::theme_minimal(base_size = 12)
+```
+
+<br>
+
+```{r resultados-curva-roc-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Resultados resumidos da curva ROC empírica."}
+auc_roc <- as.numeric(pROC::auc(roc_obj))
+ic_auc_roc <- as.numeric(pROC::ci.auc(roc_obj))
+
+resultados_roc <- tibble::tibble(
+  Medida = c("Número de controles", "Número de casos", "AUC", "IC 95% da AUC"),
+  Resultado = c(
+    as.character(sum(desfecho == "Controle")),
+    as.character(sum(desfecho == "Caso")),
+    formatC(auc_roc, format = "f", digits = 3, decimal.mark = ","),
+    paste0(
+      formatC(ic_auc_roc[1], format = "f", digits = 3, decimal.mark = ","),
+      "–",
+      formatC(ic_auc_roc[3], format = "f", digits = 3, decimal.mark = ",")
+    )
+  )
+)
+
+knitr::kable(
+  resultados_roc,
+  align = c("l", "r"),
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  col.names = c("Medida", "Resultado")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "HOLD_position",
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(0, bold = TRUE) %>%
+  kableExtra::column_spec(1, bold = TRUE)
+```
+
+<br>
+
+## Curva ROC parcial
+
+<br>
+
+```{r auc-parcial-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Cálculo e destaque da área parcial sob a curva ROC entre FPR 0 e 0,20, equivalente a especificidades entre 0,80 e 1,00.", fig.width=8, fig.height=6, dpi=300, out.width="80%"}
+library(dplyr)
+
+set.seed(123)
+n <- 500
+desfecho <- factor(
+  c(rep("Controle", n), rep("Caso", n)),
+  levels = c("Controle", "Caso")
+)
+escore <- c(
+  stats::rnorm(n, mean = 0, sd = 1),
+  stats::rnorm(n, mean = 1.2, sd = 1)
+)
+
+roc_obj <- pROC::roc(
+  response = desfecho,
+  predictor = escore,
+  levels = c("Controle", "Caso"),
+  direction = "<",
+  quiet = TRUE
+)
+
+roc_pontos <- tibble::tibble(
+  FPR = 1 - as.numeric(roc_obj$specificities),
+  Sensibilidade = as.numeric(roc_obj$sensitivities)
+) %>%
+  dplyr::group_by(FPR) %>%
+  dplyr::summarise(
+    Sensibilidade = max(Sensibilidade),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(FPR)
+
+limites_fpr <- c(0, 0.20)
+sens_limites <- stats::approx(
+  x = roc_pontos$FPR,
+  y = roc_pontos$Sensibilidade,
+  xout = limites_fpr,
+  rule = 2
+)$y
+
+pontos_internos <- dplyr::filter(
+  roc_pontos,
+  FPR > limites_fpr[1],
+  FPR < limites_fpr[2]
+)
+
+roc_parcial <- dplyr::bind_rows(
+  tibble::tibble(FPR = limites_fpr, Sensibilidade = sens_limites),
+  pontos_internos
+) %>%
+  dplyr::group_by(FPR) %>%
+  dplyr::summarise(
+    Sensibilidade = max(Sensibilidade),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(FPR)
+
+auc_parcial <- sum(
+  diff(roc_parcial$FPR) *
+    (head(roc_parcial$Sensibilidade, -1) +
+       tail(roc_parcial$Sensibilidade, -1)) / 2
+)
+
+ggplot2::ggplot() +
+  ggplot2::geom_area(
+    data = roc_parcial,
+    ggplot2::aes(x = FPR, y = Sensibilidade),
+    fill = "steelblue",
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    data = roc_pontos,
+    ggplot2::aes(x = FPR, y = Sensibilidade),
+    linewidth = 1
+  ) +
+  ggplot2::geom_abline(
+    intercept = 0, slope = 1,
+    linetype = "dashed", color = "gray50"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = limites_fpr[2],
+    linetype = "dotted"
+  ) +
+  ggplot2::annotate(
+    "text",
+    x = 0.10, y = 0.12,
+    label = sprintf("AUC parcial = %.3f", auc_parcial),
+    size = 4
+  ) +
+  ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  ggplot2::scale_x_continuous(
+    name = "Taxa de falso-positivo (1 - especificidade)",
+    limits = c(0, 1), expand = c(0, 0)
+  ) +
+  ggplot2::scale_y_continuous(
+    name = "Sensibilidade",
+    limits = c(0, 1), expand = c(0, 0)
+  ) +
+  ggplot2::theme_minimal(base_size = 12)
+```
+
+<br>
+
+```{r resultados-roc-parcial-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Resultados da área parcial sob a curva ROC no intervalo de interesse."}
+resultados_roc_parcial <- tibble::tibble(
+  Medida = c(
+    "Intervalo de taxa de falso-positivo (FPR)",
+    "Intervalo correspondente de especificidade",
+    "AUC parcial (não padronizada)"
+  ),
+  Resultado = c(
+    paste0(
+      formatC(limites_fpr[1], format = "f", digits = 2, decimal.mark = ","),
+      "–",
+      formatC(limites_fpr[2], format = "f", digits = 2, decimal.mark = ",")
+    ),
+    paste0(
+      formatC(1 - limites_fpr[2], format = "f", digits = 2, decimal.mark = ","),
+      "–",
+      formatC(1 - limites_fpr[1], format = "f", digits = 2, decimal.mark = ",")
+    ),
+    formatC(auc_parcial, format = "f", digits = 3, decimal.mark = ",")
+  )
+)
+
+knitr::kable(
+  resultados_roc_parcial,
+  align = c("l", "r"),
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  col.names = c("Medida", "Resultado")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "HOLD_position",
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(0, bold = TRUE) %>%
+  kableExtra::column_spec(1, bold = TRUE)
+```
+
+<br>
+
+## Superfície ROC
+
+<br>
+
+```{r superficie-roc-classificacao, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Exemplo de superfície ROC teórica para três classes ordenadas.", fig.width=8, fig.height=6, dpi=300, out.width="80%"}
+library(dplyr)
+
+# Distribuições simuladas para três classes ordenadas
+limiar_inferior <- seq(-3, 2, length.out = 50)
+limiar_superior <- seq(3, -2, length.out = 50)
+
+# Sensibilidades das classes extremas
+sens_classe_baixa <- stats::pnorm(
+  limiar_inferior,
+  mean = 0,
+  sd = 1
+)
+sens_classe_alta <- 1 - stats::pnorm(
+  limiar_superior,
+  mean = 2,
+  sd = 1
+)
+
+# Sensibilidade da classe intermediária para cada par de limiares
+sens_classe_intermediaria <- matrix(
+  NA_real_,
+  nrow = length(limiar_superior),
+  ncol = length(limiar_inferior)
+)
+for (i in seq_along(limiar_superior)) {
+  valido <- limiar_inferior < limiar_superior[i]
+  sens_classe_intermediaria[i, valido] <-
+    stats::pnorm(limiar_superior[i], mean = 1, sd = 1) -
+    stats::pnorm(limiar_inferior[valido], mean = 1, sd = 1)
+}
+
+plotly::plot_ly(
+  x = sens_classe_baixa,
+  y = sens_classe_alta,
+  z = sens_classe_intermediaria,
+  type = "surface",
+  connectgaps = FALSE,
+  showscale = FALSE,
+  colorscale = "Viridis"
+) %>%
+  plotly::layout(
+    scene = list(
+      xaxis = list(title = "Sensibilidade: classe baixa"),
+      yaxis = list(title = "Sensibilidade: classe alta"),
+      zaxis = list(title = "Sensibilidade: classe intermediária")
+    ),
+    margin = list(l = 0, r = 0, b = 0, t = 20)
+  )
+```
+
+<br>
+
+```{r resultados-superficie-roc-parte7, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Sensibilidades por classe para um par ilustrativo de pontos de corte na superfície ROC."}
+limiar_inferior_exemplo <- 0
+limiar_superior_exemplo <- 2
+
+resultado_superficie_roc <- tibble::tibble(
+  `Limiar inferior` = limiar_inferior_exemplo,
+  `Limiar superior` = limiar_superior_exemplo,
+  `Sensibilidade da classe baixa` = stats::pnorm(
+    limiar_inferior_exemplo, mean = 0, sd = 1
+  ),
+  `Sensibilidade da classe intermediária` = stats::pnorm(
+    limiar_superior_exemplo, mean = 1, sd = 1
+  ) - stats::pnorm(limiar_inferior_exemplo, mean = 1, sd = 1),
+  `Sensibilidade da classe alta` = 1 - stats::pnorm(
+    limiar_superior_exemplo, mean = 2, sd = 1
+  )
+) %>%
+  dplyr::mutate(
+    dplyr::across(
+      dplyr::where(is.numeric),
+      ~ formatC(.x, format = "f", digits = 3, decimal.mark = ",")
+    )
+  )
+
+knitr::kable(
+  resultado_superficie_roc,
+  align = "c",
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  col.names = c(
+    "Limiar inferior", "Limiar superior", "Sensibilidade: classe baixa",
+    "Sensibilidade: classe intermediária", "Sensibilidade: classe alta"
+  )
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "HOLD_position",
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+<br>
+
+```{r, echo=FALSE, warning=FALSE, results='asis', eval=knitr::is_html_output()}
+cat(readLines("citation.html"), sep = "\n")
+```
+
+<br>

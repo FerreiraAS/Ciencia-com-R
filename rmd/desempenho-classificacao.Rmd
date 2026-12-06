@@ -10,6 +10,54 @@
 
 <br>
 
+## Domínios do desempenho preditivo
+
+<br>
+
+### Quais são os domínios usados para avaliar modelos que estimam probabilidades?
+
+- Discriminação: avalia se o modelo atribui probabilidades maiores às pessoas com o desfecho do que àquelas sem o desfecho, considerando a ordenação das previsões.[@vancalster2025]
+
+- Calibração: avalia se as probabilidades estimadas correspondem às frequências observadas do desfecho, tanto em média quanto ao longo da faixa de risco.[@vancalster2025]
+
+- Desempenho global: resume o quão próximas as probabilidades estimadas estão dos resultados observados, combinando aspectos de discriminação e calibração.[@vancalster2025]
+
+- Classificação: avalia a proporção e os tipos de classificações corretas ou incorretas após aplicar um limiar às probabilidades estimadas.[@vancalster2025]
+
+- Utilidade clínica: avalia a qualidade das decisões em um limiar clinicamente relevante, incorporando explicitamente os custos de falsos positivos e falsos negativos.[@vancalster2025]
+
+<br>
+
+### Quais medidas são usadas em cada domínio?
+
+- Discriminação: incluem a área sob a curva ROC (AUROC, ou estatística C), a área sob a curva precisão-revocação (AUPRC, ou precisão média) e a área parcial sob a curva ROC (pAUROC).[@vancalster2025]
+
+- Calibração: incluem a razão observado/esperado (O:E), o intercepto e a inclinação de calibração, o índice de calibração estimado (ECI), o índice de calibração integrado (ICI) e o erro de calibração esperado (ECE).[@vancalster2025]
+
+- Desempenho global: inclui log-verossimilhança, perda logarítmica (entropia cruzada), escore de Brier, Brier escalado (ou Brier skill score/IPA), $R^2$ de McFadden, Cox–Snell e Nagelkerke, inclinação de discriminação e erro absoluto médio de previsão.[@vancalster2025]
+
+- Classificação: medidas-resumo incluem acurácia, acurácia balanceada, índice de Youden, razão de chances diagnóstica (DOR), kappa, F1 e coeficiente de correlação de Matthews (MCC); medidas parciais incluem sensibilidade (ou revocação), especificidade, valor preditivo positivo (ou precisão) e valor preditivo negativo.[@vancalster2025]
+
+- Utilidade clínica: inclui benefício líquido, benefício líquido padronizado e custo esperado, que devem ser avaliados em uma faixa de limiares clinicamente plausíveis por meio de curvas de decisão.[@vancalster2025]
+
+<br>
+
+### Como distinguir desempenho estatístico de utilidade clínica?
+
+- Discriminação, calibração, desempenho global e classificação descrevem aspectos estatísticos do modelo, enquanto a utilidade clínica exige considerar os custos de classificação incorreta e comparar as decisões do modelo com estratégias de referência.[@vancalster2025]
+
+- Uma medida é própria quando seu valor esperado é otimizado pelo modelo que fornece probabilidades corretas, e sua interpretação também depende de distinguir avaliação estatística de avaliação decisória.[@vancalster2025]
+
+- As medidas de classificação dependem do limiar e, em geral, não são próprias para limiares clinicamente relevantes; por isso, uma boa classificação estatística, isoladamente, não demonstra que usar o modelo melhora decisões clínicas.[@vancalster2025]
+
+<br>
+
+### Quais resultados devem ser apresentados na avaliação de um modelo?
+
+- Uma avaliação abrangente deve apresentar AUROC, gráfico de calibração, uma medida de utilidade clínica como benefício líquido com curva de decisão e um gráfico das distribuições de probabilidades por categoria do desfecho.[@vancalster2025]
+
+<br>
+
 ## Tabelas 2x2
 
 <br>
@@ -126,7 +174,11 @@ O pacote *riskyr*[@riskyr] fornece a função `plot_prism` para construir árvor
 
 <br>
 
-### Quais probabilidades caracterizam o desempenho de classificação de um teste em tabelas 2x2?
+### Quais medidas de desempenho podem ser calculadas a partir de uma tabela 2x2?
+
+- A tabela permite calcular sensibilidade, especificidade, VPP, VPN, LR+, LR−, DOR, acurácia (CCR), taxa de classificação incorreta (MCR) e índice de Youden.[@Shaikh2011]
+
+<br>
 
 - Sensibilidade ($SEN$) \@ref(eq:sen): Proporção de verdadeiro-positivos dentre aqueles com a condição.[@greenhalgh1997b]
 
@@ -256,13 +308,24 @@ LR- = \dfrac{1 - SEN}{ESP} = \dfrac{FN/(VP+FN)}{VN/(FP+VN)}
 
 <br>
 
-- Acurácia ($ACU$), \@ref(eq:acu): Proporção de casos e controles corretamente identificados.[@greenhalgh1997b]
+- Acurácia ($ACU$), também denominada taxa de classificação correta ($CCR$), \@ref(eq:acu): Proporção de casos e controles corretamente identificados.[@greenhalgh1997b; @Shaikh2011]
 
 <br>
 
 \begin{equation}
 (\#eq:acu)
-ACU = \dfrac{VP+VN}{VP+VN+FP+FN}
+ACU = CCR = \dfrac{VP+VN}{VP+VN+FP+FN}
+\end{equation}
+
+<br>
+
+- Taxa de classificação incorreta ($MCR$), \@ref(eq:mcr): Proporção de casos e controles classificados incorretamente, complementar à acurácia.[@Shaikh2011]
+
+<br>
+
+\begin{equation}
+(\#eq:mcr)
+MCR = \dfrac{FP+FN}{VP+VN+FP+FN} = 1 - ACU
 \end{equation}
 
 <br>
@@ -358,6 +421,41 @@ O pacote *riskyr*[@riskyr] fornece a função `comp_prob` para estimar 13 probab
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
 O pacote *caret*[@caret] fornece a função `confusionMatrix` para estimar 11 probabilidades relacionadas ao desempenho de classificação em tabelas 2x2.
 :::
+
+<br>
+
+## F-score
+
+<br>
+
+### O que é o F-score?
+
+- O F-score ponderado ($F_{\beta}$), definido na equação \@ref(eq:fbeta-classificacao), combina precisão (valor preditivo positivo, $VPP$) e sensibilidade ($SEN$) em uma média harmônica, na qual valores maiores de $\beta$ dão mais peso à sensibilidade.[@assel2025]
+
+<br>
+
+\begin{equation}
+(\#eq:fbeta-classificacao)
+F_{\beta} = \dfrac{(1+\beta^{2}) \times VP}{(1+\beta^{2}) \times VP + \beta^{2} \times FN + FP}
+\end{equation}
+
+<br>
+
+### O F-score mede a utilidade clínica de um teste ou modelo?
+
+- Não necessariamente, pois a ordenação de testes por $F_{\beta}$ pode divergir da ordenação por benefício líquido e favorecer uma opção menos útil para a decisão clínica.[@assel2025]
+
+<br>
+
+### Por que a escolha de $\beta$ não resolve essa limitação?
+
+- Embora $\beta$ permita ponderar sensibilidade e precisão, sua escolha racional antes da análise é difícil e pequenas mudanças na prevalência podem alterar a ordenação dos testes de forma incompatível com sua utilidade clínica.[@assel2025]
+
+<br>
+
+### Como avaliar a utilidade clínica de um teste ou modelo?
+
+- Em aplicações clínicas, avalie o benefício líquido ao longo de limiares de decisão plausíveis por análise de curva de decisão, em conjunto com discriminação e calibração, pois o $F_{\beta}$ exige dicotomizar as previsões e não permite comparar o modelo com a estratégia de classificar todos como negativos.[@assel2025]
 
 <br>
 
@@ -534,112 +632,6 @@ M_{BF} = \dfrac{|BND \cap C^{c}|}{|BND|}
 
 <br>
 
-### Quais são os tipos de curva ROC?
-
-- Curva empírica: conecta diretamente os pontos obtidos a partir dos diferentes pontos de corte observados.[@park2004]
-
-- Curva suavizada (paramétrica): assume uma distribuição binormal e gera uma curva ajustada por máxima verossimilhança.[@park2004]
-
-<br>
-
-### Como definir o melhor ponto de corte?
-
-- O ponto de corte em uma curva ROC representa um balanço entre sensibilidade e especificidade, ou seja, a taxa de verdadeiros positivos e a taxa de falsos positivos.[@he2024; @park2004]
-
-- O método de Youden \@ref(eq:youden) maximiza a diferença entre a taxa de verdadeiros positivos e a taxa de falsos positivos. O ponto de corte ideal será aquele com maior valor de $Y$.[@YOUDEN1950]
-
-<br>
-
-\begin{equation}
-(\#eq:youden)
-Y = SEN + ESP - 1
-\end{equation}
-
-<br>
-
-- O método da distância Euclidiana \@ref(eq:euclidean) minimiza a distância entre um ponto da curva ROC e o ponto (0,1), que representa sensibilidade perfeita ($SEN = 100%$) e especificidade perfeita ($ESP = 100%$). O ponto de corte ideal será aquele com menor valor de $D$.[@yarnold2014]
-
-<br>
-
-\begin{equation}
-(\#eq:euclidean)
-D = \sqrt{(1 - SEN)^2 + (1 - ESP)^2}
-\end{equation}
-
-<br>
-
-### O que é a área sob a curva (AUROC)?
-
-- A área sob a curva ROC (AUC ou AUROC) quantifica o poder de discriminação ou desempenho de classificação na classificação de uma variável dicotômica.[@de2022]
-
-- A área sob a curva ($AUC$) resume o desempenho global e representa a probabilidade de o teste classificar corretamente um caso positivo selecionado aleatoriamente em relação a um caso negativo selecionado aleatoriamente.[@he2024]
-
-<br>
-
-### Como calcular a AUC?
-
-- Método não paramétrico: soma das áreas trapezoidais sob a curva empírica \@ref(eq:auc). Pode subestimar AUC quando os dados são discretos.[@park2004]
-
-<br>
-
-\begin{equation}
-(\#eq:auc)
-AUC = \sum_{i=1}^{n-1} (x_{i+1} - x_i) \cdot \dfrac{y_i + y_{i+1}}{2}
-\end{equation}
-
-<br>
-
-- Método paramétrico (binormal): mais robusto para dados em escala ordinal, com viés reduzido \@ref(eq:auc-binormal), onde$\Phi$ é a função de distribuição acumulada da Normal padrão, $\mu_1$ e $\mu_0$ são as médias dos escores para os grupos positivo e negativo, respectivamente, e $\sigma_1^2$ e $\sigma_0^2$ são as variâncias dos escores para os grupos positivo e negativo, respectivamente.[@park2004]
-
-<br>
-
-\begin{equation}
-(\#eq:auc-binormal)
-AUC = \Phi\left(\dfrac{\mu_1 - \mu_0}{\sqrt{\sigma_1^2 + \sigma_0^2}}\right)
-\end{equation}
-
-<br>
-
-- AUC deve sempre vir acompanhada de intervalo de confiança (IC95%).[@park2004]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *proc*[@pROC] fornece a função `plot.roc` para criar uma curva ROC.
-:::
-
-<br>
-
-### Como interpretar a área sob a curva (ROC)?
-
-- A área sob a curva AUC varia no intervalo $[0.5; 1]$, com valores mais elevados indicando melhor discriminação ou desempenho do modelo de classificação.[@de2022]
-
-- As interpretações qualitativas (isto é: pobre/fraca/baixa, moderada/razoável/aceitável, boa ou muito boa/alta/excelente) dos valores de área sob a curva são arbitrários e não devem ser considerados isoladamente.[@de2022]
-
-- Modelos de classificação com valores altos de área sob a curva podem ser enganosos se os valores preditos por esses modelos não estiverem adequadamente calibrados.[@de2022]
-
-- Diferenças pequenas entre AUCs podem não ser estatisticamente significativas.[@he2024]
-
-- A interpretação clínica pode ser equivocada se não houver teste estatístico adequado.[@he2024]
-
-- Se as curvas vêm do mesmo conjunto de pacientes, aplique o teste de DeLong.[@he2024]
-
-- Se as curvas vêm de amostras independentes, use métodos como Dorfman-Alf.[@he2024]
-
-<br>
-
-### Por que uma AUC menor que 0.5 está errada?
-
-- Porque indica desempenho pior que o acaso.[@he2024]
-
-- Geralmente decorre de seleção incorreta da direção do teste ou da variável de estado.[@he2024]
-
-- Verifique se o software está configurado para maiores valores indicam presença do evento ou o inverso.[@he2024]
-
-- Ajuste a direção do teste para que $AUC \geq 0.5$.[@he2024]
-
-<br>
-
 ```{r roc, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Curva ROC (Receiver Operating Characteristic) para um modelos de classificação com diferentes desempenhos diagnósticos.", fig.width=15, fig.height=4, dpi=300, out.width="100%"}
 library(dplyr)
 
@@ -803,6 +795,245 @@ print(p)
 
 <br>
 
+### Quais são os tipos de curva ROC?
+
+- Curva empírica: conecta diretamente os pontos obtidos a partir dos diferentes pontos de corte observados.[@park2004]
+
+- Curva suavizada (paramétrica): assume uma distribuição binormal e gera uma curva ajustada por máxima verossimilhança.[@park2004]
+
+<br>
+
+### Como definir o melhor ponto de corte?
+
+- O ponto de corte em uma curva ROC representa um balanço entre sensibilidade e especificidade, ou seja, a taxa de verdadeiros positivos e a taxa de falsos positivos.[@he2024; @park2004]
+
+- O método de Youden \@ref(eq:youden) maximiza a diferença entre a taxa de verdadeiros positivos e a taxa de falsos positivos. O ponto de corte ideal será aquele com maior valor de $Y$.[@YOUDEN1950]
+
+<br>
+
+\begin{equation}
+(\#eq:youden)
+Y = SEN + ESP - 1
+\end{equation}
+
+<br>
+
+- O método da distância Euclidiana \@ref(eq:euclidean) minimiza a distância entre um ponto da curva ROC e o ponto (0,1), que representa sensibilidade perfeita ($SEN = 100%$) e especificidade perfeita ($ESP = 100%$). O ponto de corte ideal será aquele com menor valor de $D$.[@yarnold2014]
+
+<br>
+
+\begin{equation}
+(\#eq:euclidean)
+D = \sqrt{(1 - SEN)^2 + (1 - ESP)^2}
+\end{equation}
+
+<br>
+
+### O que é a área sob a curva (AUROC)?
+
+- A área sob a curva ROC (AUC ou AUROC) quantifica o poder de discriminação ou desempenho de classificação na classificação de uma variável dicotômica.[@de2022]
+
+- A área sob a curva ($AUC$) resume o desempenho global e representa a probabilidade de o teste classificar corretamente um caso positivo selecionado aleatoriamente em relação a um caso negativo selecionado aleatoriamente.[@he2024]
+
+<br>
+
+### Como calcular a AUC?
+
+- Método não paramétrico: soma das áreas trapezoidais sob a curva empírica \@ref(eq:auc). Pode subestimar AUC quando os dados são discretos.[@park2004]
+
+<br>
+
+\begin{equation}
+(\#eq:auc)
+AUC = \sum_{i=1}^{n-1} (x_{i+1} - x_i) \cdot \dfrac{y_i + y_{i+1}}{2}
+\end{equation}
+
+<br>
+
+- Método paramétrico (binormal): mais robusto para dados em escala ordinal, com viés reduzido \@ref(eq:auc-binormal), onde$\Phi$ é a função de distribuição acumulada da Normal padrão, $\mu_1$ e $\mu_0$ são as médias dos escores para os grupos positivo e negativo, respectivamente, e $\sigma_1^2$ e $\sigma_0^2$ são as variâncias dos escores para os grupos positivo e negativo, respectivamente.[@park2004]
+
+<br>
+
+\begin{equation}
+(\#eq:auc-binormal)
+AUC = \Phi\left(\dfrac{\mu_1 - \mu_0}{\sqrt{\sigma_1^2 + \sigma_0^2}}\right)
+\end{equation}
+
+<br>
+
+- AUC deve sempre vir acompanhada de intervalo de confiança (IC95%).[@park2004]
+
+<br>
+
+### Como calcular a AUC parcial?
+
+- A AUC parcial integra a curva ROC apenas em uma faixa pré-especificada de taxas de falso-positivo ou especificidades, concentrando a avaliação em limiares relevantes para o contexto de uso.[@Carrington2023DeepROC]
+
+<br>
+
+```{r auc-parcial, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Cálculo da área parcial sob a curva ROC no intervalo de taxa de falso-positivo entre 0 e 0,20 (especificidade entre 0,80 e 1,00).", fig.width=8, fig.height=6, dpi=300, out.width="80%"}
+library(dplyr)
+
+# Simulação de escores para casos e controles
+set.seed(123)
+n <- 500
+desfecho <- factor(
+  c(rep("Controle", n), rep("Caso", n)),
+  levels = c("Controle", "Caso")
+)
+escore <- c(
+  stats::rnorm(n, mean = 0, sd = 1),
+  stats::rnorm(n, mean = 1.2, sd = 1)
+)
+
+# Curva ROC empírica
+roc_obj <- pROC::roc(
+  response = desfecho,
+  predictor = escore,
+  levels = c("Controle", "Caso"),
+  direction = "<",
+  quiet = TRUE
+)
+
+# Organiza os pontos em taxa de falso-positivo (FPR) crescente
+roc_pontos <- tibble::tibble(
+  FPR = 1 - as.numeric(roc_obj$specificities),
+  Sensibilidade = as.numeric(roc_obj$sensitivities)
+) %>%
+  dplyr::group_by(FPR) %>%
+  dplyr::summarise(
+    Sensibilidade = max(Sensibilidade),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(FPR)
+
+# Define a região de interesse: FPR de 0 a 0,20
+limites_fpr <- c(0, 0.20)
+sens_limites <- stats::approx(
+  x = roc_pontos$FPR,
+  y = roc_pontos$Sensibilidade,
+  xout = limites_fpr,
+  rule = 2
+)$y
+
+pontos_internos <- dplyr::filter(
+  roc_pontos,
+  FPR > limites_fpr[1],
+  FPR < limites_fpr[2]
+)
+
+roc_parcial <- dplyr::bind_rows(
+  tibble::tibble(FPR = limites_fpr, Sensibilidade = sens_limites),
+  pontos_internos
+) %>%
+  dplyr::group_by(FPR) %>%
+  dplyr::summarise(
+    Sensibilidade = max(Sensibilidade),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(FPR)
+
+# Integração trapezoidal da sensibilidade entre os limites de FPR
+auc_parcial <- sum(
+  diff(roc_parcial$FPR) *
+    (head(roc_parcial$Sensibilidade, -1) +
+       tail(roc_parcial$Sensibilidade, -1)) / 2
+)
+
+# Gráfico com a região integrada destacada
+ggplot2::ggplot() +
+  ggplot2::geom_area(
+    data = roc_parcial,
+    ggplot2::aes(x = FPR, y = Sensibilidade),
+    fill = "steelblue",
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    data = roc_pontos,
+    ggplot2::aes(x = FPR, y = Sensibilidade),
+    linewidth = 1
+  ) +
+  ggplot2::geom_abline(
+    intercept = 0, slope = 1,
+    linetype = "dashed", color = "gray50"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = limites_fpr[2],
+    linetype = "dotted"
+  ) +
+  ggplot2::annotate(
+    "text",
+    x = 0.10, y = 0.12,
+    label = sprintf("AUC parcial = %.3f", auc_parcial),
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+  ggplot2::scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = "Taxa de falso-positivo (1 - especificidade)",
+    y = "Sensibilidade",
+    caption = "Área sombreada: integração trapezoidal entre FPR = 0 e FPR = 0,20."
+  ) +
+  ggplot2::theme_minimal(base_size = 12)
+```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *proc*[@pROC] fornece a função `plot.roc` para criar uma curva ROC.
+:::
+
+<br>
+
+### Como interpretar a área sob a curva (ROC)?
+
+- A área sob a curva AUC varia no intervalo $[0.5; 1]$, com valores mais elevados indicando melhor discriminação ou desempenho do modelo de classificação.[@de2022]
+
+- As interpretações qualitativas (isto é: pobre/fraca/baixa, moderada/razoável/aceitável, boa ou muito boa/alta/excelente) dos valores de área sob a curva são arbitrários e não devem ser considerados isoladamente.[@de2022]
+
+- Modelos de classificação com valores altos de área sob a curva podem ser enganosos se os valores preditos por esses modelos não estiverem adequadamente calibrados.[@de2022]
+
+- A AUC global integra todos os pontos de corte, inclusive aqueles sem plausibilidade clínica no contexto de uso; por isso, também é importante examinar as regiões da curva correspondentes a limiares relevantes.[@Carrington2023DeepROC]
+
+- Uma AUC global semelhante pode ocultar diferenças de desempenho entre faixas de risco predito ou regiões da curva ROC, de modo que medidas por grupos ou áreas parciais podem revelar heterogeneidade relevante.[@Carrington2023DeepROC]
+
+- Diferenças pequenas entre AUCs podem não ser estatisticamente significativas.[@he2024]
+
+- A interpretação clínica pode ser equivocada se não houver teste estatístico adequado.[@he2024]
+
+- Se as curvas vêm do mesmo conjunto de pacientes, aplique o teste de DeLong.[@he2024]
+
+- Se as curvas vêm de amostras independentes, use métodos como Dorfman-Alf.[@he2024]
+
+<br>
+
+### Por que uma AUC menor que 0.5 está errada?
+
+- Porque indica desempenho pior que o acaso.[@he2024]
+
+- Geralmente decorre de seleção incorreta da direção do teste ou da variável de estado.[@he2024]
+
+- Verifique se o software está configurado para maiores valores indicam presença do evento ou o inverso.[@he2024]
+
+- Ajuste a direção do teste para que $AUC \geq 0.5$.[@he2024]
+
+<br>
+
+## Curva ROC Profunda
+
+<br>
+
+### O que é análise ROC profunda?
+
+- Análise ROC profunda é uma abordagem que resume a AUC e medidas como sensibilidade, especificidade, VPP e VPN em grupos definidos por faixas de risco predito, sensibilidade ou taxa de falso-positivo, para mostrar variações de desempenho ao longo dessas regiões.[@Carrington2023DeepROC]
+
+<br>
+
+## Curva ROC com limiar duplo
+
+<br>
+
 ### Como analisar a classificação quando o preditor tem distribuição trimodal?
 
 - A curva ROC convencional usa um único ponto de corte: valores acima (ou abaixo) dele são classificados como positivos. Nessa situação, a curva ROC convencional pode indicar discriminação próxima ao acaso, mesmo quando há informação útil no teste.[@ferreira2021]
@@ -850,6 +1081,111 @@ ESP = P(X < T_L \;\text{ou}\; X > T_U \mid Y = 0)
 
 <br>
 
+## Superfície ROC
+
+<br>
+
+### O que é a análise 2D-ROC?
+
+- A análise 2D-ROC estende a avaliação ROC a dois testes simultâneos, examinando pares de limiares e representando o desempenho combinado por uma superfície de decisão.[@MaturUlgen2019]
+
+<br>
+
+### Como os resultados de dois testes podem ser combinados?
+
+- No método descrito por Matur e Ülgen, $n$ e $m$ indicam as categorias dos dois testes, e $i$ e $j$ seus limiares de decisão, que podem ser combinados pelas regras resumidas na tabela.[@MaturUlgen2019]
+
+| Regra | Classificação positiva |
+| --- | --- |
+| BOTH (AND) | Os dois testes excedem seus limiares: $n > i$ e $m > j$. |
+| ANY (OR) | Pelo menos um teste excede seu limiar: $n > i$ ou $m > j$. |
+| AVERAGE | A soma das categorias dos testes excede a soma dos limiares: $n + m > i + j$. |
+
+<br>
+
+### Como é escolhida a fronteira de decisão?
+
+- Para cada par de limiares, calculam-se sensibilidade e especificidade, e a fronteira é selecionada a partir dos pares que maximizam o índice de Youden ($SEN + ESP - 1$), cuja projeção forma a matriz de decisão dos dois testes.[@MaturUlgen2019]
+
+<br>
+
+### O que os resultados do artigo mostram?
+
+- Nas simulações, a regra AVERAGE reduziu o erro em relação aos testes individuais; nas aplicações clínicas, elevou a taxa de classificação correta de 79,2% para 80,8% ao combinar IMC e bioimpedância em 53 mulheres e gerou ganhos de até 6,1 pontos percentuais em pares de parâmetros para síndrome metabólica em 5.533 homens.[@MaturUlgen2019]
+
+<br>
+
+### Quais fatores afetam o desempenho da combinação?
+
+- Maior correlação entre os testes e maior sobreposição entre as distribuições de pessoas com e sem a condição estiveram associados a pior desempenho, enquanto as regras BOTH e ANY não superaram consistentemente os testes individuais.[@MaturUlgen2019]
+
+<br>
+
+### Como interpretar a vantagem da regra AVERAGE?
+
+- A vantagem observada para a média simples é promissora, mas depende dos dados e da forma de combinação, e os autores apontam a necessidade de avaliar ponderações e outras características dos testes em estudos adicionais.[@MaturUlgen2019]
+
+<br>
+
+### Como representar três classes simultaneamente?
+
+- Para três classes ordenadas, a superfície ROC representa em três dimensões as sensibilidades das classes ao variar dois pontos de corte, e o volume sob a superfície resume a discriminação global.[@NakasYiannoutsos2004]
+
+<br>
+
+```{r superficie-roc, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Superfície ROC teórica para um classificador ordinal de três classes, construída a partir de dois pontos de corte.", fig.width=8, fig.height=6, dpi=300, out.width="80%"}
+library(dplyr)
+
+# Distribuições simuladas para três classes ordenadas
+limiar_inferior <- seq(-3, 2, length.out = 50)
+limiar_superior <- seq(3, -2, length.out = 50)
+
+# Sensibilidades das classes extremas
+sens_classe_baixa <- stats::pnorm(
+  limiar_inferior,
+  mean = 0,
+  sd = 1
+)
+sens_classe_alta <- 1 - stats::pnorm(
+  limiar_superior,
+  mean = 2,
+  sd = 1
+)
+
+# Sensibilidade da classe intermediária para cada par de limiares
+sens_classe_intermediaria <- matrix(
+  NA_real_,
+  nrow = length(limiar_superior),
+  ncol = length(limiar_inferior)
+)
+for (i in seq_along(limiar_superior)) {
+  valido <- limiar_inferior < limiar_superior[i]
+  sens_classe_intermediaria[i, valido] <-
+    stats::pnorm(limiar_superior[i], mean = 1, sd = 1) -
+    stats::pnorm(limiar_inferior[valido], mean = 1, sd = 1)
+}
+
+plotly::plot_ly(
+  x = sens_classe_baixa,
+  y = sens_classe_alta,
+  z = sens_classe_intermediaria,
+  type = "surface",
+  connectgaps = FALSE,
+  showscale = FALSE,
+  colorscale = "Viridis"
+) %>%
+  plotly::layout(
+    scene = list(
+      xaxis = list(title = "Sensibilidade: classe baixa"),
+      yaxis = list(title = "Sensibilidade: classe alta"),
+      zaxis = list(title = "Sensibilidade: classe intermediária")
+    ),
+    margin = list(l = 0, r = 0, b = 0, t = 20)
+  )
+```
+
+<br>
+
 ## Interpretação da validade de um teste
 
 <br>
@@ -864,11 +1200,129 @@ ESP = P(X < T_L \;\text{ou}\; X > T_U \mid Y = 0)
 
 - O novo teste possui adequada confiabilidade intra/inter examinadores.[@greenhalgh1997b]
 
-- O estudo de validação incluiu um espectro adequado da amostra.[@greenhalgh1997b]
+- O estudo de validação incluiu participantes que representam adequadamente o espectro da população em que o teste será usado.[@greenhalgh1997b; @Chassé2019]
 
-- Todos os participantes realizaram ambos o novo teste e o padrão-ouro no estudo de validação.[@greenhalgh1997b]
+- Todos os participantes realizaram o novo teste e o mesmo padrão-ouro no estudo de validação.[@greenhalgh1997b; @Chassé2019]
 
-- Os examinadores do novo teste estavam cegados para o resultado do teste padrão-ouro.[@greenhalgh1997b]
+- Os examinadores do novo teste estavam cegados para o resultado do teste padrão-ouro.[@greenhalgh1997b; @Chassé2019]
+
+<br>
+
+### Por que o desenho caso-controle pode superestimar a acurácia?
+
+- Quando casos conhecidos e controles saudáveis são selecionados separadamente, o espectro da amostra pode diferir daquele encontrado na prática clínica e inflar as estimativas de sensibilidade e especificidade.[@Chassé2019]
+
+<br>
+
+### Como comparar diretamente a acurácia de dois testes?
+
+- Um estudo comparativo pode aplicar os dois testes e o mesmo padrão de referência a participantes da população-alvo, permitindo comparação direta desde que um teste não altere o resultado ou a interpretação do outro.[@Chassé2019]
+
+<br>
+
+### O que significa *check the negatives* (*believe the positive*)?
+
+- Nesse delineamento, todos recebem um padrão de referência imperfeito, mas o padrão-ouro é aplicado apenas aos participantes com resultado negativo nesse padrão; os resultados positivos são assumidos como verdadeiros.[@Hudak2026]
+
+<br>
+
+### O que significa *check the positives* (*believe the negative*)?
+
+- Nesse delineamento, todos recebem um padrão de referência imperfeito, mas o padrão-ouro é aplicado apenas aos participantes com resultado positivo nesse padrão; os resultados negativos são assumidos como verdadeiros.[@Hudak2026]
+
+<br>
+
+```{r verificacao-condicional-check, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Comparação dos delineamentos de verificação condicional check the negatives e check the positives."}
+library(dplyr)
+
+tab_verificacao <- tibble::tibble(
+  Participante = c("P1", "P2", "P3", "P4"),
+  `Teste índice (A)` = c("Positivo", "Negativo", "Positivo", "Negativo"),
+  `Padrão imperfeito (B)` = c("Positivo", "Positivo", "Negativo", "Negativo"),
+  `Check the negatives: padrão-ouro` = c(
+    "Não realizado; B+ assumido",
+    "Não realizado; B+ assumido",
+    "Positivo",
+    "Negativo"
+  ),
+  `Check the positives: padrão-ouro` = c(
+    "Positivo",
+    "Negativo",
+    "Não realizado; B− assumido",
+    "Não realizado; B− assumido"
+  )
+)
+
+knitr::kable(
+  tab_verificacao,
+  align = "l",
+  format = ifelse(knitr::is_html_output(), "html", "latex"),
+  booktabs = TRUE,
+  linesep = "",
+  escape = FALSE
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "HOLD_position",
+    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    full_width = TRUE,
+    position = "center"
+  ) %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+<br>
+
+### Que viés pode ocorrer nesses delineamentos?
+
+- Em *check the negatives*, sob independência condicional entre os testes, a estimativa bruta da sensibilidade tende a ser subestimada, enquanto a especificidade é não viesada; sob dependência condicional positiva, a especificidade pode ser superestimada e o viés da sensibilidade pode ocorrer em qualquer direção.[@Hudak2026]
+
+<br>
+
+### Como ajustar o viés de verificação?
+
+- Modelos bayesianos podem corrigir o viés quando há informação confiável sobre a especificidade do padrão de referência imperfeito em *check the negatives* ou sobre sua sensibilidade em *check the positives*, mas priors mal especificados podem produzir correções inadequadas.[@Hudak2026]
+
+<br>
+
+## Estimativa da acurácia sem padrão-ouro
+
+<br>
+
+### Quais abordagens são usadas quando não há um padrão-ouro perfeito?
+
+- As abordagens incluem análise de classes latentes (LCA), análise de discrepâncias (DA) e padrões de referência compostos (CRS), mas DA e CRS ainda podem produzir viés quando o padrão usado para adjudicar ou combinar resultados é imperfeito.[@SunZhou2025]
+
+<br>
+
+### Quais cenários de testes binários são apresentados na Figura 1?
+
+- **Binary, single test without covariates:** um teste binário sem covariáveis exige informação ou restrições adicionais, pois prevalência, sensibilidade e especificidade não são identificáveis apenas pela distribuição observada do teste.[@SunZhou2025]
+
+- **Binary, single test with covariates:** um teste binário com covariáveis pode usar características individuais para modelar a prevalência ou a acurácia específica por covariável e auxiliar a identificação.[@SunZhou2025]
+
+- **Binary, multiple tests under conditional independence:** múltiplos testes binários sob independência condicional permitem estimar prevalência e acurácia a partir de uma estrutura de classes latentes, desde que a hipótese de independência seja plausível.[@SunZhou2025]
+
+- **Binary, multiple tests without conditional independence:** múltiplos testes binários com dependência condicional podem ser analisados por modelos com covariáveis, efeitos fixos, efeitos aleatórios ou outras estruturas para representar a associação entre os testes.[@SunZhou2025]
+
+<br>
+
+### Quais cenários de testes contínuos são apresentados na Figura 1?
+
+- **Continuous, single test without covariates:** para um teste contínuo sem covariáveis, modelos de mistura estimam as distribuições dos resultados nas classes latentes e, a partir delas, a curva ROC e a área sob a curva.[@SunZhou2025]
+
+- **Continuous, single test with covariates:** para um teste contínuo com covariáveis, modelos de regressão podem relacionar essas características à prevalência ou à distribuição dos resultados do teste.[@SunZhou2025]
+
+- **Continuous, multiple tests under conditional independence:** para múltiplos testes contínuos sob independência condicional, a modelagem das distribuições específicas por classe latente pode apoiar a estimação das curvas ROC.[@SunZhou2025]
+
+- **Continuous, multiple tests without conditional independence:** para múltiplos testes contínuos com dependência condicional, modelos multivariados ou de efeitos aleatórios representam a associação entre as medidas.[@SunZhou2025]
+
+<br>
+
+### Quais cenários de testes ordinais são apresentados na Figura 1?
+
+- **Ordinal, parametric ROC estimation:** a estimação paramétrica da curva ROC para testes ordinais pode assumir variáveis latentes contínuas com distribuição normal multivariada ou incorporar efeitos aleatórios.[@SunZhou2025]
+
+- **Ordinal, nonparametric ROC estimation:** a estimação não paramétrica da curva ROC ordinal dispensa uma distribuição paramétrica para os resultados e calcula pontos da curva em diferentes limiares.[@SunZhou2025]
 
 <br>
 
