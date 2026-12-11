@@ -1495,6 +1495,348 @@ ggplot2::ggplot(data, ggplot2::aes(x, y)) +
 
 <br>
 
+```{r modelo-efeitos-misturados, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Exemplo de efeitos fixos e aleatórios em dados simulados."}
+# 1. Simulação dos dados -------------------------------------
+
+set.seed(123)
+
+parametros <- tibble::tribble(
+  ~grupo, ~alpha, ~beta,
+  "G1",     8,    -0.4,
+  "G2",     5,     0.0,
+  "G3",    11,    -0.9
+)
+
+dados_base <- parametros |>
+  dplyr::group_by(grupo) |>
+  dplyr::reframe(
+    x = seq(0.8, 9.2, length.out = 12),
+    y = alpha + beta * x + stats::rnorm(12, 0, 0.65)
+  ) |>
+  dplyr::mutate(
+    grupo = factor(grupo),
+    cor = as.character(grupo)
+  )
+
+
+# 2. Ajuste dos modelos --------------------------------------
+
+# Efeitos fixos
+m1 <- stats::lm(
+  y ~ x,
+  data = dados_base
+)
+
+# Intercepto aleatório e inclinação fixa
+m2 <- lme4::lmer(
+  y ~ x + (1 | grupo),
+  data = dados_base
+)
+
+# Intercepto fixo e inclinação aleatória
+m3 <- lme4::lmer(
+  y ~ x + (0 + x | grupo),
+  data = dados_base
+)
+
+# Intercepto e inclinação aleatórios
+m4 <- lme4::lmer(
+  y ~ x + (1 + x | grupo),
+  data = dados_base
+)
+
+
+# 3. Títulos dos painéis -------------------------------------
+
+titulos <- c(
+  "Efeitos fixos" =
+    "Efeitos fixos\nRegressão linear simples",
+  
+  "Intercepto aleatório" =
+    "Efeitos mistos\nIntercepto aleatório, inclinação fixa",
+  
+  "Inclinação aleatória" =
+    "Efeitos mistos\nIntercepto fixo, inclinação aleatória",
+  
+  "Intercepto e inclinação aleatórios" =
+    "Efeitos mistos\nIntercepto e inclinação aleatórios"
+)
+
+
+# 4. Replicação dos dados nos quatro painéis ------------------
+
+dados <- tidyr::crossing(
+  dados_base,
+  modelo = factor(
+    names(titulos),
+    levels = names(titulos)
+  )
+)
+
+
+# 5. Extração dos coeficientes estimados ----------------------
+
+extrair_coef <- function(modelo, nome) {
+  
+  stats::coef(modelo)$grupo |>
+    tibble::rownames_to_column("grupo") |>
+    dplyr::transmute(
+      modelo = nome,
+      grupo = grupo,
+      cor = grupo,
+      alpha = `(Intercept)`,
+      beta = x
+    )
+}
+
+retas <- dplyr::bind_rows(
+  
+  tibble::tibble(
+    modelo = "Efeitos fixos",
+    grupo = "Fixo",
+    cor = "Fixo",
+    alpha = unname(stats::coef(m1)[1]),
+    beta = unname(stats::coef(m1)[2])
+  ),
+  
+  extrair_coef(
+    m2, "Intercepto aleatório"
+  ),
+  
+  extrair_coef(
+    m3, "Inclinação aleatória"
+  ),
+  
+  extrair_coef(
+    m4, "Intercepto e inclinação aleatórios"
+  )
+  
+) |>
+  dplyr::mutate(
+    modelo = factor(modelo, levels = names(titulos)),
+    x = 0,
+    xend = 10,
+    y = alpha,
+    yend = alpha + beta * xend
+  )
+
+
+# 6. Rótulos dos interceptos ---------------------------------
+
+interceptos <- retas |>
+  dplyr::mutate(
+    rotulo = dplyr::if_else(
+      modelo %in% c(
+        "Efeitos fixos",
+        "Inclinação aleatória"
+      ),
+      "alpha",
+      paste0("alpha[", substring(grupo, 2), "]")
+    )
+  ) |>
+  dplyr::distinct(modelo, alpha, rotulo)
+
+
+# 7. Rótulos das inclinações ---------------------------------
+
+inclinacoes <- retas |>
+  dplyr::mutate(
+    rotulo = dplyr::if_else(
+      modelo %in% c(
+        "Efeitos fixos",
+        "Intercepto aleatório"
+      ),
+      "beta",
+      paste0("beta[", substring(grupo, 2), "]")
+    )
+  ) |>
+  dplyr::group_by(modelo, rotulo) |>
+  dplyr::slice_min(
+    yend,
+    n = 1,
+    with_ties = FALSE
+  ) |>
+  dplyr::ungroup()
+
+
+# 8. Paleta de cores -----------------------------------------
+
+cores <- c(
+  "Fixo" = "#302C43",
+  "G1"   = "#C34E35",
+  "G2"   = "#302C43",
+  "G3"   = "#548A7D"
+)
+
+
+# 9. Construção da figura ------------------------------------
+
+ggplot2::ggplot(
+  dados,
+  ggplot2::aes(x = x, y = y, colour = cor)
+) +
+  
+  # Retas de regressão
+  ggplot2::geom_segment(
+    data = retas,
+    mapping = ggplot2::aes(
+      x = x,
+      y = y,
+      xend = xend,
+      yend = yend,
+      colour = cor
+    ),
+    inherit.aes = FALSE,
+    linewidth = 1.5,
+    alpha = 0.45,
+    show.legend = FALSE
+  ) +
+  
+  # Observações
+  ggplot2::geom_point(
+    size = 2.5,
+    alpha = 0.95
+  ) +
+  
+  # Rótulos dos interceptos
+  ggplot2::geom_text(
+    data = interceptos,
+    mapping = ggplot2::aes(
+      x = -0.5,
+      y = alpha,
+      label = rotulo
+    ),
+    inherit.aes = FALSE,
+    parse = TRUE,
+    size = 5.5,
+    colour = "black"
+  ) +
+  
+  # Rótulos das inclinações
+  ggplot2::geom_text(
+    data = inclinacoes,
+    mapping = ggplot2::aes(
+      x = xend + 0.45,
+      y = yend,
+      label = rotulo
+    ),
+    inherit.aes = FALSE,
+    parse = TRUE,
+    size = 5.5,
+    colour = "black"
+  ) +
+  
+  # Organização dos painéis
+  ggplot2::facet_wrap(
+    ~modelo,
+    ncol = 2,
+    labeller = ggplot2::as_labeller(titulos)
+  ) +
+  
+  # Cores e legenda
+  ggplot2::scale_colour_manual(
+    name = "Grupos",
+    values = cores,
+    breaks = c("G1", "G2", "G3"),
+    labels = c("Grupo 1", "Grupo 2", "Grupo 3")
+  ) +
+  
+  ggplot2::guides(
+    colour = ggplot2::guide_legend(
+      override.aes = list(
+        size = 4,
+        alpha = 1
+      )
+    )
+  ) +
+  
+  # Escala horizontal
+  ggplot2::scale_x_continuous(
+    limits = c(-1, 11.2),
+    breaks = seq(0, 10, by = 2),
+    expand = c(0, 0)
+  ) +
+  
+  # Escala vertical
+  ggplot2::scale_y_continuous(
+    limits = c(-1, 12.5),
+    breaks = seq(0, 12, by = 2),
+    expand = c(0, 0)
+  ) +
+  
+  # Títulos dos eixos
+  ggplot2::labs(
+    x = "Variável preditora (x)",
+    y = "Variável resposta (y)"
+  ) +
+  
+  # Tema
+  ggplot2::theme_classic(base_size = 15) +
+  
+  ggplot2::theme(
+    
+    # Legenda
+    legend.position = "bottom",
+    legend.direction = "horizontal",
+    legend.title = ggplot2::element_text(size = 12),
+    legend.text = ggplot2::element_text(size = 12),
+    legend.spacing.x = grid::unit(4, "mm"),
+    
+    # Valores dos eixos
+    axis.text = ggplot2::element_text(
+      size = 11,
+      colour = "black"
+    ),
+    
+    # Marcações dos eixos
+    axis.ticks = ggplot2::element_line(
+      colour = "black",
+      linewidth = 0.5
+    ),
+    
+    axis.ticks.length = grid::unit(2, "mm"),
+    
+    # Linhas dos eixos
+    axis.line = ggplot2::element_line(
+      colour = "black",
+      linewidth = 0.8
+    ),
+    
+    # Título do eixo horizontal
+    axis.title.x = ggplot2::element_text(
+      size = 14,
+      margin = ggplot2::margin(t = 10)
+    ),
+    
+    # Título do eixo vertical
+    axis.title.y = ggplot2::element_text(
+      size = 14,
+      margin = ggplot2::margin(r = 10)
+    ),
+    
+    # Títulos dos painéis
+    strip.background = ggplot2::element_blank(),
+    
+    strip.text = ggplot2::element_text(
+      size = 14,
+      colour = "black",
+      lineheight = 1.2,
+      margin = ggplot2::margin(10, 0, 10, 0)
+    ),
+    
+    # Espaçamento entre os painéis
+    panel.spacing = grid::unit(1.5, "lines"),
+    
+    # Fundo da figura
+    plot.background = ggplot2::element_rect(
+      fill = "white",
+      colour = NA
+    )
+  )
+```
+
+<br>
+
 ### O que é efeito principal?
 
 -   O efeito principal descreve a associação de um preditor com o desfecho, considerando os demais termos do modelo.[@Bours2023; @Kim2014]
