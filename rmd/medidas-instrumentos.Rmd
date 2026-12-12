@@ -24,13 +24,19 @@
 
 <br>
 
-### O que são escalas tipo Likert?
+## Itens e escalas Likert
 
-- Escalas tipo Likert são instrumentos de medida compostos por itens que capturam o grau de concordância ou discordância do respondente em relação a uma afirmação.[@norman2010a]
+<br>
 
-- Cada item apresenta um conjunto ordenado de categorias de resposta, tipicamente com com 5 categorias tipo "discordo totalmente", "discordo parcialmente", "nem concordo nem discordo", "concordo parcialmente", e "concordo totalmente".[@norman2010a]
+### Qual é a diferença entre um item tipo Likert e uma escala Likert?
 
-- Na escala tipo Likert, cada resposta é associada a um valor numérico (por exemplo, 1 a 5), permitindo a quantificação das respostas.[@norman2010a]
+-   Um item registra a resposta a uma afirmação, enquanto uma escala combina as respostas a vários itens que medem o mesmo construto.[@norman2010a; @BishopHerron2015]
+
+<br>
+
+### O que caracteriza um item com opções de resposta equilibradas?
+
+-   Em um item de concordância com opção neutra, cada grau de discordância tem um grau de concordância correspondente.[@BishopHerron2015]
 
 <br>
 
@@ -72,15 +78,21 @@ knitr::kable(
 
 <br>
 
-- Escalas tipo Likert são escalas grosseira porque as diferenças entre as categorias não são iguais. Por exemplo, a diferença entre "discordo totalmente" e "discordo parcialmente" não é a mesma que a diferença entre "concordo parcialmente" e "concordo totalmente".[@aguinis2008]
+### Por que uma única categoria pode reunir opiniões diferentes?
 
-- Do ponto de vista teórico, as escalas tipo Likert são classificadas como ordinais, pois indicam uma ordem entre as categorias, mas não garantem que as distâncias entre elas sejam iguais.[@norman2010a]
+-   Duas pessoas com graus distintos de satisfação podem escolher a mesma resposta quando as opções disponíveis não distinguem essa diferença.[@aguinis2008; @BishopHerron2015]
 
-- Apesar dessa limitação formal, é prática comum combinar múltiplos itens Likert (por soma ou média) para representar um construto latente (como satisfação, atitude ou qualidade de vida).[@norman2010a]
+<br>
 
-- Quando agregadas dessa forma, essas escalas tendem a apresentar comportamento próximo ao de variáveis contínuas, o que permite o uso de métodos estatísticos paramétricos em muitos contextos aplicados.[@norman2010a]
+### Quando faz sentido somar as respostas de vários itens?
 
-- Análises baseadas em médias, como testes $t$, ANOVA e regressão, são robustas mesmo quando aplicadas a dados de escalas Likert, especialmente em amostras moderadas ou grandes.[@norman2010a]
+-   A soma deve representar um construto comum aos itens, como a satisfação com um serviço.[@norman2010a; @BishopHerron2015]
+
+<br>
+
+### Podemos aplicar métodos paramétricos ao escore de uma escala Likert?
+
+-   Em muitos contextos, a soma ou a média de vários itens pode ser tratada como aproximadamente contínua, desde que os pressupostos da análise sejam plausíveis.[@norman2010a]
 
 <br>
 
@@ -213,6 +225,90 @@ O pacote *likert*[@likert] fornece a função `likert` para analisar respostas d
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
 O pacote *ggstats*[@ggstats] fornece a função `gglikert` para gerar um gráfico em escalas tipo Likert.
 :::
+
+<br>
+
+## Comparação de grupos em itens tipo Likert de cinco pontos
+
+<br>
+
+### O que de Winter e Dodou compararam nas simulações?
+
+-   Os autores compararam os erros dos tipos I e II dos testes *t* de Student e de Mann–Whitney em amostras independentes extraídas de 14 distribuições de respostas a um item de cinco pontos.[@deWinterDodou2010]
+
+<br>
+
+### Qual dos testes teve maior poder estatístico?
+
+-   Os dois testes apresentaram poder semelhante na maioria dos pares de distribuições estudados.[@deWinterDodou2010]
+
+<br>
+
+### Quando o teste de Mann–Whitney apresentou vantagem?
+
+-   O teste de Mann–Whitney tendeu a ter maior poder quando uma das distribuições era assimétrica ou apresentava forte concentração de respostas em uma categoria.[@deWinterDodou2010]
+
+<br>
+
+### O que ocorreu quando as respostas se concentraram em mais de uma categoria, formando vários picos?
+
+-   Nos cenários multimodais, as diferenças de poder foram acentuadas e a vantagem variou conforme o par de distribuições.[@deWinterDodou2010]
+
+<br>
+
+## Estilos de resposta em itens tipo Likert
+
+<br>
+
+### O que é um estilo de resposta?
+
+-   É a tendência de escolher certas categorias de resposta independentemente da opinião sobre o conteúdo do item.[@Bockenholt2017]
+
+<br>
+
+### Como duas pessoas com opiniões semelhantes podem escolher respostas diferentes?
+
+-   Uma pessoa pode evitar os extremos e marcar “concordo”, enquanto outra com a mesma convicção pode marcar “concordo totalmente”.[@Bockenholt2017]
+
+<br>
+
+### Escolher o ponto médio sempre indica indiferença?
+
+-   O participante pode escolher o ponto médio por considerar sua posição semelhante à média do grupo de referência.[@Bockenholt2017]
+
+<br>
+
+### Quais formatos Böckenholt comparou ao avaliar a necessidade pessoal de estrutura?
+
+-   Os participantes selecionavam uma categoria diretamente, respondiam em duas etapas ou arrastavam cada afirmação para a categoria escolhida.[@Bockenholt2017]
+
+<br>
+
+### Como funciona a resposta em duas etapas?
+
+-   Primeiro o participante indica se concorda ou discorda da afirmação e depois informa a intensidade dessa posição.[@Bockenholt2017]
+
+<br>
+
+### O que mudou entre os três formatos?
+
+-   As estimativas dos traços avaliados foram semelhantes, mas a preferência por categorias centrais ou extremas teve menor influência quando os participantes arrastaram as afirmações para as categorias.[@Bockenholt2017]
+
+<br>
+
+## Escala visual analógica
+
+<br>
+
+### Como obter uma resposta contínua em vez de oferecer categorias fixas?
+
+-   Na escala visual analógica, o participante marca sua resposta em qualquer ponto de uma linha com os extremos identificados.[@BishopHerron2015]
+
+<br>
+
+### Como calcular o escore em uma linha de 100 mm?
+
+-   Meça a distância em milímetros da extremidade esquerda até a marca do participante para obter um escore de 0 a 100.[@BishopHerron2015]
 
 <br>
 
@@ -905,29 +1001,115 @@ g1 + g_mid + g2
 
 <br>
 
+## Repetibilidade e concordância entre métodos
+
+<br>
+
+### Qual é a diferença entre repetibilidade e concordância entre métodos?
+
+-   A repetibilidade descreve a proximidade entre medições repetidas pelo mesmo método, enquanto a concordância entre métodos compara os valores obtidos por métodos distintos no mesmo indivíduo.[@BlandAltman2003]
+
+<br>
+
+### Por que medir cada participante duas vezes com cada método?
+
+-   Esse desenho permite comparar as diferenças entre métodos com a variação observada ao repetir cada método separadamente.[@BlandAltman2003]
+
+<br>
+
+### Como calcular o coeficiente de repetibilidade a partir de duas medições por participante?
+
+-   Se as diferenças entre repetições tiverem distribuição aproximadamente normal e média próxima de zero, multiplique o desvio-padrão das diferenças por 1,96.[@BlandAltman2003]
+
+<br>
+
+### Como interpretar o coeficiente de repetibilidade?
+
+-   Espera-se que a diferença absoluta entre duas medições do mesmo indivíduo, nas mesmas condições, ultrapasse esse valor em cerca de 5% dos pares.[@BlandAltman2003]
+
+<br>
+
+## Gráfico e limites de concordância de Bland–Altman
+
+<br>
+
+### O que representa cada ponto no gráfico de Bland–Altman?
+
+-   Para cada indivíduo, a coordenada horizontal representa a média das duas medidas e a vertical representa a diferença entre elas, calculada sempre na mesma ordem.[@BlandAltman2003]
+
+<br>
+
+### O que verificar antes de usar limites de concordância constantes?
+
+-   Verifique se as diferenças têm distribuição aproximadamente normal e se a média e a dispersão das diferenças permanecem estáveis ao longo da faixa de medição.[@BlandAltman2003]
+
+<br>
+
+### Como calcular os limites de concordância de 95%?
+
+-   Calcule $\bar{d} \pm 1{,}96\,s_d$, em que $\bar{d}$ é a média das diferenças e $s_d$ é o desvio-padrão dessas diferenças.[@BlandAltman2003]
+
+<br>
+
+### Como interpretar os limites no exemplo simulado de Bland e Altman?
+
+-   Para cerca de 95% dos indivíduos, espera-se que o método $Y$ forneça uma medida entre 2,92 unidades abaixo e 2,80 unidades acima da obtida pelo método $X$.[@BlandAltman2003]
+
+<br>
+
+### Por que apresentar um intervalo de confiança para cada limite?
+
+-   Os limites descrevem a faixa esperada das diferenças individuais, enquanto os intervalos de confiança quantificam a incerteza na estimativa de cada limite.[@BlandAltman2003]
+
+<br>
+
+### Como decidir se um método pode substituir outro?
+
+-   Compare os limites de concordância com as diferenças máximas aceitáveis para o uso clínico pretendido.[@BlandAltman2003]
+
+<br>
+
 ## Acurácia e precisão
 
 <br>
 
 ### O que é acurácia?
 
-- Acurácia expressa a proximidade de concordância entre uma mensuração e o valor real.[@menditto2006]
-
-- Acurária está para medidas como validade está para instrumentos de medida.[@REF]
+-   A acurácia expressa a proximidade das medições em relação ao valor verdadeiro e é alta quando tanto o viés quanto a dispersão dos erros são pequenos.[@Grubbs1973; @menditto2006]
 
 <br>
 
 ### O que é precisão?
 
-- Precisão se refere à proximidade de concordância entre resultados de testes independentes obtidos nas mesmas condições de teste.[@menditto2006]
-
-- Precisão é um índice de quão próximo os resultados podem ser repetidos entre mensurações repetidas.[@Streiner2006]
-
-- Precisão está para medidas como confiabilidade está para instrumentos de medida.[@REF]
+-   A precisão expressa a proximidade entre medições independentes da mesma grandeza obtidas sob as mesmas condições.[@Grubbs1973; @menditto2006; @Streiner2006]
 
 <br>
 
-```{r acuracia-precisao, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Acurácia e precisão como propriedades de uma medida."}
+### Como Grubbs representa uma medição?
+
+-   No modelo de Grubbs, cada leitura é a soma do valor verdadeiro, do viés do instrumento e de um erro aleatório.[@Grubbs1973]
+
+<br>
+
+### Como quantificar a imprecisão de um instrumento?
+
+-   Quanto maior a variância dos erros aleatórios de medição, menor a precisão do instrumento.[@Grubbs1973]
+
+<br>
+
+### Um instrumento pode ser preciso e pouco acurado?
+
+-   Sim, um instrumento que produz leituras muito próximas entre si pode superestimar sistematicamente o valor verdadeiro.[@Grubbs1973]
+
+<br>
+
+### Uma média próxima do valor verdadeiro garante medições acuradas?
+
+-   Mesmo sem viés, a dispersão dos erros pode afastar as medições individuais do valor verdadeiro.[@Grubbs1973]
+
+<br>
+
+```{r acuracia-precisao, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "O centro do alvo representa o valor verdadeiro e cada marca representa uma medição simulada."}
 # função para criar o alvo
 make_target_plot <- function(title, m_shift = 0, sd_spread = 0.1) {
   tibble::tibble(
@@ -955,10 +1137,10 @@ make_target_plot <- function(title, m_shift = 0, sd_spread = 0.1) {
 set.seed(1234)
 
 # quatro plots
-p1 <- make_target_plot("Acurácia alta, Precisão alta", m_shift = 0,   sd_spread = 0.1)
-p2 <- make_target_plot("Acurácia baixa, Precisão alta", m_shift = 0.3, sd_spread = 0.1)
-p3 <- make_target_plot("Acurácia alta, Precisão baixa", m_shift = 0,   sd_spread = 0.3)
-p4 <- make_target_plot("Acurácia baixa, Precisão baixa", m_shift = 0.3, sd_spread = 0.3)
+p1 <- make_target_plot("Acurácia alta, precisão alta", m_shift = 0,   sd_spread = 0.1)
+p2 <- make_target_plot("Acurácia baixa, precisão alta", m_shift = 0.3, sd_spread = 0.1)
+p3 <- make_target_plot("Sem viés, precisão baixa", m_shift = 0,   sd_spread = 0.3)
+p4 <- make_target_plot("Acurácia baixa, precisão baixa", m_shift = 0.3, sd_spread = 0.3)
 
 # grid 2x2
 gridExtra::grid.arrange(p1, p2, p3, p4, ncol = 2)
@@ -970,9 +1152,15 @@ gridExtra::grid.arrange(p1, p2, p3, p4, ncol = 2)
 
 <br>
 
-### Qual é a relação entre viés e variabilidade?
+### Por que comparar os instrumentos nos mesmos indivíduos?
 
-- .[@REF]
+-   Ao subtrair as duas leituras de uma mesma grandeza em cada indivíduo, o valor verdadeiro comum se cancela e restam a diferença entre os vieses e a diferença entre os erros aleatórios.[@Grubbs1973]
+
+<br>
+
+### Como distinguir viés e variabilidade na comparação de dois métodos?
+
+-   A média das diferenças estima o viés entre os métodos, enquanto o desvio-padrão das diferenças descreve quanto elas variam entre os indivíduos.[@BlandAltman2003]
 
 <br>
 

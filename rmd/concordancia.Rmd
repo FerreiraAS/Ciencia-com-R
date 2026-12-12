@@ -265,8 +265,10 @@ tibble::tibble(
 ```{r concordancia-bland-altman, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
 diferencas <- medidas %>%
   dplyr::mutate(
-    Media = (Avaliador_1 + Avaliador_2) / 2,
-    Diferenca = Avaliador_2 - Avaliador_1
+    X = Avaliador_1,
+    Y = Avaliador_2,
+    Media = (X + Y) / 2,
+    Diferenca = X - Y
   )
 
 vies <- mean(diferencas$Diferenca)
@@ -281,16 +283,48 @@ ic_vies <- vies + c(-1, 1) * t_critico * se_vies
 ic_limite_inferior <- limite_inferior + c(-1, 1) * t_critico * se_limites
 ic_limite_superior <- limite_superior + c(-1, 1) * t_critico * se_limites
 
-ggplot(diferencas, aes(x = Media, y = Diferenca)) +
-  geom_point(alpha = 0.7) +
-  geom_hline(yintercept = vies, color = "blue", linewidth = 0.8) +
-  geom_hline(yintercept = c(limite_inferior, limite_superior),
-             color = "red", linetype = "dashed", linewidth = 0.8) +
-  labs(
-    x = "Média das duas avaliações",
-    y = "Diferença (avaliador 2 − avaliador 1)"
+# Concordância
+ggplot2::ggplot(diferencas, ggplot2::aes(Media, Diferenca)) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_hline(yintercept = vies, colour = "#0072B2", linewidth = 0.9) +
+  ggplot2::geom_hline(yintercept = c(limite_inferior, limite_superior),
+                      colour = "#D55E00", linetype = "dashed", linewidth = 0.8) +
+  ggplot2::geom_point(alpha = 0.75, size = 2) +
+  ggplot2::labs(title = "Bland–Altman",
+                subtitle = "Viés médio em azul e limites de concordância de 95% tracejados",
+                x = "Média (X + Y) / 2", y = "Diferença (X − Y)") +
+  ggplot2::theme_minimal(base_size = 12)
+
+# Distribuição das diferenças pareadas
+ggplot2::ggplot(diferencas, ggplot2::aes(Diferenca)) +
+  ggplot2::geom_histogram(binwidth = 2, center = 0, fill = "#83BED6", colour = "white") +
+  ggplot2::scale_y_continuous(breaks = scales::breaks_width(2)) +
+  ggplot2::geom_vline(xintercept = vies, colour = "#0072B2", linewidth = 0.9) +
+  ggplot2::geom_vline(xintercept = c(limite_inferior, limite_superior),
+                      colour = "#D55E00", linetype = "dashed", linewidth = 0.8) +
+  ggplot2::labs(title = "Histograma das diferenças",
+                subtitle = "Viés médio em azul e limites de concordância de 95% tracejados",
+                x = "Diferença (X − Y)",
+                y = "Frequência absoluta") +
+  ggplot2::theme_minimal(base_size = 12)
+
+# Calibração de Y em função de X
+calibracao <- stats::lm(Y ~ X, data = diferencas)
+faixa <- range(diferencas$X, diferencas$Y)
+ggplot2::ggplot(diferencas, ggplot2::aes(X, Y)) +
+  ggplot2::geom_abline(slope = 1, intercept = 0, colour = "#D55E00",
+                       linetype = "dashed", linewidth = 0.8) +
+  ggplot2::geom_abline(intercept = coef(calibracao)[1], slope = coef(calibracao)[2],
+                       colour = "#0072B2", linewidth = 0.9) +
+  ggplot2::geom_point(alpha = 0.75, size = 2) +
+  ggplot2::coord_equal(xlim = faixa, ylim = faixa) +
+  ggplot2::labs(
+    title = "Calibração",
+    subtitle = chartr(".", ",", sprintf("Y = %.2f %+.2f X (azul)   |   Y = X (tracejada)",
+                                       coef(calibracao)[1], coef(calibracao)[2])),
+    x = "X (avaliador 1)", y = "Y (avaliador 2)"
   ) +
-  theme_minimal()
+  ggplot2::theme_minimal(base_size = 12)
 
 tibble::tibble(
   Estatística = c("Viés médio", "Limite inferior de concordância", "Limite superior de concordância"),
@@ -304,7 +338,7 @@ tibble::tibble(
   gt::gt() %>%
   gt::tab_options(latex.tbl.pos = "H") %>%
   gt::fmt_number(columns = Estimativa, decimals = 2) %>%
-  gt::tab_caption("Resumo da análise de Bland–Altman")
+  gt::tab_caption("Resumo da análise de Bland–Altman (X − Y)")
 ```
 
 <br>

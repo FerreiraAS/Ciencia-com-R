@@ -142,18 +142,6 @@ trial_t
 
 <br>
 
-### O teste *t* de Welch perde poder quando as variâncias são iguais?
-
--   Nas simulações com variâncias iguais, o poder do teste *t* de Welch foi próximo ao do teste *t* de Student.[@Rasch2011]
-
-<br>
-
-### Em quais condições o teste *t* de Welch teve dificuldade para controlar o erro do tipo I?
-
--   Os maiores desvios ocorreram em cenários de assimetria extrema, inclusive com amostras muito pequenas de uma população normal e outra fortemente assimétrica.[@Rasch2011]
-
-<br>
-
 ```{r welch, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
 # Reprodutibilidade
 set.seed(1234)
@@ -275,6 +263,54 @@ tbl_mw <-
   )
 
 tbl_mw
+```
+
+<br>
+
+## Testes *t* de Student e de Mann–Whitney em um item tipo Likert
+
+<br>
+
+```{r likert-student-mann-whitney, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Item simulado em dois grupos independentes, com uma resposta por participante
+freq_likert <- tibble::tibble(
+  Resposta = c("1 – Discordo totalmente", "2 – Discordo parcialmente",
+               "3 – Nem concordo nem discordo", "4 – Concordo parcialmente",
+               "5 – Concordo totalmente"),
+  A = c(4, 8, 12, 11, 5),
+  B = c(2, 4, 8, 14, 12)
+)
+a_likert <- rep(1:5, freq_likert$A)
+b_likert <- rep(1:5, freq_likert$B)
+
+freq_likert |>
+  gt::gt() |>
+  gt::tab_options(latex.tbl.pos = "H") |>
+  gt::cols_label(A = "Grupo A (n = 40)", B = "Grupo B (n = 40)") |>
+  gt::tab_caption("Frequências de resposta ao item simulado “O atendimento foi claro”.")
+
+# Comparações bilaterais, sempre na direção B em relação a A
+t_likert <- stats::t.test(b_likert, a_likert, var.equal = TRUE)
+# Aproximação normal com correção para empates e continuidade
+mw_likert <- stats::wilcox.test(b_likert, a_likert, exact = FALSE, correct = TRUE)
+dif_likert <- mean(b_likert) - mean(a_likert)
+# Proporção de pares B > A, atribuindo meio ponto aos empates
+prob_likert <- unname(mw_likert$statistic) / (length(b_likert) * length(a_likert))
+
+tibble::tibble(
+  Teste = c("t de Student", "Mann–Whitney"),
+  Estatística = c(sprintf("t(%d) = %.2f", t_likert$parameter, t_likert$statistic),
+                  sprintf("U = %.1f", mw_likert$statistic)),
+  Estimativa = c(sprintf("Média B − média A = %.3f", dif_likert),
+                 sprintf("P(B > A) + ½ P(B = A) = %.3f", prob_likert)),
+  `P-valor` = c(t_likert$p.value, mw_likert$p.value)
+) |>
+  dplyr::mutate(dplyr::across(c(Estatística, Estimativa), ~ chartr(".", ",", .x))) |>
+  gt::gt() |>
+  gt::tab_options(latex.tbl.pos = "H") |>
+  gt::fmt_number(columns = `P-valor`, decimals = 3, dec_mark = ",", sep_mark = ".") |>
+  gt::tab_caption("Comparação dos grupos para um item tipo Likert de cinco pontos.") |>
+  gt::tab_source_note("Dados simulados para ilustrar os testes comparados por de Winter e Dodou (2010).")
 ```
 
 <br>
