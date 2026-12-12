@@ -16,7 +16,7 @@
 
 ### Por que a dicotomização não é recomendada?
 
--   Nenhum dos argumentos usados para defender a dicotomização de variáveis se sustenta sob uma análise técnica rigorosa.[@MacCallum2002]
+-   A facilidade de apresentar os resultados em dois grupos não justifica descartar diferenças individuais relevantes para a pergunta de pesquisa.[@MacCallum2002; @Iacobucci2015]
 
 -   Dicotomizar variáveis não é necessário para conduzir análises estatísticas. Ao invés de dicotomizar, priorize as variáveis contínuas.[@Altman2006; @Royston2006; @Collins2016]
 
@@ -33,6 +33,40 @@
 -   A média ou a mediana, embora amplamente utilizadas, não são bons parâmetros para dicotomizar variáveis.[@Altman2006; @Fedorov2009]
 
 -   Caso exista um ponto de corte ou limiar verdadeiro que discrimine dois grupos independentes, identificar tal ponto de corte ainda é um desafio.[@Prince2017]
+
+<br>
+
+### Usar ANOVA em vez de regressão evita os problemas da divisão pela mediana?
+
+-   Nos experimentos simulados, a ausência de efeitos espúrios nos demais termos decorreu da falta de correlação entre os fatores, sem vantagem da ANOVA sobre a regressão.[@Iacobucci2015]
+
+<br>
+
+### Escolher o ponto de corte mais eficiente elimina a perda de precisão?
+
+-   Mesmo o melhor corte descarta parte da informação prognóstica quando a covariável contínua tem relação linear com o desfecho.[@Herschtal2023]
+
+<br>
+
+## Dicotomização de desfechos em ensaios clínicos
+
+<br>
+
+### O que se perde ao classificar os participantes como respondedores ou não respondedores?
+
+-   A classificação descarta as diferenças na magnitude da resposta entre participantes do mesmo lado do ponto de corte.[@vanZwet2026]
+
+<br>
+
+### Um limiar clinicamente relevante exige uma análise binária?
+
+-   É possível analisar o desfecho na escala contínua e usar o modelo ajustado para estimar a probabilidade de atingir o limiar em cada grupo.[@vanZwet2026]
+
+<br>
+
+### Por que a dicotomização desnecessária é também uma questão ética?
+
+-   A perda de informação pode exigir que mais participantes se exponham aos riscos e encargos do ensaio para alcançar o mesmo poder estatístico.[@vanZwet2026]
 
 <br>
 
@@ -69,6 +103,34 @@
 -   As regras de término da regressão baseadas em P-valor tendem a ser arbitrárias.[@Healy1995]
 
 -   Quando há muitas variáveis candidatas, excluir as que apresentam estatísticas *t* pequenas e reestimar o modelo nos mesmos dados pode manter o $R^2$ alto e tornar o teste F global aparentemente muito significativo, mesmo sem relação real entre preditores e desfecho.[@freedman1983]
+
+<br>
+
+## Seleção de confundidores pelo P-valor
+
+<br>
+
+### Um P-valor acima de 0,05 justifica excluir um possível confundidor?
+
+-   Não, pois um teste com baixo poder pode deixar de detectar uma associação relevante para o controle do confundimento.[@MickeyGreenland1989]
+
+<br>
+
+### O que pode acontecer quando o ajuste depende de um teste preliminar?
+
+-   Nas simulações com confundimento, os testes preliminares favoreceram a análise bruta com frequência excessiva, o que aumentou o viés na estimativa do efeito da exposição.[@MickeyGreenland1989]
+
+<br>
+
+### Qual critério teve melhor desempenho quando havia dúvida sobre o ajuste?
+
+-   Nos estudos caso-controle simulados, avaliar quanto o ajuste alterava a estimativa do efeito da exposição tendeu a produzir melhores resultados do que selecionar covariáveis pela significância estatística.[@MickeyGreenland1989]
+
+<br>
+
+### Basta trocar o nível de significância de 0,05 por 0,20?
+
+-   O desempenho de alguns testes preliminares melhorou com níveis de 0,20 ou mais, mas os autores avaliaram apenas uma exposição binária e um possível confundidor por vez.[@MickeyGreenland1989]
 
 <br>
 
@@ -142,11 +204,25 @@ tab_falacia
 
 <br>
 
-### Por que não se deve comparar intragrupos?
+### Uma mudança estatisticamente significativa em apenas um dos grupos indica que um tratamento é superior ao outro?
 
-- Testar separadamente as mudanças em relação à linha de base (pré-pós) dentro de cada grupo aleatorizado não permite concluir se existe diferença entre os grupos.[@bland2011]
+- Não, pois cada teste intragrupo avalia se houve mudança em relação à linha de base, sem testar se a mudança foi maior em um grupo do que no outro.[@bland2011]
 
-- Comparar os P-valores obtidos em cada grupo não é uma forma válida de inferir diferenças entre os tratamentos.[@bland2011]
+### Com que frequência apenas um grupo pode apresentar uma mudança estatisticamente significativa quando os tratamentos têm o mesmo efeito?
+
+- Nas 1.000 simulações de Bland e Altman com 30 participantes por grupo, isso ocorreu em 38% dos ensaios, enquanto a comparação direta entre os grupos indicou diferença estatisticamente significativa em 4,7% dos ensaios.[@bland2011]
+
+### Por que uma melhora após a intervenção não basta para demonstrar o efeito do tratamento?
+
+- A evolução natural do quadro e a regressão à média podem explicar a melhora observada mesmo sem efeito do tratamento.[@bland2011trials]
+
+### Qual é o risco de falso positivo ao comparar a significância estatística das mudanças intragrupo?
+
+- Se os testes intragrupo forem independentes e cada um tiver 50% de poder para detectar a mesma mudança, o risco de falso positivo será de 50% com dois grupos e de 75% com três.[@bland2011trials]
+
+### Como comparar os tratamentos quando o desfecho contínuo é medido antes e após a intervenção?
+
+- Use a análise de covariância (ANCOVA) para comparar as médias finais dos grupos com ajuste pelo valor do desfecho na linha de base.[@bland2011]
 
 <br>
 
@@ -154,19 +230,15 @@ tab_falacia
 
 <br>
 
-### Por que não se deve comparar grupos na linha de base?
+### Por que evitar testes de significância entre grupos na linha de base?
 
 - Se a aleatorização foi conduzida adequadamente, a hipótese nula de que ambos os grupos provêm da mesma população é, por definição, verdadeira.[@lavori1983; @altman1985; @altman1990]
 
 - Espera-se que cerca de 5% das comparações apresentem significância estatística ao nível de 5%, apenas por acaso.[@lavori1983; @altman1985; @altman1990]
 
-- Esses testes avaliam indiretamente a adequação da aleatorização. Eles não verificam se os grupos possuem características semelhantes.[@lavori1983; @altman1985; @altman1990]
-
 - Testes de hipóteses não são uma forma válida de avaliar a similaridade entre grupos.[@lavori1983; @altman1985; @altman1990]
 
 - Essa avaliação deve considerar a importância prognóstica das variáveis e a magnitude dos desequilíbrios observados.[@lavori1983; @altman1985; @altman1990]
-
-- A interpretação equivocada dos P-valores nas comparações da linha de base é conhecida como falácia da Tabela 1.[@pijls2022]
 
 - Quando a aleatorização é bem-sucedida, a hipótese nula de ausência de diferenças entre os grupos na linha de base é verdadeira.[@roberts1999]
 
@@ -176,9 +248,37 @@ tab_falacia
 
 <br>
 
-### O que é a falácia da 'Tabela 1'?
+### Um histograma não uniforme dos P-valores da linha de base indica falha na aleatorização?
 
--   Falácia da 'Tabela 1' ocorre pela interpretação errônea dos P-valores na comparação entre grupos, na linha de base, de um ensaio clínico aleatorizado.[@pijls2022]
+- Não, pois a correlação entre as variáveis basais e o número limitado de P-valores possíveis em testes discretos podem produzir histogramas irregulares mesmo com aleatorização adequada.[@Bland2013]
+
+<br>
+
+## Falácia da Tabela 1
+
+<br>
+
+### O que é a falácia da Tabela 1?
+
+-   É usar os P-valores das comparações basais para concluir que os grupos de um ensaio aleatorizado estão equilibrados ou desequilibrados.[@pijls2022; @Sherry2023]
+
+<br>
+
+### Com que frequência essa prática ocorreu nos ensaios oncológicos de fase III?
+
+-   Dos 765 ensaios aleatorizados analisados por Sherry e colaboradores, 188 (25%) relataram testes de significância para diferenças na linha de base.[@Sherry2023]
+
+<br>
+
+### O que ocorreu à medida que aumentou o número de testes por ensaio?
+
+-   Ensaios com mais testes apresentaram maior chance de relatar pelo menos uma diferença basal estatisticamente significativa.[@Sherry2023]
+
+<br>
+
+### A correção de Bonferroni resolve a falácia da Tabela 1?
+
+-   A correção reduz o risco de falsos positivos, mas não indica se um desequilíbrio basal tem importância clínica.[@Sherry2023]
 
 <br>
 
@@ -187,6 +287,98 @@ tab_falacia
 ### Por que não se deve comparar mudanças em relação à linha de base?
 
 - Mudança percentual da linha de base é a opção menos eficiente em termos de poder estatístico.[@vickers2001b]
+
+<br>
+
+## Pré-testes de normalidade e de igualdade de variâncias
+
+<br>
+
+### Devemos testar a normalidade para decidir se aplicamos o teste *t* a duas amostras independentes?
+
+-   Não, pois escolher o teste com os mesmos dados usados para comparar os grupos pode alterar as probabilidades de erros dos tipos I e II.[@Rasch2011]
+
+<br>
+
+### Dispensar o pré-teste de normalidade significa ignorar os pressupostos da análise?
+
+-   Verifique os pressupostos com gráficos e medidas da magnitude dos desvios, usando testes formais quando acrescentarem informação ao diagnóstico.[@Shatz2024]
+
+<br>
+
+### P-valores de 0,049 e 0,051 no teste de Shapiro–Wilk justificam escolher testes diferentes?
+
+-   A pequena diferença entre esses P-valores não demonstra que os desvios da normalidade tenham consequências distintas para a análise.[@Shatz2024]
+
+<br>
+
+### Como decidir se um desvio da normalidade exige mudar a análise?
+
+-   Considere a natureza e a magnitude do desvio, o tamanho da amostra e a robustez do método para a inferência pretendida.[@Shatz2024]
+
+<br>
+
+### Como Rasch e colaboradores simularam essa escolha?
+
+-   Se Kolmogorov–Smirnov rejeitava a normalidade em algum grupo, os autores aplicavam Mann–Whitney e, caso contrário, usavam Levene para escolher entre Student e Welch.[@Rasch2011]
+
+<br>
+
+### Com 30 observações por grupo, populações normais de mesma média e desvios-padrão na razão de 2 para 1, qual foi a taxa de falsos positivos?
+
+-   Ao nível de 5%, o teste *t* de Student produziu 7,37% de falsos positivos nas amostras selecionadas pelos pré-testes e 5,15% no conjunto de todas as amostras.[@Rasch2011]
+
+<br>
+
+### Como Rochon e colaboradores usaram o teste de Shapiro–Wilk para escolher entre dois testes?
+
+-   Na primeira estratégia, aplicaram o teste *t* de Student quando o pré-teste não rejeitou a normalidade em nenhum dos grupos e o de Mann–Whitney nos demais casos.[@rochon2012]
+
+<br>
+
+### O que ocorreu quando os dois grupos vieram da mesma distribuição exponencial e tinham 30 observações cada?
+
+-   Com ambos os testes a 5%, o teste *t* produziu 15,3% de falsos positivos nas amostras selecionadas por Shapiro–Wilk e 4,7% quando aplicado sem pré-teste.[@rochon2012]
+
+<br>
+
+### A taxa de 15,3% vale para o procedimento completo?
+
+-   Não, pois a taxa global de falsos positivos nesse cenário foi de 4,8% ao incluir também as amostras encaminhadas ao teste de Mann–Whitney.[@rochon2012]
+
+<br>
+
+### Por que evitar a seleção automática se a taxa global ficou próxima de 5%?
+
+-   O pré-teste pode deixar de detectar desvios em amostras pequenas e rejeitar a normalidade em amostras grandes nas quais o teste *t* ainda funciona bem.[@rochon2012]
+
+<br>
+
+### É preciso testar a igualdade das variâncias antes de usar o teste *t* de Welch?
+
+-   Para comparar as médias de dois grupos independentes, Rasch e colaboradores recomendam aplicar diretamente o teste *t* de Welch.[@Rasch2011]
+
+<br>
+
+## Uso do P-valor para julgar a importância da mediação
+
+<br>
+
+### Um efeito indireto estatisticamente significativo indica mediação clinicamente importante?
+
+-   Mesmo um efeito indireto pequeno pode apresentar um P-valor baixo quando seu erro-padrão é pequeno em relação à estimativa.[@Twisk2024]
+
+<br>
+
+### Quando o erro-padrão do efeito indireto ficou mais distante dos erros-padrão dos efeitos direto e total?
+
+-   Nas simulações de Twisk, a diferença foi maior quando a exposição e o mediador se associavam tão fortemente quanto o mediador e o desfecho.[@Twisk2024]
+
+<br>
+
+### Como Twisk recomenda avaliar a importância da mediação?
+
+-   Twisk recomenda dispensar o teste de significância do efeito indireto e avaliar se a magnitude estimada tem relevância clínica.[@Twisk2024]
 
 <br>
 
@@ -227,6 +419,52 @@ tab_falacia
 - A amostragem aleatória e a alocação aleatória respondem a perguntas distintas: a alocação pode sustentar inferência causal dentro do ensaio, enquanto a seleção dos participantes e o contexto delimitam a generalização dos resultados.[@BorgstedeEggert2026]
 
 - Uma amostra de conveniência não torna automaticamente inválido o P-valor de um experimento aleatorizado, mas tampouco justifica extrapolar o efeito para uma população não representada.[@BorgstedeEggert2026]
+
+<br>
+
+## Teste de fator único de Harman
+
+<br>
+
+### Com que frequência os pesquisadores recorreram ao teste de Harman?
+
+-   Na revisão de três periódicos de turismo, 60 dos 86 estudos que abordaram o viés de método comum (69,8%) usaram o teste de Harman.[@Kock2021]
+
+### Por que o teste de Harman pode indicar viés quando ele não existe?
+
+-   Quando os construtos são fortemente correlacionados, o primeiro fator pode refletir essa associação real e levar o pesquisador a atribuí-la ao método de mensuração.[@Podsakoff2024]
+
+### O teste de Harman corrige o viés de método comum?
+
+-   Não, pois o teste não separa a parcela da associação entre os construtos atribuível ao método de mensuração.[@Kock2021]
+
+### Vale a pena repetir o teste de fator único com análises fatoriais exploratória e confirmatória?
+
+-   Aplicar as duas versões é redundante, pois nenhuma delas ajusta as estimativas pelo efeito do método.[@Kock2021]
+
+### Podemos descartar o viés de método comum se o primeiro fator explicar menos de 50% da variância?
+
+- Não, pois nas simulações o teste de Harman teve menor poder de detecção justamente quando o método de mensuração mais distorceu as correlações estimadas.[@AguirreUrretaHu2019]
+
+### Por que o limite de 50% da variância é arbitrário?
+
+-   Várias fontes de viés podem atuar ao mesmo tempo sem que um único fator explique a maior parte da variância dos itens.[@Podsakoff2024]
+
+### Se o modelo teórico se ajusta melhor que o modelo de fator único, podemos descartar o viés de método comum?
+
+-   Não, pois a comparação mostra apenas qual dos dois modelos se ajusta melhor aos dados.[@Podsakoff2024]
+
+### Quanto o método de mensuração pode distorcer uma correlação sem que o teste detecte o viés?
+
+- Em um dos cenários simulados, o método comum explicou apenas 9% da variância dos indicadores, mas a correlação estimada entre os construtos superou o valor verdadeiro em 36%, em média.[@AguirreUrretaHu2019]
+
+### Vale a pena manter o teste de Harman como triagem?
+
+-   Podsakoff e colaboradores recomendam abandonar o teste porque ele pode produzir falsos positivos e falsos negativos e não controla o viés de método comum.[@Podsakoff2024]
+
+### O que fazer em vez de aplicar o teste de Harman?
+
+- Estime quanto da variância dos indicadores se deve ao método de mensuração e avalie como esse efeito altera a interpretação dos resultados.[@AguirreUrretaHu2019]
 
 <br>
 

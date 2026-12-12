@@ -504,11 +504,33 @@ O pacote *questionr*[@questionr] fornece a função `irec` para executar uma int
 
 -   Quando a distribuição da variável contínua é muito assimétrica, de modo que uma grande quantidade de observações está em um dos extremos da escala.[@MacCallum2002]
 
--   A divisão pela mediana reduz a associação aparente entre a variável dicotomizada e o desfecho, mas não produz efeitos espúrios nos outros fatores ou na interação quando usado em um delineamento experimental ortogonal.[@Iacobucci2015]
+<br>
 
--   Em modelos com preditores correlacionados, a dicotomização de um deles pode alterar as estimativas dos demais: parte da associação que deixa de ser atribuída ao preditor dicotomizado pode ser atribuída a outro preditor correlacionado.[@Iacobucci2015]
+## Dicotomização pela mediana e escolha do ponto de corte
 
--  A ANOVA com grupos criados pela mediana não parece ser superior à regressão com variáveis contínuas.[@Iacobucci2015] 
+<br>
+
+### O que se perde ao dividir uma variável pela mediana?
+
+-   A divisão em dois grupos apaga as diferenças entre os valores de cada grupo e pode reduzir o poder para detectar uma associação com o desfecho.[@Iacobucci2015]
+
+<br>
+
+### Quando os autores consideram defensável a divisão pela mediana?
+
+-   Iacobucci e colaboradores admitem essa divisão quando o objetivo é comparar grupos e os preditores não são correlacionados.[@Iacobucci2015]
+
+<br>
+
+### O que acontece com os demais efeitos em um experimento com fatores ortogonais?
+
+-   Nas simulações com fatores não correlacionados, dividir um deles pela mediana não aumentou a frequência de falsos positivos para o outro fator nem para a interação.[@Iacobucci2015]
+
+<br>
+
+### Como analisar diferenças individuais?
+
+-   Mantenha a escala contínua e estime como o desfecho varia ao longo dela.[@Iacobucci2015]
 
 <br>
 
@@ -616,6 +638,24 @@ ggplot2::ggplot(dados_dicotomizacao, ggplot2::aes(x = x, fill = grupo)) +
     -   Risco relativo ($RR$).[@Greiner2000]
 
     -   Kappa ($\kappa$).[@fleiss1971].
+
+<br>
+
+### A dicotomização reduz o efeito do erro de medida?
+
+-   Perto do ponto de corte, uma pequena imprecisão na medida pode mudar a classificação do participante mesmo que seu estado clínico permaneça igual.[@vanZwet2026]
+
+<br>
+
+### A mediana é sempre o ponto de corte mais eficiente?
+
+-   Quando a relação com o desfecho é linear, o corte pela mediana minimiza a perda de precisão para uma covariável normal, mas pode ser menos eficiente para uma covariável assimétrica.[@Herschtal2023]
+
+<br>
+
+### Se a dicotomização for inevitável, como a assimetria à direita pode afetar a escolha do corte?
+
+-   Nos cenários estudados com forte assimetria à direita e relação linear com o desfecho, o corte mais eficiente ficou próximo do percentil 67.[@Herschtal2023]
 
 <br>
 

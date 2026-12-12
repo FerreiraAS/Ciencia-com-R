@@ -2133,9 +2133,19 @@ O pacote *emmeans*[@emmeans] fornece a função `emmeans` para calcular as médi
 
 ### O que é efeito de mediação?
 
--   .[@Baron1986]
+-   É o efeito indireto de uma exposição $X$ sobre um desfecho $Y$ que se transmite por uma variável intermediária $M$.[@Baron1986; @Bours2023; @Twisk2024]
 
--   .[@Bours2023]
+<br>
+
+### Como estimar o efeito indireto em um modelo linear aditivo com um mediador?
+
+-   Multiplique o coeficiente $a$ da exposição no modelo do mediador pelo coeficiente $b$ do mediador no modelo do desfecho ajustado pela exposição.[@Twisk2024]
+
+<br>
+
+### Como obter o mesmo efeito pela diferença entre coeficientes?
+
+-   Calcule $c - c'$, em que $c$ e $c'$ são os coeficientes da exposição antes e depois de incluir o mediador, mantendo os mesmos dados e covariáveis.[@AglerDeBoeck2017; @Twisk2024]
 
 <br>
 
@@ -2173,6 +2183,28 @@ O pacote *fastDummies*[@fastDummies] fornece a função `dummy_cols` para prepar
 
 <br>
 
+## Ajuste por covariáveis contínuas em regressão linear
+
+<br>
+
+### Como a dicotomização de uma covariável prognóstica afeta a estimativa do efeito do tratamento?
+
+-   Se a covariável tem relação linear com o desfecho contínuo, substituí-la por duas categorias aumenta a variância da estimativa do efeito do tratamento.[@Herschtal2023]
+
+<br>
+
+### O que mede a eficiência da dicotomização?
+
+-   Ela mede a fração da redução de variância obtida com o ajuste contínuo que o ajuste dicotômico preserva, tomando como referência o modelo sem a covariável.[@Herschtal2023]
+
+<br>
+
+### Quanto do ganho se preserva ao dividir uma covariável normal pela mediana?
+
+-   No modelo linear estudado, o ajuste pela covariável dicotomizada preserva cerca de 64% ($2/\pi$) da redução de variância obtida com o ajuste contínuo.[@Herschtal2023]
+
+<br>
+
 ## Colinearidade
 
 <br>
@@ -2206,6 +2238,18 @@ O pacote *GGally*[@GGally] fornece a função `ggally_cor` para estimar a correl
 ### O que é multicolinearidade?
 
 -   Multicolinearidade representa a intercorrelação entre as variáveis independentes (explanatórias) de um modelo.[@Kim2019]
+
+<br>
+
+### Dicotomizar um preditor pode alterar o coeficiente de outro?
+
+-   Quando os preditores são correlacionados, o modelo pode atribuir ao segundo parte da associação que o primeiro deixa de explicar após a dicotomização.[@Iacobucci2015]
+
+<br>
+
+### Qual foi a magnitude dessa alteração nas simulações?
+
+-   Com correlação de 0,50 entre os preditores, a divisão do primeiro pela mediana elevou o coeficiente padronizado médio do segundo de 0,199 para 0,242.[@Iacobucci2015]
 
 <br>
 
@@ -2325,6 +2369,18 @@ O pacote *car*[@car] fornece a função `vif` para calcular o fator de inflaçã
 -   Seleção de variáveis em regressão consiste em identificar, dentre um conjunto de preditores disponíveis, quais devem ser incluídos no modelo para otimizar o equilíbrio entre ajuste e parcimônia.[@lindsey2011]
 
 -   O ajuste do modelo escolhido não constitui evidência independente quando a seleção foi feita nos mesmos dados: a busca entre muitas variáveis pode inflar o $R^2$ e tornar os testes convencionais do modelo final excessivamente otimistas.[@freedman1983]
+
+<br>
+
+### Como aplicar o critério de mudança na estimativa para avaliar uma covariável?
+
+-   Compare a estimativa do efeito da exposição em dois modelos que diferem apenas pela inclusão da covariável de interesse.[@MickeyGreenland1989]
+
+<br>
+
+### Como Mickey e Greenland calcularam a mudança percentual na razão de chances?
+
+-   Os autores dividiram a diferença absoluta entre as razões de chances bruta e ajustada pela razão de chances ajustada e multiplicaram o resultado por 100.[@MickeyGreenland1989]
 
 <br>
 

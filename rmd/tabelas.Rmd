@@ -114,6 +114,12 @@ O pacote *rempsyc*[@rempsyc] fornece a função `nice_table` para criar tabelas 
 
 <br>
 
+### Como apresentar as características basais de um ensaio aleatorizado na Tabela 1?
+
+-   Apresente as estatísticas descritivas por grupo, sem uma coluna de P-valores para testar diferenças basais.[@Sherry2023]
+
+<br>
+
 ### Como construir a 'Tabela 1'?
 
 -   A Tabela 1 geralmente é utilizada para descrever as características da amostra estudada, possibilitando a análise de ameaças à validade interna e/ou externa ao estudo.[@greenhalgh1997; @Hayes-Larson2019]
@@ -138,7 +144,7 @@ library(dplyr)
 # Reprodutibilidade
 set.seed(123)
 
-# Gerar dados de exemplo
+# Simular um ensaio com alocação aleatória simples
 dados <- tibble::tibble(
   Grupo = sample(c("Controle","Intervenção"), 200, TRUE),
   Sexo  = sample(c("F","M"), 200, TRUE),
@@ -157,8 +163,7 @@ tbl1 <- dados %>%
     missing_text = "Dados ausentes"
   ) %>%
   gtsummary::add_n() %>%
-  gtsummary::add_p() %>%
-  gtsummary::modify_caption("Características da amostra por grupo.") %>%
+  gtsummary::modify_caption("Características basais por grupo aleatorizado.") %>%
   gtsummary::as_gt() %>%
   gt::tab_options(latex.tbl.pos = "H")
 
