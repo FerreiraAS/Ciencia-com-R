@@ -109,6 +109,18 @@ tibble::tibble(
 
 <br>
 
+### Por que ponderar as discordâncias entre avaliadores em uma escala ordinal?
+
+-   A ponderação permite atribuir maior penalidade a avaliações separadas por mais categorias.[@norman2010a]
+
+<br>
+
+### Como os pesos quadráticos afetam a penalidade por discordância?
+
+-   Com pesos quadráticos, uma diferença de dois pontos recebe quatro vezes a penalidade de uma diferença de um ponto.[@norman2010a]
+
+<br>
+
 ```{r concordancia-kappa-ponderado, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
 library(dplyr)
 library(ggplot2)
@@ -255,6 +267,44 @@ tibble::tibble(
   gt::fmt_number(columns = ICC, decimals = 3) %>%
   gt::tab_caption("ICC estimado segundo três modelos")
 ```
+
+<br>
+
+## Influência da amostra na correlação intraclasse
+
+<br>
+
+### Por que o coeficiente de correlação intraclasse pode aumentar sem melhora da precisão?
+
+-   Se a variância do erro permanece constante, diferenças maiores entre os participantes aumentam a proporção da variância total atribuível a essas diferenças.[@PopovicThomas2017]
+
+<br>
+
+### Por que apresentar o erro padrão de medida junto com o coeficiente de correlação intraclasse?
+
+-   O erro padrão de medida expressa a magnitude do erro na unidade original da medição e facilita a interpretação da precisão.[@PopovicThomas2017]
+
+<br>
+
+## Viés em diferentes níveis de concentração
+
+<br>
+
+### Como estimar o viés de um método em uma concentração de interesse?
+
+-   Se $x$ representa o valor de referência e $\hat{y} = a + bx$ é o resultado previsto para o método avaliado, o viés estimado é $\hat{y} - x = a + (b - 1)x$.[@Westgard1981]
+
+<br>
+
+### Como o viés varia se a equação ajustada for $\hat{y} = 2 + 1{,}05x$?
+
+-   O viés estimado aumenta de 3 unidades em $x = 20$ para 7 unidades em $x = 100$.[@Westgard1981]
+
+<br>
+
+### Por que avaliar o viés nos pontos de decisão?
+
+-   Quando o viés varia com a concentração, a diferença média entre os métodos pode ocultar um erro superior ao tolerável em um ponto de decisão.[@Westgard1981]
 
 <br>
 

@@ -180,6 +180,189 @@ tbl_fisher
 
 <br>
 
+## Teste exato de Fisher sem estratificação
+
+<br>
+
+```{r jung-fisher, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Tabela 2 de Jung (2014)
+resposta_jung <- array(
+  c(10, 1, 12, 1,  9, 0, 11, 1,  8, 0, 7, 3),
+  dim = c(2, 2, 3),
+  dimnames = list(
+    Resposta = c("Sim", "Não"),
+    Grupo = c("Timosina", "Placebo"),
+    Estrato = 1:3
+  )
+)
+
+# Frequências e percentuais dentro de cada grupo e estrato
+tabela_jung <- function(x, valor_p, legenda, unilateral = FALSE) {
+  dados <- as.data.frame.table(x, responseName = "n", stringsAsFactors = FALSE) |>
+    tidyr::pivot_wider(names_from = Grupo, values_from = n)
+  grupos <- dimnames(x)$Grupo
+  if (length(dim(x)) == 3L) {
+    dados <- dplyr::relocate(dados, Estrato)
+  }
+  totais <- dados[1, , drop = FALSE]
+  totais$Resposta <- "Total"
+  if ("Estrato" %in% names(dados)) totais$Estrato <- "Todos"
+  for (g in grupos) {
+    n <- dados[[g]]
+    pct <- 100 * n / rep(colSums(matrix(n, nrow = 2)), each = 2)
+    dados[[g]] <- paste0(n, " (", formatC(pct, format = "f", digits = 1, decimal.mark = ","), "%)")
+    totais[[g]] <- as.character(sum(n))
+  }
+  dplyr::bind_rows(dados, totais) |>
+    dplyr::mutate(p = ifelse(Resposta == "Total", valor_p, NA_real_)) |>
+    gt::gt() |>
+    gt::cols_label(Resposta = if ("Timosina" %in% grupos) "Resposta" else "Recidiva",
+                   p = if (unilateral) "P-valor unilateral" else "P-valor global") |>
+    gt::fmt_number(columns = p, decimals = 4, dec_mark = ",", sep_mark = ".") |>
+    gt::sub_missing(columns = p, missing_text = "") |>
+    gt::tab_style(style = gt::cell_text(weight = "bold"),
+                  locations = gt::cells_body(rows = Resposta == "Total")) |>
+    gt::tab_options(latex.tbl.pos = "H") |>
+    gt::tab_caption(legenda)
+}
+
+# Alternativa unilateral de maior probabilidade de resposta com timosina
+agrupada_jung <- apply(resposta_jung, c(1, 2), sum)
+fisher_jung <- fisher.test(agrupada_jung, alternative = "greater")
+tabela_jung(agrupada_jung, fisher_jung$p.value,
+            "Fisher sem estratificação — resposta à timosina e ao placebo (Jung, 2014)", TRUE)
+```
+
+<br>
+
+## Teste de Mantel–Haenszel sem correção de continuidade
+
+<br>
+
+```{r jung-mh, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+mh_jung <- mantelhaen.test(resposta_jung, alternative = "greater", correct = FALSE)
+tabela_jung(resposta_jung, mh_jung$p.value,
+            "Teste de Mantel–Haenszel sem correção de continuidade — resposta por estrato (Jung, 2014)", TRUE)
+```
+
+<br>
+
+## Teste exato de Fisher estratificado
+
+<br>
+
+```{r jung-fisher-estratificado, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+exato_jung <- mantelhaen.test(resposta_jung, alternative = "greater", exact = TRUE)
+
+tabela_jung(resposta_jung, exato_jung$p.value,
+            "Teste exato de Fisher estratificado — resposta por estrato (Jung, 2014)", TRUE)
+```
+
+<br>
+
+## Teste de Mantel–Haenszel por permutação exata
+
+<br>
+
+```{r jung-permutacao, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Permutações dentro de cada estrato, agrupadas pelo número de respostas
+# no grupo timosina e ponderadas pela probabilidade de cada contagem.
+permutacao_jung <- local({
+  x <- resposta_jung
+  grade <- expand.grid(lapply(seq_len(dim(x)[3]), function(i) 0:sum(x[, 1, i])))
+  pesos <- lapply(seq_along(grade), function(i) {
+    dhyper(grade[[i]], sum(x[1, , i]), sum(x[2, , i]), sum(x[, 1, i]))
+  })
+  sum(Reduce(`*`, pesos)[rowSums(grade) >= sum(x[1, 1, ])])
+})
+
+tabela_jung(resposta_jung, permutacao_jung,
+            "Teste de Mantel–Haenszel por permutação exata — resposta por estrato (Jung, 2014)", TRUE)
+```
+
+<br>
+
+## Teste exato de Zelen
+
+<br>
+
+```{r jung-zelen, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Mesmas margens e mesmo total de respostas com timosina da tabela anterior
+p_zelen <- local({
+  x <- resposta_jung
+  n <- apply(x, 3, sum)
+  m <- colSums(x[, 1, ])
+  r <- colSums(x[1, , ])
+  obs <- x[1, 1, ]
+  suporte <- Map(seq.int, pmax(0, m + r - n), pmin(m, r))
+  grade <- expand.grid(unname(suporte))
+  grade <- grade[rowSums(grade) == sum(obs), , drop = FALSE]
+  peso <- function(a) sum(lchoose(m, a) + lchoose(n - m, r - a))
+  log_pesos <- apply(grade, 1, peso)
+  pesos <- exp(log_pesos - max(log_pesos))
+  sum(pesos[log_pesos <= peso(obs) + 1e-10]) / sum(pesos)
+})
+
+tabela_jung(resposta_jung, p_zelen,
+            "Zelen — homogeneidade das razões de chances de resposta (Jung, 2014)")
+```
+
+<br>
+
+## Teste de Cochran para razão de chances comum
+
+<br>
+
+```{r jung-cochran, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Recidivas em três centros hipotéticos com 100 participantes por grupo
+recidivas_jung <- array(
+  c(12, 88, 20, 80, 32, 68, 40, 60, 57, 43, 50, 50),
+  dim = c(2, 2, 3),
+  dimnames = list(Resposta = c("Sim", "Não"), Grupo = c("Tratamento", "Controle"),
+                  Estrato = c("A", "B", "C"))
+)
+
+escores_jung <- local({
+  x <- recidivas_jung
+  a <- x[1, 1, ]
+  n1 <- colSums(x[, 1, ])
+  n0 <- colSums(x[, 2, ])
+  n <- n1 + n0
+  p <- colSums(x[1, , ]) / n
+  list(u = a - n1 * p, v = n1 * n0 / n * p * (1 - p), p = p)
+})
+
+cochran_jung <- with(escores_jung, sum(u)^2 / sum(v))
+tabela_jung(recidivas_jung, pchisq(cochran_jung, 1, lower.tail = FALSE),
+            "Cochran — recidiva por centro (OR comum = 1)")
+```
+
+<br>
+
+## Teste de Gart
+
+<br>
+
+```{r jung-gart, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+gart_jung <- with(escores_jung, sum(u / (1 - p))^2 / sum(v / (1 - p)^2))
+tabela_jung(recidivas_jung, pchisq(gart_jung, 1, lower.tail = FALSE),
+            "Gart — recidiva por centro (RR comum = 1)")
+```
+
+<br>
+
+## Teste de Breslow–Day
+
+<br>
+
+```{r jung-breslow-day, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+bd_jung <- DescTools::BreslowDayTest(recidivas_jung, correct = FALSE)
+tabela_jung(recidivas_jung, bd_jung$p.value,
+            "Breslow–Day — homogeneidade das razões de chances de recidiva entre centros")
+```
+
+<br>
+
 ## Teste de Fisher-Freeman-Halton (assintótico)
 
 <br>
@@ -858,12 +1041,6 @@ tbl_cramer <-
 
 tbl_cramer
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *effectsize*[@effectsize] fornece a função `cramers_v` para calcular o coeficiente V de Cramér.
-:::
 
 <br>
 

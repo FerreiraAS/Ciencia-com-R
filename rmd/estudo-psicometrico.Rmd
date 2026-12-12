@@ -136,6 +136,44 @@ O pacote *lavaan*[@lavaan] fornece a função `cfa` para implementar modelos de 
 
 <br>
 
+## Confiabilidade e validade dos escores
+
+<br>
+
+### Um teste pode produzir escores consistentes sem medir o que se pretende?
+
+-   Um teste pode distinguir os participantes de modo consistente mesmo quando as diferenças entre os escores refletem outro atributo.[@StallingsGillmore1971]
+
+<br>
+
+### Por que a analogia entre acurácia e validade é limitada?
+
+-   A validade envolve examinar o significado dos escores, o que pode exigir evidências além da proximidade com um valor de referência.[@StallingsGillmore1971]
+
+<br>
+
+## Qualidade da medida em estudos multitraço-multimétodo
+
+<br>
+
+### Por que medir vários traços com diferentes formatos de resposta?
+
+-   Esse desenho permite distinguir a variação associada aos traços daquela que decorre do formato de resposta.[@Revilla2014]
+
+<br>
+
+### Como calcular a qualidade de uma medida no modelo de Revilla e colaboradores?
+
+-   A qualidade $q^2$ é o produto da confiabilidade $r^2$ pela validade $v^2$ de cada medida.[@Revilla2014]
+
+<br>
+
+### Escalas com confiabilidade semelhante podem diferir em qualidade?
+
+-   As escalas de cinco e sete pontos apresentaram confiabilidade média semelhante (0,717 e 0,716), mas a validade média foi maior com cinco pontos (0,753 contra 0,555).[@Revilla2014]
+
+<br>
+
 ## Validade de conteúdo
 
 <br>
@@ -258,6 +296,56 @@ O pacote *lavaan*[@lavaan] fornece a função `cfa` para implementar modelos de 
 
 <br>
 
+## Variabilidade intraobservador em um par de medições
+
+<br>
+
+### Como calcular a variabilidade a partir de duas medições?
+
+-   A diferença, a diferença absoluta e o desvio-padrão (DP) individual podem ser expressos na unidade original ou como percentual da média do par $M = (A + B)/2$.[@PopovicThomas2017]
+
+<br>
+
+```{r concordancia-variabilidade-intraobservador, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+library(dplyr)
+
+medidas_par <- c(38, 42)
+dif_par <- medidas_par[1] - medidas_par[2]
+metodos_par <- c(dif_par, abs(dif_par), sd(medidas_par))
+relativos_par <- 100 * metodos_par / mean(medidas_par)
+
+valores_par <- c(
+  formatC(c(medidas_par, metodos_par), format = "f", digits = 2, decimal.mark = ","),
+  paste0(formatC(relativos_par, format = "f", digits = 2, decimal.mark = ","), "%")
+)
+
+tibble::tibble(
+  a = c("A", valores_par[1]),
+  b = c("B", valores_par[2]),
+  dif = c("A − B", valores_par[3]),
+  modulo = c("|A − B|", valores_par[4]),
+  dp = c("√[(A − B)²/2]", valores_par[5]),
+  dif_rel = c("(A − B)/M", valores_par[6]),
+  modulo_rel = c("|A − B|/M", valores_par[7]),
+  dp_rel = c("√[(A − B)²/2]/M", valores_par[8])
+) %>%
+  gt::gt() %>%
+  gt::tab_caption("Três métodos de cálculo da variabilidade intraobservador para um par de medições") %>%
+  gt::tab_spanner("Mesmo observador", columns = a:b) %>%
+  gt::tab_spanner("Variabilidade intraobservador absoluta", columns = dif:dp) %>%
+  gt::tab_spanner("Variabilidade intraobservador relativa", columns = dif_rel:dp_rel) %>%
+  gt::cols_label(
+    a = "Medida 1", b = "Medida 2",
+    dif = "Método 1: diferença", dif_rel = "Método 1: diferença",
+    modulo = "Método 2: diferença absoluta", modulo_rel = "Método 2: diferença absoluta",
+    dp = "Método 3: DP individual", dp_rel = "Método 3: DP individual"
+  ) %>%
+  gt::cols_align(align = "center") %>%
+  gt::tab_options(latex.tbl.pos = "H", table.font.size = gt::px(13))
+```
+
+<br>
+
 ## Responsividade
 
 <br>
@@ -265,6 +353,28 @@ O pacote *lavaan*[@lavaan] fornece a função `cfa` para implementar modelos de 
 ### O que é responsividade?
 
 -   .[@REF]
+
+<br>
+
+## Precisão dos escores de mudança
+
+<br>
+
+### Como interpretar a diferença entre os escores do pós-teste e do pré-teste?
+
+-   Pode-se avaliar o ganho individual em pontos ou compará-lo ao ganho médio do grupo.[@Kane1996]
+
+<br>
+
+### Como os erros do pré-teste e do pós-teste afetam o escore de mudança?
+
+-   Se os erros não são correlacionados, suas variâncias se somam para formar a variância do erro do escore de mudança.[@Kane1996]
+
+<br>
+
+### Por que os escores de mudança podem ter baixa confiabilidade mesmo quando todos melhoram muito?
+
+-   Se todos ganham quase o mesmo número de pontos, a variação dos ganhos reais entre as pessoas pode ser pequena em relação ao erro de medida.[@Kane1996]
 
 <br>
 
