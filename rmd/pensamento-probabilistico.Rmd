@@ -1307,7 +1307,12 @@ falhas <- tentativas - sucessos
 alpha_posterior <- alpha_prior + sucessos
 beta_posterior <- beta_prior + falhas
 
+theta <- seq(0, 1, length.out = 1001)
+densidade_max <- max(dbeta(theta, alpha_prior, beta_prior),
+                     dbeta(theta, alpha_posterior, beta_posterior))
+
 curve(dbeta(x, alpha_prior, beta_prior), from = 0, to = 1,
+      ylim = c(0, 1.1 * densidade_max),
       lwd = 2, col = "steelblue", xlab = expression(theta),
       ylab = "Densidade", main = "Distribuições a priori e a posteriori")
 curve(dbeta(x, alpha_posterior, beta_posterior), from = 0, to = 1,

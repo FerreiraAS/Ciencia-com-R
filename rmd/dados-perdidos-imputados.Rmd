@@ -92,7 +92,7 @@ O pacote *base*[@base] fornece a função `is.na` para identificar que elementos
 
 <br>
 
-```{r mcar, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos completamente ao acaso (MCAR) em um estudo randomizado controlado (RCT)."}
+```{r mcar, fig.height = if (knitr::is_latex_output()) 3.6 else knitr::opts_chunk$get("fig.height"), out.height = if (knitr::is_latex_output()) "3.7cm", echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos completamente ao acaso (MCAR) em um estudo randomizado controlado (RCT)."}
 # para reproduzir o exemplo
 set.seed(123)
 
@@ -113,7 +113,8 @@ rct_mcar <- rct_data
 rct_mcar[["Desfecho (pós)"]][sample(1:n, 30)] <- NA
 rct_mcar$Idade[sample(1:n, 20)] <- NA
 
-p1 <- naniar::gg_miss_upset(rct_mcar, nsets = 5)
+p1 <- naniar::gg_miss_upset(rct_mcar, nsets = 5,
+                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
 p1
 ```
 
@@ -122,7 +123,7 @@ p1
 -   Dados perdidos ao acaso (*missing at random*, MAR), em que a probabilidade de ocorrência de dados perdidos é relacionada a outras variáveis medidas.[@Heymans2022; @carpenter2021]
 <br>
 
-```{r mar, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos ao acaso (MAR) em um estudo randomizado controlado (RCT)."}
+```{r mar, fig.height = if (knitr::is_latex_output()) 3.6 else knitr::opts_chunk$get("fig.height"), out.height = if (knitr::is_latex_output()) "3.7cm", echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos ao acaso (MAR) em um estudo randomizado controlado (RCT)."}
 # para reproduzir o exemplo
 set.seed(123)
 
@@ -147,7 +148,8 @@ rct_mar$Idade[rct_mar$Sexo == "F" & runif(n) < 0.2] <- NA
 # Visualização dos padrões de dados ausentes
 graphics::par(mar = c(5, 4, 4, 2) + 0.1)
 
-p2 <- naniar::gg_miss_upset(rct_mar, nsets = 5)
+p2 <- naniar::gg_miss_upset(rct_mar, nsets = 5,
+                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
 p2
 ```
 
@@ -157,7 +159,7 @@ p2
 
 <br>
 
-```{r mnar, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos não ao acaso (MNAR) em um estudo randomizado controlado (RCT)."}
+```{r mnar, fig.height = if (knitr::is_latex_output()) 3.6 else knitr::opts_chunk$get("fig.height"), out.height = if (knitr::is_latex_output()) "3.7cm", echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Representação gráfica de dados perdidos não ao acaso (MNAR) em um estudo randomizado controlado (RCT)."}
 # para reproduzir o exemplo
 set.seed(123)
 
@@ -183,7 +185,8 @@ rct_mnar[["Desfecho (pré)"]][rct_mnar[["Desfecho (pré)"]] < 45 &
 # Visualização dos padrões de dados ausentes
 graphics::par(mar = c(5, 4, 4, 2) + 0.1)
 
-p3 <- naniar::gg_miss_upset(rct_mnar, nsets = 5)
+p3 <- naniar::gg_miss_upset(rct_mnar, nsets = 5,
+                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
 p3
 ```
 

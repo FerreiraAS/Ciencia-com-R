@@ -67,14 +67,9 @@ draw_cover_1 <- function() {
   
   lines <- strsplit(wrappeds, "\n")[[1]]
   n_lines <- length(lines)
-  line_height <- H / n_lines
-  
-  y_positions <- seq(
-    from = H - line_height / 2,
-    to   = line_height / 2,
-    length.out = n_lines
-  )
-  
+  line_height <- (H / n_lines) * 1.16
+  y_positions <- H / 2 + ((n_lines + 1) / 2 - seq_along(lines)) * line_height
+
   for (i in seq_along(lines)) {
     text(W / 2, y_positions[i], lines[i], col = "gray25")
   }
