@@ -10,11 +10,33 @@
 
 <br>
 
-## Redes
+## Rede de correlações
 
 <br>
 
-##
+```{r redes-iris, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap="Correlações de Pearson", fig.height=4}
+# Selecionar as quatro medidas de uma única espécie
+medidas <- subset(iris, Species == "setosa", select = 1:4)
+names(medidas) <- c("Sépala (C)", "Sépala (L)", "Pétala (C)", "Pétala (L)")
+
+# Excluir autocorrelações e filtrar as ligações exibidas
+correlacoes <- cor(medidas, method = "pearson")
+diag(correlacoes) <- 0
+correlacoes[abs(correlacoes) < 0.30] <- 0
+
+# Representar cada par de medidas por uma única aresta
+rede_iris <- igraph::graph_from_adjacency_matrix(
+  correlacoes, mode = "undirected", weighted = TRUE
+)
+pesos <- igraph::E(rede_iris)$weight
+
+plot(rede_iris, layout = igraph::layout_in_circle(rede_iris),
+     vertex.size = 32, vertex.color = "lightblue",
+     vertex.label.color = "black", vertex.label.cex = 0.9,
+     edge.width = 6 * abs(pesos), edge.color = "grey50",
+     edge.label = round(pesos, 2), edge.label.color = "black",
+     margin = 0.25)
+```
 
 <br>
 

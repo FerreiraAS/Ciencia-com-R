@@ -346,6 +346,102 @@ tbl_misto
 
 <br>
 
+## Regressão Lasso
+
+<br>
+
+```{r regressao-lasso, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+library(dplyr)
+
+# Reprodutibilidade
+set.seed(1234)
+
+n <- 150
+x <- matrix(rnorm(n * 6), nrow = n)
+colnames(x) <- paste0("X", 1:6)
+x[, 2] <- 0.8 * x[, 1] + 0.6 * x[, 2]
+y <- 40 + 3 * x[, 1] + 2 * x[, 2] - 4 * x[, 3] + rnorm(n, sd = 3)
+
+# Validação cruzada em 10 grupos
+grupos <- sample(rep(1:10, length.out = n))
+modelo_lasso <- glmnet::cv.glmnet(
+  x = x, y = y,
+  family = "gaussian",
+  alpha = 1,
+  foldid = grupos,
+  type.measure = "mse"
+)
+
+coef_lasso <- as.matrix(coef(modelo_lasso, s = "lambda.min"))
+
+tbl_lasso <-
+  tibble::tibble(
+    Variável = c("Intercepto", colnames(x)),
+    Coeficiente = as.numeric(coef_lasso)
+  ) %>%
+  gt::gt(caption = "Regressão Lasso") %>%
+  gt::fmt_number(columns = Coeficiente, decimals = 3, locale = "pt-BR") %>%
+  gt::tab_source_note(
+    sprintf(
+      "Lambda selecionado por validação cruzada = %.3f. RMSE de validação = %.3f.",
+      modelo_lasso$lambda.min, sqrt(min(modelo_lasso$cvm))
+    )
+  ) %>%
+  gt::tab_options(latex.tbl.pos = "H")
+
+tbl_lasso
+```
+
+<br>
+
+## Regressão Ridge
+
+<br>
+
+```{r regressao-ridge, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+library(dplyr)
+
+# Reprodutibilidade
+set.seed(1234)
+
+n <- 150
+x <- matrix(rnorm(n * 6), nrow = n)
+colnames(x) <- paste0("X", 1:6)
+x[, 2] <- 0.8 * x[, 1] + 0.6 * x[, 2]
+y <- 40 + 3 * x[, 1] + 2 * x[, 2] - 4 * x[, 3] + rnorm(n, sd = 3)
+
+# Validação cruzada em 10 grupos
+grupos <- sample(rep(1:10, length.out = n))
+modelo_ridge <- glmnet::cv.glmnet(
+  x = x, y = y,
+  family = "gaussian",
+  alpha = 0,
+  foldid = grupos,
+  type.measure = "mse"
+)
+
+coef_ridge <- as.matrix(coef(modelo_ridge, s = "lambda.min"))
+
+tbl_ridge <-
+  tibble::tibble(
+    Variável = c("Intercepto", colnames(x)),
+    Coeficiente = as.numeric(coef_ridge)
+  ) %>%
+  gt::gt(caption = "Regressão Ridge") %>%
+  gt::fmt_number(columns = Coeficiente, decimals = 3, locale = "pt-BR") %>%
+  gt::tab_source_note(
+    sprintf(
+      "Lambda selecionado por validação cruzada = %.3f. RMSE de validação = %.3f.",
+      modelo_ridge$lambda.min, sqrt(min(modelo_ridge$cvm))
+    )
+  ) %>%
+  gt::tab_options(latex.tbl.pos = "H")
+
+tbl_ridge
+```
+
+<br>
+
 ## Comparação de modelos de regressão
 
 <br>

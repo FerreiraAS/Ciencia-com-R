@@ -593,6 +593,36 @@ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i)
 
 <br>
 
+```{r rn-perda, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Perdas por observação na regressão e na classificação binária."}
+set.seed(7107)
+erro <- rnorm(500)
+p <- runif(500)
+y <- rbinom(500, 1, p)
+perdas <- cbind(erro^2, abs(erro), -dbinom(y, 1, p, log = TRUE))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+par(mfrow = c(1, 2))
+e <- seq(-2, 2, length.out = 201)
+matplot(e, cbind(e^2, abs(e)), type = "l", col = cores[1:2], lwd = 2,
+        xlab = "Erro", ylab = "Perda")
+legend("top", c("Quadrática", "Absoluta"), col = cores, lty = 1:2, bty = "n")
+q <- seq(0.01, 0.99, length.out = 200)
+matplot(q, cbind(-log(q), -log(1-q)), type = "l", col = cores[1:2], lwd = 2,
+        xlab = "Probabilidade predita", ylab = "Entropia cruzada")
+legend("top", c("Y = 1", "Y = 0"), col = cores, lty = 1:2, bty = "n")
+resumo <- data.frame(Tarefa = c("Regressão", "Regressão", "Classificação"),
+                     Perda = c("MSE", "MAE", "Entropia cruzada"),
+                     Média = colMeans(perdas), DP = apply(perdas, 2, sd))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Perda média e dispersão em 500 observações por tarefa") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
 ## Treinamento de redes neurais
 
 <br>
@@ -603,13 +633,87 @@ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i)
 
 <br>
 
+```{r rn-aprendizagem, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Erro quadrático médio por época. A linha vertical marca o mínimo na validação."}
+set.seed(7109)
+x <- runif(160, -1, 1)
+y <- sin(5*x) + rnorm(160, sd = 0.25)
+tr <- sample.int(160, 100)
+# Rede com uma camada oculta e atualização em lote completo
+X <- cbind(1, x)
+W <- matrix(rnorm(40), 2, 20)
+v <- matrix(rnorm(21, sd = 0.1))
+perda <- matrix(NA_real_, 1500, 2)
+for (i in 1:1500) {
+  h <- tanh(X %*% W)
+  H <- cbind(1, h)
+  erro <- drop(H %*% v) - y
+  delta <- matrix(2*erro[tr]/length(tr))
+  dW <- crossprod(X[tr, ], (delta %*% t(v[-1])) * (1 - h[tr, ]^2))
+  v <- v - 0.04*crossprod(H[tr, ], delta)
+  W <- W - 0.04*dW
+  erro <- drop(cbind(1, tanh(X %*% W)) %*% v) - y
+  perda[i, ] <- c(mean(erro[tr]^2), mean(erro[-tr]^2))
+}
+melhor <- which.min(perda[, 2])
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+matplot(1:1500, perda, type = "l", lwd = 2, col = cores[1:2],
+        xlab = "Época", ylab = "Erro quadrático médio")
+abline(v = melhor, lty = 3)
+legend("topright", c("Treino", "Validação"), col = cores, lty = 1:2, bty = "n")
+k <- sort(unique(c(1L, 100L, 500L, melhor, 1500L)))
+resumo <- data.frame(Época = k, Treino = perda[k, 1], Validação = perda[k, 2])
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Desempenho em épocas selecionadas") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+```{r rn-arquiteturas, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Erro de treino e validação por número de neurônios."}
+set.seed(7110)
+x <- runif(160, -1, 1)
+y <- sin(5*x) + rnorm(160, sd = 0.25)
+tr <- sample.int(160, 45)
+unidades <- c(1, 2, 4, 8, 16)
+penalidade <- rep(0.01, 5)
+redes <- lapply(seq_along(unidades), function(j) {
+  set.seed(321)
+  nnet::nnet(matrix(x[tr]), y[tr], size = unidades[j], decay = penalidade[j],
+             linout = TRUE, maxit = 5000, trace = FALSE)
+})
+rmse <- function(m, i) sqrt(mean((predict(m, matrix(x[i])) - y[i])^2))
+resumo <- data.frame(Neurônios = as.integer(unidades), L2 = format(penalidade, scientific = FALSE),
+                     Treino = sapply(redes, rmse, i = tr),
+                     Validação = sapply(redes, rmse, i = -tr),
+                     Norma = sapply(redes, function(m) sqrt(sum(m$wts^2))))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+matplot(unidades, resumo[, 3:4], type = "b", col = cores[1:2], pch = c(16, 17),
+        xlab = "Neurônios ocultos", ylab = "RMSE", xaxt = "n")
+axis(1, at = unidades)
+legend("topright", c("Treino", "Validação"), col = cores, pch = c(16, 17),
+       lty = 1:2, bty = "n")
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "RMSE por configuração e norma dos pesos") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
 ### O que são os pesos em uma rede neural?
 
 - .[@REF]
 
 <br>
 
-#### Por que pesos são tratados como parâmetros do modelo?
+### Por que pesos são tratados como parâmetros do modelo?
 
 - .[@REF]
 
@@ -630,6 +734,36 @@ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i)
 ### O que é o gradiente descendente (*gradient descent*)?
 
 - .[@REF]
+
+<br>
+
+```{r rn-gradiente, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Trajetória dos parâmetros de um neurônio linear sobre as curvas de nível do erro quadrático médio."}
+set.seed(7108)
+x <- cbind(1, rnorm(120, 0.5))
+y <- 1 + 2*x[, 2] + rnorm(120, sd = 0.5)
+w <- matrix(0, 31, 2)
+for (i in 1:30) {
+  grad <- 2*crossprod(x, x %*% w[i, ] - y)/length(y)
+  w[i + 1, ] <- w[i, ] - 0.2*grad
+}
+mse <- function(a, b) mean((y - a - b*x[, 2])^2)
+eixo <- seq(-0.6, 3, length.out = 100)
+z <- outer(eixo, eixo, Vectorize(mse))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+contour(eixo, eixo, z, levels = c(0.25, 0.35, 0.75, 1.25, 2, 4, 6, 9),
+        xlab = "Intercepto", ylab = "Peso", col = cores[1])
+lines(w, type = "o", col = cores[2], pch = 16, lwd = 2)
+k <- c(0L, 1L, 2L, 5L, 10L, 30L)
+resumo <- data.frame(Iteração = k, Intercepto = w[k+1, 1], Peso = w[k+1, 2],
+                     MSE = mapply(mse, w[k+1, 1], w[k+1, 2]))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Estimativas durante a otimização") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
 
 <br>
 
@@ -696,6 +830,44 @@ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i)
 ### Como o número de épocas influencia ao risco de *overfitting*?
 
 - .[@REF]
+
+<br>
+
+<br>
+
+```{r rn-ajuste-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Ajustes da rede e função simulada (tracejada) sobre os dados de treino."}
+set.seed(7110)
+x <- runif(160, -1, 1)
+y <- sin(5*x) + rnorm(160, sd = 0.25)
+tr <- sample.int(160, 45)
+unidades <- c(1, 5, 35)
+penalidade <- c(0.01, 0.01, 0.0001)
+redes <- lapply(seq_along(unidades), function(j) {
+  set.seed(321)
+  nnet::nnet(matrix(x[tr]), y[tr], size = unidades[j], decay = penalidade[j],
+             linout = TRUE, maxit = 5000, trace = FALSE)
+})
+rmse <- function(m, i) sqrt(mean((predict(m, matrix(x[i])) - y[i])^2))
+resumo <- data.frame(Neurônios = as.integer(unidades), L2 = format(penalidade, scientific = FALSE),
+                     Treino = sapply(redes, rmse, i = tr),
+                     Validação = sapply(redes, rmse, i = -tr),
+                     Norma = sapply(redes, function(m) sqrt(sum(m$wts^2))))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+par(mfrow = c(1, 3), mar = c(4, 3.5, 3, 1), mgp = c(2.1, 0.6, 0))
+for (j in seq_along(redes)) {
+  plot(x[tr], y[tr], xlim = c(-1, 1), ylim = range(y), pch = 16, cex = 0.7, col = "grey50",
+       xlab = "X", ylab = "Y", main = paste("Rede 1-", unidades[j], "-1", sep = ""))
+  curve(sin(5*x), add = TRUE, lty = 2, lwd = 2)
+  curve(drop(predict(redes[[j]], matrix(x))), add = TRUE, col = cores[1], lwd = 2)
+}
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "RMSE por configuração e norma dos pesos") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
 
 <br>
 

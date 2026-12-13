@@ -1,0 +1,606 @@
+```{=openxml}
+<w:p>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+
+# **Aprendizado supervisionado** {#aprendizado-supervisionado}
+
+<br>
+
+## Predição da distância de frenagem {#sec-rn-frenagem-parte7}
+
+<br>
+
+```{r rn-frenagem-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+set.seed(1234)
+
+# Simular 60 frenagens com variação na desaceleração
+vel_kmh <- runif(60, 20, 100)
+frenagens <- data.frame(
+  speed = vel_kmh,
+  dist = (vel_kmh / 3.6)^2 / (2 * runif(60, 5, 8))
+)
+
+# Separar 80% das observações para treino
+indices <- sample.int(nrow(frenagens), size = 0.8 * nrow(frenagens))
+treino <- frenagens[indices, ]
+teste <- frenagens[-indices, ]
+
+# Padronizar a velocidade com os parâmetros do treino
+media <- mean(treino$speed)
+desvio <- sd(treino$speed)
+treino$speed <- (treino$speed - media) / desvio
+velocidade <- (teste$speed - media) / desvio
+
+modelo_frenagem <- nnet::nnet(
+  dist ~ speed, data = treino,
+  size = 3, linout = TRUE, decay = 0.1,
+  maxit = 1000, trace = FALSE
+)
+
+predito <- as.numeric(predict(modelo_frenagem, data.frame(speed = velocidade)))
+erro <- teste$dist - predito
+
+data.frame(
+  velocidade = teste$speed,
+  observada = teste$dist,
+  predita = predito
+) |>
+  gt::gt(caption = "Distância de frenagem simulada no conjunto de teste") |>
+  gt::cols_label(
+    velocidade = "Velocidade (km/h)",
+    observada = "Observada (m)",
+    predita = "Predita (m)"
+  ) |>
+  gt::fmt_number(columns = c(velocidade, observada, predita), decimals = 1, locale = "pt-BR") |>
+  gt::tab_source_note(
+    paste0("RMSE (m) = ", round(sqrt(mean(erro^2)), 2),
+           ". Erro absoluto médio (m) = ", round(mean(abs(erro)), 2), ".")
+  ) |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+```{r grafico-rn-frenagem-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Rede de regressão para a distância de frenagem. A espessura representa a magnitude do peso. B indica o viés."}
+par(mar = c(1, 1, 1, 1), xpd = NA)
+NeuralNetTools::plotnet(
+  modelo_frenagem,
+  x_names = "Velocidade",
+  y_names = "Distância",
+  pos_col = "#17649A", neg_col = "#C65318",
+  circle_col = "#EDF5F7", bord_col = "#25465A",
+  pad_x = 0.84, circle_cex = 4, cex_val = 0.9, rel_rsc = c(0.7, 5)
+)
+legend(
+  "bottom", legend = c("Peso positivo", "Peso negativo"),
+  col = c("#17649A", "#C65318"), lwd = 3,
+  horiz = TRUE, bty = "n", cex = 0.9
+)
+```
+
+<br>
+
+## Classificação binária {#sec-rn-binaria-parte7}
+
+<br>
+
+```{r rn-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva ROC no teste. A diagonal representa a classificação ao acaso."}
+set.seed(7101)
+x <- matrix(rnorm(2400), ncol = 3)
+y <- rbinom(800, 1, plogis(1.6*x[, 1] - x[, 2] + x[, 1]*x[, 3]))
+tr <- sample.int(800, 560)
+modelo <- nnet::nnet(x[tr, ], y[tr], size = 4, entropy = TRUE,
+                     decay = 0.5, maxit = 1000, trace = FALSE)
+p <- drop(predict(modelo, x[-tr, ]))
+obs <- y[-tr]
+curva <- pROC::roc(obs, p, levels = c(0, 1), direction = "<", quiet = TRUE)
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+ic <- pROC::ci.auc(curva, method = "delong")
+plot(1 - curva$specificities, curva$sensitivities, type = "l",
+     xlab = "1 - Especificidade", ylab = "Sensibilidade", col = cores[1], lwd = 3)
+abline(0, 1, lty = 2, col = "grey45")
+m <- table(obs, p >= 0.5)
+resumo <- data.frame(Observado = c("Ausente", "Presente"),
+                     Ausente = as.numeric(m[, 1]), Presente = as.numeric(m[, 2]))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Matriz de confusão no teste com limiar de 0,50") |>
+  gt::tab_spanner(label = "Predição", columns = 2:3) |>
+  gt::tab_source_note(sprintf(
+    "AUC = %.3f (IC 95%% de DeLong de %.3f a %.3f). Sensibilidade = %.3f. Especificidade = %.3f.",
+    ic[2], ic[1], ic[3], m[2, 2]/sum(obs == 1), m[1, 1]/sum(obs == 0)
+  )) |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Classificação de espécies fictícias de flores {#sec-rn-flores-parte7}
+
+<br>
+
+```{r rn-flores-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+set.seed(5678)
+
+# Simular quatro medidas florais (cm) para três espécies fictícias
+grupo <- rep(1:3, each = 100)
+flores <- data.frame(
+  sepala_c = rnorm(300, c(5.0, 5.8, 6.4)[grupo], 0.5),
+  sepala_l = rnorm(300, c(3.5, 2.8, 3.1)[grupo], 0.4),
+  petala_c = rnorm(300, c(2.0, 4.0, 5.0)[grupo], 0.6),
+  petala_l = rnorm(300, c(0.8, 1.4, 1.8)[grupo], 0.2),
+  especie = factor(grupo, labels = c("Espécie A", "Espécie B", "Espécie C"))
+)
+
+# Selecionar 80 flores de cada espécie para treino
+por_especie <- split(seq_len(nrow(flores)), flores$especie)
+indices <- unlist(lapply(por_especie, sample, size = 80))
+treino <- flores[indices, ]
+teste <- flores[-indices, ]
+
+# Aplicar ao teste a padronização estimada no treino
+x <- scale(treino[, 1:4])
+x_teste <- scale(
+  teste[, 1:4],
+  center = attr(x, "scaled:center"),
+  scale = attr(x, "scaled:scale")
+)
+
+modelo_flores <- nnet::nnet(
+  especie ~ ., data = data.frame(especie = treino$especie, x),
+  size = 5, decay = 0.01, maxit = 1000, trace = FALSE
+)
+
+classes <- predict(modelo_flores, as.data.frame(x_teste), type = "class")
+predita <- factor(classes, levels = levels(flores$especie))
+matriz <- table(Observada = teste$especie, Predita = predita)
+acuracia <- mean(predita == teste$especie)
+
+as.data.frame.matrix(matriz) |>
+  gt::gt(rownames_to_stub = TRUE, caption = "Matriz de confusão no conjunto de teste") |>
+  gt::tab_stubhead(label = "Espécie observada") |>
+  gt::tab_spanner(label = "Espécie predita", columns = 1:3) |>
+  gt::tab_source_note(paste0("Acurácia = ", round(100 * acuracia, 1), "%.")) |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+```{r grafico-rn-flores-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Rede de classificação das espécies fictícias de flores. A espessura representa a magnitude do peso. B indica o viés."}
+par(mar = c(1, 1, 1, 1), xpd = NA)
+NeuralNetTools::plotnet(
+  modelo_flores,
+  x_names = c("Compr. da sépala", "Larg. da sépala",
+              "Compr. da pétala", "Larg. da pétala"),
+  y_names = modelo_flores$lev,
+  pos_col = "#17649A", neg_col = "#C65318",
+  circle_col = "#EDF5F7", bord_col = "#25465A",
+  pad_x = 0.84, circle_cex = 4, cex_val = 0.9, rel_rsc = c(0.7, 5)
+)
+legend(
+  "bottom", legend = c("Peso positivo", "Peso negativo"),
+  col = c("#17649A", "#C65318"), lwd = 3,
+  horiz = TRUE, bty = "n", cex = 0.9
+)
+```
+
+<br>
+
+## Regressão não linear {#sec-rn-quadratica-parte7}
+
+<br>
+
+```{r rn-quadratica-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva ajustada e relação quadrática usada na simulação."}
+set.seed(7102)
+x <- runif(300, -2, 2)
+y <- x^2 + rnorm(300, sd = 0.4)
+tr <- sample.int(300, 210)
+modelo <- nnet::nnet(matrix(x[tr]), y[tr], size = 5, linout = TRUE,
+                     decay = 0.02, maxit = 1000, trace = FALSE)
+estimar <- function(z) drop(predict(modelo, matrix(z)))
+avaliar <- function(y, p) {
+  c(RMSE = sqrt(mean((y - p)^2)), EAM = mean(abs(y - p)),
+    `R2` = 1 - sum((y - p)^2)/sum((y - mean(y))^2))
+}
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+plot(x[-tr], y[-tr], xlim = c(-2, 2), ylim = range(y, 0, 4), pch = 16, col = "grey55", xlab = "X", ylab = "Y")
+curve(x^2, add = TRUE, lwd = 2, lty = 2, col = cores[2])
+curve(estimar(x), add = TRUE, lwd = 2, col = cores[1])
+legend("top", c("Teste", "Rede", "Função simulada"), bty = "n",
+       col = c("grey55", cores[1:2]), pch = c(16, NA, NA), lty = c(0, 1, 2))
+resumo <- data.frame(Amostra = c("Treino", "Teste"),
+                     rbind(avaliar(y[tr], estimar(x[tr])),
+                           avaliar(y[-tr], estimar(x[-tr]))))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Erros e coeficiente de determinação por amostra") |>
+  gt::cols_label(R2 = "R²") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Fronteira de decisão não linear {#sec-rn-circulos-parte7}
+
+<br>
+
+```{r rn-circulos-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Classes observadas no teste e fronteira estimada com probabilidade de 0,50."}
+set.seed(7103)
+y <- rep(0:1, each = 300)
+angulo <- runif(600, 0, 2*pi)
+raio <- rnorm(600, 1 + y, 0.31)
+x <- raio * cbind(cos(angulo), sin(angulo))
+tr <- sample.int(600, 420)
+modelo <- nnet::nnet(x[tr, ], y[tr], size = 8, entropy = TRUE,
+                     decay = 0.1, maxit = 1000, trace = FALSE)
+eixo <- seq(-3, 3, length.out = 160)
+grade <- as.matrix(expand.grid(eixo, eixo))
+z <- matrix(predict(modelo, grade), nrow = length(eixo))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+plot(x[-tr, ], col = cores[1 + y[-tr]], pch = 16, asp = 1,
+     xlim = c(-3, 3), ylim = c(-3, 3), xlab = "X1", ylab = "X2")
+contour(eixo, eixo, z, levels = 0.5, drawlabels = FALSE, lwd = 2, add = TRUE)
+rotulos <- c("Interna", "Externa")
+legend("topleft", rotulos, col = cores[1:2], pch = 16, bty = "n")
+m <- table(y[-tr], predict(modelo, x[-tr, ]) >= 0.5)
+resumo <- data.frame(Classe = rotulos, Total = as.integer(rowSums(m)),
+                     Precisão = diag(m)/colSums(m), Sensibilidade = diag(m)/rowSums(m))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Desempenho no teste por classe") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Classificação com classes desbalanceadas {#sec-rn-desbalanceamento-parte7}
+
+<br>
+
+```{r rn-desbalanceamento-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva precisão-revocação no teste. A linha tracejada indica a prevalência."}
+set.seed(7104)
+y <- rep(0:1, c(1800, 200))
+x <- cbind(rnorm(2000, 1.5*y), rnorm(2000, y), rnorm(2000))
+tr <- c(sample(which(y == 0), 1350), sample(which(y == 1), 150))
+modelo <- nnet::nnet(x[tr, ], y[tr], size = 4, entropy = TRUE,
+                     decay = 0.5, maxit = 1000, trace = FALSE)
+p <- drop(predict(modelo, x[-tr, ]))
+obs <- y[-tr]
+vp <- cumsum(obs[order(p, decreasing = TRUE)])
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+plot(vp/sum(obs), vp/seq_along(vp), type = "s", col = cores[1], lwd = 2,
+     xlab = "Revocação", ylab = "Precisão", ylim = c(0, 1))
+abline(h = mean(obs), lty = 2)
+resumo <- do.call(rbind, lapply(c(0.1, 0.25, 0.5), function(l) {
+  positivo <- p >= l
+  acertos <- sum(positivo & obs == 1)
+  data.frame(Limiar = l, Sensibilidade = acertos/sum(obs),
+             Especificidade = mean(!positivo[obs == 0]),
+             Precisão = acertos/sum(positivo), F1 = 2*acertos/(sum(positivo) + sum(obs)))
+}))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Desempenho por limiar de classificação") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_source_note("Teste com 50 eventos e 450 não eventos. Os limiares foram definidos antes da avaliação.") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Previsão de séries temporais {#sec-rn-temporal-parte7}
+
+<br>
+
+```{r rn-temporal-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Previsão dos últimos 24 meses a partir do mês 96."}
+set.seed(7105)
+mes <- 1:120
+x <- cbind(mes/96, sin(2*pi*mes/12), cos(2*pi*mes/12))
+y <- 5*x[, 1] + 2*x[, 2] + rnorm(120, sd = 0.45)
+tr <- 1:96
+modelo <- nnet::nnet(x[tr, ], y[tr], linout = TRUE, size = 5,
+                     decay = 0.05, trace = FALSE, maxit = 1000)
+prev <- drop(predict(modelo, x[-tr, ]))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+plot(mes, y, type = "l", xlab = "Mês", ylab = "Valor", ylim = range(y, prev))
+abline(v = 96.5, lty = 2)
+lines(mes[-tr], prev, col = cores[2], lwd = 2)
+legend("topleft", c("Observado", "Previsto"), col = c("black", cores[2]),
+       lty = 1, bty = "n", horiz = TRUE)
+erro <- matrix(prev - y[-tr], ncol = 2)
+resumo <- data.frame(Horizonte = c("1 a 12 meses", "13 a 24 meses"),
+                     RMSE = sqrt(colMeans(erro^2)), EAM = colMeans(abs(erro)),
+                     Viés = colMeans(erro))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Erros por horizonte de previsão") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Validação cruzada em cinco partes {#sec-rn-validacao-parte7}
+
+<br>
+
+```{r rn-validacao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Resíduos nas partições de validação. Cada observação foi predita uma única vez."}
+set.seed(7112)
+x <- runif(160, -1, 1)
+y <- sin(5*x) + rnorm(160, sd = 0.25)
+avaliar <- function(y, p) {
+  c(RMSE = sqrt(mean((y - p)^2)), EAM = mean(abs(y - p)),
+    `R2` = 1 - sum((y - p)^2)/sum((y - mean(y))^2))
+}
+grupo <- sample(rep(1:5, each = 32))
+pred <- numeric(length(y))
+for (j in 1:5) {
+  tr <- grupo != j
+  m <- nnet::nnet(matrix(x[tr]), y[tr], size = 5, decay = 0.01,
+                  linout = TRUE, trace = FALSE, maxit = 1000)
+  pred[!tr] <- predict(m, matrix(x[!tr]))
+}
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+boxplot((y - pred) ~ grupo, xlab = "Partição", ylab = "Observado menos predito",
+        col = "#CDE5F3")
+abline(h = 0, lty = 2)
+por_grupo <- lapply(split(seq_along(y), grupo), function(i) avaliar(y[i], pred[i]))
+resumo <- data.frame(Partição = c(1:5, "Conjunto"),
+                     rbind(do.call(rbind, por_grupo), avaliar(y, pred)))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Erros fora da amostra por partição") |>
+  gt::cols_label(R2 = "R²") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Regressão logística e rede neural
+
+<br>
+
+```{r rn-comparacao-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curvas ROC dos dois modelos no mesmo conjunto de teste."}
+set.seed(7115)
+x <- matrix(rnorm(2400), ncol = 3)
+y <- rbinom(800, 1, plogis(1.6*x[, 1] - x[, 2] + x[, 1]*x[, 3]))
+tr <- sample.int(800, 560)
+modelo <- nnet::nnet(x[tr, ], y[tr], size = 4, entropy = TRUE,
+                     decay = 0.5, maxit = 1000, trace = FALSE)
+p <- drop(predict(modelo, x[-tr, ]))
+obs <- y[-tr]
+dados <- data.frame(y, x)
+logistica <- glm(y ~ ., data = dados[tr, ], family = binomial())
+prob <- cbind(predict(logistica, dados[-tr, ], type = "response"), p)
+nomes <- c("Regressão logística", "Rede neural")
+curvas <- lapply(1:2, function(j) {
+  pROC::roc(obs, prob[, j], levels = c(0, 1), direction = "<", quiet = TRUE)
+})
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+plot(0:1, 0:1, type = "l", lty = 3, xlab = "1 - Especificidade", ylab = "Sensibilidade")
+for (j in 1:2) {
+  lines(1 - curvas[[j]]$specificities, curvas[[j]]$sensitivities,
+        col = cores[j], lty = j, lwd = 2)
+}
+legend("bottomright", nomes, col = cores, lty = 1:2, bty = "n", lwd = 2)
+resumo <- data.frame(Modelo = nomes, AUC = sapply(curvas, function(r) as.numeric(r$auc)),
+                     Brier = colMeans((prob - obs)^2),
+                     Acurácia = colMeans((prob >= 0.5) == obs))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Discriminação e erro probabilístico no teste") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_source_note("Acurácia calculada com limiar de 0,50.") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Regressão linear, Lasso, Ridge e rede neural
+
+<br>
+
+```{r rn-comparacao-continua-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 6, fig.cap = "Valores observados e preditos no teste. A diagonal indica concordância perfeita."}
+set.seed(7116)
+x <- matrix(rnorm(2400), ncol = 6)
+y <- 2*x[, 1] + x[, 2]^2 - x[, 3] + rnorm(400)
+tr <- sample.int(400, 280)
+dados <- data.frame(y, x)
+linear <- lm(y ~ ., data = dados[tr, ])
+particao <- sample(rep(1:5, each = 56))
+penalizado <- function(alpha) {
+  m <- glmnet::cv.glmnet(x[tr, ], y[tr], alpha = alpha, foldid = particao)
+  drop(predict(m, x[-tr, ], s = "lambda.min"))
+}
+rede <- nnet::nnet(x[tr, ], y[tr], size = 8, decay = 0.3, linout = TRUE,
+                   maxit = 1000, trace = FALSE)
+pred <- cbind(predict(linear, dados[-tr, ]), penalizado(1), penalizado(0),
+              predict(rede, x[-tr, ]))
+nomes <- c("Linear", "Lasso", "Ridge", "Rede neural")
+avaliar <- function(y, p) {
+  c(RMSE = sqrt(mean((y - p)^2)), EAM = mean(abs(y - p)),
+    `R2` = 1 - sum((y - p)^2)/sum((y - mean(y))^2))
+}
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+par(mfrow = c(2, 2), mar = c(3.8, 4, 2, 1), mgp = c(2.2, 0.7, 0))
+lim <- range(y[-tr], pred)
+for (j in 1:4) {
+  plot(y[-tr], pred[, j], main = nomes[j], pch = 16, col = cores[j],
+       xlab = "Observado", ylab = "Predito", xlim = lim, ylim = lim)
+  abline(0, 1, lty = 2)
+}
+resumo <- data.frame(Modelo = nomes, t(apply(pred, 2, function(p) avaliar(y[-tr], p))))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Desempenho preditivo para um desfecho contínuo") |>
+  gt::cols_label(R2 = "R²") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Árvore de decisão, floresta aleatória e rede neural
+
+<br>
+
+```{r rn-multiclasse-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Sensibilidade por classe no conjunto de teste."}
+set.seed(7117)
+y <- factor(rep(c("A", "B", "C"), each = 150))
+x <- cbind(rnorm(450, c(-1, 0, 1)[y]), rnorm(450, c(1, -1, 1)[y]),
+           rnorm(450, c(1, 0, -1)[y]), rnorm(450))
+tr <- unlist(lapply(split(1:450, y), sample, size = 105))
+dados <- data.frame(y, x)
+arvore <- rpart::rpart(y ~ ., data = dados[tr, ], method = "class")
+rede <- nnet::nnet(y ~ ., data = dados[tr, ], size = 5, decay = 0.5,
+                   maxit = 1000, trace = FALSE)
+
+# Floresta com amostragem bootstrap e duas variáveis sorteadas por nó
+votar <- function(i, teste) {
+  if (!length(teste)) return(integer())
+  if (length(i) < 6 || length(unique(y[i])) == 1) {
+    return(rep(which.max(tabulate(y[i], 3)), length(teste)))
+  }
+  # Maximizar a redução da impureza de Gini
+  melhor <- -Inf
+  for (j in sample(1:4, 2)) {
+    ord <- i[order(x[i, j])]
+    k <- which(diff(x[ord, j]) > 0)
+    if (!length(k)) next
+    cont <- apply(nnet::class.ind(y[ord]), 2, cumsum)
+    esq <- cont[k, , drop = FALSE]
+    dir <- matrix(cont[length(i), ], length(k), 3, byrow = TRUE) - esq
+    valor <- rowSums(esq^2)/k + rowSums(dir^2)/(length(i) - k)
+    if (max(valor) > melhor) {
+      melhor <- max(valor)
+      v <- j
+      corte <- mean(x[ord[k[which.max(valor)] + 0:1], v])
+    }
+  }
+  if (!is.finite(melhor)) return(rep(which.max(tabulate(y[i], 3)), length(teste)))
+  a <- x[i, v] <= corte
+  b <- x[teste, v] <= corte
+  voto <- integer(length(teste))
+  voto[b] <- votar(i[a], teste[b])
+  voto[!b] <- votar(i[!a], teste[!b])
+  voto
+}
+teste <- setdiff(1:450, tr)
+votos <- replicate(51, votar(sample(tr, replace = TRUE), teste))
+floresta <- apply(votos, 1, function(z) which.max(tabulate(z, 3)))
+pred <- list(predict(arvore, dados[teste, ], type = "class"),
+             levels(y)[floresta], predict(rede, dados[teste, ], type = "class"))
+nomes <- c("Árvore", "Floresta", "Rede neural")
+matrizes <- lapply(pred, function(z) table(y[teste], factor(z, levels = levels(y))))
+sens <- sapply(matrizes, function(m) diag(m)/rowSums(m))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+barplot(t(sens), beside = TRUE, col = cores[1:3], names.arg = levels(y),
+        ylim = c(0, 1.2), ylab = "Sensibilidade", xlab = "Classe",
+        legend.text = nomes, args.legend = list(horiz = TRUE, bty = "n", x = "top"))
+resumo <- data.frame(Modelo = nomes,
+                     Acurácia = sapply(matrizes, function(m) sum(diag(m))/sum(m)),
+                     Sensibilidade = colMeans(sens),
+                     F1 = sapply(matrizes, function(m) {
+                       mean(2*diag(m)/(rowSums(m) + colSums(m)))
+                     }))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Acurácia e médias não ponderadas entre classes") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_source_note("Floresta de 51 árvores. Cada classe tem 45 observações de teste.") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+## Classificação de imagens por rede neural convolucional
+
+<br>
+
+```{r rn-convolucao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Imagens de teste com a orientação observada e a probabilidade predita de barra vertical."}
+set.seed(7118)
+y <- rep(0:1, each = 100)
+imagens <- lapply(y, function(classe) {
+  a <- matrix(rnorm(100, sd = 0.45), 10, 10)
+  j <- sample(2:8, 1)
+  a[, j:(j+1)] <- a[, j:(j+1)] + 1
+  if (classe == 1) a else t(a)
+})
+tr <- c(sample(1:100, 80), sample(101:200, 80))
+teste <- setdiff(1:200, tr)
+
+# Cada imagem fornece 64 janelas de 3 por 3 pixels
+janelas <- function(a) {
+  t(vapply(0:63, function(k) {
+    as.vector(a[k%/%8 + 1:3, k%%8 + 1:3])
+  }, numeric(9)))
+}
+X <- cbind(1, do.call(rbind, lapply(imagens, janelas)))
+id <- rep(seq_along(y), each = 64)
+W <- matrix(rnorm(60, sd = 0.3), 10, 6)
+v <- matrix(rnorm(7, sd = 0.3))
+
+# Seis filtros treináveis, ReLU, média espacial e saída sigmoide
+for (epoca in 1:180) {
+  z <- X %*% W
+  h <- cbind(1, rowsum(pmax(z, 0), id)/64)
+  p <- drop(plogis(h %*% v))
+  delta <- numeric(length(y))
+  delta[tr] <- (p[tr] - y[tr])/length(tr)
+  dz <- (outer(delta[id], v[-1])/64) * (z > 0)
+  W <- W - 0.5*crossprod(X, dz)
+  v <- v - 0.5*crossprod(h, delta)
+}
+h <- cbind(1, rowsum(pmax(X %*% W, 0), id)/64)
+p <- drop(plogis(h %*% v))
+rotulos <- c("Horizontal", "Vertical")
+par(mfrow = c(2, 4), mar = c(0.3, 0.3, 2.6, 0.3))
+for (i in c(head(teste, 4), tail(teste, 4))) {
+  a <- imagens[[i]]
+  image(t(a[10:1, ]), axes = FALSE, asp = 1, col = gray.colors(64),
+        zlim = c(-2, 3), main = sprintf("%s\nP(vertical) = %.2f", rotulos[y[i]+1], p[i]))
+}
+m <- table(y[teste], p[teste] >= 0.5)
+resumo <- data.frame(Observada = rotulos, Horizontal = as.integer(m[, 1]),
+                     Vertical = as.integer(m[, 2]), Sensibilidade = diag(m)/rowSums(m))
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "Matriz de confusão para imagens de teste com limiar de 0,50") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_source_note("Treino com 160 imagens e teste com 40. As colunas Horizontal e Vertical indicam as predições.") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
+```{r, echo=FALSE, warning=FALSE, results='asis', eval=knitr::is_html_output()}
+cat(readLines("citation.html"), sep = "\n")
+```
+
+<br>
