@@ -73,12 +73,12 @@ NeuralNetTools::plotnet(
   y_names = "Distância",
   pos_col = "#17649A", neg_col = "#C65318",
   circle_col = "#EDF5F7", bord_col = "#25465A",
-  pad_x = 0.84, circle_cex = 4, cex_val = 0.9, rel_rsc = c(0.7, 5)
+  pad_x = 0.84, circle_cex = 4, cex_val = 1, rel_rsc = c(0.7, 5)
 )
 legend(
   "bottom", legend = c("Peso positivo", "Peso negativo"),
   col = c("#17649A", "#C65318"), lwd = 3,
-  horiz = TRUE, bty = "n", cex = 0.9
+  horiz = TRUE, bty = "n", cex = 1
 )
 ```
 
@@ -181,12 +181,12 @@ NeuralNetTools::plotnet(
   y_names = modelo_flores$lev,
   pos_col = "#17649A", neg_col = "#C65318",
   circle_col = "#EDF5F7", bord_col = "#25465A",
-  pad_x = 0.84, circle_cex = 4, cex_val = 0.9, rel_rsc = c(0.7, 5)
+  pad_x = 0.84, circle_cex = 4, cex_val = 1, rel_rsc = c(0.7, 5)
 )
 legend(
   "bottom", legend = c("Peso positivo", "Peso negativo"),
   col = c("#17649A", "#C65318"), lwd = 3,
-  horiz = TRUE, bty = "n", cex = 0.9
+  horiz = TRUE, bty = "n", cex = 1
 )
 ```
 
@@ -422,6 +422,7 @@ resumo |>
 <br>
 
 ```{r rn-comparacao-continua-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 6, fig.cap = "Valores observados e preditos no teste. A diagonal indica concordância perfeita."}
+graphics::par(cex.main = 1)
 set.seed(7116)
 x <- matrix(rnorm(2400), ncol = 6)
 y <- 2*x[, 1] + x[, 2]^2 - x[, 3] + rnorm(400)
@@ -444,7 +445,7 @@ avaliar <- function(y, p) {
 }
 cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
 par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
-par(mfrow = c(2, 2), mar = c(3.8, 4, 2, 1), mgp = c(2.2, 0.7, 0))
+par(mfrow = c(2, 2), cex = 1, mar = c(3.8, 4, 2, 1), mgp = c(2.2, 0.7, 0))
 lim <- range(y[-tr], pred)
 for (j in 1:4) {
   plot(y[-tr], pred[, j], main = nomes[j], pch = 16, col = cores[j],
@@ -543,6 +544,7 @@ resumo |>
 <br>
 
 ```{r rn-convolucao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Imagens de teste com a orientação observada e a probabilidade predita de barra vertical."}
+graphics::par(cex.main = 1)
 set.seed(7118)
 y <- rep(0:1, each = 100)
 imagens <- lapply(y, function(classe) {
@@ -579,7 +581,7 @@ for (epoca in 1:180) {
 h <- cbind(1, rowsum(pmax(X %*% W, 0), id)/64)
 p <- drop(plogis(h %*% v))
 rotulos <- c("Horizontal", "Vertical")
-par(mfrow = c(2, 4), mar = c(0.3, 0.3, 2.6, 0.3))
+par(mfrow = c(2, 4), cex = 1, mar = c(0.3, 0.3, 2.6, 0.3))
 for (i in c(head(teste, 4), tail(teste, 4))) {
   a <- imagens[[i]]
   image(t(a[10:1, ]), axes = FALSE, asp = 1, col = gray.colors(64),

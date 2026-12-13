@@ -6,7 +6,7 @@
 </w:p>
 ```
 
-# **Descrição** {#descricao}
+# **Estatísticas descritivas em R** {#descricao}
 
 <br>
 
@@ -181,7 +181,7 @@ tbl_cat
 
 <br>
 
-## Descrição por grupos
+## Descrição por grupos (1 fator)
 
 <br>
 
@@ -243,6 +243,52 @@ tbl_grupo <-
   )
 
 tbl_grupo
+```
+
+<br>
+
+## Descrição por grupos (2 fatores independentes)
+
+<br>
+
+```{r descricao-grupos-dois-fatores, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
+# Usar os mesmos 180 participantes e estratificar por grupo e sexo.
+tbl_dois_fatores <-
+  dados_grupo |>
+  gtsummary::tbl_strata(
+    strata = Grupo,
+    .header = "**{strata}**",
+    .tbl_fun = function(dados) {
+      gtsummary::tbl_summary(
+        data = dados,
+        by = Sexo,
+        include = c(Idade, IMC, Diabetes),
+        statistic = list(
+          gtsummary::all_continuous() ~ "{mean} ({sd})",
+          gtsummary::all_categorical() ~ "{n} ({p}%)"
+        ),
+        digits = list(
+          gtsummary::all_continuous() ~ 2,
+          gtsummary::all_categorical() ~ c(0, 1)
+        ),
+        label = list(
+          Idade ~ "Idade, anos",
+          IMC ~ "Índice de massa corporal",
+          Diabetes ~ "Diabetes mellitus"
+        )
+      )
+    }
+  ) |>
+  gtsummary::modify_header(label = "**Variável**") |>
+  gtsummary::bold_labels() |>
+  gtsummary::modify_caption("Características dos participantes por grupo e sexo") |>
+  gtsummary::as_gt() |>
+  gt::tab_options(latex.tbl.pos = "H") |>
+  gt::tab_source_note(
+    "Idade e índice de massa corporal em média (DP). Diabetes em n (%), com percentuais calculados por coluna."
+  )
+
+tbl_dois_fatores
 ```
 
 <br>

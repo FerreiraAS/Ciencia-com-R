@@ -10,7 +10,7 @@
 
 <br>
 
-## Análise robusta
+## Robustez diante de observações extremas
 
 <br>
 
@@ -116,7 +116,7 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = X, y = Y)) +
     y = "Variável Dependente (Y)",
     color = "Classificação"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -207,27 +207,11 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = X, y = Y)) +
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *outliers*[@outliers] fornece a função `outlier` para identificar os valores mais distantes da média.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *outliers*[@outliers] fornece a função `rm.outlier` para remover os valores mais distantes da média detectados por testes de hipótese e/ou substitui-los pela média ou mediana.
-:::
-
-<br>
-
 ## Valores influentes
 
 <br>
 
-### O que são valores influentes?
-
-- Valores influentes são observações cuja presença ou ausência provoca alterações relevantes nas estimativas dos parâmetros, nos valores ajustados ou em outros resultados de um modelo estatístico.[@REF]
-
-- Uma observação pode ser influente devido à sua posição extrema nas variáveis explicativas, à magnitude de seu resíduo ou à combinação dessas características.[@REF]
+### Valores influentes em uma regressão linear
 
 <br>
 
@@ -289,44 +273,12 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = X, y = Y)) +
     y = "Variável Dependente (Y)",
     color = "Classificação"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-### Qual é a diferença entre valores discrepantes e valores influentes?
-
-- Valores discrepantes são observações incomuns em relação à distribuição dos dados ou ao comportamento esperado de um modelo.[@REF]
-
-- Valores influentes são observações que exercem impacto relevante sobre os resultados de uma análise estatística.[@REF]
-
-- Uma observação discrepante não é necessariamente influente, assim como uma observação influente não precisa apresentar um resíduo elevado.[@REF]
-
-- A distinção é importante porque os procedimentos de identificação de valores discrepantes e de diagnóstico de influência avaliam propriedades diferentes das observações.[@REF]
-
-<br>
-
-### O que é alavancagem (*leverage*)?
-
-- A alavancagem mede a posição de uma observação no espaço das variáveis explicativas em relação às demais observações.[@REF]
-
-- Observações com alta alavancagem apresentam combinações incomuns de valores nas variáveis independentes e possuem maior potencial para afetar os parâmetros estimados de um modelo de regressão.[@REF]
-
-- Entretanto, alta alavancagem não implica necessariamente elevada influência, especialmente quando a observação apresenta comportamento compatível com a relação estimada pelo modelo.[@REF]
-
-<br>
-
 ### Como detectar valores influentes?
-
-- A identificação de valores influentes pode ser realizada por meio de medidas que avaliam o impacto de cada observação sobre as estimativas do modelo.[@REF]
-
-- A distância de Cook quantifica a alteração conjunta nos valores ajustados de um modelo de regressão quando determinada observação é excluída.[@REF]
-
-- Valores elevados da distância de Cook indicam observações potencialmente influentes, mas limites como $(D_i > 4/n$) devem ser interpretados como critérios exploratórios, e não como testes definitivos.[@REF]
-
-- Outras medidas, como DFBETAS e DFFITS, permitem avaliar, respectivamente, a influência de cada observação sobre coeficientes individuais e valores ajustados.[@REF]
-
-- A análise conjunta dos resíduos padronizados, da alavancagem e da distância de Cook auxilia na identificação de diferentes padrões de observações potencialmente problemáticas.[@REF]
 
 <br>
 
@@ -415,7 +367,7 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = leverage, y = resid_std)) +
   ggplot2::geom_text(
     data = label_df,
     ggplot2::aes(x = leverage, y = resid, label = paste0("Cook D=", D)),
-    color = "purple", hjust = -0.05, vjust = -0.4, size = 3.4, show.legend = FALSE
+    color = "purple", hjust = -0.05, vjust = -0.4, size = fonte_mm, show.legend = FALSE
   ) +
   ggplot2::scale_color_manual(
     values = c(
@@ -436,7 +388,7 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = leverage, y = resid_std)) +
     color = "Classificação"
   ) +
   ggplot2::coord_cartesian(xlim = c(h_min, h_max)) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "right",
                  panel.grid.minor = ggplot2::element_blank())
 ```
@@ -517,7 +469,7 @@ ggplot2::ggplot(df, ggplot2::aes(x = grupo, y = valor, fill = grupo)) +
     x = "Dados",
     y = "Valores"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 ```
 
@@ -532,6 +484,18 @@ ggplot2::ggplot(df, ggplot2::aes(x = grupo, y = valor, fill = grupo)) +
 - Transformações de variáveis, como transformações logarítmicas, podem reduzir a assimetria e a influência de valores elevados, embora alterem a escala de interpretação dos resultados.
 
 - A escolha entre Winsorização, poda, transformações e estimadores robustos deve considerar a pergunta de pesquisa, as características dos dados e o parâmetro estatístico que se pretende estimar.
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *outliers*[@outliers] fornece a função `outlier` para identificar os valores mais distantes da média.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *outliers*[@outliers] fornece a função `rm.outlier` para remover os valores mais distantes da média detectados por testes de hipótese e/ou substitui-los pela média ou mediana.
+:::
 
 <br>
 

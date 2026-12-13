@@ -18,7 +18,7 @@
 
 -   Neurônios artificiais (ou perceptrons) são modelos matemáticos que imitam o funcionamento dos neurônios biológicos, recebendo entradas, aplicando pesos e uma função de ativação para produzir uma saída.[@mcculloch1943; @rosenblatt1958; @rosenblatt1960]
 
--   A equação geral de um neurônio artificial é dada por \@ref(eq:neuronio), onde $x_i$ são as entradas, $w_i$ os pesos, $b$ o viés e $\phi$ a função de ativação:
+-   Na equação geral de um neurônio artificial, $x_i$ são as entradas, $w_i$ os pesos, $b$ o viés e $\phi$ a função de ativação:
 
 <br>
 
@@ -125,9 +125,7 @@ graphics::par(op)
 
 <br>
 
-### O que é uma rede neural artificial?
-
--   Redes neurais artificiais são modelos computacionais compostos por camadas de neurônios artificiais interconectados, nos quais cada camada aplica transformações lineares seguidas de funções não lineares, permitindo a aproximação de relações complexas entre variáveis de entrada e saída.[@REF]
+### Arquiteturas de redes neurais artificiais
 
 <br>
 
@@ -209,12 +207,12 @@ plot_network <- function(layers, edges, title = "") {
       )
     ) + 
     ggplot2::ggtitle(title) +
-    ggplot2::theme_void() +
+    tema_livro(ggplot2::theme_void()) +
     ggplot2::theme(
       plot.title = ggplot2::element_text(
         hjust = 0.5,
         face = "bold",
-        size = 13
+        size = fonte_pt
       ),
       legend.position = "bottom"
     )
@@ -386,25 +384,11 @@ print(final_plot)
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *neuralnet*[@neuralnet] fornece a função `plotnet` para visualizar redes neurais artificiais.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *neuralnet*[@neuralnet] fornece a função `neuralnet` para treinar redes neurais artificiais.
-:::
-
-<br>
-
 ## Funções de ativação
 
 <br>
 
 ### Quais são as funções de ativação mais comuns?
-
--   As funções de ativação introduzem não-linearidades nas redes neurais, permitindo que aprendam padrões complexos, como sigmoide \@ref(eq:sigmoide), tangente hiperbólica \@ref(eq:tanh) e unidade linear retificada (ReLU) \@ref(eq:relu).[@REF]
 
 <br>
 
@@ -429,14 +413,6 @@ O pacote *neuralnet*[@neuralnet] fornece a função `neuralnet` para treinar red
 
 <br>
 
-- Ao manter gradientes constantes na região positiva, a ReLU favorece estabilidade numérica e eficiência computacional em redes multicamadas.[@REF]
-
-- Diferentemente das funções sigmoide e tangente hiperbólica, a ReLU preserva gradientes úteis em regiões amplas do espaço de entrada.[@REF]
-
-- Sem funções de ativação não lineares, uma rede neural profunda se reduz a um modelo linear equivalente.[@REF]
-
-<br>
-
 ```{r funcoes-ativacao, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Gráficos das funções de ativação mais comuns.", fig.width=15, fig.height=4, out.width="100%"}
 # grid comum
 z <- seq(-6, 6, length.out = 400)
@@ -454,7 +430,7 @@ p1 <- ggplot2::ggplot(df, ggplot2::aes(x=z, y=sigmoid)) +
   ggplot2::geom_vline(xintercept=0, linetype="dashed") +
   ggplot2::labs(x="z", y="f(z)") +
   ggplot2::ggtitle("Sigmoide") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Tanh
 p2 <- ggplot2::ggplot(df, ggplot2::aes(x=z, y=tanh)) +
@@ -463,7 +439,7 @@ p2 <- ggplot2::ggplot(df, ggplot2::aes(x=z, y=tanh)) +
   ggplot2::geom_vline(xintercept=0, linetype="dashed") +
   ggplot2::labs(x="z", y="f(z)") +
   ggplot2::ggtitle("Tanh") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # ReLU
 p3 <- ggplot2::ggplot(df, ggplot2::aes(x=z, y=relu)) +
@@ -472,7 +448,7 @@ p3 <- ggplot2::ggplot(df, ggplot2::aes(x=z, y=relu)) +
   ggplot2::geom_vline(xintercept=0, linetype="dashed") +
   ggplot2::labs(x="z", y="f(z)") +
   ggplot2::ggtitle("ReLU") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Juntar em uma linha
 gridExtra::grid.arrange(p1, p2, p3, ncol=3)
@@ -484,23 +460,9 @@ gridExtra::grid.arrange(p1, p2, p3, ncol=3)
 
 <br>
 
-### O que são funções de perda?
-
-- Funções de perda (*loss functions*) quantificam o erro cometido por um modelo ao comparar suas predições com os valores reais observados.[@REF]
-
-- Funções de perda definem formalmente o objetivo do aprendizado, indicando o que significa “errar pouco” ou “errar muito” em um problema específico.[@REF]
-
-- Durante o treinamento de modelos supervisionados, a função de perda orienta o ajuste dos parâmetros ao medir a discrepância entre saída prevista e desfecho verdadeiro.[@REF]
-
-- Em redes neurais, a minimização da função de perda é realizada por métodos iterativos baseados em gradientes, como a retropropagação do erro.[@REF]
-
-- A escolha da função de perda está intimamente ligada à natureza do problema (regressão, classificação, probabilidade, ranking) e influencia diretamente o espaço de decisão aprendido pelo modelo.[@REF]
-
-<br>
-
 ### Quais são as funções de perda mais comuns?
 
-- Erro quadrático médio (*Mean Squared Error*, MSE \@ref(eq:loss-mse)): Essa função penaliza erros grandes de forma mais severa, sendo adequada quando desvios elevados são indesejáveis e a média do erro quadrático é uma medida relevante de desempenho.[@REF]
+-   Erro quadrático médio (*Mean Squared Error*, MSE)
 
 <br>
 
@@ -512,7 +474,7 @@ gridExtra::grid.arrange(p1, p2, p3, ncol=3)
 
 <br>
 
-- Erro absoluto médio (*Mean Absolute Error*, MAE \@ref(eq:loss-mae)): Essa função atribui peso linear aos erros, tornando-se mais robusta a valores extremos quando comparada ao erro quadrático médio.[@REF]
+-   Erro absoluto médio (*Mean Absolute Error*, MAE)
 
 <br>
 
@@ -524,7 +486,7 @@ gridExtra::grid.arrange(p1, p2, p3, ncol=3)
 
 <br>
 
-- Erro quadrático médio logarítmico (*Mean Squared Logarithmic Error*, MSLE \@ref(eq:loss-msle)): Essa função enfatiza erros relativos, sendo particularmente útil quando diferenças proporcionais são mais relevantes do que diferenças absolutas.[@REF]
+-   Erro quadrático médio logarítmico (*Mean Squared Logarithmic Error*, MSLE)
 
 <br>
 
@@ -537,7 +499,7 @@ gridExtra::grid.arrange(p1, p2, p3, ncol=3)
 
 <br>
 
-- Entropia cruzada binária (*Binary Cross-Entropy*, BCE \@ref(eq:loss-bce)): Essa função mede a discrepância entre probabilidades previstas e observadas, sendo o critério padrão em problemas de classificação binária probabilística.
+- Entropia cruzada binária (*Binary Cross-Entropy*, BCE): Essa função mede a discrepância entre probabilidades previstas e observadas, sendo o critério padrão em problemas de classificação binária probabilística.
 
 <br>
 
@@ -552,7 +514,7 @@ y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i)
 
 <br>
 
-- Entropia cruzada categórica (*Categorical Cross-Entropy*, CCE \@ref(eq:loss-cce)): Essa função generaliza a entropia cruzada para múltiplas classes, penalizando previsões probabilísticas inconsistentes com a classe verdadeira.[@REF]
+-   Entropia cruzada categórica (*Categorical Cross-Entropy*, CCE)
 
 <br>
 
@@ -565,7 +527,7 @@ y_i \log(\hat{y}_i) + (1-y_i)\log(1-\hat{y}_i)
 
 <br>
 
-- Função logística (log-verossimilhança negativa \@ref(eq:loss-logistic)): Essa função expressa o critério de máxima verossimilhança da regressão logística, conectando inferência estatística e aprendizado supervisionado.[@REF]
+-   Função logística (log-verossimilhança negativa)
 
 <br>
 
@@ -580,7 +542,7 @@ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i)
 
 <br>
 
-- Função hinge (*Support Vector Machines*, SVM \@ref(eq:loss-hinge)): Essa função busca maximizar a margem entre classes, penalizando classificações incorretas ou pouco confiantes em relação à fronteira de decisão.
+- Função hinge (*Support Vector Machines*, SVM): Essa função busca maximizar a margem entre classes, penalizando classificações incorretas ou pouco confiantes em relação à fronteira de decisão.
 
 <br>
 
@@ -601,7 +563,7 @@ y <- rbinom(500, 1, p)
 perdas <- cbind(erro^2, abs(erro), -dbinom(y, 1, p, log = TRUE))
 cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
 par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
-par(mfrow = c(1, 2))
+par(mfrow = c(1, 2), cex = 1)
 e <- seq(-2, 2, length.out = 201)
 matplot(e, cbind(e^2, abs(e)), type = "l", col = cores[1:2], lwd = 2,
         xlab = "Erro", ylab = "Perda")
@@ -627,9 +589,7 @@ resumo |>
 
 <br>
 
-### O que significa treinar uma rede neural?
-
-- .[@REF]
+### Erro de treinamento e de validação por época
 
 <br>
 
@@ -707,33 +667,7 @@ resumo |>
 
 <br>
 
-### O que são os pesos em uma rede neural?
-
-- .[@REF]
-
-<br>
-
-### Por que pesos são tratados como parâmetros do modelo?
-
-- .[@REF]
-
-<br>
-
-### Como ocorre o ajuste iterativo dos pesos ao longo do treinamento?
-
-- .[@REF]
-
-<br>
-
-### Qual é o objetivo do treinamento em termos de minimização da função de perda?
-
-- .[@REF]
-
-<br>
-
-### O que é o gradiente descendente (*gradient descent*)?
-
-- .[@REF]
+### Trajetória do gradiente descendente
 
 <br>
 
@@ -767,75 +701,12 @@ resumo |>
 
 <br>
 
-### Qual é a interpretação geométrica do gradiente descendente no espaço dos parâmetros?
-
-- .[@REF]
-
-<br>
-
-### Por que o gradiente indica a direção de maior redução da função de perda?
-
-- .[@REF]
-
-<br>
-
-### O que é o gradiente descendente estocástico (*stochastic gradient descent*, SGD)?
-
-- .[@REF]
-
-<br>
-
-### Por que o uso do conjunto de dados pode ser computacionalmente inviável?
-
-- .[@REF]
-
-<br>
-
-### O que são *mini-batches* e como eles são utilizados no treinamento?
-
-- .[@REF]
-
-<br>
-
-### De que forma o ruído introduzido pelo SGD pode atuar como um regularizador implícito?
-
-- .[@REF]
-
-<br>
-
-### O que é uma época (*epoch*) no treinamento de redes neurais?
-
-- .[@REF]
-
-<br>
-
-### O que define formalmente uma época durante o processo de treinamento?
-
-- .[@REF]
-
-<br>
-
-### Qual é a relação entre época, tamanho do batch e número de atualizações dos pesos?
-
-- .[@REF]
-
-<br>
-
-### Como o número de épocas influencia a convergência do modelo?
-
-- .[@REF]
-
-<br>
-
-### Como o número de épocas influencia ao risco de *overfitting*?
-
-- .[@REF]
-
-<br>
+### Ajuste de redes com diferentes números de neurônios
 
 <br>
 
 ```{r rn-ajuste-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Ajustes da rede e função simulada (tracejada) sobre os dados de treino."}
+graphics::par(cex.main = 1)
 set.seed(7110)
 x <- runif(160, -1, 1)
 y <- sin(5*x) + rnorm(160, sd = 0.25)
@@ -854,7 +725,7 @@ resumo <- data.frame(Neurônios = as.integer(unidades), L2 = format(penalidade, 
                      Norma = sapply(redes, function(m) sqrt(sum(m$wts^2))))
 cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
 par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
-par(mfrow = c(1, 3), mar = c(4, 3.5, 3, 1), mgp = c(2.1, 0.6, 0))
+par(mfrow = c(1, 3), cex = 1, mar = c(4, 3.5, 3, 1), mgp = c(2.1, 0.6, 0))
 for (j in seq_along(redes)) {
   plot(x[tr], y[tr], xlim = c(-1, 1), ylim = range(y), pch = 16, cex = 0.7, col = "grey50",
        xlab = "X", ylab = "Y", main = paste("Rede 1-", unidades[j], "-1", sep = ""))
@@ -871,21 +742,47 @@ resumo |>
 
 <br>
 
+## Regularização L2 dos pesos {#sec-rn-regularizacao-parte7}
+
+<br>
+
+```{r rn-regularizacao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Pesos estimados sob diferentes penalizações L2."}
+set.seed(7110)
+x <- runif(160, -1, 1)
+y <- sin(5*x) + rnorm(160, sd = 0.25)
+tr <- sample.int(160, 45)
+unidades <- rep(10, 4)
+penalidade <- c(0.001, 0.01, 0.1, 1)
+redes <- lapply(seq_along(unidades), function(j) {
+  set.seed(321)
+  nnet::nnet(matrix(x[tr]), y[tr], size = unidades[j], decay = penalidade[j],
+             linout = TRUE, maxit = 5000, trace = FALSE)
+})
+rmse <- function(m, i) sqrt(mean((predict(m, matrix(x[i])) - y[i])^2))
+resumo <- data.frame(Neurônios = as.integer(unidades), L2 = format(penalidade, scientific = FALSE),
+                     Treino = sapply(redes, rmse, i = tr),
+                     Validação = sapply(redes, rmse, i = -tr),
+                     Norma = sapply(redes, function(m) sqrt(sum(m$wts^2))))
+cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
+par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
+boxplot(lapply(redes, function(m) m$wts), names = penalidade,
+        xlab = "Penalização L2", ylab = "Peso", col = "#CDE5F3")
+abline(h = 0, lty = 2)
+
+cat("\n\n")
+resumo |>
+  gt::gt(caption = "RMSE por configuração e norma dos pesos") |>
+  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
+  gt::tab_options(latex.tbl.pos = "H")
+```
+
+<br>
+
 ## Espaço de decisão
 
 <br>
 
-### O que é espaço de decisão?
-
--   O espaço de decisão é a região do espaço de entrada onde o modelo classifica as entradas em diferentes categorias.[@REF]
-
-- O espaço de decisão é definido pelas fronteiras de decisão aprendidas pelo modelo durante o treinamento.[@REF]
-
-<br>
-
 ### Como o espaço de decisão é visualizado?
-
--   O espaço de decisão pode ser visualizado graficamente, especialmente em problemas de classificação binária ou multiclasse, onde as regiões correspondem às classes previstas pelo modelo.[@REF]
 
 <br>
 
@@ -910,7 +807,7 @@ ggplot2::ggplot(df, ggplot2::aes(x1, x2, color = y)) +
   ggplot2::scale_x_continuous(limits = lims) +
   ggplot2::scale_y_continuous(limits = lims) +
   ggplot2::coord_equal(expand = FALSE) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(title = "Perceptron: fronteira de decisão linear")
 ```
 
@@ -972,7 +869,7 @@ common_points <- ggplot2::geom_point(
 )
 
 # Paleta simples e tema limpo
-theme_clean <- ggplot2::theme_minimal(base_size = 12) +
+theme_clean <- tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none",
                  plot.title = ggplot2::element_text(face = "bold"),
                  plot.subtitle = ggplot2::element_text(margin = ggplot2::margin(t = 2)))
@@ -1039,15 +936,7 @@ gridExtra::grid.arrange(p_glm, p_mlp, ncol = 2)
 
 <br>
 
-### O que são redes neurais multicamadas?
-
-- Redes neurais multicamadas são redes neurais artificiais que contêm uma ou mais camadas escondidas entre a camada de entrada e a camada de saída.[@REF]
-
-- Redes neurais multicamadas permitem a composição sucessiva de transformações não lineares e, consequentemente, maior capacidade de representação de funções complexas.[@REF]
-
-- Essa estrutura amplia o espaço de decisão do modelo sem exigir especificação explícita de interações ou transformações entre variáveis.[@REF]
-
-- À medida que a profundidade da rede aumenta, passa-se do ajuste de parâmetros para o aprendizado de representações internas dos dados, caracterizando um regime distinto de modelagem conhecido como aprendizado profundo.[@REF]
+### Estrutura de uma rede neural multicamada
 
 <br>
 
@@ -1138,21 +1027,11 @@ for (k in seq_len(nrow(pos_h2))) {
 }
 
 ## ===== rótulos de camadas (opcional; pode remover) =====
-graphics::text(x_in,  0.85, "Entradas",  cex = 0.9)
-graphics::text(x_h1,  0.85, "Camada\nEscondida 1",  cex = 0.9)
-graphics::text(x_h2,  0.85, "Camada\nEscondida 2",  cex = 0.9)
-graphics::text(x_out, 0.85, "Saída",     cex = 0.9)
+graphics::text(x_in,  0.85, "Entradas",  cex = 1)
+graphics::text(x_h1,  0.85, "Camada\nEscondida 1",  cex = 1)
+graphics::text(x_h2,  0.85, "Camada\nEscondida 2",  cex = 1)
+graphics::text(x_out, 0.85, "Saída",     cex = 1)
 ```
-
-<br>
-
-## Redes neurais profundas
-
-<br>
-
-### O que são redes neurais profundas?
-
-- Redes neurais profundas (*Deep Learning*, DL) são redes neurais multicamadas com várias camadas escondidas, permitindo a modelagem de relações altamente complexas e abstratas nos dados.[@REF]
 
 <br>
 
@@ -1182,29 +1061,15 @@ graphics::text(x_out, 0.85, "Saída",     cex = 0.9)
 
 <br>
 
-## Redes neurais convolucionais
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *neuralnet*[@neuralnet] fornece a função `plotnet` para visualizar redes neurais artificiais.
+:::
 
 <br>
 
-### O que são redes neurais convolucionais?
-
-- Redes neurais convolucionais (*Convolutional Neural Networks*, CNNs) são arquiteturas de redes neurais especialmente projetadas para processar dados com estrutura de grade, como imagens, utilizando operações de convolução para extrair características locais e hierárquicas.[@REF]
-
-### O que é uma convolução?
-
-- A convolução é uma operação matemática que combina duas funções para produzir uma terceira função, representando a sobreposição de uma função (o filtro ou kernel) sobre outra (a entrada), permitindo a extração de características locais em dados estruturados espacialmente.[@REF]
-
-<br>
-
-### O que é um filtro convolucional?
-
-- Um filtro convolucional (ou kernel) é uma pequena matriz de pesos utilizada na operação de convolução para detectar padrões específicos em dados de entrada, como bordas ou texturas em imagens, ao ser aplicada localmente sobre a entrada.[@REF]
-
-<br>
-
-### Por que convoluções reduzem o número de parâmetros?
-
-- Convoluções reduzem o número de parâmetros ao compartilhar pesos através de diferentes regiões da entrada, permitindo que o mesmo filtro seja aplicado em múltiplas posições, o que diminui a complexidade do modelo e melhora a eficiência computacional.[@REF]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *neuralnet*[@neuralnet] fornece a função `neuralnet` para treinar redes neurais artificiais.
+:::
 
 <br>
 

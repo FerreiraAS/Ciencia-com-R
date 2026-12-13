@@ -6,11 +6,11 @@
 </w:p>
 ```
 
-# **Análise de Redes** {#analise-redes}
+# **Análise de redes** {#analise-redes}
 
 <br>
 
-## Análise de redes
+## Representação de relações em redes
 
 <br>
 
@@ -125,12 +125,6 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `model.matrix` para criar uma matrix de incidência por expansão de variáveis indicadoras.
-:::
-
-<br>
-
 ## Elementos da rede
 
 <br>
@@ -166,13 +160,13 @@ igraph::E(g)$color <- ifelse(igraph::E(g)$peso > 0, "steelblue", "firebrick")
 # Rótulo das arestas (valor do peso)
 igraph::E(g)$label <- round(igraph::E(g)$peso, 2)
 igraph::E(g)$label.color <- "black"
-igraph::E(g)$label.cex <- 0.8
+igraph::E(g)$label.cex <- 1
 
 # Nós
 igraph::V(g)$size <- 30
 igraph::V(g)$color <- "grey85"
 igraph::V(g)$frame.color <- "black"
-igraph::V(g)$label.cex <- 1.1
+igraph::V(g)$label.cex <- 1
 igraph::V(g)$label.color <- "black"
 
 set.seed(123)
@@ -200,7 +194,7 @@ legend(
   lwd = c(NA, 2, 2, 4),
   col = c("black", "steelblue", "firebrick", "black"),
   bty = "n",
-  cex = 0.9
+  cex = 1
 )
 ```
 
@@ -307,6 +301,7 @@ plot(
   g,
   layout = layout_fr,
   vertex.label = paste0(igraph::V(g)$name),
+  vertex.label.cex = 1, edge.label.cex = 1,
   edge.label   = round(igraph::E(g)$peso, 2)
 )
 ```
@@ -373,6 +368,12 @@ knitr::kable(
   kableExtra::column_spec(1, bold = TRUE) %>%
   kableExtra::row_spec(dim(metricas)[1], extra_css = "border-bottom: 1px solid")
 ```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `model.matrix` para criar uma matrix de incidência por expansão de variáveis indicadoras.
+:::
 
 <br>
 

@@ -10,7 +10,7 @@
 
 <br>
 
-## Características
+## Intervenções sem aleatorização
 
 <br>
 
@@ -23,6 +23,12 @@
 - Em estudos quase-experimentais, a intervenção geralmente ocorre em condições do mundo real, frequentemente envolvendo políticas públicas, programas populacionais ou mudanças organizacionais.[@lopezbernal2016a]
 
 - A validade causal em estudos quase-experimentais depende fortemente da qualidade do delineamento, da disponibilidade de dados longitudinais e do controle adequado de fatores confundidores.[@lopezbernal2016a]
+
+<br>
+
+### Como avaliar a validade externa de um ensaio quase-experimental?
+
+- Compare a população e o contexto da intervenção com aqueles em que se pretende aplicar os resultados. Estudos com dados longitudinais e registros administrativos da prática cotidiana podem complementar os ensaios aleatorizados quando a generalização de seus achados é limitada.[@kontopantelis2015]
 
 <br>
 
@@ -65,7 +71,7 @@ intervention <- ifelse(time >= intervention_time, 1, 0)
 
 # Time after intervention
 time_after <- ifelse(time >= intervention_time,
-                     time - intervention_time + 1,
+                     time - intervention_time,
                      0)
 
 # Generate outcome
@@ -218,7 +224,7 @@ intervention <- ifelse(time >= intervention_time, 1, 0)
 
 # Time after intervention
 time_after <- ifelse(time >= intervention_time,
-                     time - intervention_time + 1,
+                     time - intervention_time,
                      0)
 
 # Generate outcome
@@ -309,7 +315,7 @@ ggplot2::ggplot(data_its, ggplot2::aes(x = month, y = y)) +
     x = "Time",
     y = "Outcome"
   ) +
-  ggplot2::theme_minimal(base_size = 14)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -464,13 +470,7 @@ ggplot2::ggplot(data_its, ggplot2::aes(x = month, y = y)) +
 
 <br>
 
-## Diretrizes para redação
-
-<br>
-
-### Quais são as diretrizes para redação de ensaios quase-experimentais?
-
-- Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
+## Quais diretrizes orientam o relato de ensaios quase-experimentais?
 
 - *Guidelines for reporting non-randomised studies*.[@reeves2004]
 

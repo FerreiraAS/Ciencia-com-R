@@ -10,7 +10,7 @@
 
 <br>
 
-## P-valor
+## Definição do P-valor
 
 <br>
 
@@ -104,7 +104,7 @@ withr::with_seed(2013, local({
     ggplot2::scale_y_continuous(labels = scales::label_percent(decimal.mark = ","),
       expand = ggplot2::expansion(mult = c(0, 0.08))) +
     ggplot2::labs(x = "P-valor", y = "Frequência relativa") +
-    ggplot2::theme_minimal(base_size = 12) +
+    tema_livro(ggplot2::theme_minimal()) +
     ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
       strip.text = ggplot2::element_text(face = "bold"))
 }))
@@ -198,7 +198,7 @@ ggplot2::ggplot(demonstracao, ggplot2::aes(y = n, color = resultado)) +
     ggplot2::aes(x = 0.95, label = rotulo_p),
     hjust = 0,
     show.legend = FALSE,
-    color = "gray20"
+    color = "gray20", size = fonte_mm
   ) +
   ggplot2::scale_color_manual(values = c("P < 0,05" = "#0072B2", "P ≥ 0,05" = "#D55E00")) +
   ggplot2::coord_cartesian(xlim = c(-0.5, 1.35), clip = "off") +
@@ -207,7 +207,7 @@ ggplot2::ggplot(demonstracao, ggplot2::aes(y = n, color = resultado)) +
     y = "Tamanho amostral por grupo",
     color = "Resultado do teste"
   ) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank())
 ```
 
@@ -269,18 +269,6 @@ ggplot2::ggplot(demonstracao, ggplot2::aes(y = n, color = resultado)) +
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *Superpower*[@Superpower] fornece a função `optimal_alpha` para calcular e justificar o nível de significância $\alpha$ por balanço dos erros tipo I e II.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *Superpower*[@Superpower] fornece a função `ANOVA_compromise` para calcular e justificar o nível de significância $\alpha$ por balanço dos erros tipo I e II em análise de variância (ANOVA).
-:::
-
-<br>
-
 ### Qual a origem do 'P\<0,05'?
 
 -   A origem do P\<0,05 remonta aos trabalhos de R. A. Fisher nas décadas de 1920 e 1930. Fisher introduziu o conceito de P-valor dentro de uma abordagem frequentista de inferência estatística.[@goodman2016]
@@ -308,7 +296,7 @@ ggplot2::ggplot(grid, ggplot2::aes(x = x, y = y, fill = cor)) +
   ggplot2::geom_tile(color = "black") +
   ggplot2::scale_fill_manual(values = c("cinza escuro" = "gray30", "branco" = "white")) +
   ggplot2::coord_fixed() +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(axis.title = ggplot2::element_blank(),
         axis.text = ggplot2::element_blank(),
         axis.ticks = ggplot2::element_blank(),
@@ -355,7 +343,7 @@ ggplot2::ggplot(grid, ggplot2::aes(x = x, y = y, fill = cor)) +
 
 ### Como calcular o SGPV?
 
--   Seja $I=[a,b]$ o intervalo apoiado pelos dados (p.ex., IC 95%) e $H_0$ o intervalo nulo. O SGPV é \@ref(eq:sgpv), onde $|I|$ é a largura do intervalo de estimativa, $|H_0|$ é a largura do intervalo nulo e $|I \cap H_0|$ é a largura da sobreposição entre os dois intervalos. O SGPV é restrito ao intervalo $[0,1]$.[@blume2018]
+-   Seja $I=[a,b]$ o intervalo apoiado pelos dados (p.ex., IC 95%) e $H_0$ o intervalo nulo. No cálculo do SGPV, $|I|$ é a largura do intervalo de estimativa, $|H_0|$ é a largura do intervalo nulo e $|I \cap H_0|$ é a largura da sobreposição entre os dois intervalos. O SGPV é restrito ao intervalo $[0,1]$.[@blume2018]
 
 <br>
 
@@ -366,9 +354,9 @@ p_{\delta} = \frac{|\,I \cap H_0\,|}{|\,I\,|} \times \max\!\left\{ \frac{|\,I\,|
 
 <br>
 
--   Quando $|I|<2|H_0|$, $p_{\delta}$ é apenas a fração de sobreposição $|I\cap H_0|/|I|$.[@blume2018]
+-   Quando $|I|\leq 2|H_0|$, $p_{\delta}$ é apenas a fração de sobreposição $|I\cap H_0|/|I|$.[@blume2018]
 
--   Quando $|I|>2|H_0|$, o SGPV reduz-se a $\tfrac{1}{2}\times \dfrac{|,I\cap H_0,|}{|,H_0,|}\le \tfrac{1}{2}$, sinalizando inconclusão por imprecisão.[@blume2018]
+-   Quando $|I|>2|H_0|$, o SGPV reduz-se a $\tfrac{1}{2}\times \dfrac{|I\cap H_0|}{|H_0|}\le \tfrac{1}{2}$, sinalizando inconclusão por imprecisão.[@blume2018]
 
 <br>
 
@@ -522,7 +510,7 @@ knitr::kable(
 
 ### Propriedades frequenciais e múltiplas comparações
 
--   Usando ICs $100(1-\alpha)%$, sob qualquer hipótese em $H_0$, $\Pr(p_{\delta}=0)\le \alpha$ e $\to 0$ com o aumento de $n$; fora de $H_0$, $\Pr(p_{\delta}=0)\to 1$ quando $n$ cresce.[@blume2018]
+-   Com intervalos de confiança de $100(1-\alpha)\%$ e cobertura nominal, $\Pr(p_{\delta}=0)\leq \alpha$ para parâmetros em $H_0$. Se os intervalos se concentram no valor verdadeiro à medida que $n$ cresce, essa probabilidade tende a zero no interior de $H_0$ e a um fora de $H_0$.[@blume2018]
 
 -   O SGPV mitiga naturalmente inflação de erro Tipo I em muitas comparações e prioriza relevância científica (não requer ajustes ad hoc).[@blume2018]
 
@@ -588,22 +576,22 @@ ggplot2::ggplot(df, ggplot2::aes(x = theta, y = confidence)) +
   ggplot2::annotate("text",
                     x = theta_hat, y = 5,
                     label = "Estimativa",
-                    hjust = -0.1) +
+                    hjust = -0.1, size = fonte_mm) +
   ggplot2::annotate("text",
                     x = theta0, y = 5,
                     label = "Hipótese nula",
-                    hjust = -0.1) +
+                    hjust = -0.1, size = fonte_mm) +
   ggplot2::annotate("text",
                     x = min(theta),
                     y = 100 * (1 - p_value) + 3,
                     label = paste0("P-valor = ", round(p_value, 3)),
-                    hjust = 0) +
+                    hjust = 0, size = fonte_mm) +
   ggplot2::labs(
     title = "Distribuição de confiança para o tamanho de efeito observado",
     x = "Efeito estimado",
     y = "Confiança (%)"
   ) +
-  ggplot2::theme_minimal(base_size = 13)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -613,6 +601,18 @@ ggplot2::ggplot(df, ggplot2::aes(x = theta, y = confidence)) +
 -   Defina $H_0$ intervalar e $\delta$ a priori com justificativa científica.[@blume2018; @lakens2020]
 
 -   Reporte a estimativa pontual, o intervalo de confiança, os limites de equivalência e $p_{\delta}$; interprete $p_{\delta}\in{0,1}$ de forma dicotômica e $0<p_{\delta}<1$ como inconclusivo; quando necessário, complemente com TOST.[@blume2018; @lakens2020]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *Superpower*[@Superpower] fornece a função `optimal_alpha` para calcular e justificar o nível de significância $\alpha$ por balanço dos erros tipo I e II.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *Superpower*[@Superpower] fornece a função `ANOVA_compromise` para calcular e justificar o nível de significância $\alpha$ por balanço dos erros tipo I e II em análise de variância (ANOVA).
+:::
 
 <br>
 

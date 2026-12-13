@@ -10,7 +10,7 @@
 
 <br>
 
-## Concordância
+## Métodos para avaliar a concordância
 
 ### Quais métodos são adequados para análise de concordância de variáveis dicotômicas?
 
@@ -59,37 +59,11 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappa2` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Cohen para 2 examinadores.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappam.fleiss` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Fleiss para mais de 2 examinadores.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappam.light` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Light para mais de 2 examinadores em dados categóricos.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `agree` para estimar a concordância percentual entre examinadores.
-:::
-
-<br>
-
 ### Quais métodos são adequados para análise de concordância de variáveis categóricas?
 
--   Coeficiente de Cohen $\kappa$: mede a concordância corrigida pelo acaso.[@scott1955; @cohen1960]
+- Para categorias nominais, o $\kappa$ de Cohen também permite avaliar a concordância além da esperada ao acaso quando há mais de duas categorias.[@scott1955; @cohen1960]
 
--   Coeficiente de Cohen ponderado $\kappa_{w}$: mede a concordância corrigida pelo acaso.[@scott1955; @cohen1960]
-
-```{r crosstable-kappa-3x3, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Tabela de confusão 3x3 para análise de concordância de testes e variáveis dicotômicas."}
+```{r crosstable-kappa-3x3, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Tabela de concordância 3×3 para uma variável com três categorias."}
 library(dplyr)
 cross.table.kappa <-
   matrix(
@@ -135,7 +109,7 @@ knitr::kable(
 
 ### Quais métodos são adequados para análise de concordância de variáveis ordinais?
 
--   Coeficiente de Cohen ponderado $\kappa_{w}$: mede a concordância corrigida pelo acaso.[@scott1955; @cohen1960]
+- O $\kappa$ ponderado de Cohen ($\kappa_w$) permite atribuir pesos diferentes às discordâncias conforme a distância entre as categorias ordinais.[@scott1955; @cohen1960]
 
 <br>
 
@@ -144,12 +118,6 @@ knitr::kable(
 -   Gráfico de dispersão com a reta de regressão.[@altman1983]
 
 -   Gráfico de limites de concordância (média dos testes vs. diferença entre testes) com a reta de regressão do viés e respectivo no nível de significância $\alpha$ pré-estabelecido.[@altman1983]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece as funções `bland.altman.stats` e `bland.altman.plot` para calcular e apresentar, respectivamente, o gráfico com os limites de concordância entre dois métodos.
-:::
 
 <br>
 
@@ -219,6 +187,58 @@ O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece as funções `bland.altman.st
 
 <br>
 
+## Planejamento do estudo de variabilidade entre observadores
+
+<br>
+
+### Por que incluir vários observadores se o objetivo é estimar a variabilidade intraobservador?
+
+-   As repetições de um único observador permitem estimar sua própria variabilidade, mas limitam a generalização para outros observadores.[@PopovicThomas2017]
+
+<br>
+
+### Como estimar a variabilidade intraobservador e interobservador no mesmo estudo?
+
+-   Quando cada observador mede cada participante várias vezes, uma análise de variância de dois fatores permite separar as fontes de variação.[@PopovicThomas2017]
+
+<br>
+
+## Quais diretrizes orientam o relato de estudos de confiabilidade e concordância?
+
+-   *Guidelines for reporting reliability and agreement studies (GRRAS) were proposed*.[@kottner2011]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *irr*[@irr] fornece a função `kappa2` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Cohen para 2 examinadores.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *irr*[@irr] fornece a função `kappam.fleiss` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Fleiss para mais de 2 examinadores.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *irr*[@irr] fornece a função `kappam.light` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Light para mais de 2 examinadores em dados categóricos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *irr*[@irr] fornece a função `agree` para estimar a concordância percentual entre examinadores.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece as funções `bland.altman.stats` e `bland.altman.plot` para calcular e apresentar, respectivamente, o gráfico com os limites de concordância entre dois métodos.
+:::
+
+<br>
+
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
 O pacote *semTools*[@semTools] fornece a função `reliability` para analisar a confiabilidade de um instrumento.
 :::
@@ -252,34 +272,6 @@ O pacote *irr*[@irr] fornece a função `kripp.alpha` para estimar a confiabilid
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
 O pacote *irr*[@irr] fornece a função `iota` para estimar a confiabilidade utilizando coeficiente $\iota$.
 :::
-
-<br>
-
-## Planejamento do estudo de variabilidade entre observadores
-
-<br>
-
-### Por que incluir vários observadores se o objetivo é estimar a variabilidade intraobservador?
-
--   As repetições de um único observador permitem estimar sua própria variabilidade, mas limitam a generalização para outros observadores.[@PopovicThomas2017]
-
-<br>
-
-### Como estimar a variabilidade intraobservador e interobservador no mesmo estudo?
-
--   Quando cada observador mede cada participante várias vezes, uma análise de variância de dois fatores permite separar as fontes de variação.[@PopovicThomas2017]
-
-<br>
-
-## Diretrizes para redação
-
-<br>
-
-### Quais são as diretrizes para redação de estudos de propriedades psicométricas?
-
--   Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
-
--   *Guidelines for reporting reliability and agreement studies (GRRAS) were proposed*.[@kottner2011]
 
 <br>
 

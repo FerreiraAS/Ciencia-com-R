@@ -236,36 +236,6 @@
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `set.seed` para especificar uma semente e garantir a reprodutibilidade de computações que envolvem números aleatórios.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `rnorm` para simular dados de uma distribuição normal.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `rbinom` para simular dados de uma distribuição Binomial.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `rpois` para simular dados de uma distribuição Poisson.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `rexp` para simular dados de uma distribuição Exponencial.
-:::
-
-<br>
-
 ```{r simulacao-distribuicoes, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Dados simulados a partir de diferentes distribuições: Normal(0,1), Binomial(1,0.4), Poisson(2) e Exponencial(1)."}
 library(dplyr)
 
@@ -294,7 +264,7 @@ ggplot2::ggplot(sim_data, ggplot2::aes(x = Valor)) +
     title = "Dados simulados a partir de diferentes distribuições",
     x = "Valor", y = "Frequência"
   ) +
-  ggplot2::theme_minimal(base_size = 13)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -346,7 +316,7 @@ normal_plot_2x2 <-
     title = "Convergência do histograma → Normal(0,1)",
     x = "Valor", y = "Densidade"
   ) +
-  ggplot2::theme_minimal(base_size = 14)
+  tema_livro(ggplot2::theme_minimal())
 
 normal_plot_2x2
 ```
@@ -407,33 +377,9 @@ ggplot2::ggplot(normal_sum, ggplot2::aes(x = n, y = med)) +
     title = "Convergência da Média e do Desvio-padrão – Normal(0,1)",
     x = "Tamanho da amostra (n, escala log)", y = "Estimativa"
   ) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `set.seed` para especificar uma semente para reprodutibilidade de computações que envolvem números aleatórios.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *simstudy*[@simstudy] fornece as funções `defData` e `genData` para criar variáveis e simular um banco de dados de acordo com o delineamento pré-especificado, respectivamente.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *faux*[@faux] fornece a função `sim_design` para simular um banco de dados de acordo com o delineamento pré-especificado.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *InteractionPoweR*[@InteractionPoweR] fornece a função `generate_interaction` para simular bancos de dados com efeitos de interação.
-:::
 
 <br>
 
@@ -529,12 +475,6 @@ print(p)
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *rsimsum*[@rsimsum] fornece a função `simsum` para computar o desempenho de estudos de simulação.
-:::
-
-<br>
-
 ## Simulação de respostas em escalas Likert
 
 <br>
@@ -569,15 +509,63 @@ O pacote *rsimsum*[@rsimsum] fornece a função `simsum` para computar o desempe
 
 <br>
 
-## Diretrizes para redação
+## Quais diretrizes orientam o relato de estudos de simulação?
+
+- *Strengthening the reporting of empirical simulation studies: Introducing the STRESS guidelines*.[@monks2018]
 
 <br>
 
-### Quais são as diretrizes para redação de estudos de simulação computacional?
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `set.seed` para especificar uma semente e garantir a reprodutibilidade de computações que envolvem números aleatórios.
+:::
 
-- Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
+<br>
 
-- *Strengthening the reporting of empirical simulation studies: Introducing the STRESS guidelines*.[@monks2018]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `rnorm` para simular dados de uma distribuição normal.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `rbinom` para simular dados de uma distribuição Binomial.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `rpois` para simular dados de uma distribuição Poisson.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `rexp` para simular dados de uma distribuição Exponencial.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *simstudy*[@simstudy] fornece as funções `defData` e `genData` para criar variáveis e simular um banco de dados de acordo com o delineamento pré-especificado, respectivamente.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *faux*[@faux] fornece a função `sim_design` para simular um banco de dados de acordo com o delineamento pré-especificado.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *InteractionPoweR*[@InteractionPoweR] fornece a função `generate_interaction` para simular bancos de dados com efeitos de interação.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *rsimsum*[@rsimsum] fornece a função `simsum` para computar o desempenho de estudos de simulação.
+:::
 
 <br>
 

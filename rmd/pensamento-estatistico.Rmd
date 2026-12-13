@@ -144,7 +144,7 @@ ggplot2::ggplot() +
     x = -4,
     y = 3.5,
     label = "População",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   
@@ -162,7 +162,7 @@ ggplot2::ggplot() +
     x = 4,
     y = 2.3,
     label = "Amostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Setas
@@ -180,7 +180,7 @@ ggplot2::ggplot() +
     curvature = -0.2
   ) +
   ggplot2::coord_fixed() +
-  ggplot2::theme_void() +
+  tema_livro(ggplot2::theme_void()) +
   # Texto "Amostragem"
   ggplot2::annotate(
     "text",
@@ -188,7 +188,7 @@ ggplot2::ggplot() +
     y = 3,
     label = "Amostragem",
     color = "darkgray",
-    size = 5,
+    size = fonte_mm,
     fontface = "italic"
   )
 ```
@@ -270,14 +270,14 @@ ggplot2::ggplot() +
   # círculo população
   ggforce::geom_circle(ggplot2::aes(x0 = -6, y0 = 0, r = 3), color = "black") +
   ggimage::geom_image(data = pop_df, ggplot2::aes(x = x_pop, y = y_pop, image = label), size = svg_size) +
-  ggplot2::annotate("text", x = -6, y = 3.5, label = "População", fontface = "bold", size = 5) +
+  ggplot2::annotate("text", x = -6, y = 3.5, label = "População", fontface = "bold", size = fonte_mm) +
   
   # círculos das amostras
   ggforce::geom_circle(data = circulos_amostras, ggplot2::aes(x0 = x0, y0 = y0, r = r), color = "black") +
   ggimage::geom_image(data = amostras_df, ggplot2::aes(x = x, y = y, image = label), size = svg_size) +
   ggplot2::geom_text(data = circulos_amostras,
             ggplot2::aes(x = x0, y = y0 + r + 0.4, label = amostra),
-            fontface = "bold", size = 4) +
+            fontface = "bold", size = fonte_mm) +
   
   # setas
   ggplot2::geom_curve(data = setas,
@@ -286,7 +286,7 @@ ggplot2::ggplot() +
              color = "gray50", curvature = -0.2, linewidth = 0.6) +
   
   ggplot2::coord_fixed() +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 ```
 
 <br>
@@ -504,7 +504,7 @@ ggplot2::ggplot() +
     x = -6,
     y = 3.5,
     label = "População",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Coluna Amostra
@@ -521,7 +521,7 @@ ggplot2::ggplot() +
     x = 0,
     y = 2.3,
     label = "Amostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Coluna Reamostras
@@ -547,7 +547,7 @@ ggplot2::ggplot() +
       y = y + raio_reamostra + 0.4,
       label = label
     ),
-    size = 4.2,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Setas: População → Amostra
@@ -578,7 +578,7 @@ ggplot2::ggplot() +
     linewidth = 0.6,
     curvature = -0.2
   ) +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 ```
 
 <br>
@@ -587,9 +587,7 @@ ggplot2::ggplot() +
 
 <br>
 
-### O que é subamostragem?
-
--   .[@REF]
+### Exemplo de subamostragem
 
 <br>
 
@@ -664,7 +662,7 @@ ggplot2::ggplot() +
     x = -6,
     y = 3.5,
     label = "População",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Círculo da amostra
@@ -679,7 +677,7 @@ ggplot2::ggplot() +
     x = 0,
     y = 2.5,
     label = "Amostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Círculo da subamostra
@@ -694,7 +692,7 @@ ggplot2::ggplot() +
     x = 6,
     y = 1.7,
     label = "Subamostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Setas: população → amostra
@@ -726,7 +724,7 @@ ggplot2::ggplot() +
     curvature = 0.2
   ) +
   ggplot2::coord_fixed() +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 ```
 
 <br>
@@ -735,9 +733,7 @@ ggplot2::ggplot() +
 
 <br>
 
-### O que é superamostragem?
-
--   .[@REF]
+### Exemplo de superamostragem
 
 <br>
 
@@ -813,7 +809,7 @@ ggplot2::ggplot() +
     x = -6,
     y = 3.5,
     label = "População",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Círculo da amostra
@@ -828,7 +824,7 @@ ggplot2::ggplot() +
     x = 0,
     y = 2.5,
     label = "Amostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Círculo da superamostra
@@ -843,7 +839,7 @@ ggplot2::ggplot() +
     x = 6,
     y = 2.8,
     label = "Superamostra",
-    size = 5,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   # Setas: população → amostra
@@ -875,7 +871,7 @@ ggplot2::ggplot() +
     curvature = 0.2
   ) +
   ggplot2::coord_fixed() +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 ```
 
 <br>

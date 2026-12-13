@@ -192,13 +192,7 @@ ggplot2::ggplot(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *anscombiser*[@anscombiser] fornece a função `anscombise` para gerar bancos de dados que compartilham os mesmos valores de parâmetros do Quarteto de Anscombe.
-:::
-
-<br>
-
-## Gráficos
+## Princípios de comunicação gráfica
 
 <br>
 
@@ -324,12 +318,6 @@ p_bar / p_disp
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-Os pacotes *ggplot2*[@ggplot2], *plotly*[@plotly] e *corrplot*[@corrplot] fornecem diversas funções para construção de gráficos tais como `ggplot`, `plot_ly` e `corrplot` respectivamente.
-:::
-
-<br>
-
 ### Quais são os principais obstáculos para bons gráficos?
 
 - Dificuldade técnica, negligência no ensino tradicional e o foco em “beleza” sem clareza podem levar a gráficos ruins, mesmo quando bem intencionados.[@vandemeulebroecke2018]
@@ -342,7 +330,7 @@ Os pacotes *ggplot2*[@ggplot2], *plotly*[@plotly] e *corrplot*[@corrplot] fornec
 
 ### Quais são os tipos de gráficos para variáveis categóricas?
 
-- Gráfico de barras: Mais usado para comparar frequências absolutas ou relativas entre categorias.[@REF]
+-   Gráfico de barras
 
 <br>
 
@@ -362,12 +350,12 @@ dados_barras <- dados %>%
 ggplot2::ggplot(dados_barras, ggplot2::aes(x = Categoria, y = Total, fill = Categoria)) +
   ggplot2::geom_bar(stat = "identity") +
   ggplot2::labs(x = "Categoria", y = "Frequência Total") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de barras empilhadas: Útil para comparar proporções entre grupos em mais de uma variável categórica.[@REF]
+-   Gráfico de barras empilhadas
 
 <br>
 
@@ -387,7 +375,7 @@ dados_barras <- dados %>%
 ggplot2::ggplot(dados, ggplot2::aes(x = Grupo, y = Contagem, fill = Categoria)) +
   ggplot2::geom_bar(stat = "identity") +
   ggplot2::labs(x = "Grupo", y = "Contagem") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -420,7 +408,7 @@ summary_df <- df %>%
 p1 <- ggplot2::ggplot(summary_df, ggplot2::aes(x = interaction(Fator1, Fator2), y = media, fill = Fator1)) +
   ggplot2::geom_bar(stat = "identity", position = ggplot2::position_dodge(), width = 0.6) +
   ggplot2::labs(title = "Média", y = "Média", x = "Grupo") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # 2. Gráfico com média + intervalo de confiança
 p2 <- ggplot2::ggplot(summary_df, ggplot2::aes(x = interaction(Fator1, Fator2), y = media, fill = Fator1)) +
@@ -431,7 +419,7 @@ p2 <- ggplot2::ggplot(summary_df, ggplot2::aes(x = interaction(Fator1, Fator2), 
     subtitle = "Barras de erro representam IC 95%",
     y = "Média", x = "Grupo"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # 3. Gráfico com média + pontos individuais
 p3 <- ggplot2::ggplot(df, ggplot2::aes(x = interaction(Fator1, Fator2), y = Y, fill = Fator1)) +
@@ -443,7 +431,7 @@ p3 <- ggplot2::ggplot(df, ggplot2::aes(x = interaction(Fator1, Fator2), y = Y, f
     y = "Valor", x = "Grupo"
   ) +
   ggplot2::guides(fill = "none") +  # <- oculta a legenda
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # Empilhar os gráficos verticalmente
 library(patchwork)
@@ -454,7 +442,7 @@ library(patchwork)
 
 ### Quais são os tipos de gráficos para variáveis numéricas?
 
-- Histograma: Distribuição de frequência de uma variável contínua. Mostra a forma da distribuição (simétrica, assimétrica, bimodal).[@REF]
+-   Histograma: Distribuição de frequência de uma variável contínua.
 
 <br>
 
@@ -466,12 +454,12 @@ dados <- data.frame(valor = stats::rnorm(1000, mean = 50, sd = 10))
 ggplot2::ggplot(dados, ggplot2::aes(x = valor)) +
   ggplot2::geom_histogram(binwidth = 5, fill = "steelblue", color = "white") +
   ggplot2::labs(x = "Valor", y = "Frequência") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de densidade: Similar ao histograma, mas mais suave. Útil para avaliar a distribuição.[@REF]
+-   Gráfico de densidade: Similar ao histograma, mas mais suave.
 
 <br>
 
@@ -483,12 +471,12 @@ dados <- data.frame(valor = stats::rnorm(1000, mean = 0, sd = 1))
 ggplot2::ggplot(dados, ggplot2::aes(x = valor)) +
   ggplot2::geom_density(fill = "lightblue", alpha = 0.6) +
   ggplot2::labs(x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Diagrama de caixa (*boxplot*): Resume mediana, quartis e valores extremos. Excelente para comparar grupos.[@REF]
+-   Diagrama de caixa (*boxplot*): Resume mediana, quartis e valores extremos.
 
 <br>
 
@@ -504,12 +492,12 @@ dados <- data.frame(
 ggplot2::ggplot(dados, ggplot2::aes(x = grupo, y = medida, fill = grupo)) +
   ggplot2::geom_boxplot() +
   ggplot2::labs(x = "Grupo", y = "Medida") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de violino: Combina boxplot e densidade, mostrando a distribuição da variável. Útil para comparar grupos.[@REF]
+-   Gráfico de violino: Combina boxplot e densidade, mostrando a distribuição da variável.
 
 <br>
 
@@ -526,7 +514,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = grupo, y = medida, fill = grupo)) +
   ggplot2::geom_violin(trim = FALSE, alpha = 0.6) +
   ggplot2::geom_boxplot(width = 0.1, fill = "white", outlier.shape = NA) +
   ggplot2::labs(x = "Grupo", y = "Medida") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -546,13 +534,13 @@ ggplot2::ggplot(df, ggplot2::aes(grupo, y, fill = grupo)) +
   ggplot2::geom_boxplot(width=.15, outlier.shape = NA) +
   ggplot2::geom_jitter(width=.08, alpha=.6, size=1.6) +
   ggplot2::labs(x=NULL, y="Desfecho") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::guides(fill="none")
 ```
 
 <br>
 
-- Gráfico de pontos (*dot plot*): Mostra cada valor individualmente, útil para pequenas amostras e para visualizar a distribuição.[@REF]
+-   Gráfico de pontos (*dot plot*)
 
 <br>
 
@@ -569,14 +557,14 @@ dados <- data.frame(
 ggplot2::ggplot(dados, ggplot2::aes(x = grupo, y = medida, color = grupo)) +
   ggplot2::geom_dotplot(binaxis = "y", stackdir = "center", dotsize = 0.7) +
   ggplot2::labs(x = "Grupo", y = "Medida") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
 ### Quais são os tipos de gráficos para relações entre variáveis?
 
-- Gráfico de dispersão (*scatter plot*): Mostra a relação entre duas variáveis quantitativas. Ideal para investigar correlações.[@REF]
+-   Gráfico de dispersão (*scatter plot*): Mostra a relação entre duas variáveis quantitativas.
 
 <br>
 
@@ -591,12 +579,12 @@ dados <- data.frame(
 ggplot2::ggplot(dados, ggplot2::aes(x = x, y = y)) +
   ggplot2::geom_point(color = "darkblue", alpha = 0.7) +
   ggplot2::labs(x = "Variável X", y = "Variável Y") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de bolhas (*bubble chart*): Expande o gráfico de dispersão adicionando uma terceira variável (tamanho da bolha).[@REF]
+-   Gráfico de bolhas (*bubble chart*)
 
 <br>
 
@@ -612,7 +600,7 @@ dados <- data.frame(
 ggplot2::ggplot(dados, ggplot2::aes(x = x, y = y, size = z)) +
   ggplot2::geom_point(alpha = 0.6, color = "purple") +
   ggplot2::labs(x = "Eixo X", y = "Eixo Y", size = "Variável Z") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -634,13 +622,13 @@ networkD3::sankeyNetwork(
   Links = links, Nodes = nodes,
   Source = "source", Target = "target",
   Value = "value", NodeID = "name",
-  fontSize = 12, nodeWidth = 30
+  fontSize = fonte_px, nodeWidth = 30
 )
 ```
 
 <br>
 
-- Gráfico de categorias paralelas (*parcats*): Mostra relações entre múltiplas variáveis categóricas em paralelo. Útil para visualizar fluxos e proporções.[@REF]
+-   Gráfico de categorias paralelas (*parcats*): Mostra relações entre múltiplas variáveis categóricas em paralelo.
 
 <br>
 
@@ -718,13 +706,14 @@ p <- plotly::plot_ly(
   type       = "parcats",
   dimensions = list(dim_T1, dim_T2, dim_T3),
   line       = line_cfg,
-  labelfont  = list(size = 12),
-  tickfont   = list(size = 11),
+  labelfont  = list(size = fonte_px),
+  tickfont   = list(size = fonte_px),
   hoveron    = "category",      # hover em categorias (ou "color" / "dimension")
   arrangement= "freeform",      # "perpendicular" também é uma boa opção
   bundlecolors = TRUE           # agrupa as cores de caminhos semelhantes
 ) %>%
   plotly::layout(
+    font = list(size = fonte_px),
     margin = list(l = 40, r = 40, t = 80, b = 40)
   )
 
@@ -734,7 +723,7 @@ p
 
 <br>
 
-- Gráfico de pares (*pairs plot*): Mostra relações entre múltiplas variáveis quantitativas por meio de uma matriz de dispersão.[@REF]
+-   Gráfico de pares (*pairs plot*)
 
 <br>
 
@@ -766,7 +755,7 @@ p1 <- GGally::ggpairs(
   columns = c("Var_A", "Var_B", "Var_C", "Var_D"),
   mapping = ggplot2::aes(color = Grupo, alpha = 0.7),
   upper = list(
-    continuous = GGally::wrap("cor", method = "pearson", size = 3)
+    continuous = GGally::wrap("cor", method = "pearson", size = fonte_mm)
   ),
   lower = list(
     continuous = GGally::wrap("points", size = 0.6, shape = 16)
@@ -775,7 +764,7 @@ p1 <- GGally::ggpairs(
     continuous = GGally::wrap("densityDiag")
   )
 ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 
 # Exibir o gráfico
@@ -841,12 +830,12 @@ ggplot2::ggplot(dfp, ggplot2::aes(time, id, fill = value)) +
     ggplot2::geom_tile(color = "white") +
     ggplot2::scale_fill_manual(values = c("Baixo" = "lightblue", "Médio" = "lightgreen", "Alto" = "salmon")) +
     ggplot2::labs(x=NULL, y="Sujeito", fill="Categoria") +
-    ggplot2::theme_minimal()
+    tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico nadador (*swimmer plot*): Representa a duração do acompanhamento individual de cada participante ao longo do tempo, destacando eventos clínicos importantes e pacientes ainda em seguimento.[@REF]
+-   Gráfico nadador (*swimmer plot*)
 
 <br>
 
@@ -917,7 +906,7 @@ p <- ggplot2::ggplot(df) +
     linewidth = 1
   ) +
   # tema
-  ggplot2::theme_bw(base_size = 12) +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::labs(
     x = "Dias após início do tratamento",
     y = "Paciente"
@@ -935,7 +924,7 @@ print(p)
 
 ### Quais são os tipos de gráficos para séries temporais?
 
-- Gráfico de linhas: Mostra a evolução de uma variável ao longo do tempo, com pontos conectados por linhas.[@REF]
+-   Gráfico de linhas
 
 <br>
 
@@ -951,7 +940,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = data, y = valor)) +
   ggplot2::geom_line(color = "darkgreen") +
   ggplot2::geom_point(color = "black", size = 1.5) +
   ggplot2::labs(x = "Data", y = "Valor") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -1019,7 +1008,7 @@ p_waterfall <- ggplot2::ggplot(waterfall_data,
     x = "Paciente (ordenado)",
     y = "% de mudança (melhor resposta)"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(axis.text.x = ggplot2::element_blank(),
         axis.ticks.x = ggplot2::element_blank())
 
@@ -1083,7 +1072,7 @@ p_spider <- ggplot2::ggplot(data_long,
     x = "Semana",
     y = "% de mudança versus baseline"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 p_spider
 ```
@@ -1092,7 +1081,7 @@ p_spider
 
 ### Quais são os tipos de gráficos para dados multivariados?
 
-- Gráfico de dispersão: Representa a relação entre duas variáveis, com pontos e uma linha de tendência.[@REF]
+-   Gráfico de dispersão
 
 <br>
 
@@ -1108,12 +1097,12 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = y)) +
   ggplot2::geom_point(color = "darkblue", alpha = 0.6) +
   ggplot2::geom_smooth(method = "lm", color = "red", se = FALSE) +
   ggplot2::labs(x = "Variável X", y = "Variável Y") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de calor (*heatmap*): Representa dados em uma matriz, com cores indicando intensidade ou frequência.[@REF]
+-   Gráfico de calor (*heatmap*)
 
 <br>
 
@@ -1138,12 +1127,12 @@ ggplot2::ggplot(dados_long, ggplot2::aes(x = `Variável 1`, y = `Variável 2`, f
   ggplot2::scale_fill_gradient2(low = "blue", high = "red", mid = "white",
                                 midpoint = 0, limit = c(-1, 1), name = "Correlação") +
   ggplot2::labs(x = "Variável 1", y = "Variável 2") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Gráfico de radar (ou gráfico de aranha): Representa várias variáveis em um único gráfico, útil para comparar perfis.[@REF]
+-   Gráfico de radar (ou gráfico de aranha)
 
 <br>
 
@@ -1187,24 +1176,6 @@ fmsb::radarchart(dados,
 - Evite gráficos de barras com médias para variáveis contínuas; prefira pontos/box/violino e, em amostras pequenas, exiba todos os dados.[@Weissgerber2019]
 
 - *Checklist*: (1) Mensagem está explícita? (2) Geometria adequada e dados visíveis? (3) Incerteza correta e rotulada? (4) Cores informativas e acessíveis? (5) Escalas comparáveis? (6) Legenda autossuficiente? (7) Diferença clara entre dados e modelos? (8) Arquivo exportado na resolução/tamanho exigidos?[@midway2020]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *ggsci*[@ggsci] fornece palhetas de cores tais como `pal_lancet`, `pal_nejm` e `pal_npg` inspiradas em publicações científicas para uso em gráficos.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *grDevices*[@grDevices] fornece a função `dev.new` para controlar diversos aspectos do gráfico, tais como tamanho e resolução.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *tiff*[@tiff] fornece a função `writeTIFF` para exportar gráficos em formato TIFF.
-:::
 
 <br>
 
@@ -1383,7 +1354,7 @@ data <- PRISMA2020::PRISMA_data(prisma_raw)
 
 plot <- PRISMA2020::PRISMA_flowdiagram(
   data,
-  fontsize = 12,
+  fontsize = fonte_pt,
   interactive = TRUE,
   previous = FALSE,
   other = TRUE
@@ -1426,7 +1397,7 @@ invisible(file.remove(html_file, showWarnings = FALSE))
 
 <br>
 
-```{r fluxograma-consort, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Fluxograma baseado no *Consolidated Standards of Reporting Trials* (CONSORT)."}
+```{r fluxograma-consort, fig.width = 13, fig.height = 11, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Fluxograma baseado no *Consolidated Standards of Reporting Trials* (CONSORT)."}
 # Reprodutibilidade
 set.seed(123)
 
@@ -1552,25 +1523,13 @@ p <- consort::consort_plot(
     "5" = "Seguimento",
     "7" = "Análise"
   ),
-  cex = 0.5
+  cex = 1
 )
 
 plot(p)
 ```
 
 \elandscape
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *PRISMA2020*[@PRISMA2020] fornece a função `PRISMA_flowdiagram` para elaboração do fluxograma de revisões sistemáticas no formato padrão.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *consort*[@consort] fornece a função `consort_plot` para elaboração do fluxograma de ensaios experimentais no formato padrão.
-:::
 
 <br>
 
@@ -1587,6 +1546,48 @@ O pacote *consort*[@consort] fornece a função `consort_plot` para elaboração
 - Priorize clareza e compreensão em vez de ornamentação visual.[@kimber2018]
 
 - Evite representar detalhes desnecessários. Um fluxograma excessivamente complexo pode comprometer sua principal função: facilitar a compreensão do processo representado.[@ensmenger2016]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *anscombiser*[@anscombiser] fornece a função `anscombise` para gerar bancos de dados que compartilham os mesmos valores de parâmetros do Quarteto de Anscombe.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+Os pacotes *ggplot2*[@ggplot2], *plotly*[@plotly] e *corrplot*[@corrplot] fornecem diversas funções para construção de gráficos tais como `ggplot`, `plot_ly` e `corrplot` respectivamente.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *ggsci*[@ggsci] fornece palhetas de cores tais como `pal_lancet`, `pal_nejm` e `pal_npg` inspiradas em publicações científicas para uso em gráficos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *grDevices*[@grDevices] fornece a função `dev.new` para controlar diversos aspectos do gráfico, tais como tamanho e resolução.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *tiff*[@tiff] fornece a função `writeTIFF` para exportar gráficos em formato TIFF.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *PRISMA2020*[@PRISMA2020] fornece a função `PRISMA_flowdiagram` para elaboração do fluxograma de revisões sistemáticas no formato padrão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *consort*[@consort] fornece a função `consort_plot` para elaboração do fluxograma de ensaios experimentais no formato padrão.
+:::
 
 <br>
 

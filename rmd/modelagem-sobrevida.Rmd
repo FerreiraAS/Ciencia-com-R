@@ -102,12 +102,12 @@
 
 ### O que é o tempo médio de sobrevida restrito?
 
--   O tempo médio de sobrevida restrito (*Restricted Mean Survival Time*, $RMST$) é definido como a área sob a curva de sobrevida até um tempo pré-especificado $\tau$ \@ref(eq:rmst).[@hanada2024]
+-   O tempo médio de sobrevida restrito (*Restricted Mean Survival Time*, $RMST$) é definido como a área sob a curva de sobrevida até um tempo pré-especificado $\tau$.[@hanada2024]
 
 <br>
 
 \begin{equation}
-\label{eq:rmst}
+(\#eq:rmst)
 \mu(\tau) = \int_0^{\tau} S(t) dt
 \end{equation}
 
@@ -183,12 +183,14 @@ survminer::ggsurvplot(
   data = dados,
   conf.int = TRUE,
   pval = TRUE,
+  pval.size = fonte_mm,
   risk.table = TRUE,
+  risk.table.fontsize = fonte_mm,
   xlab = "Tempo (unidades simuladas)",
   ylab = "Probabilidade de Sobrevida",
   title = "Curvas de Kaplan–Meier",
   legend.title = "Grupo",
-  ggtheme = ggplot2::theme_minimal()
+  ggtheme = tema_livro(ggplot2::theme_minimal())
 )
 ```
 
@@ -315,12 +317,13 @@ survminer::ggsurvplot(
   data = dados,
   conf.int = TRUE,
   pval = TRUE,
+  pval.size = fonte_mm,
   legend.title = "Grupo",
   legend.labs = c("Controle","Tratamento"),
   xlab = "Tempo (unidades simuladas)",
   ylab = "Probabilidade de Sobrevida",
   title = "Curvas Ajustadas pelo Modelo de Cox",
-  ggtheme = ggplot2::theme_minimal()
+  ggtheme = tema_livro(ggplot2::theme_minimal())
 )
 ```
 

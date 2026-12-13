@@ -54,14 +54,14 @@ população.coin <- população.coin[!duplicated(população.coin$result), ]
 população.coin <- população.coin[order(população.coin$result), ]
 
 espaço.amostral.coin <- tidydice::plot_coin(população.coin, fill_success = NA, ) + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt)) +
   ggplot2::annotate(
     "text",
     x = c(1.45, 2.45),
     y = c(1.45, 1.45),
     label = c("cara", "coroa"),
     color = "black",
-    size = 6,
+    size = fonte_mm,
     fontface = "bold",
     hjust = 0.5,
     vjust = 0.5
@@ -77,7 +77,7 @@ população.dice <- população.dice[!duplicated(população.dice$result), ]
 população.dice <- população.dice[order(população.dice$result), ]
 
 espaço.amostral.dice <- tidydice::plot_dice(população.dice, fill_success = NA) + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 gridExtra::grid.arrange(espaço.amostral.coin, espaço.amostral.dice, nrow = 2)
 ```
@@ -103,21 +103,21 @@ evento.coin <- tidydice::plot_coin(tidydice::flip_coin(
   success = c(1)
 ),
 fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt)) +
   ggplot2::annotate(
     "text",
     x = c(1.45),
     y = c(1.45),
     label = c("cara"),
     color = "black",
-    size = 6,
+    size = fonte_mm,
     fontface = "bold",
     hjust = 0.5,
     vjust = 0.5
   )
 
 espaço.amostral.coin <- tidydice::plot_coin(população.coin, fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt)) +
   ggplot2::annotate(
     "text",
     x = c(1.45, 2.45),
@@ -128,7 +128,7 @@ espaço.amostral.coin <- tidydice::plot_coin(população.coin, fill_success = "g
       labels = c("cara", "coroa")
     ),
     color = "black",
-    size = 6,
+    size = fonte_mm,
     fontface = "bold",
     hjust = 0.5,
     vjust = 0.5
@@ -141,10 +141,10 @@ evento.dice <- tidydice::plot_dice(tidydice::roll_dice(
   success = 4
 ),
 fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 espaço.amostral.dice <- tidydice::plot_dice(população.dice, fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 gridExtra::grid.arrange(
   evento.coin,
@@ -184,39 +184,17 @@ população <- população[!duplicated(população$result), ]
 população <- população[order(população$result), ]
 
 espaço.amostral <- tidydice::plot_dice(população, fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 # seleciona espaço de eventos
 população <- população[população$result == 3 |
                          população$result == 4, ]
 
 espaço.eventos <- tidydice::plot_dice(população, fill_success = "grey") + ggplot2::ggtitle("") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 gridExtra::grid.arrange(espaço.eventos, espaço.amostral, nrow = 2)
 ```
-
-<br>
-
-## Espaço amostral e eventos contínuos
-
-<br>
-
-### O que é espaço amostral contínuo?
-
--   .[@REF]
-
-<br>
-
-### O que é evento contínuo?
-
--   .[@REF]
-
-<br>
-
-### O que é espaço de eventos contínuo?
-
--   .[@REF]
 
 <br>
 
@@ -226,7 +204,7 @@ gridExtra::grid.arrange(espaço.eventos, espaço.amostral, nrow = 2)
 
 ### O que é probabilidade?
 
--   Com um espaço amostral $S$ finito e não vazio de desfechos igualmente prováveis, a probabilidade $P$ de um evento $E$ é a razão entre o número de desfechos no evento $E$ e o número de desfechos no espaço amostral $S$ \@ref(eq:p).[@grami2023]
+-   Com um espaço amostral $S$ finito e não vazio de desfechos igualmente prováveis, a probabilidade $P$ de um evento $E$ é a razão entre o número de desfechos no evento $E$ e o número de desfechos no espaço amostral $S$.[@grami2023]
 
 <br>
 
@@ -239,7 +217,7 @@ P(E) = \frac{\text{número de desfechos em } E}{\text{número de desfechos em } 
 
 -   Um evento $E$ impossível não contém um desfecho e, portanto, nunca ocorre: $P(E)=0$.[@Viti2015; @grami2023]
 
--   Um evento $E$ certo consiste em qualquer um dos desfechos possíveis e, portanto, sempre ocorre: $P(E)=1$.[@grami2023]
+-   O evento certo é o próprio espaço amostral $S$, de modo que $P(S)=1$.[@grami2023]
 
 <br>
 
@@ -249,19 +227,19 @@ P(E) = \frac{\text{número de desfechos em } E}{\text{número de desfechos em } 
 
 -   Axioma I. Probabilidades de um evento $E$ são números não-negativos: $P(E) \geq 0$.[@Viti2015; @grami2023]
 
--   Axioma II. Probabilidade de todos os eventos do espaço amostral $A$ ocorrerem é 100%: $P(S)=1$.[@Viti2015; @grami2023]
+-   Axioma II. A probabilidade do espaço amostral é $P(S)=1$.[@Viti2015; @grami2023]
 
--   Axioma III. A probabilidade de um conjunto *k* de eventos mutuamente exclusivos é igual a soma da probabilidade de cada evento: $P(E_{1} \cup E_{2} \cup ... E_{k}) = P(E_{1}) + P(E_{2}) + ... + P(E_{k})$.[@Viti2015; @grami2023]
+-   Axioma III. Para uma sequência de eventos dois a dois disjuntos, $P(\bigcup_{i=1}^{\infty}E_i)=\sum_{i=1}^{\infty}P(E_i)$.[@Viti2015; @grami2023]
 
 <br>
 
 ### Quais as consequências dos axiomas da probabilidade?
 
--   A soma da probabilidade de dois eventos que dividem o espaço amostral é $100\%$: $P(E)+P(E)^C=1$.[@grami2023]
+-   Um evento e seu complemento satisfazem $P(E)+P(E^c)=1$.[@grami2023]
 
--   O valor máximo de probabilidade de um evento é 100%: $P(S) \leq 1$.[@grami2023]
+-   Para qualquer evento $E$, vale $0 \leq P(E) \leq 1$.[@grami2023]
 
--   A probabilidade é uma função não decrescente do número de desfechos de um evento.[@grami2023]
+-   Se $A \subseteq B$, então $P(A) \leq P(B)$.[@grami2023]
 
 <br>
 
@@ -273,15 +251,15 @@ P(E) = \frac{\text{número de desfechos em } E}{\text{número de desfechos em } 
 
 -   Em experimentos aleatórios, é comum assumir que os eventos de tentativas separadas são independentes devido à independência física de eventos e experimentos.[@grami2023]
 
--   Se a ocorrência do evento $E_{1}$ não tiver efeito na ocorrência do evento $E_{2}$, os eventos $E_{1}$ e $E_{2}$ são considerados estatisticamente independentes.[@grami2023]
+-   Dois eventos $A$ e $B$ são independentes quando $P(A \cap B)=P(A)P(B)$.[@grami2023]
 
 -   Eventos são mutuamente exclusivos, ou disjuntos, se a ocorrência de um exclui a ocorrência dos outros.[@grami2023]
 
--   Se dois eventos $E_{1}$ e $E_{2}$ são mutuamente exclusivos, então os eventos $E_{1}$ e $E_{2}$ não podem ocorrer ao mesmo tempo e, portanto, são eventos independentes.[@grami2023]
+-   Se $A$ e $B$ são disjuntos e ambos têm probabilidade positiva, são dependentes. Nesse caso, $P(A \cap B)=0$, enquanto $P(A)P(B)>0$.[@grami2023]
 
 <br>
 
-```{r independencia-venn, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = FALSE, fig.cap = "Superior: Eventos independentes. Inferior: Eventos dependentes.", fig.width=8, fig.height=8, dpi=300, out.width="100%"}
+```{r independencia-venn, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = FALSE, fig.cap = "Em 100 desfechos equiprováveis, A e B contêm 50 desfechos cada. No painel superior, 25 pertencem a ambos e 25 a nenhum. No inferior, os eventos são disjuntos.", fig.width=8, fig.height=8, dpi=300, out.width="100%"}
 grid::grid.newpage()
 grid::pushViewport(grid::viewport(layout = grid::grid.layout(2, 1)))
 
@@ -290,16 +268,16 @@ grid::pushViewport(grid::viewport(layout.pos.row = 1))
 p1 <- VennDiagram::draw.pairwise.venn(
   area1 = 50,
   area2 = 50,
-  cross.area = 0,
+  cross.area = 25,
   category = c("Evento A", "Evento B"),
   fill = c("lightcoral", "lightgreen"),
   alpha = 0.5,
   cat.cex = 1,
-  cex = 1.5,
+  cex = 1,
   cat.pos = c(-20, 20),
   cat.dist = c(0.06, 0.06),
   main = "Eventos Independentes",
-  print.mode = "percent",
+  print.mode = "raw",
   ind = FALSE
 )
 grid::grid.draw(p1)
@@ -310,16 +288,16 @@ grid::pushViewport(grid::viewport(layout.pos.row = 2))
 p2 <- VennDiagram::draw.pairwise.venn(
   area1 = 50,
   area2 = 50,
-  cross.area = 20,
+  cross.area = 0,
   category = c("Evento A", "Evento B"),
   fill = c("lightcoral", "lightgreen"),
   alpha = 0.5,
   cat.cex = 1,
-  cex = 1.5,
+  cex = 1,
   cat.pos = c(-20, 20),
   cat.dist = c(0.06, 0.06),
   main = "Eventos Dependentes",
-  print.mode = "percent",
+  print.mode = "raw",
   ind = FALSE
 )
 grid::grid.draw(p2)
@@ -332,7 +310,7 @@ grid::popViewport()
 
 -   Em experimentos independentes, o desfecho de uma tentativa é independente dos desfechos de outras tentativas, passadas e/ou futuras.[@grami2023]
 
-- Uma tentativa em um experimento aleatório é independente se a probabilidade de cada desfecho possível não mudar de tentativa para tentativa.[@grami2023]
+- Por exemplo, em lançamentos independentes de uma moeda equilibrada, a probabilidade de cara é $1/2$ mesmo quando se conhecem os resultados anteriores.[@grami2023]
 
 <br>
 
@@ -347,7 +325,7 @@ evento <- tidydice::plot_dice(tidydice::roll_dice(
   success = 4
 ),
 fill_success = "grey") + ggplot2::ggtitle("Evento") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 # simula 1 lançamento de 1 dado
 p1 <- tidydice::plot_dice(tidydice::roll_dice(
@@ -356,7 +334,7 @@ p1 <- tidydice::plot_dice(tidydice::roll_dice(
   success = 4
 ),
 fill_success = "grey") + ggplot2::ggtitle("1 lançamento de 1 dado") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 # simula 3 lançamentos de 1 dado
 p3 <- tidydice::plot_dice(tidydice::roll_dice(
@@ -365,7 +343,7 @@ p3 <- tidydice::plot_dice(tidydice::roll_dice(
   success = 4
 ),
 fill_success = "grey") + ggplot2::ggtitle("3 lançamentos de 1 dado") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 # simula 10 lançamentos de 1 dado
 p10 <- tidydice::plot_dice(tidydice::roll_dice(
@@ -374,7 +352,7 @@ p10 <- tidydice::plot_dice(tidydice::roll_dice(
   success = 4
 ),
 fill_success = "grey") + ggplot2::ggtitle("10 lançamentos de 1 dado") +
-  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
+  ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt))
 
 gridExtra::grid.arrange(evento, p1, evento, p3, evento, p10, nrow = 3)
 ```
@@ -389,9 +367,9 @@ gridExtra::grid.arrange(evento, p1, evento, p3, evento, p10, nrow = 3)
 
 ### O que é probabilidade conjunta?
 
--   Probabilidade conjunta é a probabilidade de ocorrência de dois ou mais eventos independentes $E_{1}$, $E_{2}$, ..., $E_{k}$, independentemente da(s) probabilidade(s) de outro(s) evento(s).[@grami2023]
+-   A probabilidade conjunta de dois eventos $A$ e $B$ é a probabilidade de ambos ocorrerem, denotada por $P(A \cap B)$.[@grami2023]
 
--   Se a probabilidade conjunta dos eventos é nula ($E_{1} \cup E_{2} = 0$), esses dois eventos $E_{1}$ e $E_{2}$ são mutuamente exclusivos ou disjuntos.[@grami2023]
+-   Se $P(A)>0$, a regra do produto fornece $P(A \cap B)=P(A)P(B\mid A)$, mesmo quando os eventos são dependentes.[@grami2023]
 
 <br>
 
@@ -411,7 +389,7 @@ gridExtra::grid.arrange(evento, p1, evento, p3, evento, p10, nrow = 3)
 
 ### O que é a lei dos números anômalos?
 
--   A lei dos números anômalos é uma distribuição de probabilidade que descreve a frequência de ocorrência dos dígitos significativos em muitos conjuntos de dados do mundo real, sendo mais evidente na distribuição do primeiro dígito \@ref(eq:benford).[@Benford1938]
+-   A lei dos números anômalos é uma distribuição de probabilidade que descreve a frequência de ocorrência dos dígitos significativos em muitos conjuntos de dados do mundo real, sendo mais evidente na distribuição do primeiro dígito.[@Benford1938]
 
 <br>
 
@@ -557,12 +535,12 @@ ggplot2::ggplot(dados, ggplot2::aes(x = digito)) +
     x = "Primeiro dígito",
     y = "Probabilidade"
   ) +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   # legend
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 18),
-    axis.text = ggplot2::element_text(size = 14)
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt)
   )
 ```
 
@@ -628,18 +606,18 @@ ggplot2::ggplot(dados, ggplot2::aes(x = digito)) +
 
 ### O que é teorema central do limite?
 
--   Para uma amostra aleatória de tamanho $n$ de uma população com valor esperado igual à média $E[\bar{X_{i}}] = \mu$ e variância $Var[\bar{X_{i}}]$ igual a $\sigma^{2}$, a distribuição amostral da média de uma variável $\bar{X}$ se aproxima de uma distribuição normal $N$ com média $\mu$ e variância $\sigma^{2}/n$ à medida que $n$ aumenta ($n \to \infty$) \@ref(eq:central-limit-theorem):[@kwak2017]
+-   Se $X_1,\ldots,X_n$ são independentes e identicamente distribuídas, com $E[X_i]=\mu$ e $0<\operatorname{Var}(X_i)=\sigma^2<\infty$, a média $\bar X$ tem variância $\sigma^2/n$. Quando $n$ cresce, a média centrada e multiplicada por $\sqrt{n}$ converge em distribuição para uma normal.[@kwak2017]
 
 <br>
 
 \begin{equation}
 (\#eq:central-limit-theorem)
-\sqrt{n}(\bar{X} - \mu) \xrightarrow{n \to \infty} N(0, \sigma^2)
+\sqrt{n}(\bar{X} - \mu) \xrightarrow{d} \mathcal{N}(0, \sigma^2)
 \end{equation}
 
 <br>
 
--   O teorema central do limite demonstra que se o tamanho da amostra $n$ for suficientemente grande, a distribuição amostral das médias obtidas utilizando reamostragem com substituição será aproximadamente normal, com média $\mu$ e variância $\sigma^{2}/n$, independentemente da distribuição da população.[@kwak2017]
+-   Para $n$ suficientemente grande, a distribuição de $\bar X$ pode ser aproximada por uma normal com média $\mu$ e variância $\sigma^2/n$.[@kwak2017]
 
 <br>
 
@@ -681,11 +659,11 @@ histograma_pop <-
     x = "Variável",
     y = "Densidade"
   ) +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 12),
-    axis.text = ggplot2::element_text(size = 10),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 
@@ -770,11 +748,11 @@ histograma_reamostra <- reamostra %>%
   ) +
   ggplot2::facet_wrap(~ reamostra, ncol = 2) +
   ggplot2::labs(title = "Histogramas representando as médias \n de amostras de tamanhos diferentes \n tomadas da população \n com reposição e igual probabilidade", x = "Variável", y = "Densidade") +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 9),
-    axis.text = ggplot2::element_text(size = 9),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 ```
@@ -827,11 +805,11 @@ histograma_pop <-
     x = "Variável",
     y = "Densidade"
   ) +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 12),
-    axis.text = ggplot2::element_text(size = 10),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 
@@ -916,11 +894,11 @@ histograma_reamostra <- reamostra %>%
   ) +
   ggplot2::facet_wrap(~ reamostra, ncol = 2) +
   ggplot2::labs(title = "Histogramas representando as médias \n de 100 amostras de tamanhos diferentes \n tomadas da população \n com reposição e igual probabilidade", x = "Variável", y = "Densidade") +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 9),
-    axis.text = ggplot2::element_text(size = 9),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 ```
@@ -976,11 +954,11 @@ histograma_pop <-
     x = "Variável",
     y = "Densidade"
   ) +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 12),
-    axis.text = ggplot2::element_text(size = 10),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 
@@ -1067,11 +1045,11 @@ histograma_reamostra <- reamostra %>%
   ggplot2::labs(title = "Histogramas representando as médias \n de 100 amostras de tamanhos diferentes \n tomadas da população \n com reposição e igual probabilidade",
                 x = "Variável",
                 y = "Densidade") +
-  ggplot2::theme_bw() +
+  tema_livro(ggplot2::theme_bw()) +
   ggplot2::theme(
-    plot.title = ggplot2::element_text(hjust = 0.5),
-    axis.title = ggplot2::element_text(size = 9),
-    axis.text = ggplot2::element_text(size = 9),
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
+    axis.title = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
     axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
   )
 ```
@@ -1097,13 +1075,7 @@ gridExtra::grid.arrange(histograma_pop,
 
 -   As variáveis aleatórias devem ter média $\mu$ e variância $\sigma^{2}$ finitas.[@kwak2017]
 
--   O tamanho da amostra deve ser suficientemente grande (geralmente, $n \geq 30$).[@kwak2017]
-
-<br>
-
-### Qual a relação entre a lei dos grandes números e o teorema central do limite?
-
-- A lei dos grandes números estabelece que a média amostral converge para a média populacional, sob condições apropriadas. Já o teorema central do limite estabelece que a distribuição da soma ou da média de variáveis aleatórias, após centralização e normalização adequadas, aproxima-se de uma distribuição normal sob determinadas condições, à medida que o tamanho da amostra aumenta.[@REF]
+-   A qualidade da aproximação depende da distribuição da população. Não há tamanho amostral mínimo universal.[@kwak2017]
 
 <br>
 
@@ -1113,7 +1085,7 @@ gridExtra::grid.arrange(histograma_pop,
 
 -   O teorema central do limite implica que os métodos estatísticos que se aplicam a distribuições normais podem ser aplicados a outras distribuições quando suas suposições são satisfeitas.[@kwak2017]
 
--   Como o teorema central do limite determina a distribuição amostral $Z$ \@ref(eq:central-limit-theorem-z) das médias com tamanho amostral suficientemente grande, a média pode ser padronizada para uma distribuição normal com média 0 e variância 1, $N(0,1)$.[@kwak2017]
+-   Como o teorema central do limite determina a distribuição amostral $Z$ das médias com tamanho amostral suficientemente grande, a média pode ser padronizada para uma distribuição normal com média 0 e variância 1, $N(0,1)$.[@kwak2017]
 
 <br>
 
@@ -1188,7 +1160,7 @@ ggplot2::ggplot(amostra, ggplot2::aes(x = Variável)) +
       vjust = 1.1
     ),
     color = "black",
-    size = 3
+    size = fonte_mm
   ) +
   ggplot2::geom_text(
     ggplot2::aes(
@@ -1199,7 +1171,7 @@ ggplot2::ggplot(amostra, ggplot2::aes(x = Variável)) +
       vjust = 1.1
     ),
     color = "black",
-    size = 3
+    size = fonte_mm
   ) +
   ggplot2::geom_text(
     ggplot2::aes(
@@ -1210,7 +1182,7 @@ ggplot2::ggplot(amostra, ggplot2::aes(x = Variável)) +
       vjust = 1.1
     ),
     color = "black",
-    size = 3
+    size = fonte_mm
   ) +
   ggplot2::labs(x = "Variável", y = "Densidade") +
   ggplot2::theme(
@@ -1247,12 +1219,6 @@ ggplot2::ggplot(amostra, ggplot2::aes(x = Variável)) +
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *regtomean*[@regtomean] fornece as funções `cordata` para calcular a correlação entre medidas tipo antes-e-depois e `meechua_reg` para ajustar modelos lineares de regressão.
-:::
-
-<br>
-
 ### Como o fenômeno de regressão para a média pode ser evitado?
 
 -   Aloque os participantes de modo aleatório nos grupos de tratamento e controle para reduzir o fenômeno de regressão para a média.[@barnett2004]
@@ -1261,7 +1227,7 @@ O pacote *regtomean*[@regtomean] fornece as funções `cordata` para calcular a 
 
 <br>
 
-## Pensamento Bayesiano
+## Pensamento bayesiano
 
 <br>
 
@@ -1274,12 +1240,13 @@ O pacote *regtomean*[@regtomean] fornece as funções `cordata` para calcular a 
 <br>
 
 \begin{equation}
-P(H \mid D) = \frac{P(D \mid H)P(H)}{P(D)}
+(\#eq:bayes)
+P(H \mid D) = \frac{P(D \mid H)P(H)}{P(D)}, \qquad P(D)>0
 \end{equation}
 
 <br>
 
--   A probabilidade $P(D)$ considera a evidência sob todas as hipóteses possíveis e funciona como fator de normalização. Em um conjunto discreto de hipóteses, $P(D)=\sum_i P(D \mid H_i)P(H_i)$.[@grami2023]
+-   A probabilidade $P(D)$ considera a evidência sob todas as hipóteses possíveis e funciona como fator de normalização. Para hipóteses discretas, mutuamente exclusivas e exaustivas, $P(D)=\sum_i P(D \mid H_i)P(H_i)$.[@grami2023]
 
 -   A probabilidade *a posteriori* é condicional ao modelo e à distribuição *a priori* escolhidos. Por isso, uma análise Bayesiana exige explicitar essas escolhas e avaliar se as conclusões mudam sob alternativas plausíveis.[@SennBayes2011; @Goligher2024; @Lee2026]
 
@@ -1298,6 +1265,7 @@ P(H \mid D) = \frac{P(D \mid H)P(H)}{P(D)}
 -   Considere uma distribuição *a priori* $\operatorname{Beta}(2,2)$ e uma amostra com 8 sucessos em 10 tentativas. A distribuição *a posteriori* é $\operatorname{Beta}(10,4)$. A média posterior é 10/14, aproximadamente 71,4%.
 
 ```{r bayes-beta-binomial, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Distribuições a priori e a posteriori", fig.width=15, fig.height=4, out.width="100%"}
+graphics::par(cex.main = 1)
 alpha_prior <- 2
 beta_prior <- 2
 sucessos <- 8
@@ -1356,6 +1324,7 @@ legend("topright", c("A priori", "A posteriori"),
 -   Uma verificação preditiva posterior simula novos dados a partir do modelo ajustado e os compara com os dados observados. Diferenças sistemáticas indicam que a distribuição escolhida pode não representar aspectos importantes dos dados.[@burkner2026]
 
 ```{r bayes-verificacao-preditiva, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Distribuição preditiva posterior", fig.width=15, fig.height=4, out.width="100%"}
+graphics::par(cex.main = 1)
 set.seed(1234)
 alpha_posterior <- 10
 beta_posterior <- 4
@@ -1396,6 +1365,12 @@ legend("topright", "Valor observado", col = "firebrick", lwd = 2, bty = "n")
 -   Em ensaios clínicos, a distribuição posterior pode apoiar decisões sobre benefício, dano ou futilidade e também análises adaptativas. Essas decisões exigem critérios explícitos e planejamento das propriedades operacionais do estudo.[@Goligher2024; @Lee2026]
 
 -   O pensamento Bayesiano é uma forma de quantificar e atualizar incerteza, não uma garantia automática de objetividade ou de certeza. A transparência sobre modelo, distribuição *a priori*, análise de sensibilidade e limites da evidência é parte essencial da interpretação.[@SennBayes2011; @Goligher2024; @Lee2026]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *regtomean*[@regtomean] fornece as funções `cordata` para calcular a correlação entre medidas tipo antes-e-depois e `meechua_reg` para ajustar modelos lineares de regressão.
+:::
 
 <br>
 

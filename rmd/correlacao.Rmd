@@ -6,7 +6,7 @@
 </w:p>
 ```
 
-# **Correlação** {#correlacao}
+# **Coeficientes de correlação** {#correlacao}
 
 <br>
 
@@ -15,22 +15,21 @@
 <br>
 
 ```{r pearson, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
-# Reprodutibilidade
-set.seed(1234)
-
+# Os dois coeficientes e os dois ajustes usam os mesmos pares.
+base::set.seed(1234)
 n <- 120L
-
-dados <-
-  tibble::tibble(
-    X = rnorm(n),
-    Y = 0.75 * X + rnorm(n, sd = 0.6)
-  )
+dados <- tibble::tibble(
+  X = base::seq(0, 10, length.out = n),
+  Y = 10 * (1 - base::exp(-X / 2)) + stats::rnorm(n, sd = 0.25)
+)
 
 resultado <-
   correlation::correlation(
     dados,
     method = "pearson"
   )
+
+r_pearson <- resultado$r
 
 tbl_pearson <-
   resultado %>%
@@ -78,24 +77,13 @@ tbl_pearson
 <br>
 
 ```{r spearman, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
-library(dplyr)
-
-# Reprodutibilidade
-set.seed(1234)
-
-n <- 120L
-
-dados <-
-  tibble::tibble(
-    X = rlnorm(n, 2, 0.5),
-    Y = X^0.7 + rnorm(n, 0, 1)
-  )
-
 resultado <-
   correlation::correlation(
     dados,
     method = "spearman"
   )
+
+rho_spearman <- resultado$rho
 
 tbl_spearman <-
   resultado %>%
@@ -135,6 +123,58 @@ tbl_spearman <-
 
 tbl_spearman
 ```
+
+<br>
+
+## Como distinguir uma relação linear de uma relação monotônica?
+
+<br>
+
+- Na regressão linear simples, a reta tem inclinação constante. Na regressão isotônica crescente, os valores ajustados podem aumentar ou permanecer constantes à medida que $X$ aumenta.
+
+```{r correlacao-grafico, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), fig.fullwidth = TRUE, fig.pos = "H", fig.width = 7, fig.height = 3.7, fig.cap = "Os pontos representam os mesmos 120 pares simulados. A reta resume a tendência linear e os degraus mostram o ajuste monotônico não decrescente."}
+# X já está em ordem crescente.
+ajustes <- dplyr::mutate(
+  dados,
+  linear = stats::fitted(stats::lm(Y ~ X, data = dados)),
+  isotonico = stats::isoreg(X, Y)$yf
+)
+
+dispersao <- ggplot2::ggplot(ajustes, ggplot2::aes(X, Y)) +
+  ggplot2::geom_point(color = "#34495E", alpha = 0.60, size = 1.6) +
+  ggplot2::coord_cartesian(ylim = base::range(ajustes$Y, ajustes$linear)) +
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(
+    panel.grid.minor = ggplot2::element_blank(),
+    plot.title = ggplot2::element_text(face = "bold")
+  )
+
+painel_linear <- dispersao +
+  ggplot2::geom_line(ggplot2::aes(y = linear), color = "#006BA6", linewidth = 1) +
+  ggplot2::labs(
+    title = "A   Regressão linear",
+    subtitle = base::paste("Pearson   r =", base::formatC(
+      r_pearson, format = "f", digits = 3, decimal.mark = ","
+    ))
+  )
+
+painel_monotonico <- dispersao +
+  ggplot2::geom_step(ggplot2::aes(y = isotonico), color = "#C45100", linewidth = 0.9) +
+  ggplot2::labs(
+    title = "B   Regressão isotônica",
+    subtitle = base::bquote("Spearman  " * rho == .(base::formatC(
+      rho_spearman, format = "f", digits = 3, decimal.mark = ","
+    )))
+  )
+
+patchwork::wrap_plots(painel_linear, painel_monotonico, ncol = 2)
+```
+
+<br>
+
+- Neste exemplo, $Y$ cresce rapidamente e depois se aproxima de um patamar. A reta subestima os valores na região intermediária de $X$. O ajuste isotônico acompanha a desaceleração do crescimento.
+
+- Pearson mede a associação linear entre os valores originais. Spearman mede a associação monotônica pela correlação de Pearson entre os postos. Os dois coeficientes são calculados a partir dos dados observados, independentemente dos ajustes de regressão.
 
 <br>
 
@@ -700,76 +740,6 @@ tbl_canonica
 
 <br>
 
-## Gráfico de dispersão
-
-<br>
-
-```{r correlacao-grafico, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.pos="H"}
-# Generate data with given correlation
-generate_data <- function(n, rho) {
-  Sigma <- base::matrix(c(1, rho, rho, 1), ncol = 2)
-  MASS::mvrnorm(n = n, mu = c(0, 0), Sigma = Sigma)
-}
-
-# Reproducibility
-base::set.seed(123)
-n <- 100
-
-# Define correlation matrix for 25 panels (5x5), center = 0
-rho_mat <- base::matrix(c(
-  -0.99, -0.95, -0.90, -0.85, -0.80,
-  -0.70, -0.60, -0.50, -0.40, -0.30,
-  -0.20, -0.10,  0.00,  0.10,  0.20,
-   0.30,  0.40,  0.50,  0.60,  0.70,
-   0.80,  0.85,  0.90,  0.95,  0.99
-), nrow = 5, byrow = TRUE)
-
-# Build dataframe
-layout_df <- base::do.call(base::rbind,
-  base::lapply(base::seq_len(base::nrow(rho_mat)), function(r) {
-    base::do.call(base::rbind,
-      base::lapply(base::seq_len(base::ncol(rho_mat)), function(c) {
-        rho <- rho_mat[r, c]
-        m <- generate_data(n, rho)
-        base::data.frame(
-          x = m[,1],
-          y = m[,2],
-          rho = rho,
-          row = base::factor(r, levels = 1:5),
-          col = base::factor(c, levels = 1:5),
-          label = base::sprintf("r = %.2f", rho)
-        )
-      })
-    )
-  })
-)
-
-# Plot
-ggplot2::ggplot(layout_df, ggplot2::aes(x = x, y = y)) +
-  ggplot2::geom_point(alpha = 0.7) +
-  ggplot2::geom_smooth(method = "lm", se = FALSE, color = "gray40") +
-  ggplot2::facet_grid(rows = ggplot2::vars(row), cols = ggplot2::vars(col), drop = FALSE) +
-  ggplot2::labs(x = "X", y = "Y") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(
-    strip.text        = ggplot2::element_blank(),
-    panel.grid.major  = ggplot2::element_blank(),
-    panel.grid.minor  = ggplot2::element_blank(),
-    axis.line         = ggplot2::element_line(color = "black"),
-    aspect.ratio      = 1,
-    panel.spacing     = grid::unit(0.35, "lines"),
-    plot.margin       = ggplot2::margin(10, 5, 10, 5)
-  ) +
-  ggplot2::geom_text(
-    data = stats::aggregate(cbind(x, y) ~ label + row + col, layout_df, function(z) NA)[, c("label","row","col")],
-    inherit.aes = FALSE,
-    ggplot2::aes(x = -Inf, y = Inf, label = label),
-    hjust = -0.05, vjust = 1.1
-  )
-```
-
-<br>
-
 ## Matriz de correlação
 
 <br>
@@ -800,6 +770,7 @@ corrplot::corrplot(
   type = "upper",
   addCoef.col = "black",
   number.digits = 2,
+  number.cex = 1, cl.cex = 1,
   tl.col = "black",
   tl.srt = 45,
   diag = FALSE

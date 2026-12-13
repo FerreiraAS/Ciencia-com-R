@@ -10,7 +10,7 @@
 
 <br>
 
-## Características
+## Síntese quantitativa de estudos
 
 <br>
 
@@ -36,13 +36,7 @@
 
 - Modelo de efeitos aleatórios: assume que os estudos avaliam efeitos verdadeiros diferentes, com uma distribuição normal. É mais apropriado quando há heterogeneidade entre os estudos, pois considera a variação entre eles além do erro de amostragem.[@borenstein2010]
 
-- Modelo de efeitos de rede: estende a meta-análise para comparar múltiplas intervenções simultaneamente, mesmo que não tenham sido comparadas diretamente em estudos. É útil para avaliar a eficácia relativa de várias intervenções.[@REF]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *metafor*[@metafor] fornece a função `forest` para criar figuras tipo *forest plot*.
-:::
+-   Modelo de efeitos de rede: estende a meta-análise para comparar múltiplas intervenções simultaneamente, mesmo que não tenham sido comparadas diretamente em estudos.
 
 <br>
 
@@ -183,32 +177,24 @@ ggplot2::ggplot(curve_data,
     x = "Hedges g",
     y = "Densidade (normalizada)"
   ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(strip.text.y.left = ggplot2::element_text(angle = 0),
                  legend.position = "top")
 ```
 
 <br>
 
-## Conversão de Medidas em Meta-análises
+## Conversão de medidas em meta-análises
 
 <br>
 
 ### O que fazer quando os estudos apresentam resultados com diferentes parâmetros?
-
-- Quando os estudos reportam médias e desvios-padrão, os dados podem ser usados diretamente na metanálise.[@REF]
 
 - Quando apresentam mediana e intervalo interquartil (ou mínimo–máximo), existem métodos estatísticos para converter em média e DP.[@hozo2005]
 
 - Hozo et al. (2005) propuseram fórmulas para estimar a média e o desvio-padrão a partir da mediana, amplitude e tamanho da amostra.[@hozo2005]
 
 - Wan et al. (2014) aperfeiçoaram essas estimativas, oferecendo métodos mais precisos para converter mediana e IQR em média e DP.[@wan2014]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *metafor*[@metafor] fornece a função `conv.fivenum` para converter mínimo/mediana/máximo ou Q1/mediana/Q2 em média e desvio-padrão.
-:::
 
 <br>
 
@@ -234,36 +220,22 @@ O pacote *metafor*[@metafor] fornece a função `conv.fivenum` para converter m�
 
 ### Como avaliar a heterogeneidade entre os estudos?
 
-- A heterogeneidade --- variação não-aleatória --- no efeito do tratamento entre os estudos incluídos em uma meta-análise pode ser avaliada pelo $I^{2}$ \@ref(eq:i-sqr).[@Rucker2008; @Borenstein2022]
+- Para $k\geq 2$ estudos independentes, a estatística $Q$ de Cochran tem $k-1$ graus de liberdade sob a hipótese de homogeneidade. Quando $Q>0$, calcula-se $I^2$ pela expressão a seguir. Se $Q=0$, atribui-se zero a $I^2$.[@Rucker2008; @Borenstein2022]
 
 <br>
 
 \begin{equation}
 (\#eq:i-sqr)
-I^{2} = \max \left( 0, \frac{Q - df}{Q} \right) \times 100\%
+I^{2} = \max \left( 0, \frac{Q - (k-1)}{Q} \right) \times 100\%
 \end{equation}
 
 <br>
 
-- $I^{2}$ representa qual proporção da variância observada reflete a variância nos efeitos verdadeiros em vez do erro de amostragem.[@Borenstein2022]
+- $I^2$ estima a proporção da variabilidade observada entre as estimativas de efeito atribuível à heterogeneidade entre estudos.[@Borenstein2022; @Rucker2008]
 
-- $I^{2}$ mede a proporção da variância total que pode ser atribuída à heterogeneidade entre os estudos incluídos.[@Rucker2008]
-
-- $I^{2}$ não depende da quantidade de estudos incluídos na meta-análise. Entretanto, $I^{2}$ aumenta com a quantidade de participantes incluídos nos estudos meta-analisados.[@Rucker2008]
+- Mesmo que a heterogeneidade dos efeitos verdadeiros permaneça constante, $I^2$ pode aumentar quando os estudos ganham precisão.[@Rucker2008]
 
 - A heterogeneidade entre estudos é explicada de modo mais confiável utilizando dados de pacientes individuais, uma vez que a direção verdadeira da modificação de efeito não pode ser observada a partir de dados agregados no estudo.[@degrooth2023]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *psychmeta*[@psychmeta] fornece a função `ma_d` para meta-analisar valores *d*.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *psychmeta*[@psychmeta] fornece a função `ma_r` para meta-analisar correlações.
-:::
 
 <br>
 
@@ -328,7 +300,7 @@ metafor::forest(
   slab = es$study_id,
   xlab = "Hedges g",
   header = "Ensaios Clínicos",
-  cex = 0.9,
+  cex = 1,
   refline = 0,
   mlab = "Modelo de Efeito Fixo"
 )
@@ -389,7 +361,7 @@ metafor::forest(
   slab = es$study_id,
   xlab = "Hedges g",
   header = "Ensaios Clínicos",
-  cex = 0.9,
+  cex = 1,
   refline = 0,
   mlab = "Modelo de Efeito Aleatório (REML)"
 )
@@ -453,7 +425,7 @@ metafor::forest(
 
 <br>
 
-```{r ma-forest-plot-i2, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Forest plots ilustrativos para faixas usuais de $I^2$."}
+```{r ma-forest-plot-i2, fig.width = 13, fig.height = 10, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Forest plots ilustrativos para faixas usuais de $I^2$."}
 # Reprodutibilidade
 set.seed(123)
 
@@ -520,8 +492,8 @@ plot_forest <- function(obj, main = "") {
          xlab = "Diferença de médias",
          alim = c(min(fit$yi) - 0.5, max(fit$yi) + 0.5),
          header = c("Estudo", "DM [IC 95%]"),
-         cex = 0.5)
-  title(main = main, cex.main = 0.65, line = 1, adj = 0)
+         cex = 1)
+  title(main = main, cex.main = 1, line = 1, adj = 0)
 }
 
 # ---- Faixas desejadas --------------------------------------
@@ -541,7 +513,7 @@ sim_subst  <- simulate_meta_in_band(band = bands[[3]], k = 12)
 sim_cons   <- simulate_meta_in_band(band = bands[[4]], k = 12)
 
 # ---- Forest plots (2x2) -----------------------------------
-op <- par(mfrow = c(2, 2), mar = c(3, 3, 2, 1))
+op <- par(mfrow = c(2, 2), cex = 1, mar = c(4, 3, 2, 1))
 
 plot_forest(sim_low,   main = "Faixa 0–40% (pode não ser importante)")
 plot_forest(sim_mod,   main = "Faixa 30–60% (moderada)")
@@ -568,6 +540,7 @@ par(op)
 <br>
 
 ```{r ma-radial-plot, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Radial plot (gráfico de Galbraith) de uma meta-análise com 15 ensaios clínicos simulados."}
+graphics::par(cex.main = 1)
 # Reprodutibilidade
 set.seed(123)
 
@@ -621,15 +594,9 @@ metafor::radial(
   pch = 21,
   bg = "steelblue4",
   col = "gray20",
-  cex = 1.1
+  cex = 1
 )
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *metafor*[@metafor] fornece a função `radial` para criar um gráfico radial (ou de Galbraith) a partir de uma meta-análise.
-:::
 
 <br>
 
@@ -637,9 +604,7 @@ O pacote *metafor*[@metafor] fornece a função `radial` para criar um gráfico 
 
 <br>
 
-### O que é *crosshair*?
-
-- .[@phillips2010]
+### Representação conjunta de sensibilidade e especificidade
 
 <br>
 
@@ -736,17 +701,11 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = fpr, y = sens)) +
     axis.ticks = ggplot2::element_line(colour = "black"),
 
     # clean text
-    text = ggplot2::element_text(size = 14)
+    text = ggplot2::element_text(size = fonte_pt)
   )
 
 p
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *mada*[@mada] fornece a função `crosshair` para criar um gráfico *crosshair*[@phillips2010] a partir de dados de verdadeiro-positivo, falso-positivo, verdadeiro-negativo e verdadeiro-positivo de tabelas de confusão 2x2.
-:::
 
 <br>
 
@@ -763,6 +722,7 @@ O pacote *mada*[@mada] fornece a função `crosshair` para criar um gráfico *cr
 <br>
 
 ```{r ma-funnel-plot, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Gráficos de funil simulados com baixa e alta heterogeneidade.", fig.width=15, fig.height=4, out.width="100%"}
+graphics::par(cex.main = 1)
 # Reprodutibilidade
 set.seed(123)
 
@@ -799,7 +759,7 @@ simB <- simulate_data(12, mean_delta=0.30, sd_delta=0.60, prefix="B_")
 resB <- metafor::rma.uni(yi=simB$es$yi, vi=simB$es$vi, method="REML")
 
 # --- Plot lado a lado ---
-par(mfrow=c(1,2))   # 1 linha, 2 colunas
+par(mfrow=c(1,2), cex = 1)   # 1 linha, 2 colunas
 
 # Definir limites comuns
 # Limite simétrico no eixo x
@@ -821,7 +781,7 @@ metafor::funnel(resA,
 
 with(simA$es, {
   precisao <- 1/sqrt(vi)
-  text(x=yi, y=precisao, labels=simA$dat$study_id, pos=4, cex=0.7)
+  text(x=yi, y=precisao, labels=simA$dat$study_id, pos=4, cex=1)
 })
 
 # Funnel B
@@ -838,10 +798,10 @@ metafor::funnel(resB,
 
 with(simB$es, {
   precisao <- 1/sqrt(vi)
-  text(x=yi, y=precisao, labels=simB$dat$study_id, pos=4, cex=0.7)
+  text(x=yi, y=precisao, labels=simB$dat$study_id, pos=4, cex=1)
 })
 
-par(mfrow=c(1,1))
+par(mfrow=c(1,1), cex = 1)
 ```
 
 <br>
@@ -916,7 +876,7 @@ par(mfrow=c(1,1))
 
 - Para desfechos dicotômicos expressos como *odds ratio* ($OR$) com baixa heterogeneidade ($\tau^2 < 0,1$), considerar os testes de Harbord, Peters ou Rücker.[@sterne2011]
 
-- Para desfechos dicotômicos expressos como *odds ratio*($OR$) com alta heterogeneidade ($\tau^2 > 0,1$), o teste de Rücker com transformação $arcsine$ é mais indicado.[@sterne2011]
+- Para desfechos dicotômicos expressos como *odds ratio*($OR$) com alta heterogeneidade ($\tau^2 > 0,1$), o teste de Rücker com transformação arco-seno é mais indicado.[@sterne2011]
 
 <br>
 
@@ -930,36 +890,52 @@ par(mfrow=c(1,1))
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *psychmeta*[@psychmeta] fornece a função `plot_funnel` para criar figuras tipo *funnel plot*.
-:::
+## Quais diretrizes orientam o relato de meta-análises?
 
-<br>
-
-## Diretrizes para redação
-
-<br>
-
-### Quais são as diretrizes para redação de meta-análises?
-
-- Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
-
-- *The PRISMA 2020 statement: An updated guideline for reporting systematic reviews*.[@page2021]
-
-- *Transparent reporting of multivariable prediction models for individual prognosis or diagnosis: checklist for systematic reviews and meta-analyses (TRIPOD-SRMA)*.[@snell2023]
+- Para relatar a revisão sistemática que inclui a meta-análise, use o PRISMA 2020.[@page2021] Para sínteses de estudos de modelos de predição, consulte também o TRIPOD-SRMA.[@snell2023]
 
 - *Meta-analysis of observational studies in epidemiology: a proposal for reporting. Meta-analysis Of Observational Studies in Epidemiology (MOOSE) group*.[@stroup2000]
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *metagear*[@metagear] fornece a função `plot_PRISMA` para gerar o fluxograma de uma revisão sistemática de acordo com o *Preferred Reporting Items for Systematic Reviews and Meta-Analyses*[@Moher2015].
+O pacote *metafor*[@metafor] fornece a função `forest` para criar figuras tipo *forest plot*.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *PRISMA2020*[@PRISMA2020] fornece a função `PRISMA_flowdiagram` para elaboração do fluxograma de revisões sistemáticas no formato padrão.
+O pacote *metafor*[@metafor] fornece a função `conv.fivenum` para converter mínimo/mediana/máximo ou Q1/mediana/Q2 em média e desvio-padrão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *psychmeta*[@psychmeta] fornece a função `ma_d` para meta-analisar valores *d*.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *psychmeta*[@psychmeta] fornece a função `ma_r` para meta-analisar correlações.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *metafor*[@metafor] fornece a função `radial` para criar um gráfico radial (ou de Galbraith) a partir de uma meta-análise.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *mada*[@mada] fornece a função `crosshair` para criar um gráfico *crosshair*[@phillips2010] a partir de dados de verdadeiro-positivo, falso-positivo, verdadeiro-negativo e verdadeiro-positivo de tabelas de confusão 2x2.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *psychmeta*[@psychmeta] fornece a função `plot_funnel` para criar figuras tipo *funnel plot*.
 :::
 
 <br>

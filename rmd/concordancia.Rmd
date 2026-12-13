@@ -6,7 +6,7 @@
 </w:p>
 ```
 
-# **Concordância** {#concordancia}
+# **Medidas de concordância** {#concordancia}
 
 <br>
 
@@ -67,10 +67,10 @@ ggplot2::ggplot(tab_concordancia,
        ggplot2::aes(x = Avaliador_1, y = Avaliador_2, fill = n)) +
   ggplot2::geom_tile(color = "white") +
   ggplot2::geom_text(ggplot2::aes(label = paste0(n, "\n(", round(`Percentual (%)`, 1), "%)")),
-            size = 4) +
+            size = fonte_mm) +
   ggplot2::scale_fill_viridis_c(name = "Frequência") +
   ggplot2::labs(x = "Avaliador 1", y = "Avaliador 2") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -156,10 +156,10 @@ tab_ordinal <-
 
 ggplot(tab_ordinal, aes(Avaliador_1, Avaliador_2, fill = n)) +
   geom_tile(color = "white") +
-  geom_text(aes(label = n), size = 4) +
+  geom_text(aes(label = n), size = fonte_mm) +
   scale_fill_viridis_c(name = "Frequência") +
   labs(x = "Avaliador 1", y = "Avaliador 2") +
-  theme_minimal()
+  tema_livro(theme_minimal())
 ```
 
 <br>
@@ -293,7 +293,7 @@ ggplot2::ggplot(diferencas, ggplot2::aes(Media, Diferenca)) +
   ggplot2::labs(title = "Bland–Altman",
                 subtitle = "Viés médio em azul e limites de concordância de 95% tracejados",
                 x = "Média (X + Y) / 2", y = "Diferença (X − Y)") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Distribuição das diferenças pareadas
 ggplot2::ggplot(diferencas, ggplot2::aes(Diferenca)) +
@@ -306,7 +306,7 @@ ggplot2::ggplot(diferencas, ggplot2::aes(Diferenca)) +
                 subtitle = "Viés médio em azul e limites de concordância de 95% tracejados",
                 x = "Diferença (X − Y)",
                 y = "Frequência absoluta") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Calibração de Y em função de X
 calibracao <- stats::lm(Y ~ X, data = diferencas)
@@ -324,7 +324,7 @@ ggplot2::ggplot(diferencas, ggplot2::aes(X, Y)) +
                                        coef(calibracao)[1], coef(calibracao)[2])),
     x = "X (avaliador 1)", y = "Y (avaliador 2)"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 tibble::tibble(
   Estatística = c("Viés médio", "Limite inferior de concordância", "Limite superior de concordância"),

@@ -14,12 +14,6 @@
 
 <br>
 
-### O que são modelos estocásticos?
-
--   .[@REF]
-
-<br>
-
 ### O que são cadeias de Markov?
 
 -   As cadeias de Markov descrevem processos em que o estado futuro depende apenas do estado presente, e não da trajetória passada.[@haggstrom2007]
@@ -46,7 +40,7 @@ mc <- new("markovchain",
 # --- Gráfico com setas (usa plot do próprio pacote) ---
 markovchain::plot(mc, 
                   vertex.size = 40,
-                  vertex.label.cex = 1.5
+                  vertex.label.cex = 1, edge.label.cex = 1
 )
 ```
 
@@ -110,14 +104,14 @@ g1 <- ggplot2::ggplot(df_traj,
     breaks = 1:base::length(estados_niveis),
     labels = estados_niveis
   ) +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(title = "Trajetória de Estados",
                 x = "Tempo (passos)", y = "Estado")
 
 g2 <- ggplot2::ggplot(df_prop_long,
                       ggplot2::aes(x = tempo, y = proporcao, group = estado)) +
   ggplot2::geom_line(linewidth = 1) +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(title = "Proporção Acumulada por Estado",
                 x = "Tempo (passos)", y = "Proporção") +
   ggplot2::ylim(0, 1)

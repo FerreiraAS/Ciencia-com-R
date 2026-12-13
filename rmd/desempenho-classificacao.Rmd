@@ -159,6 +159,7 @@ riskyr::plot_prism(
   main = NULL,
   sub = NULL,
   col_pal = riskyr::pal_bw,
+  cex_lbl = 1,
   f_lbl = "nam",
   p_lbl = "no",
   lbl_txt = my_txt,
@@ -168,19 +169,13 @@ riskyr::plot_prism(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *riskyr*[@riskyr] fornece a função `plot_prism` para construir árvores de frequência a partir de diferentes cenários.
-:::
-
-<br>
-
 ### Quais medidas de desempenho podem ser calculadas a partir de uma tabela 2x2?
 
 - A tabela permite calcular sensibilidade, especificidade, VPP, VPN, LR+, LR−, DOR, acurácia (CCR), taxa de classificação incorreta (MCR) e índice de Youden.[@Shaikh2011]
 
 <br>
 
-- Sensibilidade ($SEN$) \@ref(eq:sen): Proporção de verdadeiro-positivos dentre aqueles com a condição.[@greenhalgh1997b]
+- Sensibilidade ($SEN$): Proporção de verdadeiro-positivos dentre aqueles com a condição.[@greenhalgh1997b]
 
 <br>
 
@@ -191,7 +186,7 @@ SEN = \dfrac{VP}{VP+FN}
 
 <br>
 
-- Especificidade ($ESP$) \@ref(eq:esp): Proporção de verdadeiro-negativos dentre aqueles sem a condição.[@greenhalgh1997b]
+- Especificidade ($ESP$): Proporção de verdadeiro-negativos dentre aqueles sem a condição.[@greenhalgh1997b]
 
 <br>
 
@@ -249,7 +244,7 @@ ggplot2::ggplot(df, ggplot2::aes(x = threshold)) +
                     y = 0.75,                 # posição vertical do texto
                     label = lbl,
                     hjust = -0.1, vjust = 1,  # empurra um pouco para a direita do t*
-                    size = 3.5
+                    size = fonte_mm
   ) +
   ggplot2::scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0,1)) +
@@ -259,12 +254,12 @@ ggplot2::ggplot(df, ggplot2::aes(x = threshold)) +
     title = "Trade-off entre Sensibilidade e Especificidade",
     caption = "Linhas: sólida = Sensibilidade; tracejada = Especificidade; pontilhada = Limiar ótimo (Youden J)"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-- Valor preditivo positivo ($VPP$) \@ref(eq:vpp): Proporção de casos corretamente identificados como verdadeiro-positivos.[@greenhalgh1997b]
+- Valor preditivo positivo ($VPP$): Proporção de casos corretamente identificados como verdadeiro-positivos.[@greenhalgh1997b]
 
 <br>
 
@@ -275,7 +270,7 @@ VPP = \dfrac{VP}{VP+FP}
 
 <br>
 
-- Valor preditivo negativo ($VPN$) \@ref(eq:vpn): Proporção de controles corretamente identificados como verdadeiro-negativos.[@greenhalgh1997b]
+- Valor preditivo negativo ($VPN$): Proporção de controles corretamente identificados como verdadeiro-negativos.[@greenhalgh1997b]
 
 <br>
 
@@ -286,40 +281,31 @@ VPN = \dfrac{VN}{VN+FN}
 
 <br>
 
-- Razão de verossimilhança positiva ($LR+$) \@ref(eq:lrplus): Quantifica o quanto a probabilidade de a condição estar presente aumenta quando o teste é positivo.[@Deeks2004]
+- Razão de verossimilhança positiva ($LR+$): Quantifica o quanto a probabilidade de a condição estar presente aumenta quando o teste é positivo.[@Deeks2004]
 
 <br>
 
 \begin{equation}
 (\#eq:lrplus)
-LR+ = \dfrac{SEN}{1 - ESP} = \dfrac{VP/(VP+FN)}{FP/(FP+VN)}
+LR^{+} = \dfrac{SEN}{1 - ESP} = \dfrac{VP/(VP+FN)}{FP/(FP+VN)}
 \end{equation}
 
 <br>
 
-- Razão de verossimilhança negativa ($LR-$) \@ref(eq:lrminus): Quantifica o quanto a probabilidade de a condição estar presente diminui quando o teste é negativo.[@Deeks2004]
+- Razão de verossimilhança negativa ($LR-$): Quantifica o quanto a probabilidade de a condição estar presente diminui quando o teste é negativo.[@Deeks2004]
 
 <br>
 
 \begin{equation}
 (\#eq:lrminus)
-LR- = \dfrac{1 - SEN}{ESP} = \dfrac{FN/(VP+FN)}{VN/(FP+VN)}
+LR^{-} = \dfrac{1 - SEN}{ESP} = \dfrac{FN/(VP+FN)}{VN/(FP+VN)}
 \end{equation}
 
 <br>
 
-- Acurácia ($ACU$), também denominada taxa de classificação correta ($CCR$), \@ref(eq:acu): Proporção de casos e controles corretamente identificados.[@greenhalgh1997b; @Shaikh2011]
+- Acurácia ($ACU$), também denominada taxa de classificação correta ($CCR$): Proporção de casos e controles corretamente identificados.[@greenhalgh1997b; @Shaikh2011]
 
-<br>
-
-\begin{equation}
-(\#eq:acu)
-ACU = CCR = \dfrac{VP+VN}{VP+VN+FP+FN}
-\end{equation}
-
-<br>
-
-- Taxa de classificação incorreta ($MCR$), \@ref(eq:mcr): Proporção de casos e controles classificados incorretamente, complementar à acurácia.[@Shaikh2011]
+- Taxa de classificação incorreta ($MCR$): Proporção de casos e controles classificados incorretamente, complementar à acurácia.[@Shaikh2011]
 
 <br>
 
@@ -330,7 +316,7 @@ MCR = \dfrac{FP+FN}{VP+VN+FP+FN} = 1 - ACU
 
 <br>
 
-- Razão de chances diagnóstica ($DOR$) \@ref(eq:dor1), \@ref(eq:dor2) e \@ref(eq:dor3): Razão entre a chance de um teste ser positivo quando a condição está presente e a chance de um teste ser positivo quando a condição está ausente.[@Glas2003]
+- Razão de chances diagnóstica ($DOR$): Razão entre a chance de um teste ser positivo quando a condição está presente e a chance de um teste ser positivo quando a condição está ausente.[@Glas2003]
 
 <br>
 
@@ -350,7 +336,7 @@ DOR = \dfrac{SEN/(1-SEN)}{(1-ESP)/ESP} = \dfrac{SEN \cdot ESP}{(1-SEN) \cdot (1-
 
 \begin{equation}
 (\#eq:dor3)
-DOR = \dfrac{LR+}{LR-}
+DOR = \dfrac{LR^{+}}{LR^{-}}
 \end{equation}
 
 <br>
@@ -412,25 +398,13 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *riskyr*[@riskyr] fornece a função `comp_prob` para estimar 13 probabilidades relacionadas ao desempenho de classificação em tabelas 2x2.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *caret*[@caret] fornece a função `confusionMatrix` para estimar 11 probabilidades relacionadas ao desempenho de classificação em tabelas 2x2.
-:::
-
-<br>
-
 ## F-score
 
 <br>
 
 ### O que é o F-score?
 
-- O F-score ponderado ($F_{\beta}$), definido na equação \@ref(eq:fbeta-classificacao), combina precisão (valor preditivo positivo, $VPP$) e sensibilidade ($SEN$) em uma média harmônica, na qual valores maiores de $\beta$ dão mais peso à sensibilidade.[@assel2025]
+- O F-score ponderado ($F_{\beta}$) combina precisão (valor preditivo positivo, $VPP$) e sensibilidade ($SEN$) em uma média harmônica, na qual valores maiores de $\beta$ dão mais peso à sensibilidade.[@assel2025]
 
 <br>
 
@@ -544,7 +518,7 @@ knitr::kable(
 
 ### Quais são as medidas básicas na 2×3?
 
-- Acurácia em POS ($M_{PT}$), equação \@ref(eq:mpt): Proporção de positivos corretamente identificados na região POS.[@xu2020]
+- Acurácia em POS ($M_{PT}$): Proporção de positivos corretamente identificados na região POS.[@xu2020]
 
 <br>
 
@@ -555,7 +529,7 @@ M_{PT} = \dfrac{|POS \cap C|}{|POS|}
 
 <br>
 
-- Erro em POS ($M_{PF}$), equação \@ref(eq:mpf): Proporção de negativos incorretamente classificados na região POS.[@xu2020]
+- Erro em POS ($M_{PF}$): Proporção de negativos incorretamente classificados na região POS.[@xu2020]
 
 <br>
 
@@ -566,7 +540,7 @@ M_{PF} = \dfrac{|POS \cap C^{c}|}{|POS|}
 
 <br>
 
-- Acurácia em NEG ($M_{NF}$), equação \@ref(eq:mnf): Proporção de negativos corretamente identificados na região NEG.[@xu2020]
+- Acurácia em NEG ($M_{NF}$): Proporção de negativos corretamente identificados na região NEG.[@xu2020]
 
 <br>
 
@@ -575,7 +549,7 @@ M_{PF} = \dfrac{|POS \cap C^{c}|}{|POS|}
 M_{NF} = \dfrac{|NEG \cap C^{c}|}{|NEG|}
 \end{equation}
 
-- Erro em NEG ($M_{NT}$), equação \@ref(eq:mnt): Proporção de positivos incorretamente classificados na região NEG.[@xu2020]
+- Erro em NEG ($M_{NT}$): Proporção de positivos incorretamente classificados na região NEG.[@xu2020]
 
 <br>
 
@@ -586,7 +560,7 @@ M_{NT} = \dfrac{|NEG \cap C|}{|NEG|}
 
 <br>
 
-- Frações em BND ($M_{BT}$ e $M_{BF}$), equações \@ref(eq:mbt) e \@ref(eq:mbf): Proporção de deferimentos verdadeiros e falsos.[@xu2020]
+- Frações em BND ($M_{BT}$ e $M_{BF}$): Proporção de deferimentos verdadeiros e falsos.[@xu2020]
 
 <br>
 
@@ -785,7 +759,7 @@ p <- ggplot2::ggplot() +
     x = "1 - Especificidade", y = "Sensibilidade",
     color = "Modelo", shape = "Cutoff"
   ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::coord_equal(xlim = c(0,1), ylim = c(0,1)) +   # garante quadrado
   ggplot2::scale_x_continuous(limits = c(0,1), expand = c(0,0)) +
   ggplot2::scale_y_continuous(limits = c(0,1), expand = c(0,0))
@@ -807,7 +781,7 @@ print(p)
 
 - O ponto de corte em uma curva ROC representa um balanço entre sensibilidade e especificidade, ou seja, a taxa de verdadeiros positivos e a taxa de falsos positivos.[@he2024; @park2004]
 
-- O método de Youden \@ref(eq:youden) maximiza a diferença entre a taxa de verdadeiros positivos e a taxa de falsos positivos. O ponto de corte ideal será aquele com maior valor de $Y$.[@YOUDEN1950]
+- O método de Youden maximiza a diferença entre a taxa de verdadeiros positivos e a taxa de falsos positivos. O ponto de corte ideal será aquele com maior valor de $Y$.[@YOUDEN1950]
 
 <br>
 
@@ -818,7 +792,7 @@ Y = SEN + ESP - 1
 
 <br>
 
-- O método da distância Euclidiana \@ref(eq:euclidean) minimiza a distância entre um ponto da curva ROC e o ponto (0,1), que representa sensibilidade perfeita ($SEN = 100%$) e especificidade perfeita ($ESP = 100%$). O ponto de corte ideal será aquele com menor valor de $D$.[@yarnold2014]
+- O método da distância Euclidiana minimiza a distância entre um ponto da curva ROC e o ponto (0,1), que representa sensibilidade perfeita ($SEN = 100\%$) e especificidade perfeita ($ESP = 100\%$). O ponto de corte ideal será aquele com menor valor de $D$.[@yarnold2014]
 
 <br>
 
@@ -839,7 +813,7 @@ D = \sqrt{(1 - SEN)^2 + (1 - ESP)^2}
 
 ### Como calcular a AUC?
 
-- Método não paramétrico: soma das áreas trapezoidais sob a curva empírica \@ref(eq:auc). Pode subestimar AUC quando os dados são discretos.[@park2004]
+- Método não paramétrico: soma das áreas trapezoidais sob a curva empírica. Pode subestimar AUC quando os dados são discretos.[@park2004]
 
 <br>
 
@@ -850,7 +824,7 @@ AUC = \sum_{i=1}^{n-1} (x_{i+1} - x_i) \cdot \dfrac{y_i + y_{i+1}}{2}
 
 <br>
 
-- Método paramétrico (binormal): mais robusto para dados em escala ordinal, com viés reduzido \@ref(eq:auc-binormal), onde$\Phi$ é a função de distribuição acumulada da Normal padrão, $\mu_1$ e $\mu_0$ são as médias dos escores para os grupos positivo e negativo, respectivamente, e $\sigma_1^2$ e $\sigma_0^2$ são as variâncias dos escores para os grupos positivo e negativo, respectivamente.[@park2004]
+- Método paramétrico (binormal): mais robusto para dados em escala ordinal, com viés reduzido, onde $\Phi$ é a função de distribuição acumulada da Normal padrão, $\mu_1$ e $\mu_0$ são as médias dos escores para os grupos positivo e negativo, respectivamente, e $\sigma_1^2$ e $\sigma_0^2$ são as variâncias dos escores para os grupos positivo e negativo, respectivamente.[@park2004]
 
 <br>
 
@@ -965,7 +939,7 @@ ggplot2::ggplot() +
     "text",
     x = 0.10, y = 0.12,
     label = sprintf("AUC parcial = %.3f", auc_parcial),
-    size = 4
+    size = fonte_mm
   ) +
   ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
   ggplot2::scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
@@ -975,14 +949,8 @@ ggplot2::ggplot() +
     y = "Sensibilidade",
     caption = "Área sombreada: integração trapezoidal entre FPR = 0 e FPR = 0,20."
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *proc*[@pROC] fornece a função `plot.roc` para criar uma curva ROC.
-:::
 
 <br>
 
@@ -1040,7 +1008,7 @@ O pacote *proc*[@pROC] fornece a função `plot.roc` para criar uma curva ROC.
 
 - A curva ROC com limiar duplo (*double-threshold ROC*) avalia um intervalo definido por dois limiares, inferior ($T_L$) e superior ($T_U$). Os resultados dentro do intervalo ($T_L \leq X \leq T_U$) são classificados como positivos; os resultados fora dele, como negativos.[@ferreira2021]
 
-- A função indicadora que define a classificação por intervalo \@ref(eq:dtroc-indicator).
+- A função indicadora que define a classificação por intervalo.
 
 <br>
 
@@ -1055,7 +1023,7 @@ I(X,T_L,T_U) =
 
 <br>
 
-- A sensibilidade é a probabilidade de um indivíduo positivo apresentar um resultado dentro do intervalo \@ref(eq:dtroc-sensibilidade), e a especificidade é a probabilidade de um indivíduo negativo apresentar um resultado fora dele \@ref(eq:dtroc-especificidade):
+- A sensibilidade é a probabilidade de um indivíduo positivo apresentar um resultado dentro do intervalo, e a especificidade é a probabilidade de um indivíduo negativo apresentar um resultado fora dele:
 
 <br>
 
@@ -1130,59 +1098,6 @@ ESP = P(X < T_L \;\text{ou}\; X > T_U \mid Y = 0)
 ### Como representar três classes simultaneamente?
 
 - Para três classes ordenadas, a superfície ROC representa em três dimensões as sensibilidades das classes ao variar dois pontos de corte, e o volume sob a superfície resume a discriminação global.[@NakasYiannoutsos2004]
-
-<br>
-
-```{r superficie-roc, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Superfície ROC teórica para um classificador ordinal de três classes, construída a partir de dois pontos de corte.", fig.width=8, fig.height=6, dpi=300, out.width="80%"}
-library(dplyr)
-
-# Distribuições simuladas para três classes ordenadas
-limiar_inferior <- seq(-3, 2, length.out = 50)
-limiar_superior <- seq(3, -2, length.out = 50)
-
-# Sensibilidades das classes extremas
-sens_classe_baixa <- stats::pnorm(
-  limiar_inferior,
-  mean = 0,
-  sd = 1
-)
-sens_classe_alta <- 1 - stats::pnorm(
-  limiar_superior,
-  mean = 2,
-  sd = 1
-)
-
-# Sensibilidade da classe intermediária para cada par de limiares
-sens_classe_intermediaria <- matrix(
-  NA_real_,
-  nrow = length(limiar_superior),
-  ncol = length(limiar_inferior)
-)
-for (i in seq_along(limiar_superior)) {
-  valido <- limiar_inferior < limiar_superior[i]
-  sens_classe_intermediaria[i, valido] <-
-    stats::pnorm(limiar_superior[i], mean = 1, sd = 1) -
-    stats::pnorm(limiar_inferior[valido], mean = 1, sd = 1)
-}
-
-plotly::plot_ly(
-  x = sens_classe_baixa,
-  y = sens_classe_alta,
-  z = sens_classe_intermediaria,
-  type = "surface",
-  connectgaps = FALSE,
-  showscale = FALSE,
-  colorscale = "Viridis"
-) %>%
-  plotly::layout(
-    scene = list(
-      xaxis = list(title = "Sensibilidade: classe baixa"),
-      yaxis = list(title = "Sensibilidade: classe alta"),
-      zaxis = list(title = "Sensibilidade: classe intermediária")
-    ),
-    margin = list(l = 0, r = 0, b = 0, t = 20)
-  )
-```
 
 <br>
 
@@ -1294,7 +1209,7 @@ knitr::kable(
 
 <br>
 
-### Quais cenários de testes binários são apresentados na Figura 1?
+### Como estimar a acurácia de testes binários sem padrão-ouro?
 
 - **Binary, single test without covariates:** um teste binário sem covariáveis exige informação ou restrições adicionais, pois prevalência, sensibilidade e especificidade não são identificáveis apenas pela distribuição observada do teste.[@SunZhou2025]
 
@@ -1306,7 +1221,7 @@ knitr::kable(
 
 <br>
 
-### Quais cenários de testes contínuos são apresentados na Figura 1?
+### Como estimar a acurácia de testes contínuos sem padrão-ouro?
 
 - **Continuous, single test without covariates:** para um teste contínuo sem covariáveis, modelos de mistura estimam as distribuições dos resultados nas classes latentes e, a partir delas, a curva ROC e a área sob a curva.[@SunZhou2025]
 
@@ -1318,7 +1233,7 @@ knitr::kable(
 
 <br>
 
-### Quais cenários de testes ordinais são apresentados na Figura 1?
+### Como estimar a acurácia de testes ordinais sem padrão-ouro?
 
 - **Ordinal, parametric ROC estimation:** a estimação paramétrica da curva ROC para testes ordinais pode assumir variáveis latentes contínuas com distribuição normal multivariada ou incorporar efeitos aleatórios.[@SunZhou2025]
 
@@ -1326,15 +1241,33 @@ knitr::kable(
 
 <br>
 
-## Diretrizes para redação
+## Quais diretrizes orientam o relato de estudos diagnósticos?
+
+- *STARD 2015: An Updated List of Essential Items for Reporting Diagnostic Accuracy Studies*.[@bossuyt2015]
 
 <br>
 
-### Quais são as diretrizes para redação de estudos diagnósticos?
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *riskyr*[@riskyr] fornece a função `plot_prism` para construir árvores de frequência a partir de diferentes cenários.
+:::
 
-- Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
+<br>
 
-- *STARD 2015: An Updated List of Essential Items for Reporting Diagnostic Accuracy Studies*.[@bossuyt2015]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *riskyr*[@riskyr] fornece a função `comp_prob` para estimar 13 probabilidades relacionadas ao desempenho de classificação em tabelas 2x2.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *caret*[@caret] fornece a função `confusionMatrix` para estimar 11 probabilidades relacionadas ao desempenho de classificação em tabelas 2x2.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *proc*[@pROC] fornece a função `plot.roc` para criar uma curva ROC.
+:::
 
 <br>
 

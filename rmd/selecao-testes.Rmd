@@ -1010,7 +1010,7 @@ grafico_curva <- ggplot2::ggplot(
     y = "Efeito estimado de x sobre y",
     title = "Estimativas ordenadas por magnitude"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(axis.text.x = ggplot2::element_blank())
 
 # Painel inferior: decisões que definem cada especificação
@@ -1037,7 +1037,7 @@ grafico_decisoes <- ggplot2::ggplot(
     labels = curva_sca$ordem
   ) +
   ggplot2::labs(x = "Especificação ordenada", y = NULL, fill = "Escolha") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 
 # A saída do chunk é apenas a figura composta da curva
@@ -1212,7 +1212,7 @@ grafico_multiverso <- ggplot2::ggplot(
   ggplot2::aes(x = relacionamento, y = fertilidade, fill = significativo)
 ) +
   ggplot2::geom_tile(color = "white", linewidth = 0.4) +
-  ggplot2::geom_text(ggplot2::aes(label = p_rotulado), size = 2.8) +
+  ggplot2::geom_text(ggplot2::aes(label = p_rotulado), size = fonte_mm) +
   ggplot2::facet_grid(exclusao_incerteza ~ exclusao_ciclo) +
   ggplot2::scale_fill_manual(
     values = c(`FALSE` = "#D9D9D9", `TRUE` = "#D95F02"),
@@ -1228,10 +1228,10 @@ grafico_multiverso <- ggplot2::ggplot(
       "F1–F5 correspondem às janelas descritas no código; dados simulados."
     )
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "bottom",
-    axis.text.x = ggplot2::element_text(size = 8),
+    axis.text.x = ggplot2::element_text(size = fonte_pt),
     plot.caption = ggplot2::element_text(hjust = 0)
   )
 

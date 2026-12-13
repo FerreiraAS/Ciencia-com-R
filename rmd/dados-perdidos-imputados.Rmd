@@ -66,12 +66,6 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `is.na` para identificar que elementos de um objeto são dados perdidos.
-:::
-
-<br>
-
 ### Qual o problema de um estudo ter dados perdidos?
 
 -   Uma grande quantidade de dados perdidos pode comprometer a integridade científica do estudo, considerando-se que o tamanho da amostra foi estimado para observar um determinado tamanho de efeito mínimo.[@Altman2007]
@@ -113,8 +107,10 @@ rct_mcar <- rct_data
 rct_mcar[["Desfecho (pós)"]][sample(1:n, 30)] <- NA
 rct_mcar$Idade[sample(1:n, 20)] <- NA
 
+# O UpSetR usa pontos para títulos e eixos e milímetros para contagens.
+escala_upset <- c(fonte_pt / c(8.3, 7, 8.3, 7, 7), fonte_mm / 2.2)
 p1 <- naniar::gg_miss_upset(rct_mcar, nsets = 5,
-                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
+                            text.scale = escala_upset)
 p1
 ```
 
@@ -149,7 +145,7 @@ rct_mar$Idade[rct_mar$Sexo == "F" & runif(n) < 0.2] <- NA
 graphics::par(mar = c(5, 4, 4, 2) + 0.1)
 
 p2 <- naniar::gg_miss_upset(rct_mar, nsets = 5,
-                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
+                            text.scale = escala_upset)
 p2
 ```
 
@@ -186,7 +182,7 @@ rct_mnar[["Desfecho (pré)"]][rct_mnar[["Desfecho (pré)"]] < 45 &
 graphics::par(mar = c(5, 4, 4, 2) + 0.1)
 
 p3 <- naniar::gg_miss_upset(rct_mnar, nsets = 5,
-                            text.scale = if (knitr::is_latex_output()) 1.45 else 1)
+                            text.scale = escala_upset)
 p3
 ```
 
@@ -197,24 +193,6 @@ p3
 -   Por definição, não é possível avaliar se os dados foram perdidos ao acaso (MAR) ou não (MNAR).[@Heymans2022]
 
 -   Testes $t$ e regressões logísticas podem ser aplicados para identificar relações entre variáveis com e sem dados perdidos, criando um fator de análise ('dado perdido' $=1$, 'dado observado' $=0$).[@Heymans2022]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *misty*[@misty] fornece a função `na.test` para executar o Little's Missing Completely at Random (MCAR) test[@little1988].
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *naniar*[@naniar] fornece a função `mcar_test` para executar o Little's Missing Completely at Random (MCAR) test[@little1988].
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *naniar*[@naniar] fornece a função `gg_miss_upset` para gerar o gráfico Upset para visualizar padrões de dados perdidos.
-:::
 
 <br>
 
@@ -235,18 +213,6 @@ O pacote *naniar*[@naniar] fornece a função `gg_miss_upset` para gerar o gráf
 -   A análise de dados completos é válida quando pode-se argumentar que a probabilidade de o participante ter dados completos depende apenas das covariáveis e não dos desfechos.[@carpenter2021]
 
 -   A análise de dados completos é eficiente quando todos os dados perdidos estão no desfecho, ou quando cada participante com dados perdidos nas covariáveis também possui dados perdidos nos desfechos.[@carpenter2021]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `na.omit` para remover dados perdidos de um objeto em um banco de dados.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `complete.cases` para identificar os casos completos em um banco de dados.
-:::
 
 <br>
 
@@ -389,12 +355,42 @@ ggplot2::ggplot(df, ggplot2::aes(x = Valor)) +
                ggplot2::aes(x = Valor),
                color = "red", size = 1, linetype = "dashed") +
   ggplot2::facet_wrap(~ Painel_label, ncol = 1, scales = "free_y") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(
     x = "Valor",
     y = "Densidade"
   )
 ```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `is.na` para identificar que elementos de um objeto são dados perdidos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *misty*[@misty] fornece a função `na.test` para executar o Little's Missing Completely at Random (MCAR) test[@little1988].
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *naniar*[@naniar] fornece a função `mcar_test` para executar o Little's Missing Completely at Random (MCAR) test[@little1988].
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *naniar*[@naniar] fornece a função `gg_miss_upset` para gerar o gráfico Upset para visualizar padrões de dados perdidos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `na.omit` para remover dados perdidos de um objeto em um banco de dados.
+:::
 
 <br>
 

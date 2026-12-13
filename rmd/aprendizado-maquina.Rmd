@@ -10,7 +10,7 @@
 
 <br>
 
-## Aprendizado de máquina
+## Aprendizado a partir de dados
 
 <br>
 
@@ -42,7 +42,7 @@ digraph ml {
     ranksep=0.55
   ]
 
-  node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=11 color="#666666" fontcolor="%1$s"]
+  node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=%7$s color="#666666" fontcolor="%1$s"]
   edge [color="#888888" arrowsize=0.6 penwidth=1.1]
 
   # Raiz
@@ -120,7 +120,7 @@ digraph ml {
   {rank=same; SUP; UNS; SEMI; REIN}
   {rank=same; CLC; RGR; CLU; ASC; ANO; SS_C; SS_R; MF; MB}
 }
-', col_text_dark, col_root, col_sup, col_uns, col_semi, col_reinf)
+', col_text_dark, col_root, col_sup, col_uns, col_semi, col_reinf, fonte_pt)
 
 g <- DiagrammeR::grViz(dot)
 
@@ -173,12 +173,6 @@ rsvg::rsvg_png(
 # Include graphic (works for all targets above)
 knitr::include_graphics(png_file)
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *fastml*[@fastml] fornece a função `train_models` para treinar algoritmos de aprendizado de máquina em dados de treinamento pré-processados.
-:::
 
 <br>
 
@@ -378,43 +372,7 @@ knitr::kable(
 
 <br>
 
-## Regularização L2 dos pesos {#sec-rn-regularizacao-parte7}
-
-<br>
-
-```{r rn-regularizacao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Pesos estimados sob diferentes penalizações L2."}
-set.seed(7110)
-x <- runif(160, -1, 1)
-y <- sin(5*x) + rnorm(160, sd = 0.25)
-tr <- sample.int(160, 45)
-unidades <- rep(10, 4)
-penalidade <- c(0.001, 0.01, 0.1, 1)
-redes <- lapply(seq_along(unidades), function(j) {
-  set.seed(321)
-  nnet::nnet(matrix(x[tr]), y[tr], size = unidades[j], decay = penalidade[j],
-             linout = TRUE, maxit = 5000, trace = FALSE)
-})
-rmse <- function(m, i) sqrt(mean((predict(m, matrix(x[i])) - y[i])^2))
-resumo <- data.frame(Neurônios = as.integer(unidades), L2 = format(penalidade, scientific = FALSE),
-                     Treino = sapply(redes, rmse, i = tr),
-                     Validação = sapply(redes, rmse, i = -tr),
-                     Norma = sapply(redes, function(m) sqrt(sum(m$wts^2))))
-cores <- c("#17649A", "#C65318", "#16836C", "#754B98")
-par(mar = c(4.2, 4.5, 1.2, 1), las = 1, bty = "l")
-boxplot(lapply(redes, function(m) m$wts), names = penalidade,
-        xlab = "Penalização L2", ylab = "Peso", col = "#CDE5F3")
-abline(h = 0, lty = 2)
-
-cat("\n\n")
-resumo |>
-  gt::gt(caption = "RMSE por configuração e norma dos pesos") |>
-  gt::fmt_number(columns = tidyselect::where(is.double), decimals = 3, locale = "pt-BR") |>
-  gt::tab_options(latex.tbl.pos = "H")
-```
-
-<br>
-
-## Quais são os principais algoritmos de aprendizado de máquina?
+## Comparação de classificadores
 
 <br>
 
@@ -426,74 +384,15 @@ resumo |>
 
 <Br>
 
-## Regressão logística
-
-<br>
-
-### O que é regressão logística?
-
-- Modelos logísticos são casos de regressão linear generalizada em que a resposta $Y$ é binária.[@fernandes2020]
-
-- A equação \@ref(eq:regressao-logistica) modela a razão de chances (*odds*) em função dos preditores.[@fernandes2020]
-
-<br>
-
-\begin{equation}
-(\#eq:regressao-logistica)
-\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X + ... + \beta_n X_n
-\end{equation}
-
-<br>
-
-- A ligação (*link*) usada é o logit \@ref(eq:link-logit).[@fernandes2020]
-
-<br>
-
-\begin{equation}
-(\#eq:link-logit)
-g(p) = \log\left(\frac{p}{1-p}\right)
-\end{equation}
-
-<br>
-
-```{r ml-regressao-logistica, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Regressão logística."}
-# simulate X
-set.seed(123)
-X <- rnorm(100, mean = 50, sd = 10)
-
-# simulate a binary outcome Y based on X
-prob <- 1 / (1 + exp(-( -5 + 0.1 * X)))  # logistic function
-Y <- rbinom(100, size = 1, prob = prob) # sample Y ~ Bernoulli(prob)
-
-# create a dataframe
-data <- data.frame(X, Y)
-
-# create the logistic regression model
-model <- glm(Y ~ X, data = data, family = binomial)
-
-# plot the regression line
-ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
-  ggplot2::geom_point() +
-  ggplot2::geom_smooth(method = "glm", method.args = list(family = "binomial"), color = "blue") +
-  ggplot2::labs(
-       x = "Variável Independente (X)",
-       y = "Probabilidade de Sucesso (Y)") +
-  ggplot2::theme_minimal()
-```
+## Regressão logística para classificação binária
 
 <br>
 
 ### Por que utilizar regressão logística em problemas de classificação?
 
-- Quando a variável resposta é categórica, um método comum para estimar probabilidades e realizar classificação é a regressão logística, que modela a probabilidade de pertencimento a uma classe em função de variáveis preditoras.[@lever2016]
+- Na classificação binária, a regressão logística estima a probabilidade de uma observação pertencer à classe de interesse. A função logística transforma a combinação linear dos preditores em uma probabilidade entre 0 e 1.[@lever2016]
 
-- Diferentemente da regressão linear, que pode produzir valores fora do intervalo $[0,1]$, a regressão logística utiliza uma função sigmoide que transforma combinações lineares de preditores em probabilidades válidas.[@lever2016]
-
-- A função logística relaciona a probabilidade $p$ ao logaritmo da razão de chances (log-odds), produzindo uma relação linear entre o log-odds e os preditores.[@lever2016]
-
-- Essa formulação permite interpretar os coeficientes do modelo como efeitos aditivos sobre o log-odds do evento de interesse.[@lever2016]
-
-- Uma vez estimados os parâmetros, a probabilidade prevista pode ser obtida pela transformação inversa, o que gera uma curva signmóide, adequada para modelar transições graduais entre classes.[@lever2016]
+- Para classificar uma observação, compara-se a probabilidade estimada com um ponto de corte.[@fernandes2020; @lever2016]
 
 <br>
 
@@ -601,7 +500,7 @@ ggplot2::ggplot(df_knn, ggplot2::aes(x = x, y = y, color = classe)) +
     x = novo_ponto$x,
     y = novo_ponto$y + 0.45,
     label = paste0("Novo ponto\nClasse prevista: ", classe_prevista),
-    size = 3.8
+    size = fonte_mm
   ) +
   ggplot2::coord_equal() +
   ggplot2::labs(
@@ -609,7 +508,7 @@ ggplot2::ggplot(df_knn, ggplot2::aes(x = x, y = y, color = classe)) +
     y = "Variável 2",
     color = "Classe observada"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -754,7 +653,7 @@ p1 <- ggplot2::ggplot() +
   ggplot2::scale_y_continuous(limits = lims) +
   ggplot2::coord_equal(expand = FALSE) +
   ggplot2::labs(title = "Logística (linear)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 p2 <- ggplot2::ggplot() +
   ggplot2::geom_tile(
@@ -770,44 +669,10 @@ p2 <- ggplot2::ggplot() +
   ggplot2::scale_y_continuous(limits = lims) +
   ggplot2::coord_equal(expand = FALSE) +
   ggplot2::labs(title = "Árvore (não linear)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 gridExtra::grid.arrange(p1, p2, ncol=2)
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *h2o*[@h2o] fornece funções construir modelos de aprendizado de máquina.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *correctR*[@correctR] fornece as funções `kfold_ttest`, `repkfold_ttest` e `resampled_ttest` para calcular estatística para comparação de modelos de aprendizado de máquina em amostras dependentes.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *caret*[@caret] fornece um conjunto de funções para pré-processamento, ajuste, avaliação e comparação de modelos de aprendizado de máquina.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *mlr3*[@mlr3] fornece funções para fluxos de trabalho complexos, incluindo pré-processamento, ajuste de hiperparâmetros e integração com diversos algoritmos.
-:::
-
-<br>
-
-## *Random forests*
-
-<br>
-
-### O que são *random forests*?
-
-- .[@REF]
 
 <br>
 
@@ -860,7 +725,7 @@ ggplot2::ggplot(df_kmeans, ggplot2::aes(x = x, y = y, color = cluster)) +
     data = centroides,
     ggplot2::aes(x = x, y = y, label = "Centroide"),
     vjust = -1.2,
-    size = 3.5,
+    size = fonte_mm,
     color = "black",
     inherit.aes = FALSE
   ) +
@@ -870,7 +735,7 @@ ggplot2::ggplot(df_kmeans, ggplot2::aes(x = x, y = y, color = cluster)) +
     y = "Variável 2",
     color = "Cluster"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -995,7 +860,7 @@ p_raw <- ggplot2::ggplot(df_raw, ggplot2::aes(x1, x2, color = z1)) +
     subtitle = "Cor indica o fator gerador real (z1)",
     x = "x1", y = "x2", color = "z1"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Gráfico 2 — Espaço PCA
 p_pca <- ggplot2::ggplot(df_scores, ggplot2::aes(PC1, PC2, color = z1)) +
@@ -1009,7 +874,7 @@ p_pca <- ggplot2::ggplot(df_scores, ggplot2::aes(PC1, PC2, color = z1)) +
     ),
     x = "PC1", y = "PC2", color = "z1"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Gráfico 3 — Biplot
 scale_loading <- 3
@@ -1028,7 +893,7 @@ p_biplot <- ggplot2::ggplot(df_scores, ggplot2::aes(PC1, PC2)) +
     data = df_load,
     ggplot2::aes(x = PC1s, y = PC2s, label = var),
     vjust = -0.6,
-    size = 4
+    size = fonte_mm
   ) +
   ggplot2::coord_equal() +
   ggplot2::labs(
@@ -1036,7 +901,7 @@ p_biplot <- ggplot2::ggplot(df_scores, ggplot2::aes(PC1, PC2)) +
     subtitle = "PCs descrevem variância, não fatores geradores",
     x = "PC1", y = "PC2"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Gráfico 4 — Variância explicada
 p_var <- ggplot2::ggplot(df_var, ggplot2::aes(PC, var)) +
@@ -1051,7 +916,7 @@ p_var <- ggplot2::ggplot(df_var, ggplot2::aes(PC, var)) +
     x = NULL,
     y = "Proporção"
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Painel final 2x2
 panel <- (p_raw | p_pca) / (p_biplot | p_var) +
@@ -1064,25 +929,13 @@ print(panel)
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *mlr3*[@mlr3] fornece funções para fluxos de trabalho complexos, incluindo pré-processamento, ajuste de hiperparâmetros e integração com diversos algoritmos.
-:::
-
-<br>
-
 ## Métricas de distância e similaridade
-
-<br>
-
-### O que é uma métrica?
-
-- Uma métrica é uma função que quantifica a distância entre dois objetos em um espaço vetorial, obedecendo propriedades como não-negatividade, identidade, simetria e desigualdade triangular.[@REF]
 
 <br>
 
 ### Quais são as principais métricas?
 
-- Distância Manhattan \@ref(eq:manhattan): soma das diferenças absolutas entre as coordenadas dos pontos.[@REF]
+-   Distância Manhattan
 
 <br>
 
@@ -1093,7 +946,7 @@ d(x, y) = \sum_{i=1}^{n} |x_i - y_i|
 
 <br>
 
-- Distância Euclidiana \@ref(eq:euclidiana): raiz quadrada da soma dos quadrados das diferenças entre as coordenadas dos pontos.[@REF]
+-   Distância Euclidiana
 
 <br>
 
@@ -1104,7 +957,7 @@ d(x, y) = \sqrt{\sum_{i=1}^{n} (x_i - y_i)^2}
 
 <br>
 
-- Distância Minkowski: \@ref(eq:minkowski): generalização das distâncias de Manhattan e Euclidiana, onde o parâmetro $p$ determina a ordem da métrica. Para $p=1$, é equivalente à distância de Manhattan; para $p=2$, é equivalente à distância Euclidiana.[@REF]
+- Distância de Minkowski: generalização das distâncias de Manhattan e Euclidiana, onde o parâmetro $p$ determina a ordem da métrica.
 
 <br>
 
@@ -1115,7 +968,7 @@ d(x, y) = \left( \sum_{i=1}^{n} |x_i - y_i|^p \right)^{\frac{1}{p}}
 
 <br>
 
-- Distância Chebyshev \@ref(eq:chebyshev): máximo das diferenças absolutas entre as coordenadas dos pontos, representando a distância em um espaço onde o movimento é permitido em todas as direções.[@REF]
+-   Distância Chebyshev
 
 <br>
 
@@ -1126,7 +979,7 @@ d(x, y) = \max_{i} |x_i - y_i|
 
 <br>
 
-- Similaridade cosseno \@ref(eq:cosine): medida de similaridade entre dois vetores que calcula o cosseno do ângulo entre eles, variando de -1 (totalmente opostos) a 1 (totalmente semelhantes).[@REF]
+-   Similaridade cosseno
 
 <br>
 
@@ -1137,7 +990,7 @@ d(x, y) = \max_{i} |x_i - y_i|
 
 <br>
 
-- Distância de Hamming \@ref(eq:hamming): número de posições em que os símbolos correspondentes de duas sequências de igual comprimento são diferentes, frequentemente usada para medir a diferença entre *strings* ou códigos binários.[@REF]
+-   Distância de Hamming
 
 <br>
 
@@ -1148,7 +1001,7 @@ d(x, y) = \sum_{i=1}^{n} \mathbf{1}(x_i \neq y_i)
 
 <br>
 
-- Índice de Jaccard \@ref(eq:jaccard): medida de similaridade entre conjuntos, calculada como a razão entre a interseção e a união dos conjuntos, variando de 0 (sem elementos em comum) a 1 (conjuntos idênticos).[@REF]
+-   Índice de Jaccard
 
 <br>
 
@@ -1177,7 +1030,7 @@ p_manhattan <- ggplot2::ggplot() +
   ggplot2::geom_point(ggplot2::aes(x=y[1], y=y[2]), size=4, color="red") +
   ggplot2::coord_fixed() +
   ggplot2::ggtitle("Manhattan Distance (L1)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # Euclidean Distance
 p_euclid <- ggplot2::ggplot() +
@@ -1187,7 +1040,7 @@ p_euclid <- ggplot2::ggplot() +
   ggplot2::geom_point(ggplot2::aes(x=y[1], y=y[2]), size=4, color="red") +
   ggplot2::coord_fixed() +
   ggplot2::ggtitle("Euclidean Distance") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 #  Chebyshev Distance
 p_cheb <- ggplot2::ggplot() +
@@ -1201,7 +1054,7 @@ p_cheb <- ggplot2::ggplot() +
   ggplot2::geom_point(ggplot2::aes(x=y[1], y=y[2]), size=4, color="red") +
   ggplot2::coord_fixed() +
   ggplot2::ggtitle("Chebyshev Distance (L∞)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # Cosine Distance (Angle)
 p_cos <- ggplot2::ggplot() +
@@ -1211,7 +1064,7 @@ p_cos <- ggplot2::ggplot() +
                size=1.2, color="red") +
   ggplot2::coord_fixed() +
   ggplot2::ggtitle("Cosine Similarity (Angle)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 # Hamming Distance
 x_bin <- c(1,0,1,0,1)
@@ -1225,12 +1078,12 @@ hamming_df <- tibble::tibble(
 )
 
 p_hamming <- ggplot2::ggplot(hamming_df, ggplot2::aes(x=pos, y=1)) +
-  ggplot2::geom_text(ggplot2::aes(label=x), vjust=-1) +
-  ggplot2::geom_text(ggplot2::aes(label=y), y=0.8, vjust=1) +
+  ggplot2::geom_text(ggplot2::aes(label=x), vjust=-1, size = fonte_mm) +
+  ggplot2::geom_text(ggplot2::aes(label=y), y=0.8, vjust=1, size = fonte_mm) +
   ggplot2::geom_point(ggplot2::aes(color=diff), size=4) +
   ggplot2::scale_color_manual(values=c("black","red")) +
   ggplot2::ggtitle("Hamming Distance") +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 
 #  Jaccard Distance
 library(ggforce)
@@ -1240,7 +1093,7 @@ p_jaccard <- ggplot2::ggplot() +
   ggforce::geom_circle(ggplot2::aes(x0=2, y0=0, r=2), fill="blue", alpha=0.4) +
   ggplot2::coord_fixed() +
   ggplot2::ggtitle("Jaccard Distance (Set Overlap)") +
-  ggplot2::theme_void()
+  tema_livro(ggplot2::theme_void())
 
 # Combine panels
 library(gridExtra)
@@ -1250,12 +1103,6 @@ gridExtra::grid.arrange(
   ncol=3
 )
 ```
-
-<br>
-
-### Como escolher a métrica adequada?
-
-- A escolha da métrica depende do tipo de dados (contínuos, categóricos, binários), da escala das variáveis, da presença de outliers e do objetivo da análise (agrupamento, classificação, etc.).[@REF]
 
 <br>
 
@@ -1281,7 +1128,7 @@ gridExtra::grid.arrange(
 
 - O F-score $F_{\beta}$ exige a dicotomização das probabilidades preditas, o que é indesejável em modelos, já que a tomada de decisão frequentemente depende de uma faixa contínua de riscos e de limiares que variam entre indivíduos e contextos.[@assel2025]
 
-- O F1-score ($F1$) é explicitamente desencorajado como métrica principal porque não tem um foco claro em desempenho estatístico e é uma medida inadequada dentro de sua própria categoria conceitual.[@vancalster2025]
+- O F1-score ($F_1$) é explicitamente desencorajado como métrica principal porque não tem um foco claro em desempenho estatístico e é uma medida inadequada dentro de sua própria categoria conceitual.[@vancalster2025]
 
 <br>
 
@@ -1367,7 +1214,7 @@ knitr::kable(
 
 ### Quais métricas caracterizam o desempenho de um classificador?
 
-- Acurácia ($ACU$) \@ref(eq:acu): Proporção de classificações corretas (verdadeiros-positivos e verdadeiros-negativos) em relação ao total de casos.[@hicks2022]
+- Acurácia ($ACU$): Proporção de classificações corretas (verdadeiros-positivos e verdadeiros-negativos) em relação ao total de casos.[@hicks2022]
 
 <br>
 
@@ -1376,7 +1223,7 @@ knitr::kable(
 ACU = \dfrac{VP + VN}{VP + FN + VN + FP}
 \end{equation}
 
-- Precisão ($PRE$) \@ref(eq:pre): Proporção de verdadeiro-positivos dentre aqueles classificados como positivos.[@hicks2022]
+- Precisão ($PRE$): Proporção de verdadeiro-positivos dentre aqueles classificados como positivos.[@hicks2022]
 
 <br>
 
@@ -1387,7 +1234,7 @@ PRE = \dfrac{VP}{VP + FP}
 
 <br>
 
-- Revocação ($REV$) \@ref(eq:rev): Proporção de verdadeiro-positivos dentre aqueles com a condição, equivalente à sensibilidade.[@hicks2022]
+- Revocação ($REV$): Proporção de verdadeiro-positivos dentre aqueles com a condição, equivalente à sensibilidade.[@hicks2022]
 
 <br>
 
@@ -1398,24 +1245,24 @@ REV = \dfrac{VP}{VP + FN}
 
 <br>
 
-- F-beta score ($F_{\beta}$) \@ref(eq:fbeta): Média harmônica ponderada entre precisão e revocação, onde $\beta < 1$ prioriza precisão ($PRE$) e $\beta > 1$ prioriza sensibilidade $SEN$ ou $REV$.[@assel2025]
+- F-beta score ($F_{\beta}$): Média harmônica ponderada entre precisão e revocação, onde $\beta < 1$ prioriza precisão ($PRE$) e $\beta > 1$ prioriza sensibilidade $SEN$ ou $REV$.[@assel2025]
 
 <br>
 
 \begin{equation}
 (\#eq:fbeta)
-F_{\beta} = \dfrac{(1+\beta^{2}) \times TP}{(1+\beta^{2}) \times TP + \beta^{2} \times FN + FP}
+F_{\beta} = \dfrac{(1+\beta^{2}) \times VP}{(1+\beta^{2}) \times VP + \beta^{2} \times FN + FP}
 \end{equation}
 
 <br>
 
-- F1-score ($F1$) \@ref(eq:f1): Média harmônica entre precisão e revocação, balanceando ambos os aspectos do desempenho ($\beta = 1$).[@hicks2022]
+- F1-score ($F_1$): Média harmônica entre precisão e revocação, balanceando ambos os aspectos do desempenho ($\beta = 1$).[@hicks2022]
 
 <br>
 
 \begin{equation}
 (\#eq:f1)
-F1 = 2 \times \dfrac{PRE \times REV}{PRE + REV}
+F_1 = 2 \times \dfrac{PRE \times REV}{PRE + REV}
 \end{equation}
 
 <br>
@@ -1482,30 +1329,6 @@ F1 = 2 \times \dfrac{PRE \times REV}{PRE + REV}
 
 <br>
 
-### O que é desbalanceamento de classes?
-
-- Ocorre quando as classes do desfecho (por exemplo, presença vs. ausência de um evento) não estão igualmente representadas nos dados de treinamento.[@REF]
-
-<br>
-
-### Por que o desbalanceamento de classes é um problema?
-
-- Modelos podem aprender a priorizar a classe mais frequente, obtendo alta acurácia global, mas baixo desempenho para a classe minoritária.[@REF]
-
-- Isso pode comprometer métricas como sensibilidade, especificidade e, em alguns casos, a calibração.[@REF]
-
-<br>
-
-### Como lidar com desbalanceamento de classes?
-
-- Reamostragem aleatória: superamostragem da classe minoritária; subamostragem da classe majoritária).[@REF]
-
-- Ajuste de pesos: penaliza mais os erros na classe menos frequente.[@REF]
-
-- Alteração do limiar de decisão: muda o ponto de corte de probabilidade para otimizar métricas específicas.[@REF]
-
-<br>
-
 ### O desbalanceamento de classes afeta a calibração de modelos?
 
 - Corrigir o desbalanceamento de classes nem sempre melhora a calibração e, em alguns casos, pode piorá-la.[@carriero2025]
@@ -1513,6 +1336,36 @@ F1 = 2 \times \dfrac{PRE \times REV}{PRE + REV}
 - Em simulações computacionais, modelos sem correção tiveram calibração igual ou superior aos corrigidos.[@carriero2025]
 
 - A piora observada foi caracterizada por superestimação do risco, nem sempre reversível com re-calibração.[@carriero2025]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *fastml*[@fastml] fornece a função `train_models` para treinar algoritmos de aprendizado de máquina em dados de treinamento pré-processados.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *mlr3*[@mlr3] fornece funções para fluxos de trabalho complexos, incluindo pré-processamento, ajuste de hiperparâmetros e integração com diversos algoritmos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *h2o*[@h2o] fornece funções construir modelos de aprendizado de máquina.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *correctR*[@correctR] fornece as funções `kfold_ttest`, `repkfold_ttest` e `resampled_ttest` para calcular estatística para comparação de modelos de aprendizado de máquina em amostras dependentes.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *caret*[@caret] fornece um conjunto de funções para pré-processamento, ajuste, avaliação e comparação de modelos de aprendizado de máquina.
+:::
 
 <br>
 

@@ -10,7 +10,7 @@
 
 <br>
 
-## Tamanho da amostra
+## Fundamentos do cálculo amostral
 
 <br>
 
@@ -53,12 +53,6 @@
 -   Lateralidade do teste de hipótese (unicaudais ou bicaudais).[@rodríguezdelaguila2014]
 
 -   Perdas de dados durante a coleta e/ou acompanhamento dos participantes do estudo.[@rodríguezdelaguila2014]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `plot.power.htest` para apresentar graficamente a relação entre o tamanho da amostra e o poder de testes de hipóteses.
-:::
 
 <br>
 
@@ -139,7 +133,7 @@ plt_power <- ggplot2::ggplot(grid_q, ggplot2::aes(x = n, y = power, linetype = f
   ggplot2::labs(x = "Tamanho da amostra (n total)", y = "Poder estatístico",
        title = "Curvas de poder para testes t (quantitativo)",
        subtitle = "Linhas sólidas: α=0,05 | tracejadas: α=0,01 | linhas horizontais em 80% e 90% de poder") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 
 plt_power
@@ -180,7 +174,7 @@ plt_sat <- ggplot2::ggplot(sat, ggplot2::aes(x = k, y = prop_sat, color = scenar
        y = "Saturação acumulada (proporção de temas)",
        title = "Curvas de saturação (qualitativo)",
        subtitle = "Traço 0,90 indica um limiar ilustrativo de saturação temática") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 
 plt_sat
@@ -294,72 +288,6 @@ plt_sat
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.2p.test` para cálculo do tamanho da amostra para testes de proporção balanceados (2 amostras com mesmo número de participantes).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.2p2n.test` para cálculo do tamanho da amostra para testes de proporção não balanceados (2 amostras com diferente número de participantes).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.anova.test` para cálculo do tamanho da amostra para testes de análise de variância balanceados (3 ou mais amostras com mesmo número de participantes).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.chisq.test` para cálculo do tamanho da amostra para testes de qui-quadrado $\chi^2$.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função  `pwr.f2.test` para cálculo do tamanho da amostra para testes com modelo linear geral.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.norm.test` para cálculo do tamanho da amostra para a média de uma distribuição normal com variância conhecida.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.p.test` para cálculo do tamanho da amostra para testes de proporção (1 amostra).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.r.test` para cálculo do tamanho da amostra para testes de correlação (1 amostra).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.t.test` para cálculo do tamanho da amostra para testes *t* de diferença de 1 amostra, 2 amostras dependentes ou 2 amostras independentes (grupos balanceados).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *pwr*[@pwr] fornece a função `pwr.t2n.test` para cálculo do tamanho da amostra para testes *t* de diferença de 2 amostras independentes (grupos não balanceados).
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *longpower*[@longpower] fornece a função `power.mmrm` para calcular o tamanho da amostra para estudos com análises por modelo linear misto.
-:::
-
-<br>
-
 
 ## Tamanho amostral para dois estratos
 
@@ -437,13 +365,13 @@ O pacote *longpower*[@longpower] fornece a função `power.mmrm` para calcular o
 
 ### Como ajustar para perda amostral?
 
--   Aumentar o tamanho da amostra estimada $n$ pela porcentagem $d$ de perdas esperada ou prevista, para obter o tamanho da amostra efetiva $n'$ \@ref(eq:samplesizeadj1):[@rodríguezdelaguila2014]
+-   Para obter $n$ participantes com dados completos, estime a proporção de perdas $d$, com $0\leq d<1$. Divida $n$ pela proporção esperada de retenção e arredonde para cima para determinar o número $n'$ a recrutar. Para perdas de 20%, use $d=0{,}20$.[@rodríguezdelaguila2014]
 
 <br>
 
 \begin{equation}
 (\#eq:samplesizeadj1)
-n' = \dfrac{n}{1-d}
+n' = \left\lceil \dfrac{n}{1-d} \right\rceil
 \end{equation}
 
 <br>
@@ -473,6 +401,78 @@ n' = \dfrac{n}{1-d}
 ### Quando não é necessário calcular o tamanho da amostra?
 
 - Cálculos tradicionais de tamanho amostral voltados ao teste de eficácia não se aplicam diretamente a estudos de viabilidade, cujo tamanho deve ser definido conforme os objetivos e parâmetros a avaliar.[@Ying2025]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `plot.power.htest` para apresentar graficamente a relação entre o tamanho da amostra e o poder de testes de hipóteses.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.2p.test` para cálculo do tamanho da amostra para testes de proporção balanceados (2 amostras com mesmo número de participantes).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.2p2n.test` para cálculo do tamanho da amostra para testes de proporção não balanceados (2 amostras com diferente número de participantes).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.anova.test` para cálculo do tamanho da amostra para testes de análise de variância balanceados (3 ou mais amostras com mesmo número de participantes).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.chisq.test` para cálculo do tamanho da amostra para testes de qui-quadrado $\chi^2$.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função  `pwr.f2.test` para cálculo do tamanho da amostra para testes com modelo linear geral.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.norm.test` para cálculo do tamanho da amostra para a média de uma distribuição normal com variância conhecida.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.p.test` para cálculo do tamanho da amostra para testes de proporção (1 amostra).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.r.test` para cálculo do tamanho da amostra para testes de correlação (1 amostra).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.t.test` para cálculo do tamanho da amostra para testes *t* de diferença de 1 amostra, 2 amostras dependentes ou 2 amostras independentes (grupos balanceados).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *pwr*[@pwr] fornece a função `pwr.t2n.test` para cálculo do tamanho da amostra para testes *t* de diferença de 2 amostras independentes (grupos não balanceados).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *longpower*[@longpower] fornece a função `power.mmrm` para calcular o tamanho da amostra para estudos com análises por modelo linear misto.
+:::
 
 <br>
 

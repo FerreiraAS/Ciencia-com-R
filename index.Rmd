@@ -64,6 +64,27 @@ require("ftExtra")
 library("dplyr")
 ```
 
+```{r fontes-graficos, echo = FALSE, include = FALSE, appendix = TRUE}
+fonte_pt <- 10
+fonte_mm <- fonte_pt / ggplot2::.pt
+fonte_px <- fonte_pt * 96 / 72
+
+# Os temas completos substituem o tema global. Ajuste também os tamanhos
+# relativos sem reativar eixos ou legendas ocultos pelo tema original.
+tema_livro <- function(tema) {
+  for (nome in names(tema)) {
+    elemento <- tema[[nome]]
+    if (inherits(elemento, "element_text") && !is.null(elemento$size)) {
+      tema[[nome]]$size <- fonte_pt
+    }
+  }
+  tema
+}
+
+ggplot2::theme_set(tema_livro(ggplot2::theme_get()))
+knitr::opts_chunk$set(dev.args = list(pointsize = fonte_pt))
+```
+
 ```{r sumario, echo = FALSE, results = "asis", eval = knitr::pandoc_to("docx")}
 # Table of contents
 cat("\\newpage")

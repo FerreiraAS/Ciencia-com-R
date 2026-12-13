@@ -44,24 +44,6 @@
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *modelsummary*[@modelsummary] fornece as funções `modelsummary` e `modelplot` para gerar tabelas e gráficos de coeficientes de regressão.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *gtsummary*[@gtsummary] fornece a função `tbl_regression` para construção da 'Tabela 2' com dados do modelo de regressão.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *equatiomatic*[@equatiomatic] fornece a função `extract_eq` para extrair a equação dos modelos em formato LaTeX para visualização.
-:::
-
-<br>
-
 ## Estruturas de análise de regressão
 
 <br>
@@ -94,7 +76,7 @@ caixa <- function(x, y, w, h, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -109,7 +91,7 @@ elipse <- function(x, y, r, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -129,7 +111,7 @@ grid::grid.text(
   "Regressão simples (univariável)",
   x = .50, y = .90,
   gp = grid::gpar(
-    fontsize = 18,
+    fontsize = fonte_pt,
     fontface = "bold"
   )
 )
@@ -138,7 +120,7 @@ grid::grid.text(
 grid::grid.text(
   "Uma variável resposta\nUm preditor",
   x = .50, y = .80,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 
 # Diagrama
@@ -162,13 +144,13 @@ grid::grid.roundrect(
 grid::grid.text(
   "1 X → 1 Y",
   x = .50, y = .15,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 ```
 
 <br>
 
--   A equação de regressão simples é expressa como \@ref(eq:regressao-simples), onde $Y$ é a variável dependente, $X$ é a variável independente, $\beta_0$ é o intercepto (constante), $\beta_1$ é o coeficiente de regressão da variável independente e $\epsilon$ representa o erro aleatório do modelo.[@Hidalgo2013]
+-   Na regressão simples, $Y$ é a variável dependente, $X$ é a variável independente, $\beta_0$ é o intercepto (constante), $\beta_1$ é o coeficiente de regressão da variável independente e $\epsilon$ representa o erro aleatório do modelo.[@Hidalgo2013]
 
 <br>
 
@@ -201,7 +183,7 @@ caixa <- function(x, y, w, h, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -216,7 +198,7 @@ elipse <- function(x, y, r, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -236,7 +218,7 @@ grid::grid.text(
   "Regressão múltipla (multivariável)",
   x = .50, y = .90,
   gp = grid::gpar(
-    fontsize = 18,
+    fontsize = fonte_pt,
     fontface = "bold"
   )
 )
@@ -245,7 +227,7 @@ grid::grid.text(
 grid::grid.text(
   "Uma variável resposta\nMúltiplos preditores",
   x = .50, y = .80,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 
 # Preditores
@@ -281,19 +263,19 @@ grid::grid.roundrect(
 grid::grid.text(
   "Vários X → 1 Y",
   x = .50, y = .12,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 ```
 
 <br>
 
--   A equação de regressão multivariável é expressa como \@ref(eq:regressao-multivariavel), onde $Y$ é a variável dependente, $X_1, X_2, ..., X_n$ são as variáveis independentes, $\beta_0$ é o intercepto (constante), $\beta_1, \beta_2, ..., \beta_n$ são os coeficientes de regressão das variáveis independentes e $\epsilon$ representa o erro aleatório do modelo.[@Hidalgo2013]
+-   Na regressão multivariável, $Y$ é a variável dependente, $X_1, X_2, ..., X_n$ são as variáveis independentes, $\beta_0$ é o intercepto (constante), $\beta_1, \beta_2, ..., \beta_n$ são os coeficientes de regressão das variáveis independentes e $\epsilon$ representa o erro aleatório do modelo.[@Hidalgo2013]
 
 <br>
 
 \begin{equation}
 (\#eq:regressao-multivariavel)
-Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + ... + \beta_n X_n + \epsilon
+Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_n X_n + \epsilon
 \end{equation}
 
 <br>
@@ -320,7 +302,7 @@ caixa <- function(x, y, w, h, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -335,7 +317,7 @@ elipse <- function(x, y, r, texto) {
   )
   grid::grid.text(
     texto, x = x, y = y,
-    gp = grid::gpar(fontsize = 16, fontface = "bold")
+    gp = grid::gpar(fontsize = fonte_pt, fontface = "bold")
   )
 }
 
@@ -355,7 +337,7 @@ grid::grid.text(
   "Regressão multivariada",
   x = .50, y = .93,
   gp = grid::gpar(
-    fontsize = 18,
+    fontsize = fonte_pt,
     fontface = "bold"
   )
 )
@@ -364,7 +346,7 @@ grid::grid.text(
 grid::grid.text(
   "Múltiplas variáveis resposta\nmodeladas conjuntamente",
   x = .50, y = .84,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 
 # Preditores
@@ -449,23 +431,25 @@ grid::grid.roundrect(
 grid::grid.text(
   "Vários X → Vários Y",
   x = .50, y = .12,
-  gp = grid::gpar(fontsize = 14)
+  gp = grid::gpar(fontsize = fonte_pt)
 )
 ```
 
 <br>
 
-- Na regressão multivariada \@ref(eq:regressao-multivariada), $Y_1, Y_2, ..., Y_m$ são as variáveis dependentes, $X_1, X_2, ..., X_n$ são as variáveis independentes, $\beta_{0j}$ é o intercepto de $Y_j$, $\beta_{ij}$ são os coeficientes de regressão de $X_i$ para $Y_j$, e $\epsilon_j$ representa o erro aleatório associado a $Y_j$.[@Hidalgo2013]
+- Na regressão multivariada, $Y_1, Y_2, ..., Y_m$ são as variáveis dependentes, $X_1, X_2, ..., X_n$ são as variáveis independentes, $\beta_{0j}$ é o intercepto de $Y_j$, $\beta_{ji}$ é o coeficiente de $X_i$ para $Y_j$, e $\epsilon_j$ representa o erro aleatório associado a $Y_j$.[@Hidalgo2013]
 
 <br>
 
-\begin{align}
+\begin{equation}
 (\#eq:regressao-multivariada)
+\begin{aligned}
 Y_1 &= \beta_{01} + \beta_{11} X_1 + \beta_{12} X_2 + \dots + \beta_{1n} X_n + \epsilon_1 \\
 Y_2 &= \beta_{02} + \beta_{21} X_1 + \beta_{22} X_2 + \dots + \beta_{2n} X_n + \epsilon_2 \\
 &\vdots \\
 Y_m &= \beta_{0m} + \beta_{m1} X_1 + \beta_{m2} X_2 + \dots + \beta_{mn} X_n + \epsilon_m
-\end{align}
+\end{aligned}
+\end{equation}
 
 <br>
 
@@ -479,45 +463,46 @@ Y_m &= \beta_{0m} + \beta_{m1} X_1 + \beta_{m2} X_2 + \dots + \beta_{mn} X_n + \
 
 - Entre os modelos mais utilizados, destacam-se os modelos com mudança imediata de nível, mudança de tendência e mudança simultânea de nível e tendência.[@lopezbernal2016a]
 
-- Modelo com mudança imediata de nível \@ref(eq:its1), utilizado quando se espera um efeito abrupto após a intervenção, sem alteração na tendência temporal.
+- Modelo com mudança imediata de nível, utilizado quando se espera um efeito abrupto após a intervenção, sem alteração na tendência temporal.
 
 <br>
 
 \begin{equation}
 (\#eq:its1)
-Y_t = \beta_0 + \beta_1 T + \beta_2 X_t
+E(Y_t \mid T,X_t) = \beta_0 + \beta_1 T + \beta_2 X_t
 \end{equation}
 
 <br>
 
-- Modelo com mudança de tendência \@ref(eq:its2), utilizado quando a intervenção altera gradualmente a inclinação da série temporal, sem mudança imediata no nível.
+- Modelo com mudança de tendência, utilizado quando a intervenção altera gradualmente a inclinação da série temporal, sem mudança imediata no nível.
 
 <br>
 
 \begin{equation}
 (\#eq:its2)
-Y_t = \beta_0 + \beta_1 T + \beta_3 TX_t
+E(Y_t \mid T,X_t) = \beta_0 + \beta_1 T + \beta_3 (T-T_0)X_t
 \end{equation}
 
 <br>
 
-- Modelo com mudança simultânea de nível e tendência \@ref(eq:its3), considerado o modelo ITS mais completo e frequentemente utilizado, permitindo estimar alterações imediatas e graduais após a intervenção.[@lopezbernal2016a]
+- Modelo com mudança simultânea de nível e tendência, considerado o modelo ITS mais completo e frequentemente utilizado, permitindo estimar alterações imediatas e graduais após a intervenção.[@lopezbernal2016a]
 
 <br>
 
 \begin{equation}
 (\#eq:its3)
-Y_t = \beta_0 + \beta_1 T + \beta_2 X_t + \beta_3 TX_t
+E(Y_t \mid T,X_t) = \beta_0 + \beta_1 T + \beta_2 X_t + \beta_3 (T-T_0)X_t
 \end{equation}
 
 <br>
 
-- A variável $T$ representa o tempo transcorrido desde o início do estudo, sendo expressa na unidade correspondente à frequência das observações, como meses ou anos.[@lopezbernal2016a]
+- O tempo $T$ é medido desde o início do estudo. Denote por $T_0$ o primeiro instante sob intervenção.[@lopezbernal2016a]
 
 - A variável $X_t$ representa uma variável indicadora (*dummy*) da intervenção, codificada como 0 no período pré-intervenção e 1 no período pós-intervenção.[@lopezbernal2016a]
 
 - A variável $Y_t$ representa o valor do desfecho observado no tempo $t$.[@lopezbernal2016a]
-O coeficiente $\beta_0$ representa o nível inicial do desfecho no tempo $T = 0$.[@lopezbernal2016a]
+
+- O coeficiente $\beta_0$ representa o nível inicial do desfecho no tempo $T = 0$.[@lopezbernal2016a]
 
 - O coeficiente $\beta_1$ representa a tendência temporal pré-intervenção, indicando a variação esperada do desfecho ao longo do tempo antes da implementação da intervenção.[@lopezbernal2016a]
 
@@ -525,7 +510,7 @@ O coeficiente $\beta_0$ representa o nível inicial do desfecho no tempo $T = 0$
 
 - O coeficiente $\beta_3$ representa a mudança na inclinação da tendência temporal após a intervenção.[@lopezbernal2016a]
 
-- O termo de interação $TX_t$ representa a alteração da inclinação da tendência temporal após a intervenção.[@lopezbernal2016a]
+- O termo $(T-T_0)X_t$ vale zero antes da intervenção e em $T_0$. Assim, a mudança na inclinação não introduz um salto no nível em $T_0$.[@lopezbernal2016a]
 
 <br>
 
@@ -545,7 +530,7 @@ Xt <- ifelse(time >= intervention_time, 1, 0)
 
 # Tempo após intervenção
 time_after <- ifelse(time >= intervention_time,
-                     time - intervention_time + 1,
+                     time - intervention_time,
                      0)
 
 # Modelo 1
@@ -654,7 +639,7 @@ plot_its <- function(data){
       y = "Desfecho",
       title = unique(data$model)
     ) +
-    ggplot2::theme_classic(base_size = 13) +
+    tema_livro(ggplot2::theme_classic()) +
     ggplot2::theme(
       panel.grid = ggplot2::element_blank(),
       axis.line = ggplot2::element_line(
@@ -694,9 +679,7 @@ final_plot
 
 <br>
 
-### O que são modelos de regressão linear?
-
--   Modelos lineares \@ref(eq:regressao-linear) descrevem uma relação linear nos parâmetros entre um desfecho contínuo $Y$ e um ou mais preditores $X$.[@REF]
+### Exemplo de regressão linear
 
 <br>
 
@@ -704,12 +687,6 @@ final_plot
 (\#eq:regressao-linear)
 Y = \beta_0 + \sum_{i=1}^{n} \beta_i X_i + \epsilon
 \end{equation}
-
-<br>
-
--   Assumem erros independentes, de média zero e variância constante (homoscedasticidade).[@REF]
-
--   A normalidade dos resíduos é uma hipótese comum para inferência estatística, mas não obrigatória para estimação dos coeficientes.[@REF]
 
 <br>
 
@@ -736,16 +713,12 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
   ggplot2::labs(
                 x = "Variável Independente (X)", 
                 y = "Variável Dependente (Y)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-### O que são modelos de regressão polinomial?
-
--   São extensões da regressão linear em que se incluem termos elevados a potências das variáveis independentes (ex.: $X^2$, $X^3$), permitindo capturar relações curvas.[@REF]
-
--   Modelos de regressão polinomial continuam sendo lineares nos parâmetros, por isso ainda se enquadram como um caso particular da regressão linear.[@REF]
+### Exemplo de regressão polinomial
 
 <br>
 
@@ -773,7 +746,7 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
   ggplot2::labs(
                 x = "Variável Independente (X)",
                 y = "Variável Dependente (Y)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -781,10 +754,6 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
 ### O que são modelos de regressão não-linear?
 
 -   São modelos em que a relação entre os parâmetros e a variável resposta não é linear.
-
--   Podem assumir formas funcionais mais complexas (ex.: exponencial, logarítmica, logística).[@REF]
-
--   Importante diferenciar "não-linear na variável" (ex.: polinomial) de "não-linear no parâmetro" (ex.: modelos logísticos de crescimento).[@REF]
 
 <br>
 
@@ -813,7 +782,7 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
   ggplot2::labs(
                 x = "Variável Independente (X)", 
                 y = "Variável Dependente (Y)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -822,18 +791,18 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
 
 -   Modelos logísticos são casos de regressão linear generalizada em que a resposta $Y$ é binária.[@fernandes2020]
 
--   A equação \@ref(eq:regressao-logistica) modela a razão de chances (*odds*) em função dos preditores.[@fernandes2020]
+- O modelo logístico expressa o logaritmo da chance do evento em função dos preditores.[@fernandes2020]
 
 <br>
 
 \begin{equation}
 (\#eq:regressao-logistica)
-\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X + ... + \beta_n X_n
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 X_1 + \cdots + \beta_n X_n
 \end{equation}
 
 <br>
 
--   A ligação (*link*) usada é o logit \@ref(eq:link-logit).[@fernandes2020]
+-   A ligação (*link*) usada é o logit.[@fernandes2020]
 
 <br>
 
@@ -844,9 +813,7 @@ g(p) = \log\left(\frac{p}{1-p}\right)
 
 <br>
 
-- A interpretação dos coeficientes $\beta_i$ pode ser feita em termos de razões de chances (*odds ratios*, $OR$), por exponenciação dos coeficientes: $OR_i = e^{\beta_i}$, o que representa o fator multiplicativo na $OR$ do desfecho para cada aumento de uma unidade em $X_i$ (mantendo os demais preditores constantes).[@fernandes2020]
-
-- A intepretação pode ser feita por estimativa da variação percentual na chance ($OR$) de ocorrência de $Y$, calculando $(e^b - 1) \times 100$, de modo que um aumento de 1 unidade em $X$ está associado a um aumento de $(e^b - 1) \times 100\%$ na chance de $Y$ ocorrer (mantidos os demais preditores constantes).
+- Mantidos os demais preditores constantes, o aumento de uma unidade em $X_i$ multiplica a chance do evento por $OR_i = e^{\beta_i}$. A variação percentual na chance é $(e^{\beta_i} - 1) \times 100\%$.[@fernandes2020]
 
 <br>
 
@@ -872,16 +839,12 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
   ggplot2::labs(
        x = "Variável Independente (X)",
        y = "Probabilidade de Sucesso (Y)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-### O que são modelos de regressão multinomial?
-
--   Modelos de regressão multinomial são usados quando a variável resposta é categórica com mais de dois níveis não ordenados.[@REF]
-
--   Estendem a regressão logística binária, modelando as razões de chances (*odds ratios*) de cada categoria em relação a uma categoria de referência.[@REF]
+### Exemplo de regressão multinomial
 
 <br>
 
@@ -940,7 +903,7 @@ p_obs <- ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y, color = Y)) +
   ggplot2::labs(title = "Observações",
        x = "Variável Independente (X)",
        y = "Categoria observada") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 
 # (B) Curvas de probabilidade prevista por X
@@ -949,7 +912,7 @@ p_prob <- ggplot2::ggplot(pred_long, ggplot2::aes(x = X, y = prob, color = categ
   ggplot2::labs(title = "Regressão Multinomial: Probabilidades preditas",
        x = "Variável Independente (X)",
        y = "Probabilidade") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1))
 
 print(p_prob)
@@ -957,23 +920,7 @@ print(p_prob)
 
 <br>
 
-### O que são modelos de regressão ordinal?
-
--   Modelos de regressão ordinal são usados quando a variável resposta é categórica com mais de dois níveis ordenados.[@REF]
-
--   Modelam a probabilidade acumulada de estar em ou abaixo de cada categoria, usando uma função de ligação logit, probit ou log-log.[@REF]
-
--   Assumem a proporcionalidade dos coeficientes entre as categorias (*proportional odds*).[@REF]
-
-<br>
-
-### O que são modelos de regressão de Poisson?
-
--   Modelos de regressão de Poisson são usados quando a variável resposta é uma contagem de eventos não negativos.[@REF]
-
--   Assumem que $Y \sim Poisson(\mu)$, com $\mu = E[Y|X]$ relacionado aos preditores via função de ligação log.[@REF]
-
--   A sobre-dispersão (variância maior que a média) pode exigir modelos alternativos como a regressão binomial negativa.[@REF]
+### Exemplo de regressão de Poisson
 
 <br>
 
@@ -1034,26 +981,8 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
     x = "Variável Independente (X)",
     y = "Contagem esperada (E[Y|X])"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
-
-<br>
-
-### O que são modelos de regressão binomial negativa?
-
--   Modelos de regressão binomial negativa são usados para contagens superdispersas, onde a variância excede a média.[@REF]
-
--   Introduzem um parâmetro de dispersão adicional para modelar a variabilidade extra.[@REF]
-
--   A função de ligação log é comumente usada, semelhante à regressão de Poisson.[@REF]
-
-<br>
-
-### O que são modelos de regressão Gama?
-
--   Modelos de regressão Gama são usados para variáveis resposta contínuas e positivas, frequentemente com distribuição assimétrica.[@REF]
-
--   A função de ligação log é comumente usada para garantir predições positivas.[@REF]
 
 <br>
 
@@ -1061,9 +990,7 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
 
 <br>
 
-### O que é a regressão por mínimos quadrados ordinários (OLS)?
-
--  A regressão por mínimos quadrados ordinários (OLS) \@ref(eq:ols) estima os coeficientes $\hat{\boldsymbol{\beta}}^{OLS}$ minimizando a soma dos quadrados dos resíduos, ou seja, a diferença entre os valores observados $y_i$ e os valores preditos pelo modelo linear $X\hat{\boldsymbol{\beta}}$.[@REF]
+### Ajuste por mínimos quadrados ordinários (OLS)
 
 <br>
 
@@ -1082,13 +1009,7 @@ y_i-\beta_0-\sum_{j=1}^{p}x_{ij}\beta_j
 
 <br>
 
-### Por que utilizar modelos de regressão regularizados?
-
-- A regressão por mínimos quadrados ordinários pode apresentar elevada variância quando há multicolinearidade, muitos preditores ou risco de overfitting.[@REF]
-
-- Modelos regularizados introduzem uma penalização sobre os coeficientes, aceitando um pequeno aumento no viés em troca de uma redução da variância e, frequentemente, de melhor capacidade de generalização.[@REF]
-
-- Os principais modelos regularizados são Ridge, *Least Absolute Shrinkage and Selection Operator* (LASSO) e *elastic net*.[@REF]
+### Viés e variância em modelos de regressão
 
 <br>
 
@@ -1157,7 +1078,7 @@ gera_cenario <- function(vies = 0,
       x = -1.8,
       y = 17.2,
       hjust = 0,
-      size = 4.2,
+      size = fonte_mm,
       label = paste0(
         "Pontos: ", n,
         "\nErro médio = ", sprintf("%.2f", erro_medio),
@@ -1173,7 +1094,7 @@ gera_cenario <- function(vies = 0,
       xlim = c(-2, 17.5),
       ylim = c(-2, 18)
     ) +
-    ggplot2::theme_bw(base_size = 13)
+    tema_livro(ggplot2::theme_bw())
 }
 
 # Quatro cenários
@@ -1209,9 +1130,7 @@ grafico4 <- gera_cenario(
 
 <br>
 
-### O que é a regressão Ridge?
-
--   Regressão Ridge \@ref(eq:ridge) é um modelo linear regularizado que adiciona uma penalização L2 à soma dos quadrados dos coeficientes.[@REF]
+### Penalização na regressão Ridge
 
 <br>
 
@@ -1233,9 +1152,7 @@ y_i-\beta_0-\sum_{j=1}^{p}x_{ij}\beta_j
 
 <br>
 
--   Ajuda a reduzir multicolinearidade e overfitting, encolhendo os coeficientes em direção a zero, mas nunca os tornando exatamente nulos.[@REF]
-
--   O hiperparâmetro de regularização é $\lambda$, controlando a intensidade da penalização. Valores maiores de $\lambda$ resultam em maior encolhimento dos coeficientes.[@REF]
+-   O hiperparâmetro de regularização é $\lambda$, controlando a intensidade da penalização.
 
 <br>
 
@@ -1265,14 +1182,12 @@ ggplot2::ggplot(data, ggplot2::aes(x = X, y = Y)) +
   ggplot2::labs(
        x = "Variável Independente (X)",
        y = "Variável Dependente (Y)") +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
 
-### O que é a regressão LASSO?
-
--   Regressão *Least Absolute Shrinkage and Selection Operator* (LASSO) \@ref(eq:lasso) utiliza penalização L1, que pode zerar coeficientes.[@REF]
+### Penalização na regressão LASSO
 
 <br>
 
@@ -1295,15 +1210,7 @@ y_i-\beta_0-\sum_{j=1}^{p}x_{ij}\beta_j
 
 <br>
 
--   Além de reduzir *overfitting*, também realiza seleção automática de variáveis.[@REF]
-
--   Enquanto a regressão Ridge mantém todos os preditores, a LASSO pode excluir variáveis irrelevantes.[@REF]
-
-<br>
-
-### O que é a regressão *elastic net*?
-
--  Regressão *elastic net* \@ref(eq:elastic-net) combina penalizações L1 (LASSO) e L2 (Ridge), controladas por um parâmetro $\alpha$.[@REF]
+### Penalização na regressão *elastic net*
 
 <br>
 
@@ -1334,33 +1241,7 @@ y_i-\beta_0-\sum_{j=1}^{p}x_{ij}\beta_j
 
 <br>
 
-### O que é efeito fixo?
-
-- Efeito fixo é a relação média entre variáveis assumida como igual para todos os grupos ou indivíduos, representando o comportamento populacional esperado.[@REF]
-
-- Ele descreve tendências sistemáticas e reproduzíveis que não dependem de pertencer a um grupo específico.[@REF]
-
-- Em modelos estatísticos, corresponde aos parâmetros estimados globalmente a partir de todos os dados.[@REF]
-
-<br>
-
-### O que é efeito aleatório?
-
-- Efeito aleatório representa desvios específicos de grupos ou unidades em relação ao efeito fixo.[@REF]
-
-- Ele modela a variabilidade entre grupos, assumindo que esses desvios são amostras de uma distribuição comum.[@REF]
-
-- Não busca estimar cada grupo isoladamente, mas sim quantificar a variabilidade entre eles.[@REF]
-
-<br>
-
-### O que é efeito misto?
-
-- Um modelo de efeitos mistos combina efeitos fixos e aleatórios em uma única estrutura estatística.[@REF]
-
-- Ele permite estimar tendências globais ao mesmo tempo em que ajusta variações específicas por grupo.[@REF]
-
-- Essa combinação possibilita inferência correta mesmo na presença de heterogeneidade, evitando armadilhas como o Paradoxo de Simpson.[@REF]
+### Comparação de efeitos fixos, aleatórios e mistos
 
 <br>
 
@@ -1486,7 +1367,7 @@ ggplot2::ggplot(data, ggplot2::aes(x, y)) +
     y = "Y",
     color = "Group"
   ) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "right",
     legend.title = ggplot2::element_text(face = "bold")
@@ -1708,7 +1589,7 @@ ggplot2::ggplot(
     ),
     inherit.aes = FALSE,
     parse = TRUE,
-    size = 5.5,
+    size = fonte_mm,
     colour = "black"
   ) +
   
@@ -1722,7 +1603,7 @@ ggplot2::ggplot(
     ),
     inherit.aes = FALSE,
     parse = TRUE,
-    size = 5.5,
+    size = fonte_mm,
     colour = "black"
   ) +
   
@@ -1771,20 +1652,20 @@ ggplot2::ggplot(
   ) +
   
   # Tema
-  ggplot2::theme_classic(base_size = 15) +
+  tema_livro(ggplot2::theme_classic()) +
   
   ggplot2::theme(
     
     # Legenda
     legend.position = "bottom",
     legend.direction = "horizontal",
-    legend.title = ggplot2::element_text(size = 12),
-    legend.text = ggplot2::element_text(size = 12),
+    legend.title = ggplot2::element_text(size = fonte_pt),
+    legend.text = ggplot2::element_text(size = fonte_pt),
     legend.spacing.x = grid::unit(4, "mm"),
     
     # Valores dos eixos
     axis.text = ggplot2::element_text(
-      size = 11,
+      size = fonte_pt,
       colour = "black"
     ),
     
@@ -1804,13 +1685,13 @@ ggplot2::ggplot(
     
     # Título do eixo horizontal
     axis.title.x = ggplot2::element_text(
-      size = 14,
+      size = fonte_pt,
       margin = ggplot2::margin(t = 10)
     ),
     
     # Título do eixo vertical
     axis.title.y = ggplot2::element_text(
-      size = 14,
+      size = fonte_pt,
       margin = ggplot2::margin(r = 10)
     ),
     
@@ -1818,7 +1699,7 @@ ggplot2::ggplot(
     strip.background = ggplot2::element_blank(),
     
     strip.text = ggplot2::element_text(
-      size = 14,
+      size = fonte_pt,
       colour = "black",
       lineheight = 1.2,
       margin = ggplot2::margin(10, 0, 10, 0)
@@ -1911,7 +1792,7 @@ ggplot2::ggplot(means,
   ggplot2::geom_line(size = 1) +               # Draw lines for means
   ggplot2::geom_point(size = 3) +              # Add points for means
   ggplot2::labs(title = "", x = "Tempo", y = "Resposta") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::scale_color_manual(values = c("black", "gray", "black")) +  # Custom colors
   ggplot2::theme(legend.title = ggplot2::element_blank()) +
   # minumum theme
@@ -1931,7 +1812,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group == "B" &
                              data$time == 2]),
     label = "Sem efeito de \n interação",
-    size = 3,
+    size = fonte_mm,
     color = "gray",
     hjust = -0.1,
     vjust = 0.5
@@ -1943,7 +1824,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group == "B'" &
                              data$time == 2]),
     label = "Com efeito de \n interação",
-    size = 3,
+    size = fonte_mm,
     color = "black",
     hjust = -0.1,
     vjust = 0.5
@@ -1974,7 +1855,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group != "A" &
                              data$time == 2]),
     label = "Tamanho de efeito \n estimado",
-    size = 3,
+    size = fonte_mm,
     color = "black",
     hjust = -0.1,
     vjust = 0.5
@@ -2035,7 +1916,7 @@ ggplot2::ggplot(means,
   ggplot2::geom_line(size = 1) +               # Draw lines for means
   ggplot2::geom_point(size = 3) +              # Add points for means
   ggplot2::labs(title = "", x = "Tempo", y = "Resposta") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::scale_color_manual(values = c("black", "gray", "black")) +  # Custom colors
   ggplot2::theme(legend.title = ggplot2::element_blank()) +
   # minumum theme
@@ -2055,7 +1936,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group == "B" &
                              data$time == 2]),
     label = "Sem efeito de \n interação",
-    size = 3,
+    size = fonte_mm,
     color = "gray",
     hjust = -0.1,
     vjust = 0.5
@@ -2067,7 +1948,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group == "B'" &
                              data$time == 2]),
     label = "Com efeito de \n interação",
-    size = 3,
+    size = fonte_mm,
     color = "black",
     hjust = -0.1,
     vjust = 0.5
@@ -2098,7 +1979,7 @@ ggplot2::ggplot(means,
     y = mean(data$response[data$group != "A" &
                              data$time == 2]),
     label = "Tamanho de efeito \n estimado",
-    size = 3,
+    size = fonte_mm,
     color = "black",
     hjust = -0.1,
     vjust = 0.5
@@ -2110,24 +1991,6 @@ ggplot2::ggplot(means,
     expand = c(0.3, 0.3)
   )
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *nlme*[@nlme] fornece a função `nlme` para ajustar um modelo de regressão misto não linear.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *mmrm*[@mmrm] fornece a função `mmrm` para ajuste de um modelo de regressão misto linear.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *emmeans*[@emmeans] fornece a função `emmeans` para calcular as médias marginais dos fatores e suas combinações de um modelo de regressão misto linear.
-:::
 
 <br>
 
@@ -2149,12 +2012,6 @@ O pacote *emmeans*[@emmeans] fornece a função `emmeans` para calcular as médi
 
 <br>
 
-### O que é efeito de modificação?
-
--   .[@Bours2023]
-
-<br>
-
 ## Preparação de variáveis
 
 <br>
@@ -2166,20 +2023,6 @@ O pacote *emmeans*[@emmeans] fornece a função `emmeans` para calcular as médi
 -   Variáveis categóricas nominais, com 2 ou mais níveis, devem ser subdivididas em variáveis fictícias dicotômicas para ser usada em modelos de regressão.[@Healy1995]
 
 -   Cada nível da variável categórica nominal será convertido em uma nova variável fictícias dicotômica, tal que a nova variável dicotômica assume valor 1 para a presença do nível correspondente e 0 em qualquer outro caso.[@Healy1995]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *fastDummies*[@fastDummies] fornece a função `dummy_cols` para preparar as variáveis categóricas fictícias para análise de regressão.
-:::
-
-<br>
-
-### Por que é comum escolher a categoria mais frequente como referência em modelos epidemiológicos?
-
--   Maior estabilidade estatística: a categoria mais frequente costuma gerar estimativas mais estáveis, com menor erro padrão nos coeficientes das demais categorias.[@REF]
-
--   A escolha da referência não altera o ajuste nem o valor predito pelo modelo — apenas muda o ponto de comparação.[@REF]
 
 <br>
 
@@ -2222,12 +2065,6 @@ O pacote *fastDummies*[@fastDummies] fornece a função `dummy_cols` para prepar
 -   A colinearidade pode ser identificada na matriz de correlação por meio da análise dos coeficientes de correlação entre as variáveis.[@Kim2019]
 
 -   Valores de correlação próximos de $1$ ou $-1$ indicam colinearidade entre as variáveis.[@Kim2019]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *GGally*[@GGally] fornece a função `ggally_cor` para estimar a correlação bivariada e exibir o coeficiente de correlação e o P-valor na matriz de correlação.[@GGally]
-:::
 
 <br>
 
@@ -2296,7 +2133,7 @@ GGally::ggpairs(
   data, 
   lower = list(continuous = GGally::wrap("smooth", method = "lm")),
   diag = list(continuous = "densityDiag"),
-  upper = list(continuous = "cor")
+  upper = list(continuous = GGally::wrap("cor", size = fonte_mm))
 ) +
   ggplot2::theme(
     panel.background = ggplot2::element_blank(),
@@ -2305,18 +2142,6 @@ GGally::ggpairs(
     axis.line = ggplot2::element_line(color = "black")
   )
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *GGally*[@GGally] fornece a função `ggpairs` para criar uma matriz gráfica de correlações bivariadas.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *car*[@car] fornece a função `vif` para calcular o fator de inflação da variância (VIF).
-:::
 
 <br>
 
@@ -2388,7 +2213,7 @@ O pacote *car*[@car] fornece a função `vif` para calcular o fator de inflaçã
 
 -   Critérios de informação avaliam o ajuste do modelo penalizando a complexidade (número de preditores), ajudando a evitar *overfitting*.[@lindsey2011]
 
--   $R^2_{adj}$ \@ref(eq:R2-ajustado) penaliza o $R^2$ pelo número de preditores, reduzindo o viés em modelos com muitas variáveis, onde $n$ é o tamanho amostral, $k$ o número de preditores, $RSS$ a soma dos quadrados dos resíduos e $SST$ a soma total dos quadrados.
+-   $R^2_{adj}$ penaliza o $R^2$ pelo número de preditores, reduzindo o viés em modelos com muitas variáveis, onde $n$ é o tamanho amostral, $k$ o número de preditores, $RSS$ a soma dos quadrados dos resíduos e $SST$ a soma total dos quadrados.
 
 <br>
 
@@ -2399,18 +2224,18 @@ R^2_{adj} = 1 - \frac{(n-1)}{(n - k - 1)} \cdot \frac{RSS}{SST}
 
 <br>
 
--   $AIC$ (Akaike Information Criterion) \@ref(eq:AIC) mede o equilíbrio entre ajuste e complexidade:
+-   Na regressão linear com erros normais independentes e variância constante, o critério de Akaike ($AIC$) contabiliza $k+2$ parâmetros estimados por máxima verossimilhança, correspondentes aos $k$ coeficientes dos preditores, ao intercepto e à variância residual.[@hyndman2021fpp]
 
 <br>
 
 \begin{equation}
-(\#eq:AIC)
-AIC = n \cdot \log\left(\frac{RSS}{n}\right) + 2k + n + n \cdot \log(2\pi)
+(\#eq:aic-gaussiano)
+AIC = n \cdot \log\left(\frac{RSS}{n}\right) + 2(k+2) + n + n \cdot \log(2\pi)
 \end{equation}
 
 <br>
 
--   $AICc$ \@ref(eq:AICc) é uma versão corrigida do AIC, preferida para amostras pequenas:
+-   O $AIC_c$ corrige o $AIC$ para amostras pequenas e requer $n>k+3$.[@hyndman2021fpp]
 
 <br>
 
@@ -2432,13 +2257,13 @@ C_p = (n - m - 1)\frac{RSS}{RSS_{FULL}} - (n - 2p)
 
 <br>
 
--   $BIC$ (Bayesian Information Criterion) \@ref(eq:BIC) penaliza fortemente modelos complexos:
+-   O critério de informação bayesiano ($BIC$) usa a mesma contagem de parâmetros, com penalidade de $\log(n)$ por parâmetro.[@hyndman2021fpp]
 
 <br>
 
 \begin{equation}
-(\#eq:BIC)
-BIC = n \cdot \log\left(\frac{RSS}{n}\right) + k \cdot \log(n) + n + n \cdot \log(2\pi)
+(\#eq:bic-gaussiano)
+BIC = n \cdot \log\left(\frac{RSS}{n}\right) + (k+2) \cdot \log(n) + n + n \cdot \log(2\pi)
 \end{equation}
 
 <br>
@@ -2452,24 +2277,6 @@ BIC = n \cdot \log\left(\frac{RSS}{n}\right) + k \cdot \log(n) + n + n \cdot \lo
 -   *Leaps-and-bounds*: método exato que examina apenas uma fração dos $2^m$ modelos possíveis, determinando os melhores subconjuntos para cada tamanho de preditor (usando os critérios AIC, BIC, AICc, R² ajustado e Cp).[@lindsey2011]
 
 -   Esses métodos podem divergir em presença de alta multicolinearidade ou amostras pequenas, e devem ser acompanhados de diagnóstico de resíduos e validação cruzada.[@lindsey2011]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *leaps*[@leaps] fornece a função `regsubsets` para realizar os métodos de seleção de variáveis.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *olsrr*[@olsrr] fornece a função `ols_step_all_possible` para testar todos os subconjuntos de potenciais preditores de uma regressão.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *olsrr*[@olsrr] fornece a função `ols_step_best_subset` para selecionar o melhor de todos os subconjuntos de potenciais preditores de uma regressão, de acordo com critérios objetivos.
-:::
 
 <br>
 
@@ -2495,35 +2302,13 @@ O pacote *olsrr*[@olsrr] fornece a função `ols_step_best_subset` para selecion
 
 <br>
 
-## Comparação de modelos
-
-<br>
-
-### Como comparar modelos estatísticos?
-
--   .[@REF]
-
-<br>
-
-### Como comparar modelos de aprendizagem de máquina?
-
--   .[@REF]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *correctR*[@correctR] fornece funções para comparar o desempenho e a qualidade do ajuste de diversos modelos de aprendizagem de máquina em amostras correlacionadas.
-:::
-
-<br>
-
 ## Avaliação de modelos
 
 <br>
 
 ### Como avaliar a qualidade de ajuste de um modelo?
 
--   Coeficiente de determinação ($R^2$) \@ref(eq:r2) e $R^2_{ajustado}$ \@ref(eq:r2adj): Medem a proporção da variabilidade dos dados explicada pelo modelo. O $R^2$ ajustado penaliza a inclusão de variáveis irrelevantes.[@Kim2019]
+-   Coeficiente de determinação ($R^2$) e $R^2_{ajustado}$: Medem a proporção da variabilidade dos dados explicada pelo modelo. O $R^2$ ajustado penaliza a inclusão de variáveis irrelevantes.[@Kim2019]
 
 <br>
 
@@ -2607,7 +2392,7 @@ ggplot2::ggplot(layout_df, ggplot2::aes(x = x, y = y)) +
   ggplot2::geom_smooth(method = "lm", se = FALSE, color = "black") +
   ggplot2::facet_wrap(~ label, ncol = 2) +
   ggplot2::labs(x = "X", y = "Y") +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     panel.grid.major = ggplot2::element_blank(),
     panel.grid.minor = ggplot2::element_blank(),
@@ -2621,7 +2406,7 @@ ggplot2::ggplot(layout_df, ggplot2::aes(x = x, y = y)) +
 
 <br>
 
--   Erro quadrático médio ($RMSE$) \@ref(eq:rmse): Mede a média dos erros ao quadrado entre os valores observados e os valores previstos pelo modelo, onde $y_i$ são os valores observados, $\hat{y}_i$ são os valores previstos pelo modelo, e $n$ é o número de observações. Valores menores indicam melhor ajuste.[@REF]
+-   Raiz do erro quadrático médio ($RMSE$)
 
 <br>
 
@@ -2632,7 +2417,7 @@ RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
 
 <br>
 
--   Critério de Informação Akaike ($AIC$) \@ref(eq:aic) e Critério de Informação Bayesiano ($BIC$) \@ref(eq:bic): Avaliam o ajuste do modelo penalizando a complexidade (número de parâmetros), onde $k$ é o número de parâmetros do modelo, $L$ é a verossimilhança máxima do modelo, e $n$ é o tamanho da amostra. Modelos com menor AIC ou BIC são preferíveis.[@REF]
+-   Critério de Informação Akaike ($AIC$) e Critério de Informação Bayesiano ($BIC$): Avaliam o ajuste do modelo penalizando a complexidade (número de parâmetros), onde $k$ é o número de parâmetros do modelo, $L$ é a verossimilhança máxima do modelo, e $n$ é o tamanho da amostra.
 
 <br>
 
@@ -2650,7 +2435,7 @@ BIC = \ln(n)k - 2\ln(L)
 
 <br>
 
--   Desvio residual ($\sigma$): Mede a variabilidade dos resíduos do modelo. Valores menores indicam melhor ajuste.[@REF]
+-   Desvio residual ($\sigma$): Mede a variabilidade dos resíduos do modelo.
 
 <br>
 
@@ -2713,6 +2498,90 @@ knitr::kable(
   kableExtra::column_spec(1, bold = TRUE) %>%
   kableExtra::row_spec(nrow(resultado_df), extra_css = "border-bottom: 1px solid")
 ```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *modelsummary*[@modelsummary] fornece as funções `modelsummary` e `modelplot` para gerar tabelas e gráficos de coeficientes de regressão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *gtsummary*[@gtsummary] fornece a função `tbl_regression` para construção da 'Tabela 2' com dados do modelo de regressão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *equatiomatic*[@equatiomatic] fornece a função `extract_eq` para extrair a equação dos modelos em formato LaTeX para visualização.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *nlme*[@nlme] fornece a função `nlme` para ajustar um modelo de regressão misto não linear.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *mmrm*[@mmrm] fornece a função `mmrm` para ajuste de um modelo de regressão misto linear.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *emmeans*[@emmeans] fornece a função `emmeans` para calcular as médias marginais dos fatores e suas combinações de um modelo de regressão misto linear.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *fastDummies*[@fastDummies] fornece a função `dummy_cols` para preparar as variáveis categóricas fictícias para análise de regressão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *GGally*[@GGally] fornece a função `ggally_cor` para estimar a correlação bivariada e exibir o coeficiente de correlação e o P-valor na matriz de correlação.[@GGally]
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *GGally*[@GGally] fornece a função `ggpairs` para criar uma matriz gráfica de correlações bivariadas.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *car*[@car] fornece a função `vif` para calcular o fator de inflação da variância (VIF).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *leaps*[@leaps] fornece a função `regsubsets` para realizar os métodos de seleção de variáveis.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *olsrr*[@olsrr] fornece a função `ols_step_all_possible` para testar todos os subconjuntos de potenciais preditores de uma regressão.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *olsrr*[@olsrr] fornece a função `ols_step_best_subset` para selecionar o melhor de todos os subconjuntos de potenciais preditores de uma regressão, de acordo com critérios objetivos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *correctR*[@correctR] fornece funções para comparar o desempenho e a qualidade do ajuste de diversos modelos de aprendizagem de máquina em amostras correlacionadas.
+:::
 
 <br>
 

@@ -24,8 +24,6 @@
 
 -   Um baixo percentual de variância explicada não implica que o fator causal seja irrelevante. Em processos cumulativos, efeitos pequenos podem produzir consequências grandes.[@abelson1985]
 
--   Esse paradoxo alerta contra o uso ingênuo de medidas como $R^2$ ou “% de explicação” para julgar a importância prática de um fator.[@REF]
-
 <br>
 
 ```{r abelson, include=TRUE, echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), results='asis', fig.pos="H", fig.cap='Simulação do paradoxo de Abelson. Mesmo com uma diferença pequena de habilidade entre dois jogadores (A e B), o jogador B tende a vencer a maioria das tentativas devido ao alto ruído por tentativa. No entanto, a análise por tentativa mostra um baixo valor de $R^2$, indicando que a habilidade explica pouco da variação no desempenho observado. Isso ilustra como um fator causal pode ser importante na prática, mesmo quando a variância explicada é baixa.'}
@@ -110,18 +108,6 @@ gtsummary::tbl_stack(
 
 <br>
 
-### O que é o paradoxo de Berkson?
-
--   .[@berkson1946]
-
-<br>
-
-### O que é o paradoxo de Ellsberg?
-
--   .[@ellsberg1961]
-
-<br>
-
 ### O que é o paradoxo de Freedman?
 
 -   O paradoxo de Freedman descreve como a busca entre muitas variáveis explicativas pode produzir um modelo aparentemente convincente mesmo quando nenhuma delas tem relação real com o desfecho.[@freedman1983; @freedman1989]
@@ -199,39 +185,9 @@ knitr::kable(
 
 <br>
 
-### O que é o paradoxo de Hand?
-
--   .[@hand1992]
-
-<br>
-
-### O que é o paradoxo de Kelley?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo de Lindley?
-
--   .[@lindley1957]
-
-<br>
-
-### O que é o paradoxo de Lord?
-
--   .[@lord1967; @lord1969]
-
-<br>
-
 ### O que é o paradoxo de Meng?
 
 -   *Big Data*: "Quanto maior a quantidade de dados, maior a certeza de que vamos nos enganar".[@meng2018]
-
-<br>
-
-### O que é o paradoxo de Proebsting?
-
--   .[@REF]
 
 <br>
 
@@ -296,13 +252,13 @@ aggregated_plot <- ggplot2::ggplot(data, ggplot2::aes(x = x, y = y, color = fact
     color = "Z"
   ) +
   ggplot2::scale_color_manual(values = global_colors) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::xlim(x_limits) +
   ggplot2::ylim(y_limits) +
   ggplot2::theme(
     aspect.ratio = 1,
     legend.position = "right",
-    plot.title = ggplot2::element_text(hjust = 0.5, size = 10)
+    plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt)
   )
 
 # Plot for disaggregated trends
@@ -325,12 +281,12 @@ disaggregated_plots <- lapply(unique(data$z), function(z_value) {
       y = "Y"
     ) +
     ggplot2::scale_color_manual(values = global_colors) +
-    ggplot2::theme_minimal() +
+    tema_livro(ggplot2::theme_minimal()) +
     ggplot2::xlim(x_limits) +
     ggplot2::ylim(y_limits) +
     ggplot2::theme(
       aspect.ratio = 1,
-      plot.title = ggplot2::element_text(size = 10)
+      plot.title = ggplot2::element_text(size = fonte_pt)
     )
 })
 
@@ -407,84 +363,12 @@ ggplot2::ggplot(df, ggplot2::aes(x = Erro, fill = Estimador)) +
     y = "Densidade",
     fill = NULL
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "bottom",
     legend.direction = "horizontal"
   )
 ```
-
-<br>
-
-### O que é o paradoxo de Okie?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo da acurácia?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo do falso positivo?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo da caixa de Bertrand?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo do elevador?
-
--   .[@de1996]
-
-<br>
-
-### O que é o paradoxo da amizade?
-
--   .[@feld1991]
-
-<br>
-
-### O que é o paradoxo do menino ou menina?
-
--   .[@de1996]
-
-<br>
-
-### O que é o paradoxo do aniversário?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo do teste surpresa?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo do nó da gravata?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo de Monty Hall?
-
--   .[@REF]
-
-<br>
-
-### O que é o paradoxo da Bela Adormecida?
-
--   .[@REF]
 
 <br>
 

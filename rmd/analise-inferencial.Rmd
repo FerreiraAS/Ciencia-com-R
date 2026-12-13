@@ -40,30 +40,6 @@
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *infer*[@infer] fornece a função `specify` para especificar as variáveis ou a relação entre elas.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *infer*[@infer] fornece a função `hypothesize` para especificar a hipótese nula.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *infer*[@infer] fornece a função `generate` para gerar reamostras, permutações ou simulações.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *infer*[@infer] fornece a função `calculate` para calcular estatísticas sumárias.
-:::
-
-<br>
-
 ## Estruturas de análise segundo as variáveis
 
 <br>
@@ -259,7 +235,7 @@ ggplot2::ggplot() +
     fill = NULL,
     linetype = NULL
   ) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "bottom",
     strip.text = ggplot2::element_text(face = "bold"),
@@ -342,7 +318,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     label = "mu[0]",     # 🔧 string + parse=TRUE
     color = "blue",
     parse = TRUE,
-    hjust = 0
+    hjust = 0, size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -351,7 +327,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     label = "z[1 - alpha]",  # 🔧 string + parse=TRUE
     color = "black",
     parse = TRUE,
-    hjust = 0
+    hjust = 0, size = fonte_mm
   ) +
   ggplot2::scale_color_manual(
     name = NULL,
@@ -373,10 +349,10 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     x = "Efeito",
     y = "Densidade"
   ) +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "bottom",
-    legend.text = ggplot2::element_text(size = 12)
+    legend.text = ggplot2::element_text(size = fonte_pt)
   ) +
   ggplot2::guides(
     color = ggplot2::guide_legend(order = 1, override.aes = list(linetype = "solid")),
@@ -428,7 +404,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     label = "mu[0]",        # <-- string + parse=TRUE
     color = "blue",
     parse = TRUE,
-    hjust = 0
+    hjust = 0, size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -437,7 +413,7 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     label = "z[alpha]",     # <-- string + parse=TRUE
     color = "black",
     parse = TRUE,
-    hjust = 1
+    hjust = 1, size = fonte_mm
   ) +
   ggplot2::scale_color_manual(
     name = NULL,
@@ -459,10 +435,10 @@ ggplot2::ggplot(dados, ggplot2::aes(x = x, y = densidade)) +
     x = "Efeito",
     y = "Densidade"
   ) +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     legend.position = "bottom",
-    legend.text = ggplot2::element_text(size = 12)
+    legend.text = ggplot2::element_text(size = fonte_pt)
   ) +
   ggplot2::guides(
     color = ggplot2::guide_legend(order = 1, override.aes = list(linetype = "solid")),
@@ -542,7 +518,7 @@ ggplot2::annotate(
   label = "mu[0]",   # era expression(mu[0])
   color = "blue",
   parse = TRUE,
-  hjust = 0
+  hjust = 0, size = fonte_mm
 ) +
 ggplot2::annotate(
   "text",
@@ -551,7 +527,7 @@ ggplot2::annotate(
   label = "z[1 - alpha/2]",   # era expression(z[1 - alpha / 2])
   color = "black",
   parse = TRUE,
-  hjust = 0
+  hjust = 0, size = fonte_mm
 ) +
 ggplot2::annotate(
   "text",
@@ -560,7 +536,7 @@ ggplot2::annotate(
   label = "z[alpha/2]",   # era expression(z[alpha / 2])
   color = "black",
   parse = TRUE,
-  hjust = 1
+  hjust = 1, size = fonte_mm
 ) +
   # Legendas
   ggplot2::scale_color_manual(
@@ -579,9 +555,9 @@ ggplot2::annotate(
     labels = c("Valores críticos (zα/2, z1−α/2)")
   ) +
   ggplot2::labs(title = "Teste Bicaudal da Hipótese Nula", x = "Efeito", y = "Densidade") +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom",
-                 legend.text = ggplot2::element_text(size = 12)) +
+                 legend.text = ggplot2::element_text(size = fonte_pt)) +
   ggplot2::guides(
     color = ggplot2::guide_legend(order = 1, override.aes = list(linetype = "solid")),
     linetype = ggplot2::guide_legend(
@@ -612,20 +588,20 @@ ggplot2::annotate(
 
 - Diferentemente de uma estatística descritiva, o intervalo de confiança não é uma propriedade fixa do parâmetro, mas uma propriedade do procedimento estatístico utilizado para estimá-lo.[@goodman2016]
 
-- Intervalo de confiança para variância conhecida \@ref(eq:ic-known) e desconhecida \@ref(eq:ic-unknown) capturam a média correspondente ao nível de significância $\alpha$ pré-estabelecido [@kanji2006; @Cumming2007; @krzywinski2013; @Ali2016].
+- Para uma amostra aleatória de uma população normal, o intervalo bilateral para a média com nível de confiança $1-\alpha$ usa o quantil de ordem $1-\alpha/2$. Com desvio-padrão populacional $\sigma$ conhecido, usa-se a normal padrão. Quando $\sigma$ é estimado por $s$, usa-se a distribuição $t$ de Student com $n-1$ graus de liberdade.[@kanji2006; @Cumming2007; @krzywinski2013; @Ali2016]
 
 <br>
 
 \begin{equation}
 (\#eq:ic-known)
-IC = \bar{x} \pm z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}
+IC = \bar{x} \pm z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}
 \end{equation}
 
 <br>
 
 \begin{equation}
 (\#eq:ic-unknown)
-IC = \bar{x} \pm t_{\alpha/2, n-1} \cdot \frac{s}{\sqrt{n}}
+IC = \bar{x} \pm t_{1-\alpha/2, n-1} \cdot \frac{s}{\sqrt{n}}
 \end{equation}
 
 <br>
@@ -702,7 +678,7 @@ p_ic <- ggplot2::ggplot(df, ggplot2::aes(y = experimento, x = Média)) +
     title = "Intervalos de Confiança (95%) em Experimentos Independentes"
   ) +
   ggplot2::coord_cartesian(xlim = x_limits) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     axis.text.x = ggplot2::element_blank(),
     legend.position = "right"
@@ -749,7 +725,7 @@ p_dist <- ggplot2::ggplot(df, ggplot2::aes(x = Média)) +
     title = "Distribuição das Médias Amostrais"
   ) +
   ggplot2::coord_cartesian(xlim = x_limits) +
-  ggplot2::theme_minimal(base_size = 13) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     panel.grid = ggplot2::element_blank(),
     axis.line  = ggplot2::element_line(
@@ -807,12 +783,6 @@ p_ic / p_dist+
 - Selecione o método de ajuste de acordo com o objetivo da análise: controle da taxa de erro familiar (FWER), com procedimentos como Bonferroni, Holm, Hochberg ou Dunnett (quando há comparações múltiplas contra um controle); ou controle da taxa de descobertas falsas (FDR), como no método de Benjamini–Hochberg, mais adequado em contextos exploratórios.[@Holm1979]
 
 - No procedimento de Holm, ordene os P-valores do menor para o maior e compare cada um, nessa ordem, com limites crescentes: $\alpha/m$, $\alpha/(m-1)$, até $\alpha$. Pare na primeira hipótese que não puder ser rejeitada. O método controla fortemente a FWER para qualquer combinação de hipóteses verdadeiras e é pelo menos tão poderoso quanto Bonferroni.[@Holm1979]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `p.adjust` para ajustar o P-valor utilizando diversos métodos.
-:::
 
 <br>
 
@@ -1023,7 +993,7 @@ plot_base <- ggplot2::ggplot() +
     label = "z[alpha]",
     parse = TRUE,
     hjust = 0,
-    color = "black"
+    color = "black", size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -1032,7 +1002,7 @@ plot_base <- ggplot2::ggplot() +
     label = "mu[0]",
     parse = TRUE,
     hjust = -0.1,
-    color = "blue"
+    color = "blue", size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -1041,7 +1011,7 @@ plot_base <- ggplot2::ggplot() +
     label = "mu[1]",
     parse = TRUE,
     hjust = -0.1,
-    color = "red"
+    color = "red", size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -1050,7 +1020,7 @@ plot_base <- ggplot2::ggplot() +
     label = "alpha",
     parse = TRUE,
     hjust = 0,
-    color = "blue"
+    color = "blue", size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -1059,7 +1029,7 @@ plot_base <- ggplot2::ggplot() +
     label = "beta",
     parse = TRUE,
     hjust = 0,
-    color = "red"
+    color = "red", size = fonte_mm
   ) +
   # Títulos e legendas
   ggplot2::labs(
@@ -1078,7 +1048,7 @@ plot_base <- ggplot2::ggplot() +
     "Erro Tipo I (α)" = "blue",
     "Erro Tipo II (β)" = "red"
   )) +
-  ggplot2::theme_minimal(base_size = 14) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 
 # Exibir gráfico
@@ -1116,15 +1086,15 @@ p_less_than_0_05 <- sum(p_values < 0.05)
 ggplot2::ggplot(data.frame(p_values), ggplot2::aes(x = p_values)) +
   ggplot2::geom_histogram(binwidth = 0.01, fill = "lightblue", color = "black", alpha = 0.7) +
   ggplot2::geom_vline(xintercept = 0.05, color = "red", linetype = "dashed", size = 1) +
-  ggplot2::annotate("text", x = 0.06, y = 15, label = "p < 0,05", color = "red", size = 5) +
-  ggplot2::theme_minimal() +
+  ggplot2::annotate("text", x = 0.06, y = 15, label = "p < 0,05", color = "red", size = fonte_mm) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(
     title = expression("Distribuição dos p-valores com H"[0]*" verdadeira"),
     subtitle = paste("Número de testes com p < 0,05 (erro tipo I):", p_less_than_0_05, "de", n_tests, "\n"),
     x = "P-valor",
     y = "Frequência") +
-  ggplot2::theme(axis.text = ggplot2::element_text(size = 12),
-        axis.title = ggplot2::element_text(size = 14)) +
+  ggplot2::theme(axis.text = ggplot2::element_text(size = fonte_pt),
+        axis.title = ggplot2::element_text(size = fonte_pt)) +
   ggplot2::scale_x_continuous(
   limits = c(0, 1),
   breaks = seq(0, 1, by = 0.25)
@@ -1166,16 +1136,16 @@ ggplot2::ggplot(data.frame(p_values), ggplot2::aes(x = p_values)) +
   ggplot2::geom_vline(xintercept = 0.05, color = "red", linetype = "dashed", size = 1) +
   ggplot2::annotate("text", x = 0.25, y = 15,
                     label = paste0("Erro tipo II (p > 0,05): ", erro_tipo_II_percentual, "%"),
-                    color = "red", size = 5) +
-  ggplot2::theme_minimal() +
+                    color = "red", size = fonte_mm) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(
     title = expression("Distribuição dos p-valores com H"[0]*" falsa"),
     subtitle = paste("Número de testes com p > 0,05 (erro tipo II):", p_greater_than_0_05, "de", n_tests, "\n"),
     x = "P-valor",
     y = "Frequência"
   ) +
-  ggplot2::theme(axis.text = ggplot2::element_text(size = 12),
-                 axis.title = ggplot2::element_text(size = 14)) +
+  ggplot2::theme(axis.text = ggplot2::element_text(size = fonte_pt),
+                 axis.title = ggplot2::element_text(size = fonte_pt)) +
   ggplot2::scale_x_continuous(
   limits = c(0, 1),
   breaks = seq(0, 1, by = 0.25)
@@ -1288,7 +1258,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
     label = "mu[0]",
     color = "blue",
     hjust = -0.1,
-    parse = TRUE
+    parse = TRUE, size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
@@ -1297,7 +1267,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
     label = "mu[1]",
     color = "red",
     hjust = -0.1,
-    parse = TRUE
+    parse = TRUE, size = fonte_mm
   ) +
   # Seta "efeito real" no pico
   ggplot2::annotate(
@@ -1310,7 +1280,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
   ggplot2::annotate(
     "text",
     x = mu1, y = y_lim_sup + 0.05,
-    label = "Real (+)", color = "red", hjust = 0.5
+    label = "Real (+)", color = "red", hjust = 0.5, size = fonte_mm
   ) +
   # Seta "efeito estimado" no pico
   ggplot2::annotate(
@@ -1323,7 +1293,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
   ggplot2::annotate(
     "text",
     x = obs_mean, y = y_lim_sup + 0.05,
-    label = "Estimado (-)", color = "darkgreen", hjust = 0.5
+    label = "Estimado (-)", color = "darkgreen", hjust = 0.5, size = fonte_mm
   ) +
   ggplot2::scale_color_manual(
     name = "Densidades",
@@ -1334,7 +1304,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
     x = "Efeito estimado", y = "Densidade"
   ) +
   ggplot2::coord_cartesian(xlim = c(-1, 1), ylim = c(0, y_lim_sup + 0.03)) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 
 plot_base
@@ -1440,12 +1410,12 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
   ggplot2::annotate(
     "text",
     x = mu0, y = max(dens_H0) * 0.95,
-    label = "mu[0]", color = "blue", hjust = -0.1, parse = TRUE
+    label = "mu[0]", color = "blue", hjust = -0.1, parse = TRUE, size = fonte_mm
   ) +
   ggplot2::annotate(
     "text",
     x = mu1, y = max(dens_H1) * 0.95,
-    label = "mu[1]", color = "red", hjust = -0.1, parse = TRUE
+    label = "mu[1]", color = "red", hjust = -0.1, parse = TRUE, size = fonte_mm
   ) +
 
   # Setas e texto
@@ -1459,7 +1429,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
   ggplot2::annotate(
     "text",
     x = mu1, y = y_lim_sup + 0.05,
-    label = "Real (+)", color = "red", hjust = 0.5
+    label = "Real (+)", color = "red", hjust = 0.5, size = fonte_mm
   ) +
   ggplot2::annotate(
     "segment",
@@ -1471,7 +1441,7 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
   ggplot2::annotate(
     "text",
     x = obs_mean, y = y_lim_sup + 0.05,
-    label = "Estimado (++)", color = "darkgreen", hjust = 0.5
+    label = "Estimado (++)", color = "darkgreen", hjust = 0.5, size = fonte_mm
   ) +
   ggplot2::scale_color_manual(
     name = "Densidades",
@@ -1482,11 +1452,41 @@ plot_base <- ggplot2::ggplot(dados, ggplot2::aes(x = x)) +
     x = "Efeito estimado", y = "Densidade"
   ) +
   ggplot2::coord_cartesian(xlim = c(-1, 1), ylim = c(0, y_lim_sup + 0.03)) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 
 plot_base
 ```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *infer*[@infer] fornece a função `specify` para especificar as variáveis ou a relação entre elas.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *infer*[@infer] fornece a função `hypothesize` para especificar a hipótese nula.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *infer*[@infer] fornece a função `generate` para gerar reamostras, permutações ou simulações.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *infer*[@infer] fornece a função `calculate` para calcular estatísticas sumárias.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `p.adjust` para ajustar o P-valor utilizando diversos métodos.
+:::
 
 <br>
 

@@ -70,7 +70,7 @@ gtsummary::tbl_cross(
 
 <br>
 
-## Medidas de desempenho de tabela 2×2
+## Medidas de desempenho em tabelas 2×2
 
 <br>
 
@@ -155,7 +155,7 @@ knitr::kable(
 
 <br>
 
-## Curva Característica de Operação do Receptor (ROC)
+## Curva característica de operação do receptor (ROC)
 
 <br>
 
@@ -203,7 +203,7 @@ ggplot2::ggplot(roc_pontos, ggplot2::aes(x = FPR, y = Sensibilidade)) +
     name = "Sensibilidade",
     limits = c(0, 1), expand = c(0, 0)
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -245,7 +245,7 @@ knitr::kable(
 
 <br>
 
-## Curva Característica de Operação do Receptor (ROC) parcial
+## Curva ROC parcial
 
 <br>
 
@@ -337,7 +337,7 @@ ggplot2::ggplot() +
     "text",
     x = 0.10, y = 0.12,
     label = sprintf("AUC parcial = %.3f", auc_parcial),
-    size = 4
+    size = fonte_mm
   ) +
   ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
   ggplot2::scale_x_continuous(
@@ -348,7 +348,7 @@ ggplot2::ggplot() +
     name = "Sensibilidade",
     limits = c(0, 1), expand = c(0, 0)
   ) +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 ```
 
 <br>
@@ -394,7 +394,7 @@ knitr::kable(
 
 <br>
 
-## Superfície Característica de Operação do Receptor (ROC)
+## Superfície ROC para três classes ordenadas
 
 <br>
 
@@ -440,6 +440,7 @@ plotly::plot_ly(
   colorscale = "Viridis"
 ) %>%
   plotly::layout(
+    font = list(size = fonte_px),
     scene = list(
       xaxis = list(title = "Sensibilidade: classe baixa"),
       yaxis = list(title = "Sensibilidade: classe alta"),

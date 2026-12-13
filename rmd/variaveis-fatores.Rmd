@@ -54,47 +54,6 @@
 
 <br>
 
-```{r tipos-variaveis, echo=FALSE, warning=FALSE, message=FALSE}
-# Exemplos de variáveis com diferentes escalas de medida.
-dados_tipos <- data.frame(
-  idade = c(22, 35, 41, 29),
-  consultas = c(0L, 2L, 1L, 4L),
-  grupo = factor(c("Controle", "Intervenção", "Controle", "Intervenção")),
-  resposta_binaria = factor(c("Não", "Sim", "Sim", "Não")),
-  dor_ordinal = ordered(
-    c("Leve", "Moderada", "Leve", "Intensa"),
-    levels = c("Leve", "Moderada", "Intensa")
-  )
-)
-
-# Veja a classe computacional de cada coluna.
-str(dados_tipos)
-
-# Os níveis são rótulos; os códigos internos não são medidas quantitativas.
-levels(dados_tipos$grupo)
-as.integer(dados_tipos$grupo)
-```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `class` para identificar qual é o tipo do objeto.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece as funções `as.numeric`, `as.character` e `as.factor` para converter valores em vetores numéricos, de caracteres e fatores, respectivamente.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece as funções `as.Date` e `as.logical` para criar objetos em formato de data e lógicos (VERDADEIRO, FALSO), respectivamente.
-:::
-
-<br>
-
 ## Transformação de variáveis
 
 <br>
@@ -176,7 +135,7 @@ g_base <- ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     bins = 30, fill = "lightblue", color = "black", linewidth = 0.2
   ) +
   ggplot2::labs(x = "Valor", y = "Frequência") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     strip.text = ggplot2::element_text(face = "bold"),
     plot.title = ggplot2::element_text(face = "bold")
@@ -237,7 +196,7 @@ g_base <- ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     bins = 30, fill = "lightblue", color = "black", linewidth = 0.2
   ) +
   ggplot2::labs(x = "Valor", y = "Frequência") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(
     strip.text = ggplot2::element_text(face = "bold"),
     plot.title  = ggplot2::element_text(face = "bold")
@@ -253,7 +212,7 @@ print(g_reflect)
 
 <br>
 
--   Transformação $z$ de Fisher \@ref(eq:fisher-z).[@REF]
+-   Transformação $z$ de Fisher
 
 <br>
 
@@ -264,7 +223,7 @@ Z = \frac{1}{2} \ln\left(\frac{1 + r}{1 - r}\right)
 
 <br>
 
--   Transformação de Box-Cox \@ref(eq:box-cox).[@box1964]
+-   Transformação de Box-Cox, para $Y>0$.[@box1964]
 
 <br>
 
@@ -279,7 +238,7 @@ Y(\lambda) =
 
 <br>
 
--   Transformação arco-seno \@ref(eq:arco-seno).[@osborne2010]
+-   Transformação arco-seno da raiz quadrada de uma proporção $0\leq Y\leq 1$.[@osborne2010]
 
 <br>
 
@@ -298,29 +257,13 @@ Y' = \arcsin(\sqrt{Y})
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *MASS*[@MASS] fornece a função `boxcox` para executar a transformação de Box-Cox.[@box1964]
-:::
-
-<br>
-
 ## Centralização de variáveis
 
 <br>
 
 ### O que é centralização de variáveis?
 
--   É uma transformação linear em que se subtrai a média da variável de cada observação. O objetivo é recentrar a variável em torno de zero, sem alterar a sua variabilidade.[@REF]
-
-<br>
-
-### Por que centralizar variáveis?
-
--   Facilita a interpretação dos coeficientes de regressão, especialmente em modelos com termos de interação.[@REF]
-
--   Reduz a multicolinearidade entre variáveis e seus termos de interação ou polinomiais.[@REF]
-
--   Mantém a escala original (apenas desloca a média).[@REF]
+-   É uma transformação linear em que se subtrai a média da variável de cada observação.
 
 <br>
 
@@ -328,25 +271,9 @@ O pacote *MASS*[@MASS] fornece a função `boxcox` para executar a transformaç�
 
 <br>
 
-### O que é padronização de variáveis?
-
--   Padronização é a transformação de uma variável contínua para uma escala comum, permitindo comparações entre variáveis medidas em diferentes unidades ou magnitudes.[@REF]
-
-<br>
-
-### Por que padronizar variáveis?
-
--   Facilita a interpretação em análises multivariadas.[@REF]
-
--   Evita que variáveis em escalas maiores dominem os resultados de algoritmos que dependem de distância.[@REF]
-
--   Melhora a comparabilidade entre estudos e bases de dados diferentes.[@REF]
-
-<br>
-
 ### Quais são os métodos de padronização mais comuns?
 
--   Escore-Z (Z-score) \@ref(eq:zscore): subtrair a média e dividir pelo desvio-padrão.[@REF]
+-   Escore-Z (Z-score)
 
 \begin{equation}
 (\#eq:zscore)
@@ -355,13 +282,13 @@ Z = \frac{X - \mu}{\sigma}
 
 <br>
 
--   Escala Min-Max \@ref(eq:minmax): transformar para o intervalo [0,1].[@REF]
+-   Escala Min-Max
 
 <br>
 
 \begin{equation}
 (\#eq:minmax)
-X_{norm} = \frac{X - X_{min}}{X_{max} - X_{min}}
+X_{\mathrm{norm}} = \frac{X - X_{\min}}{X_{\max} - X_{\min}}, \qquad X_{\max}>X_{\min}
 \end{equation}
 
 <br>
@@ -392,14 +319,14 @@ make_plots <- function(v, nome) {
   p_hist <- ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     ggplot2::geom_histogram(bins = 15, fill = "skyblue", color = "black", alpha = 0.7) +
     ggplot2::labs(title = paste("Histograma -", nome), x = "Valor", y = "Frequência") +
-    ggplot2::theme_minimal()
+    tema_livro(ggplot2::theme_minimal())
   
   # Boxplot + pontos
   p_box <- ggplot2::ggplot(df, ggplot2::aes(x = nome, y = valor)) +
     ggplot2::geom_boxplot(fill = "orange", color = "black", alpha = 0.6, width = 0.3) +
     ggplot2::geom_jitter(width = 0.1, alpha = 0.6, color = "blue") +
     ggplot2::labs(title = paste("Boxplot -", nome), x = "", y = "Valor") +
-    ggplot2::theme_minimal()
+    tema_livro(ggplot2::theme_minimal())
   
   list(p_hist, p_box)
 }
@@ -422,22 +349,6 @@ gridExtra::grid.arrange(
 
 <br>
 
-### Quais são as melhores práticas de nomenclatura ao padronizar variáveis?
-
--   Usar sufixos como `_z` ou `_std` para indicar padronização (`altura_z`, `peso_std`).[@REF]
-
--   Documentar no dicionário de dados como cada variável foi transformada.[@REF]
-
--   Evitar substituir a variável original: manter sempre a versão bruta e a padronizada.[@REF]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `scale` para calcular automaticamente a padronização (média = 0, desvio padrão = 1).
-:::
-
-<br>
-
 ## Categorização de variáveis contínuas
 
 <br>
@@ -457,12 +368,6 @@ O pacote *base*[@base] fornece a função `scale` para calcular automaticamente 
 -   Categorização de variáveis contínuas requer uma função teórica que pressupõe a homogeneidade da variável dentro dos grupos, levando tanto a uma perda de poder como a uma estimativa imprecisa.[@Bennette2012]
 
 -   Categorização de variáveis contínuas pode dificultar a comparação de resultados entre estudos devido aos pontos de corte baseados em dados de um banco usados para definir as categorias.[@Bennette2012]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *questionr*[@questionr] fornece a função `irec` para executar uma interface interativa para codificação de variáveis categóricas.
-:::
 
 <br>
 
@@ -596,7 +501,7 @@ ggplot2::ggplot(dados_dicotomizacao, ggplot2::aes(x = x, y = y)) +
     color = "Grupo após a divisão",
     caption = "Linha escura: tendência linear com X contínuo. Segmentos laranja: média de Y em cada grupo."
   ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
@@ -625,7 +530,7 @@ ggplot2::ggplot(dados_dicotomizacao, ggplot2::aes(x = x, fill = grupo)) +
     fill = "Grupo após a divisão",
     caption = paste0("Linha tracejada: mediana = ", round(mediana_x, 2))
   ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
@@ -740,12 +645,6 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `model.matrix` para expandir variáveis categóricas em variáveis indicadoras.
-:::
-
-<br>
-
 ### Por que variáveis indicadoras são importantes?
 
 -   Permitem a inclusão de fatores em modelos estatísticos.[@suits1957]
@@ -786,8 +685,6 @@ O pacote *stats*[@stats] fornece a função `model.matrix` para expandir variáv
 
 -   Não. Variáveis indicadoras representam os níveis do fator de forma numérica para uso no modelo.[@suits1957]
 
--   A codificação cria colunas para a matriz do modelo; a variável categórica original pode ser mantida no conjunto de dados.[@REF]
-
 <br>
 
 ## Fatores
@@ -816,17 +713,59 @@ O pacote *stats*[@stats] fornece a função `model.matrix` para expandir variáv
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `as.factor` para converter uma variável em fator.
-:::
-
-<br>
-
 ### O que são níveis de um fator?
 
 -   Níveis de um fator são as categorias possíveis da variável, como “controle” e “intervenção” em um fator grupo.[@base; @Kim2017]
 
 -   Em um fator ordinal, os níveis também têm uma ordem definida, embora isso não implique distâncias iguais entre as categorias.[@base; @Kim2017]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `class` para identificar qual é o tipo do objeto.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece as funções `as.numeric`, `as.character` e `as.factor` para converter valores em vetores numéricos, de caracteres e fatores, respectivamente.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece as funções `as.Date` e `as.logical` para criar objetos em formato de data e lógicos (VERDADEIRO, FALSO), respectivamente.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *MASS*[@MASS] fornece a função `boxcox` para executar a transformação de Box-Cox.[@box1964]
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `scale` para calcular automaticamente a padronização (média = 0, desvio padrão = 1).
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *questionr*[@questionr] fornece a função `irec` para executar uma interface interativa para codificação de variáveis categóricas.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `model.matrix` para expandir variáveis categóricas em variáveis indicadoras.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `as.factor` para converter uma variável em fator.
+:::
 
 <br>
 

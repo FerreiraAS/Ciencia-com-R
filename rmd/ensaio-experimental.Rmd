@@ -64,18 +64,6 @@
 
 <br>
 
-### Quais são as estratégias metodológicas para reduzir vieses?
-
-- Grupo controle: comparar a intervenção a um cuidado usual ou controle ativo ajuda a isolar o efeito específico do tratamento, reduzindo vieses de confusão e maturação.[@REF]
-
-- Grupo placebo: prepara uma intervenção indistinguível da ativa para mitigar expectativas de participantes e profissionais, reduzindo viés de desempenho e detecção.[@REF]
-
-- Controle *sham*: em intervenções de procedimento (p.ex., cirúrgicas/fisioterapêuticas), um comparador que reproduz etapas não-específicas do procedimento controla efeitos placebo e da atenção.[@REF]
-
-- Cegamento: mascarar participantes, profissionais, avaliadores e/ou analistas diminui vieses de desempenho e detecção; deve-se explicitar quem foi cegado e como a manutenção do cegamento foi assegurada.[@REF]
-
-<br>
-
 ## Análise de respondedores em ensaios clínicos
 
 <br>
@@ -126,7 +114,7 @@
 
 - Na presença de diferenças basais, as estimativas passam a depender da correlação entre as medidas pré e pós-intervenção, então a análise baseada na mudança não controla adequadamente os desbalanços iniciais.[@Vickers2001a]
 
-- A abordagem mais recomendada é a análise de covariância (ANCOVA) \@ref(eq:ancova1), que utiliza o desfecho pós-intervenção ($Y_{ij}$) como variável resposta e ajusta a comparação entre os grupos pelos valores basais ($X_{ij}$) de cada participante ($i$).[@Vickers2001a; @barnett2004]
+- A abordagem mais recomendada é a análise de covariância (ANCOVA), que utiliza o desfecho pós-intervenção ($Y_{ij}$) como variável resposta e ajusta a comparação entre os grupos pelos valores basais ($X_{ij}$) de cada participante $i$. O indicador $Z_j$ vale 0 para o grupo controle e 1 para o grupo de intervenção.[@Vickers2001a; @barnett2004]
 
 <br>
 
@@ -139,7 +127,7 @@ Y_{ij} = \beta_0 + \beta_1 X_{ij} + \beta_2 Z_j + \epsilon_{ij}
 
 - A ANCOVA aplicada ao desfecho pós-intervenção apresenta menor viés na estimação dos parâmetros, maior precisão das estimativas, melhor cobertura nominal dos intervalos de confiança e maior poder estatístico do que a análise baseada no escore de mudança ou outros métodos de comparação entre grupos.[@OConnell2017]
 
-- Alternativamente, pode-se modelar o escore de mudança ($\Delta = Y_{ij} - X_{ij}$) como variável de desfecho, cujomodelo é equivalente a uma regressão linear do escore de mudança sobre o grupo de tratamento \@ref(eq:ancova2).[@laird1983; @barnett2004]
+- Alternativamente, pode-se modelar o escore de mudança ($\Delta = Y_{ij} - X_{ij}$) como variável de desfecho, cujo modelo é equivalente a uma regressão linear do escore de mudança sobre o grupo de tratamento.[@laird1983; @barnett2004]
 
 <br>
 
@@ -181,12 +169,6 @@ Y_{ij} = \beta_0 + \beta_1 X_{ij} + \beta_2 Z_j + \epsilon_{ij}
 - A comparação refere-se ao teste de hipótese nula de não haver diferença ('balanço' ou 'equilíbrio') entre grupos de tratamento nas (co)variáveis na linha de base.[@Stang2018]
 
 - A interpretação isolada do P-valor da comparação entre grupos na linha de base não permite identificar as razões para eventuais diferenças.[@Stang2018]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *cobalt*[@cobalt] fornece a função `bal.tab` para gerar estatísticas de balanceamento de covariáveis em relação a uma variável de tratamento.
-:::
 
 <br>
 
@@ -358,6 +340,98 @@ O pacote *cobalt*[@cobalt] fornece a função `bal.tab` para gerar estatísticas
 
 <br>
 
+```{r comparacao-ajuste, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.cap = "Comparação entre grupos de tratamento sem ajuste e com ajuste pelo valor basal. A diferença estimada é o efeito do tratamento menos o efeito do controle. O intervalo de confiança de 95% (IC) é apresentado entre parênteses. O P-valor é para o teste de hipótese nula de não haver diferença entre os grupos."}
+# Simulação reprodutível de um ensaio com alocação 1:1.
+# Todos os volumes estão em mL. O efeito verdadeiro é de +75 mL.
+base::set.seed(2026)
+n_grupo <- 30L
+n <- 2L * n_grupo
+efeito <- 75
+grupos <- base::c("Controle", "Tratamento")
+d <- base::data.frame(
+  grupo = base::factor(base::sample(base::rep(grupos, each = n_grupo)), levels = grupos),
+  basal = stats::rnorm(n, mean = 1400, sd = 300)
+)
+d$mudanca <- 60 + efeito * (d$grupo == "Tratamento") +
+  0.12 * (d$basal - 1400) + stats::rnorm(n, mean = 0, sd = 25)
+
+# Comparação sem ajuste e ANCOVA com inclinação comum.
+bruto <- stats::lm(mudanca ~ grupo, data = d)
+ajustado <- stats::lm(mudanca ~ grupo + basal, data = d) # ANCOVA, inclinação comum
+base::stopifnot(ajustado$rank == 3)
+
+# Diferença estimada em mL, tratamento menos controle.
+resumo <- function(modelo, nome) {
+  termo <- "grupoTratamento"
+  ic <- stats::confint(modelo, termo, level = 0.95)
+  p <- stats::coef(base::summary(modelo))[termo, "Pr(>|t|)"]
+  base::data.frame(Modelo = nome, N = stats::nobs(modelo),
+             Diferenca = base::sprintf("%+.1f", stats::coef(modelo)[[termo]]),
+             IC = base::sprintf("%.1f a %.1f", ic[1], ic[2]),
+             p = if (p < 0.001) "< 0.001" else base::sprintf("%.3f", p))
+}
+resultado <- base::rbind(resumo(bruto, "Sem ajuste"),
+                   resumo(ajustado, "Ajustado pelo VEF1 basal"))
+
+cores <- base::c(Controle = "#756BB1", Tratamento = "#D95F02")
+tema <- base::list(
+  ggplot2::scale_color_manual(values = cores),
+  tema_livro(ggplot2::theme_classic()),
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold"),
+    plot.subtitle = ggplot2::element_text(family = "mono"),
+    legend.position = "none"
+  )
+)
+seta <- grid::arrow(ends = "both", length = grid::unit(2, "mm"))
+limites <- base::range(base::c(0, d$mudanca, stats::fitted(ajustado)))
+rotulo <- function(m) base::sprintf("%+.1f mL", stats::coef(m)[["grupoTratamento"]])
+medias <- stats::predict(bruto, base::data.frame(grupo = base::levels(d$grupo)))
+
+g1 <- ggplot2::ggplot(d, ggplot2::aes(grupo, mudanca, color = grupo)) +
+  ggplot2::geom_point(position = ggplot2::position_jitter(width = .15, height = 0, seed = 42), size = 2.5) +
+  ggplot2::stat_summary(fun = base::mean, fun.min = base::mean, fun.max = base::mean,
+               geom = "errorbar", width = .4, linewidth = 1.2) +
+  ggplot2::annotate("segment", x = base::c(1.2, 1.8), xend = 1.5, y = medias, yend = medias,
+           linetype = 3, color = "grey45") +
+  ggplot2::annotate("segment", x = 1.5, xend = 1.5, y = medias[1], yend = medias[2], arrow = seta) +
+  ggplot2::annotate("label", x = 1.5, y = base::mean(medias), label = rotulo(bruto), size = fonte_mm) +
+  ggplot2::coord_cartesian(ylim = limites) + tema +
+  ggplot2::labs(title = "A   Sem ajuste",
+    subtitle = "stats::lm(mudanca ~ grupo,\n          data = d)",
+    x = "Grupo", y = "Variação do VEF1 (mL)")
+
+# Traçar cada reta no intervalo observado do grupo e comparar no mesmo basal.
+faixas <- base::lapply(base::split(d$basal, d$grupo), base::range)
+lo <- base::max(base::sapply(faixas, base::min))
+hi <- base::min(base::sapply(faixas, base::max))
+if (lo > hi) base::stop("Os grupos não têm intervalo basal comum para a seta.")
+x0 <- (lo + hi) / 2
+linhas <- base::data.frame(grupo = base::rep(base::levels(d$grupo), each = 2),
+                     basal = base::unlist(faixas, use.names = FALSE))
+linhas$estimativa <- stats::predict(ajustado, linhas)
+pred <- stats::predict(ajustado, base::data.frame(grupo = base::levels(d$grupo), basal = x0))
+g2 <- ggplot2::ggplot(d, ggplot2::aes(basal, mudanca, color = grupo)) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::geom_line(data = linhas, ggplot2::aes(y = estimativa), linewidth = .9) +
+  ggplot2::annotate("segment", x = x0, xend = x0, y = pred[1], yend = pred[2], arrow = seta) +
+  ggplot2::annotate("label", x = x0, y = base::mean(pred), label = rotulo(ajustado), size = fonte_mm) +
+  ggplot2::coord_cartesian(ylim = limites) + tema +
+  ggplot2::labs(title = "B   Ajuste pelo VEF1 basal",
+    subtitle = "stats::lm(mudanca ~ grupo + basal,\n          data = d)",
+    x = "VEF1 basal (mL)", y = NULL)
+
+base::print(patchwork::wrap_plots(g1, g2, ncol = 2) +
+  patchwork::plot_annotation(
+    caption = "Dados simulados. Diferença em mL = tratamento menos controle",
+    theme = ggplot2::theme(plot.caption = ggplot2::element_text(size = fonte_pt))
+  ))
+knitr::kable(resultado, row.names = FALSE,
+             col.names = base::c("Modelo", "N", "Diferença (mL)", "IC 95% (mL)", "p"))
+```
+
+<br>
+
 ### Quais os riscos do ajuste de covariáveis?
 
 - Incluir covariáveis que não são prognósticas do desfecho pode reduzir o poder estatístico do estudo.[@Kahan2014]
@@ -388,26 +462,14 @@ O pacote *cobalt*[@cobalt] fornece a função `bal.tab` para gerar estatísticas
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-Os pacotes *mice*[@mice] e *miceadds*[@miceadds] fornecem funções `mice` e `mi.anova` para imputação multivariada por equações encadeadas, respectivamente, para imputação de dados.
-:::
-
-<br>
-
-## Diretrizes para redação
-
-<br>
-
-### Quais são as diretrizes para redação de ensaios experimentais?
-
-- Visite a rede *Enhancing the QUAlity and Transparency Of health Research* ([EQUATOR Network](https://www.equator-network.org/)) para encontrar diretrizes específicas.
+## Quais diretrizes orientam o relato de ensaios experimentais?
 
 - *CONSORT 2010 Statement: updated guidelines for reporting parallel group randomised trials*.[@schulz2010]
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *consort*[@consort] fornece a função `consort_plot` para elaboração do fluxograma de ensaios experimentais no formato padrão.
+O pacote *cobalt*[@cobalt] fornece a função `bal.tab` para gerar estatísticas de balanceamento de covariáveis em relação a uma variável de tratamento.
 :::
 
 <br>

@@ -70,11 +70,11 @@
 
 - Se houver muitos intervalos, não haverá redução significativa na quantidade de dados, e pequenas variações serão perceptíveis. Se houver poucos intervalos, a forma da distribuição não poderá ser adequadamente determinada.[@s2011]
 
-- A quantidade de intervalos pode ser determinada pelo método de Sturges, que é dado pela fórmula $k = 1 + 3.322 \times \log_{10}(n)$, onde $k$ é o número de intervalos e $n$ é o número de observações.[@sturges1926]
+- A regra de Sturges recomenda $k=\lceil 1+\log_2(n)\rceil$ intervalos para $n$ observações. Os símbolos $\lceil\,\rceil$ indicam arredondamento para cima.[@sturges1926]
 
-- A quantidade de intervalos pode ser determinada pelo método de Scott, que é dado pela fórmula $h = 3.5 \times \text{sd}(x) \times n^{-1/3}$, onde $h$ é a largura do intervalo, $\text{sd}(x)$ é o desvio-padrão e $n$ é o número de observações.[@scott1979]
+- A regra de Scott estima a largura dos intervalos por $h=3{,}5\,s\,n^{-1/3}$, em que $s$ é o desvio-padrão amostral.[@scott1979]
 
-- A quantidade de intervalos pode ser determinada pelo método de Freedman-Diaconis, que é dado pela fórmula $h = 2 \times \text{IQR}(x) \times n^{-1/3}$, onde $h$ é a largura do intervalo, $\text{IQR}(x)$ é o intervalo interquartil e $n$ é o número de observações.[@freedman1981]
+- A regra de Freedman–Diaconis estima a largura por $h=2\,\mathrm{IQR}(x)\,n^{-1/3}$, em que $\mathrm{IQR}(x)$ é o intervalo interquartil.[@freedman1981]
 
 <br>
 
@@ -88,7 +88,7 @@ x <- rnorm(1000, mean = 0, sd = 1)
 # 2) Funções auxiliares para binning
 calc_bins_sturges <- function(x) {
   n <- length(x)
-  k <- ceiling(1 + 3.322 * log10(n))      # = ceiling(1 + log2(n))
+  k <- ceiling(1 + log2(n))
   rng <- range(x, na.rm = TRUE)
   bw  <- diff(rng) / k
   list(k = k, bw = bw)
@@ -138,7 +138,7 @@ xr <- range(x, na.rm = TRUE)
 # 4) Plots com bordas e cor padrão
 cor_padrao <- "lightblue"
 base <- ggplot2::ggplot(data.frame(x = x), ggplot2::aes(x = x)) +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::labs(x = "x", y = "Frequência") +
   ggplot2::coord_cartesian(xlim = xr)
 
@@ -191,29 +191,11 @@ library(patchwork)
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *grDevices*[@grDevices] fornece funções da família `nclass` para determinar a quantidade de classes de um histograma com os métodos de Sturge[@sturges1926], Scott[@scott1979] ou Freedman-Diaconis[@freedman1981].
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *ggplot2*[@ggplot2] fornece a função `geom_freqpoly` para criar polígonos de frequência.
-:::
-
-<br>
-
-### Quais características definem uma distribuição?
-
-- Uma distribuição pode ser definida por modelos matemáticos e caracterizada por parâmetros de tendência central, dispersão, simetria e curtose.[@REF]
-
-<br>
-
 ### Como avaliar a bimodalidade e a separação entre modos?
 
 - Comece pela inspeção gráfica da distribuição, por exemplo com histogramas e curvas de densidade. Índices numéricos complementam essa avaliação, mas não substituem a inspeção dos dados nem demonstram que a população seja bimodal.[@ashman1994; @zhang2003]
 
-- O índice $D$ de Ashman quantifica a separação entre duas componentes Gaussianas em relação à dispersão dentro das componentes. Para médias $\mu_1$ e $\mu_2$ e desvios-padrão $\sigma_1$ e $\sigma_2$ \@ref(eq:ashman-d):
+- O índice $D$ de Ashman quantifica a separação entre duas componentes Gaussianas em relação à dispersão dentro das componentes. Para médias $\mu_1$ e $\mu_2$ e desvios-padrão $\sigma_1$ e $\sigma_2$:
 
 <br>
 
@@ -226,13 +208,13 @@ D = \dfrac{\sqrt{2}\,|\mu_1-\mu_2|}{\sqrt{\sigma_1^2+\sigma_2^2}}
 
 - Valores maiores de $D$ indicam maior separação relativa entre as componentes. Para uma mistura de duas componentes Gaussianas, $D > 2$ é uma referência proposta para separação clara, mas não é um teste geral que prove bimodalidade.[@ashman1994]
 
-- O índice de separação de Zhang \@ref(eq:zhang-bimodality compara a distância entre as médias das duas componentes Gaussianas com a soma de seus desvios-padrão.[@zhang2003]
+- O índice de separação de Zhang compara a distância entre as médias das duas componentes Gaussianas com o dobro da soma de seus desvios-padrão.[@zhang2003]
 
 <br>
 
 \begin{equation}
 (\#eq:zhang-bimodality)
-S = \dfrac{\mu_2 - \mu_1}{2\sigma_1 + 2\sigma_2}, \quad \mu_2 > \mu_1
+S = \dfrac{\mu_2 - \mu_1}{2(\sigma_1 + \sigma_2)}, \quad \mu_2 > \mu_1
 \end{equation}
 
 <br>
@@ -285,22 +267,6 @@ S = \dfrac{\mu_2 - \mu_1}{2\sigma_1 + 2\sigma_2}, \quad \mu_2 > \mu_1
 
 - Distribuções discretas:
 
-  - Bernoulli: resultado de um único teste com dois possíveis desfechos (sucesso ou fracasso).[@REF]
-
-  - Binomial: número de sucessos em *n* tentativas independentes. [@REF]
-
-  - Geométrica: número de tentativas necessárias até a ocorrência do primeiro sucesso.[@REF]
-
-  - Binomial negativa: número de testes até o *k*-ésimo sucesso.[@REF]
-
-  - Hipergeométrica: número de indivíduos na amostra tomados sem reposição. [@REF]
-
-  - Poisson: número de eventos em um intervalo de tempo fixo.[@REF]
-
-  - Uniforme: resultados (finitos) que são igualmente prováveis.[@REF]
-
-  - Multinomial: resultados de múltiplos testes com mais de dois possíveis desfechos.[@REF]
-
 <br>
 
 ```{r distribuicao-discreta, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Distribuições discretas e suas funções de probabilidade.", fig.width=15, fig.height=8, out.width="100%"}
@@ -315,24 +281,21 @@ bernoulli_data <- rbinom(1000, 1, 0.5)
 p1 <- ggplot2::ggplot(data.frame(bernoulli_data), ggplot2::aes(x = bernoulli_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Bernoulli", x = "Resultado", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 2. Distribuição Binomial (n = 10, p = 0.5)
 binomial_data <- rbinom(1000, 10, 0.5)
 p2 <- ggplot2::ggplot(data.frame(binomial_data), ggplot2::aes(x = binomial_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Binomial", x = "Sucessos", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 3. Distribuição Geométrica (p = 0.5)
 geom_data <- rgeom(1000, 0.5) + 1
 p3 <- ggplot2::ggplot(data.frame(geom_data), ggplot2::aes(x = geom_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Geométrica", x = "Tentativas até o 1º sucesso", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 4. Distribuição Binomial Negativa (r = 3, p = 0.5)
 neg_binomial_data <- rnbinom(1000, 3, 0.5)
@@ -340,32 +303,28 @@ p4 <- ggplot2::ggplot(data.frame(neg_binomial_data),
                       ggplot2::aes(x = neg_binomial_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Binomial Negativa", x = "Tentativas até o 3º Sucesso", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 5. Distribuição Hipergeométrica (m = 10, n = 30, k = 5)
 hypergeom_data <- rhyper(1000, 10, 30, 5)
 p5 <- ggplot2::ggplot(data.frame(hypergeom_data), ggplot2::aes(x = hypergeom_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Hipergeométrica", x = "Sucessos", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 6. Distribuição Poisson (lambda = 3)
 poisson_data <- rpois(1000, 3)
 p6 <- ggplot2::ggplot(data.frame(poisson_data), ggplot2::aes(x = poisson_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Poisson", x = "Eventos", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 7. Distribuição Uniforme Discreta (min = 1, max = 6)
 uniform_data <- sample(1:6, 1000, replace = TRUE)
 p7 <- ggplot2::ggplot(data.frame(uniform_data), ggplot2::aes(x = uniform_data)) +
   ggplot2::geom_bar(stat = "count", fill = cor_padrao) +
   ggplot2::labs(title = "Uniforme Discreta", x = "Resultado", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 8. Distribuição Multinomial (probabilidades: 1/3, 1/3, 1/3)
 # Gerar 1000 experimentos com 3 resultados possíveis e 10 tentativas em cada experimento
@@ -379,8 +338,7 @@ multinomial_df <- data.frame(Result = rep(1:3, times = 1000),
 p8 <- ggplot2::ggplot(multinomial_df, ggplot2::aes(x = factor(Result), y = Freq)) +
   ggplot2::geom_bar(stat = "identity", fill = cor_padrao) +
   ggplot2::labs(title = "Multinomial", x = "Resultado", y = "Frequência") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 2x4 com todos os gráficos
 gridExtra::grid.arrange(p1, p2, p3, p4, p5, p6, p7, p8, ncol = 4, nrow = 2)
@@ -389,32 +347,6 @@ gridExtra::grid.arrange(p1, p2, p3, p4, p5, p6, p7, p8, ncol = 4, nrow = 2)
 <br>
 
 - Distribuições contínuas:
-
-  - Uniforme: .[@REF]
-
-  - Exponencial: .[@REF]
-
-  - Normal: .[@REF]
-
-  - Aproximação binomial: .[@REF]
-
-  - Aproximação Poisson: .[@REF]
-
-  - t-Student: .[@REF]
-
-  - Qui-quadrado: .[@REF]
-
-  - Weibull: .[@REF]
-
-  - Gama: .[@REF]
-
-  - Log-normal: .[@REF]
-
-  - Beta: .[@REF]
-
-  - Logística: .[@REF]
-
-  - Pareto. [@REF]
 
 <br>
 
@@ -432,8 +364,7 @@ p1 <- ggplot2::ggplot(data.frame(uniforme_data), ggplot2::aes(x = uniforme_data)
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Uniforme", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 2. Distribuição Exponencial (lambda = 1)
 exponencial_data <- rexp(1000000, rate = 1)
@@ -443,8 +374,7 @@ p2 <- ggplot2::ggplot(data.frame(exponencial_data),
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Exponencial", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 1x2 com os gráficos p1 e p2
 gridExtra::grid.arrange(p1, p2, ncol = 2, nrow = 1)
@@ -466,8 +396,7 @@ ggdist::stat_halfeye(fill = cor_padrao,
 color = "black",
 alpha = 0.7) +
 ggplot2::labs(title = "Normal", x = "Valor", y = "Densidade") +
-ggplot2::theme_minimal() +
-ggplot2::theme(text = ggplot2::element_text(size = 8))
+tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 1x1 com os gráficos p1
 gridExtra::grid.arrange(p3, ncol = 1, nrow = 1)
@@ -489,8 +418,7 @@ p4 <- ggplot2::ggplot(data.frame(binomial_data), ggplot2::aes(x = binomial_data)
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Aproximação Binomial", x = "Sucessos", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 5. Aproximação Poisson (lambda = 5)
 poisson_data <- rpois(100000, lambda = 5)
@@ -499,8 +427,7 @@ p5 <- ggplot2::ggplot(data.frame(poisson_data), ggplot2::aes(x = poisson_data)) 
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Poisson", x = "Ocorrências", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 1x2 com os gráficos p4 e p5
 gridExtra::grid.arrange(p4, p5, ncol = 2, nrow = 1)
@@ -522,8 +449,7 @@ p6 <- ggplot2::ggplot(data.frame(tstudent_data), ggplot2::aes(x = tstudent_data)
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "t-Student", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 7. Distribuição Qui-Quadrado (df = 10)
 chi_squared_data <- rchisq(100000, df = 10)
@@ -533,8 +459,7 @@ p7 <- ggplot2::ggplot(data.frame(chi_squared_data),
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Qui-Quadrado", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 1x2 com os gráficos p6 e p7
 gridExtra::grid.arrange(p6, p7, ncol = 2, nrow = 1)
@@ -556,8 +481,7 @@ p8 <- ggplot2::ggplot(data.frame(weibull_data), ggplot2::aes(x = weibull_data)) 
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Weibull", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 9. Distribuição Gama (shape = 5, scale = 1)
 gama_data <- rgamma(100000, shape = 5, scale = 1)
@@ -566,8 +490,7 @@ p9 <- ggplot2::ggplot(data.frame(gama_data), ggplot2::aes(x = gama_data)) +
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Gama", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 10. Distribuição Log-Normal (meanlog = 0, sdlog = 1)
 log_normal_data <- rlnorm(100000, meanlog = 0, sdlog = 1)
@@ -577,8 +500,7 @@ p10 <- ggplot2::ggplot(data.frame(log_normal_data),
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Log-Normal", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 2x2 com os gráficos p8, p9 e p10
 gridExtra::grid.arrange(p8, p9, p10, ncol = 3, nrow = 1)
@@ -600,8 +522,7 @@ p11 <- ggplot2::ggplot(data.frame(beta_data), ggplot2::aes(x = beta_data)) +
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Beta", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # 12. Distribuição Logística (mu = 0, s = 1)
 logistica_data <- rlogis(100000, location = 0, scale = 1)
@@ -610,8 +531,7 @@ p12 <- ggplot2::ggplot(data.frame(logistica_data), ggplot2::aes(x = logistica_da
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Logística", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 2x2 com os gráficos p11 e p12
 gridExtra::grid.arrange(p11, p12, ncol = 2, nrow = 1)
@@ -634,44 +554,11 @@ p13 <- ggplot2::ggplot(data.frame(pareto_data), ggplot2::aes(x = pareto_data)) +
                        color = "black",
                        alpha = 0.7) +
   ggplot2::labs(title = "Pareto", x = "Valor", y = "Densidade") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal())
 
 # Criar painel 1x1 com os gráficos p13
 gridExtra::grid.arrange(p13, ncol = 1, nrow = 1)
 ```
-
-<br>
-
-### Quais são as funções de uma distribuição?
-
-- Função de massa de probabilidade (*probability mass function*, pmf) para variáveis discretas.[@REF]
-
-- Função de densidade de probabilidade (*probability density function*, pdf) para variáveis contínuas.[@REF]
-
-- Função de distribuição acumulada (*cumulative distribution function*, cdf).[@REF]
-
-- Função quantílica (*quantile function*).[@REF]
-
-- Função geradora de números aleatórios.[@REF]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece funções de distribuição e funções geradores de números aleatórios para as distribuições normal, binomial, qui-quadrado e uniforme, dentre outras.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *ggdist*[@ggdist] fornece a função `geom_slabinterval` para criar gráficos de distribuição de probabilidade (p) e funções de densidade (d) as distribuições.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *ggfortify*[@ggfortify] fornece a função `ggdistribution` para criar gráficos de distribuição de probabilidade (p), funções de densidade (d), funções quantílicas (q) e funções geradores de números aleatórios (r) para as distribuições.
-:::
 
 <br>
 
@@ -695,18 +582,16 @@ d1 <- ggfortify::ggdistribution(dnorm,
                                 mean = 0,
                                 sd = 1,
                                 main = "Distribuição de probabilidade") + ggplot2::scale_y_continuous(labels = scaleFUN) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 p1 <- ggfortify::ggdistribution(pnorm,
                                 seq(-3, 3, 0.1),
                                 mean = 0,
                                 sd = 1,
                                 main = "Função de distribuição cumulativa") + ggplot2::scale_y_continuous(labels = scaleFUN) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 ggpubr::ggarrange(
   d1,
@@ -784,9 +669,8 @@ d1 <- ggfortify::ggdistribution(
   )
 ) +
   ggplot2::scale_y_continuous(labels = scaleFUN) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # CDF plot (p1)
 p1 <- ggfortify::ggdistribution(pnorm,
@@ -795,18 +679,16 @@ p1 <- ggfortify::ggdistribution(pnorm,
                                 sd = 1,
                                 main = "Função de distribuição cumulativa") +
   ggplot2::scale_y_continuous(labels = scaleFUN) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # QQ-plot for Normal distribution
 qqplot <- ggplot2::ggplot(data.frame(x = data), ggplot2::aes(sample = x)) +
   ggplot2::stat_qq() +
   ggplot2::stat_qq_line(color = "red") +
   ggplot2::ggtitle("QQ-Plot") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Kolmogorov-Smirnov Test plot (kolmogorov)
 kolmogorov <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
@@ -818,9 +700,8 @@ kolmogorov <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
     size = 1
   ) +
   ggplot2::ggtitle(paste("Kolmogorov-Smirnov Test\n", format_p_value(ks_test$p.value))) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Shapiro-Wilk Test plot (shapiro)
 shapiro <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
@@ -832,9 +713,8 @@ shapiro <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
     size = 1
   ) +
   ggplot2::ggtitle(paste("Shapiro-Wilk Test\n", format_p_value(shapiro_test$p.value))) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Anderson-Darling Test plot (anderson)
 anderson <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
@@ -846,9 +726,8 @@ anderson <- ggplot2::ggplot(data.frame(x = sort(data)), ggplot2::aes(x)) +
     size = 1
   ) +  # Normal CDF
   ggplot2::ggtitle(paste("Anderson-Darling Test\n", format_p_value(ad_test$p.value))) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(aspect.ratio = 1,
-                 text = ggplot2::element_text(size = 8))
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Combine all plots into one grid
 ggpubr::ggarrange(
@@ -872,9 +751,7 @@ ggpubr::ggarrange(
 
 <br>
 
-### O que são distribuições bivariadas?
-
-- .[@REF]
+### Exemplo de distribuição normal bivariada
 
 <br>
 
@@ -904,18 +781,16 @@ p1 <- ggplot2::ggplot(grid, ggplot2::aes(x = x, y = y, z = z)) +
   ggplot2::geom_contour_filled() +
   ggplot2::labs(title = "Distribuição Normal Bivariada",
        x = "X", y = "Y") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8),
-        aspect.ratio = 1)
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Scatter plot
 p_scatter <- ggplot2::ggplot(amostra, ggplot2::aes(x = V1, y = V2)) +
   ggplot2::geom_point(alpha = 0.3, color = "steelblue") +
   ggplot2::labs(title = "Amostra da Normal Bivariada com Histogramas Marginais",
        x = "X", y = "Y") +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 8),
-        aspect.ratio = 1)
+  tema_livro(ggplot2::theme_minimal()) +
+  ggplot2::theme(aspect.ratio = 1)
 
 # Adiciona histogramas marginais
 p_scatter_marginal <- ggExtra::ggMarginal(p_scatter,
@@ -927,18 +802,6 @@ p_scatter_marginal <- ggExtra::ggMarginal(p_scatter,
 # Mostrar lado a lado
 cowplot::plot_grid(p1, p_scatter_marginal, ncol = 2, align = "h")
 ```
-
-<br>
-
-## Distribuições multivariadas
-
-<br>
-
-### O que são distribuições multivariadas?
-
-- Distribuições multivariadas descrevem a probabilidade conjunta de duas ou mais variáveis aleatórias.[@REF]
-
-- Exemplos de distribuições multivariadas incluem a distribuição normal multivariada, a distribuição t multivariada, a distribuição binomial multinomial e a distribuição de Dirichlet.[@REF]
 
 <br>
 
@@ -954,29 +817,17 @@ cowplot::plot_grid(p1, p_scatter_marginal, ncol = 2, align = "h")
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
-:::
-
-<br>
-
 ### Que parâmetros podem ser estimados?
 
 - Parâmetros de tendência central.[@kanji2006; @Ali2016]
 
 - Parâmetros de dispersão.[@kanji2006; @Ali2016; @Curran-Everett2008]
 
-- Parâmetros de proporção.[@Altman1994; @kanji2006; @Ali2016; @Altman1994]
+- Parâmetros de proporção.[@Altman1994; @kanji2006; @Ali2016]
 
 - Parâmetros de distribuição.[@kanji2006]
 
 - Parâmetros de extremos.[@Ali2016]
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
-:::
 
 <br>
 
@@ -1018,7 +869,7 @@ O pacote *base*[@base] fornece a função `summary` para calcular diversos parâ
 
 ### Que parâmetros de tendência central podem ser estimados?
 
-- Média aritmética \@ref(eq:media-aritm), ponderada \@ref(eq:media-pond), geométrica \@ref(eq:media-geom) ou harmônica \@ref(eq:media-harm).[@kanji2006; @Ali2016; @s.2011a]
+- Média aritmética, ponderada, geométrica ou harmônica.[@kanji2006; @Ali2016; @s.2011a]
 
 <br>
 
@@ -1050,7 +901,7 @@ O pacote *base*[@base] fornece a função `summary` para calcular diversos parâ
 
 <br>
 
-- Mediana \@ref(eq:mediana).[@kanji2006; @Ali2016; @s.2011]
+- Mediana.[@kanji2006; @Ali2016; @s.2011]
 
 <br>
 
@@ -1064,18 +915,18 @@ x_{\left(\frac{n+1}{2}\right)}, & \text{se } n \text{ é ímpar} \\
 
 <br>
 
-- Moda \@ref(eq:moda), onde $f(x)$ é a função de frequência absoluta ou relativa e $x_1, x_2, \ldots, x_n$ são os valores observados.[@kanji2006; @Ali2016; @s.2011]
+- Moda, onde $f(x)$ é a função de frequência absoluta ou relativa e $x_1, x_2, \ldots, x_n$ são os valores observados.[@kanji2006; @Ali2016; @s.2011]
 
 <br>
 
 \begin{equation}
 (\#eq:moda)
-\operatorname{Mo} \in \arg\max_{x \in \{x_1,\ldots,x_n\}} f(x)
+\operatorname{Mo} \in \underset{x \in \{x_1,\ldots,x_n\}}{\operatorname{arg\,max}} f(x)
 \end{equation}
 
 <br>
 
-- Moda (dados agrupados) \@ref(eq:moda-agrupada), onde: $L$ = limite inferior da classe modal; $f_1$ = frequência da classe modal; $f_0$ = frequência da classe anterior à classe modal; $f_2$ = frequência da classe posterior à classe modal; $h$ = amplitude da classe modal.
+- Moda (dados agrupados), onde: $L$ = limite inferior da classe modal; $f_1$ = frequência da classe modal; $f_0$ = frequência da classe anterior à classe modal; $f_2$ = frequência da classe posterior à classe modal; $h$ = amplitude da classe modal.
 
 <br>
 
@@ -1139,8 +990,7 @@ p <- ggplot2::ggplot(dados_todos, ggplot2::aes(x = valor, y = grupo)) +
   ggplot2::labs(
     x = "Valor", y = NULL
   ) +
-  ggplot2::theme_minimal() +
-  ggplot2::theme(text = ggplot2::element_text(size = 9))
+  tema_livro(ggplot2::theme_minimal())
 
 # Mostrar gráfico
 p
@@ -1211,7 +1061,7 @@ plotar_distribuicao <- function(dados) {
       y = "Densidade",
       subtitle = "Vermelho: Média | Azul: Mediana | Verde: Moda"
     ) +
-    ggplot2::theme_minimal()
+    tema_livro(ggplot2::theme_minimal())
 }
 
 # Criar os gráficos individuais
@@ -1222,12 +1072,6 @@ g3 <- plotar_distribuicao(dados_neg)
 # Combinar os gráficos em um painel
 gridExtra::grid.arrange(g1, g2, g3, nrow = 3)
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
-:::
 
 <br>
 
@@ -1247,7 +1091,7 @@ O pacote *base*[@base] fornece a função `summary` para calcular diversos parâ
 
 ### Que parâmetros de dispersão podem ser estimados?
 
-- Variância \@ref(eq:variancia).[@kanji2006; @Ali2016]
+- Variância.[@kanji2006; @Ali2016]
 
 <br>
 
@@ -1258,7 +1102,7 @@ s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1}
 
 <br>
 
-- Desvio-padrão \@ref(eq:desvpad).[@Curran-Everett2008; @krzywinski2013; @manikandan2011]
+- Desvio-padrão.[@Curran-Everett2008; @krzywinski2013; @manikandan2011]
 
 <br>
 
@@ -1269,7 +1113,7 @@ s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1}}
 
 <br>
 
-- Amplitude \@ref(eq:amplitude).[@kanji2006; @Ali2016; @manikandan2011]
+- Amplitude.[@kanji2006; @Ali2016; @manikandan2011]
 
 <br>
 
@@ -1280,7 +1124,7 @@ A = x_{\max} - x_{\min}
 
 <br>
 
-- Intervalo interquartil \@ref(eq:iqr).[@kanji2006; @Ali2016; @manikandan2011]
+- Intervalo interquartil.[@kanji2006; @Ali2016; @manikandan2011]
 
 <br>
 
@@ -1416,21 +1260,9 @@ ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     y = "Densidade",
     color = "Medidas de Dispersão"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "bottom")
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `confint` para calcular o intervalo de confiança em um nível de significância $\alpha$.
-:::
 
 <br>
 
@@ -1446,7 +1278,7 @@ O pacote *stats*[@stats] fornece a função `confint` para calcular o intervalo 
 
 - Correção de Bessel é um ajuste feito no denominador da fórmula de variância da amostra --- ou seja, o número de graus de liberdade --- para evitar que a variância amostral seja menor do que a variância populacional.[@sahai1992]
 
-- A correção de Bessel é feita subtraindo-se 1 do número de observações da amostra, ou seja, $n - 1$ \@ref(eq:bessel).[@sahai1992]
+- A correção de Bessel é feita subtraindo-se 1 do número de observações da amostra, ou seja, $n - 1$.[@sahai1992]
 
 <br>
 
@@ -1471,7 +1303,7 @@ s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1}
 
 ### Que parâmetros de proporção podem ser estimados?
 
-- Frequência absoluta \@ref(eq:freq-absoluta).[@Altman1994; @kanji2006; @Ali2016]
+- Frequência absoluta.[@Altman1994; @kanji2006; @Ali2016]
 
 <br>
 
@@ -1482,7 +1314,7 @@ f_i = n_i
 
 <br>
 
-- Frequência relativa \@ref(eq:freq-relativa).[@Altman1994; @kanji2006; @Ali2016]
+- Frequência relativa.[@Altman1994; @kanji2006; @Ali2016]
 
 <br>
 
@@ -1493,13 +1325,13 @@ fr_i = \frac{n_i}{N}
 
 <br>
 
-- Percentil \@ref(eq:percentil), onde $k$ é o percentil desejado (0 a 100) e $n$ é o número total de observações na amostra.[@Altman1994; @kanji2006; @Ali2016]
+- Para calcular o percentil $P_k$ de uma amostra ordenada, com $0\leq k\leq 100$, o padrão de `stats::quantile()` no R (`type = 7`) interpola valores adjacentes. Defina $h=1+(n-1)k/100$, $j=\lfloor h\rfloor$ e $g=h-j$. A notação $x_{(j)}$ indica o valor na posição $j$.[@Altman1994; @kanji2006; @Ali2016; @stats]
 
 <br>
 
 \begin{equation}
 (\#eq:percentil)
-P_k = x_{\left(\frac{k}{100} \cdot (n+1)\right)}
+P_k = (1-g)x_{(j)} + g x_{(\min(j+1,n))}
 \end{equation}
 
 <br>
@@ -1516,31 +1348,13 @@ P_k = x_{\left(\frac{k}{100} \cdot (n+1)\right)}
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *base*[@base] fornece a função `table` para calcular proporções.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@base] fornece a função `quantile` para executar análise de percentis.
-:::
-
-<br>
-
 ## Extremos
 
 <br>
 
 ### Que parâmetros extremos podem ser estimados?
 
-- Mínimo \@ref(eq:min).[@Ali2016]
+- Mínimo.[@Ali2016]
 
 <br>
 
@@ -1551,7 +1365,7 @@ O pacote *stats*[@base] fornece a função `quantile` para executar análise de 
 
 <br>
 
-- Máximo \@ref(eq:max).[@Ali2016]
+- Máximo.[@Ali2016]
 
 <br>
 
@@ -1615,7 +1429,7 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = X, y = Y)) +
     title = "Valores extremos",
     x = "X", y = "Y", color = "Extremos"
   ) +
-  ggplot2::theme_minimal()
+  tema_livro(ggplot2::theme_minimal())
 
 ```
 
@@ -1627,18 +1441,18 @@ ggplot2::ggplot(data_ext, ggplot2::aes(x = X, y = Y)) +
 
 ### Que parâmetros de erro podem ser estimados?
 
-- Margem de erro (ME).\@ref(eq:me).
+- Margem de erro (ME) para a média de uma amostra aleatória de uma população normal com desvio-padrão conhecido. Para confiança bilateral de $1-\alpha$, usa-se o quantil $1-\alpha/2$ da normal padrão.
 
 <br>
 
 \begin{equation}
 (\#eq:me)
-ME = z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}
+ME = z_{1-\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}
 \end{equation}
 
 <br>
 
-- Erro-padrão da média (EPM) \@ref(eq:sem) ($sigma$ conhecido) e \@ref(eq:sem-unk) ($sigma$ desconhecido).[@Curran-Everett2008; @krzywinski2013]
+- Erro-padrão da média (EPM) com desvio-padrão populacional ($\sigma$) conhecido ou desconhecido.[@Curran-Everett2008; @krzywinski2013]
 
 <br>
 
@@ -1662,7 +1476,7 @@ EPM = \frac{\sigma}{\sqrt{n}}
 
 ### Que parâmetros de distribuição podem ser estimados?
 
-- Assimetria \@ref(eq:skew).[@kanji2006]
+- Assimetria.[@kanji2006]
 
 <br>
 
@@ -1673,7 +1487,7 @@ EPM = \frac{\sigma}{\sqrt{n}}
 
 <br>
 
-- Curtose \@ref(eq:kurt).[@kanji2006]
+- Curtose.[@kanji2006]
 
 <br>
 
@@ -1684,7 +1498,7 @@ EPM = \frac{\sigma}{\sqrt{n}}
 
 <br>
 
-- Excesso de Curtose \@ref(eq:exkurt).[@kanji2006]
+- Excesso de Curtose.[@kanji2006]
 
 <br>
 
@@ -1744,7 +1558,7 @@ g_hist <- ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     x = "Valor",
     y = "Densidade"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 
 g_hist
@@ -1798,7 +1612,7 @@ g_kurt_hist <- ggplot2::ggplot(df, ggplot2::aes(x = valor)) +
     subtitle = "Todas padronizadas (média = 0, sd = 1). Curtose difere apenas nas caudas.",
     x = "Valor", y = "Densidade"
   ) +
-  ggplot2::theme_minimal() +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(legend.position = "none")
 
 # 6) Mostrar gráficos
@@ -1825,7 +1639,7 @@ g_kurt_hist
 
 <br>
 
-### O que é ponto de quebra?
+### Como interpretar o ponto de quebra de um estimador?
 
 - É a menor proporção de contaminação que pode levar o estimador a resultados arbitrariamente errados; quanto maior, mais robusto.[@rousseeuw2011]
 
@@ -1835,9 +1649,9 @@ g_kurt_hist
 
 - Média e variância Winsorizadas como opções intermediárias, reduzindo a influência dos *outliers*.[@daszykowski2007]
 
-- Mediana, com $~50%$ de ponto de quebra e função influência limitada.[@daszykowski2007; @rousseeuw2011]
+- Mediana, com $\approx 50\%$ de ponto de quebra e função influência limitada.[@daszykowski2007; @rousseeuw2011]
 
-- *Median Absolute Deviation* (MAD) \@ref(eq:mad), com correção 1,483 para normalidade, com $~50%$ de ponto de quebra.[@daszykowski2007; @rousseeuw2011]
+- *Median Absolute Deviation* (MAD), com correção 1,483 para normalidade, com $\approx 50\%$ de ponto de quebra.[@daszykowski2007; @rousseeuw2011]
 
 <br>
 
@@ -1848,18 +1662,72 @@ MAD = 1.483 \cdot \text{median}(|x_i - \text{median}(x)|)
 
 <br>
 
-- Primeiro quartil das diferenças pareadas ($Qn$) \@ref(eq:qn), com $~50%$ de ponto de quebra.[@daszykowski2007; @rousseeuw2011]
+- O estimador robusto $Q_n$ tem ponto de quebra assintótico de $50\%$. Ordene as distâncias $|x_i-x_j|$ com $i<j$ e denote a de ordem $k$ por $D_{(k)}$. Para consistência sob normalidade, sem a correção adicional para amostras finitas, usa-se a expressão a seguir.[@daszykowski2007; @rousseeuw2011; @gslQn]
 
 <br>
 
 \begin{equation}
 (\#eq:qn)
-Qn = 2.2219 \cdot \text{first quartile}(|x_i - x_j|; i < j)
+Q_n \approx 2{,}21914\,D_{(k)}, \qquad k=\binom{\lfloor n/2 \rfloor + 1}{2}
 \end{equation}
 
 <br>
 
-- O intervalo interquartil ($IQR$) \@ref(eq:iqr) é robusto, com ponto de quebra $~25%$, sendo simples de interpretar e útil em boxplots.[@rousseeuw2011]
+- O intervalo interquartil ($IQR$) é robusto, com ponto de quebra $\approx 25\%$, sendo simples de interpretar e útil em boxplots.[@rousseeuw2011]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *grDevices*[@grDevices] fornece funções da família `nclass` para determinar a quantidade de classes de um histograma com os métodos de Sturge[@sturges1926], Scott[@scott1979] ou Freedman-Diaconis[@freedman1981].
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *ggplot2*[@ggplot2] fornece a função `geom_freqpoly` para criar polígonos de frequência.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece funções de distribuição e funções geradores de números aleatórios para as distribuições normal, binomial, qui-quadrado e uniforme, dentre outras.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *ggdist*[@ggdist] fornece a função `geom_slabinterval` para criar gráficos de distribuição de probabilidade (p) e funções de densidade (d) as distribuições.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *ggfortify*[@ggfortify] fornece a função `ggdistribution` para criar gráficos de distribuição de probabilidade (p), funções de densidade (d), funções quantílicas (q) e funções geradores de números aleatórios (r) para as distribuições.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `summary` para calcular diversos parâmetros descritivos.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `confint` para calcular o intervalo de confiança em um nível de significância $\alpha$.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *base*[@base] fornece a função `table` para calcular proporções.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@base] fornece a função `quantile` para executar análise de percentis.
+:::
 
 <br>
 

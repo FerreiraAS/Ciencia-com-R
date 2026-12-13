@@ -69,6 +69,7 @@
 <br>
 
 ```{r diagnosticos-regressao, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center', fig.cap="Simulações de resíduos e forma funcional: padrões nos resíduos podem indicar inadequação da média linear ou variância não constante."}
+graphics::par(cex.main = 1)
 set.seed(2026)
 n <- 240
 x <- runif(n, 0, 10)
@@ -82,7 +83,7 @@ erro_hetero <- rnorm(n, sd = 0.5 + 0.35 * x)
 y_hetero <- 2 + 0.45 * x + 0.18 * x^2 + erro_hetero
 ajuste_hetero <- lm(y_hetero ~ x)
 
-par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+par(mfrow = c(2, 2), cex = 1, mar = c(4, 4, 2, 1))
 
 plot(fitted(ajuste_linear), resid(ajuste_linear),
      xlab = "Valores ajustados", ylab = "Residuos",
@@ -106,7 +107,7 @@ lines(x_ordenado, 2 + 0.45 * x_ordenado + 0.18 * x_ordenado^2,
 legend("topleft", c("Reta ajustada", "Media geradora"),
        col = c("firebrick", "navy"), lty = 1, bty = "n")
 
-par(mfrow = c(1, 1))
+par(mfrow = c(1, 1), cex = 1)
 ```
 
 <br>
@@ -122,6 +123,7 @@ par(mfrow = c(1, 1))
 <br>
 
 ```{r monotonicidade, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center', fig.cap="Duas médias condicionais simuladas: uma não decrescente e outra com queda local."}
+graphics::par(cex.main = 1)
 set.seed(2026)
 n <- 400
 x <- runif(n, 0, 10)
@@ -133,7 +135,7 @@ media_nao_monotona <- 1 + 0.7 * x - 0.12 * pmax(x - 5, 0)^2
 y_monotona <- media_monotona + rnorm(n, sd = 1.5)
 y_nao_monotona <- media_nao_monotona + rnorm(n, sd = 1.5)
 
-par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+par(mfrow = c(1, 2), cex = 1, mar = c(4, 4, 2, 1))
 
 plot(x, y_monotona, pch = 19, col = "gray60",
      xlab = "Preditor", ylab = "Resposta",
@@ -145,14 +147,8 @@ plot(x, y_nao_monotona, pch = 19, col = "gray60",
      main = "Media com queda local")
 lines(sort(x), media_nao_monotona[order(x)], col = "firebrick", lwd = 3)
 
-par(mfrow = c(1, 1))
+par(mfrow = c(1, 1), cex = 1)
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *MonotonicityTest*[@MonotonicityTest] oferece a função `monotonicity_test` para testar se uma função de regressão é monotônica.
-:::
 
 <br>
 
@@ -194,6 +190,7 @@ print(teste_com_viola)
 <br>
 
 ```{r normalidade-media, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center', fig.cap="População assimétrica e distribuições amostrais da média para diferentes tamanhos de amostra."}
+graphics::par(cex.main = 1)
 set.seed(2026)
 n_sim <- 4000
 tam_amostral <- c(3, 10, 40)
@@ -206,7 +203,7 @@ medias <- lapply(tam_amostral, function(n) {
   replicate(n_sim, mean(rexp(n, rate = 1)))
 })
 
-par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+par(mfrow = c(2, 2), cex = 1, mar = c(4, 4, 2, 1))
 hist(populacao, probability = TRUE, breaks = 60,
      main = "Distribuicao dos dados individuais",
      xlab = "Valor", col = "gray85", border = "white")
@@ -220,7 +217,7 @@ for (i in seq_along(tam_amostral)) {
         add = TRUE, col = "firebrick", lwd = 2)
 }
 
-par(mfrow = c(1, 1))
+par(mfrow = c(1, 1), cex = 1)
 ```
 
 <br>
@@ -306,6 +303,12 @@ par(mfrow = c(1, 1))
 - Use bootstrap, permutação ou outros métodos de reamostragem somente quando suas condições forem apropriadas ao estimando e ao desenho. Reamostrar observações independentes, por exemplo, não corrige por si só uma amostra agrupada.[@CurranEverett2017; @zuur2009]
 
 - Compare as conclusões entre escolhas plausíveis e relate as diferenças. Se a identificação causal não for defensável, limite a conclusão à associação estimada; não apresente uma correção estatística como substituto de uma condição causal ausente.[@Zhao2025; @vickers2023]
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *MonotonicityTest*[@MonotonicityTest] oferece a função `monotonicity_test` para testar se uma função de regressão é monotônica.
+:::
 
 <br>
 

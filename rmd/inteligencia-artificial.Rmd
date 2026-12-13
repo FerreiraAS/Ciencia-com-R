@@ -10,7 +10,7 @@
 
 <br>
 
-## Inteligência artificial
+## Conceitos básicos de inteligência artificial
 
 <br>
 
@@ -38,7 +38,7 @@
 
 <br>
 
-## Inteligência artificial explicável (*eXplainable Artificial Intelligence, XAI)*
+## Inteligência artificial explicável (*explainable artificial intelligence*, XAI)
 
 <br>
 
@@ -74,43 +74,11 @@
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *keras*[@keras] possuu funções para criar, treinar e avaliar modelos de redes neurais.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *tensorflow*[@tensorflow] fornece uma interface para uma biblioteca de código aberto amplamente utilizada para aprendizado de máquina e redes neurais.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *torch* permite criar e treinar redes neurais com alto desempenho.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *reticulate*[@reticulate] integra R e Python em um mesmo ambiente de trabalho, permitindo chamar funções Python a partir de R e facilitar o uso de bibliotecas de IA disponíveis nesse ecossistema.
-:::
-
-<br>
-
 ## Inteligência artificial generativa
 
 <br>
 
-### O que são grandes modelos de linguagem (*large language models*, LLM)?
-
--   .[@REF]
-
-<br>
-
-### Como funcionam modelos os grandes modelos de linguagem?
-
--   .[@REF]
+### Funcionamento de um grande modelo de linguagem
 
 <br>
 
@@ -193,24 +161,24 @@ tokens_df <- tokens_df %>%
 g_seq <- ggplot2::ggplot(tokens_df, ggplot2::aes(xmin = idx - 0.5, xmax = idx + 0.5,
                                ymin = 0.5, ymax = 1.5)) +
   ggplot2::geom_rect(fill = "white", color = "black") +
-  ggplot2::geom_text(ggplot2::aes(x = idx, y = 1, label = token), size = 3) +
+  ggplot2::geom_text(ggplot2::aes(x = idx, y = 1, label = token), size = fonte_mm) +
   ggplot2::scale_x_continuous(breaks = tokens_df$idx) +
   ggplot2::scale_y_continuous(NULL, breaks = NULL, limits = c(0.4, 1.6)) +
   ggplot2::labs(title = "A) Sequência de tokens (após tokenização)") +
-  ggplot2::theme_minimal(base_size = 12) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(panel.grid = ggplot2::element_blank(),
         axis.title.x = ggplot2::element_blank(),
-        axis.text.x = ggplot2::element_text(size = 8, vjust = 0.5))
+        axis.text.x = ggplot2::element_text(size = fonte_pt, vjust = 0.5))
 
 # Painel B: atenção do último token para os anteriores
 g_att <- ggplot2::ggplot(att_df, ggplot2::aes(x = idx, y = att)) +
   ggplot2::geom_col() +
-  ggplot2::geom_text(ggplot2::aes(label = token), nudge_y = 0.02, size = 3, angle = 0) +
+  ggplot2::geom_text(ggplot2::aes(label = token), nudge_y = 0.02, size = fonte_mm, angle = 0) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   ggplot2::scale_x_continuous(breaks = att_df$idx) +
   ggplot2::labs(title = paste0("B) Atenção do último token: \"", tail(tokens,1), "\""),
        x = "posição na sequência", y = "peso de atenção") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Painel C: top-k predições de próximo token (toy)
 g_pred <- ggplot2::ggplot(pred_top, ggplot2::aes(x = token, y = prob)) +
@@ -219,7 +187,7 @@ g_pred <- ggplot2::ggplot(pred_top, ggplot2::aes(x = token, y = prob)) +
   ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 0.1)) +
   ggplot2::labs(title = "C) Próximo token (top-10) – distribuição toy",
        x = NULL, y = "probabilidade") +
-  ggplot2::theme_minimal(base_size = 12)
+  tema_livro(ggplot2::theme_minimal())
 
 # Compor figura
 gridExtra::grid.arrange(g_seq, g_att, g_pred, ncol = 1, heights = c(0.5, 1.0, 1.0))
@@ -231,9 +199,7 @@ gridExtra::grid.arrange(g_seq, g_att, g_pred, ncol = 1, heights = c(0.5, 1.0, 1.
 
 <br>
 
-### O que são alucinações em modelos generativos?
-
-- Alucinações ocorrem quando um modelo produz saídas linguisticamente plausíveis, porém factualmente incorretas, inexistentes ou não verificáveis, sem que haja erro numérico ou falha no processo de treinamento.[@REF]
+### Origem das alucinações em modelos generativos
 
 <br>
 
@@ -257,14 +223,14 @@ p_pipeline <- ggplot2::ggplot(df_pipe, ggplot2::aes(x, y, label = etapa)) +
   ggplot2::geom_rect(ggplot2::aes(xmin = x - 0.45, xmax = x + 0.45,
                 ymin = y - 0.25, ymax = y + 0.25),
             fill = "white", color = "black") +
-  ggplot2::geom_text(size = 3.5) +
+  ggplot2::geom_text(size = fonte_mm) +
   ggplot2::geom_segment(ggplot2::aes(x = x + 0.45, xend = x + 0.55,
                    y = y, yend = y),
                arrow = ggplot2::arrow(length = grid::unit(0.15, "cm")),
                linewidth = 0.6) +
   ggplot2::labs(title = "A) Funcionamento conceitual de um LLM") +
-  ggplot2::theme_void() +
-  ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = 12))
+  tema_livro(ggplot2::theme_void()) +
+  ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = fonte_pt))
 
 # Painel B — Distribuição do próximo token
 tokens <- c("descoberta", "modelo", "artigo", "estudo", "teoria")
@@ -282,7 +248,7 @@ p_prob <- ggplot2::ggplot(df_prob, ggplot2::aes(x = reorder(token, prob), y = pr
     x = NULL,
     y = "Probabilidade"
   ) +
-  ggplot2::theme_minimal(base_size = 11) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"))
 
 # Painel C — Espaço de alucinação
@@ -321,7 +287,7 @@ p_space <- ggplot2::ggplot(df_space, ggplot2::aes(plausibilidade, veracidade)) +
     data = exemplos,
     ggplot2::aes(plausibilidade, veracidade, label = texto),
     inherit.aes = FALSE,
-    size = 3.2
+    size = fonte_mm
   ) +
   ggplot2::scale_color_manual(
     values = c("Alucinação" = "#D32F2F", "Outros" = "#9E9E9E")
@@ -332,7 +298,7 @@ p_space <- ggplot2::ggplot(df_space, ggplot2::aes(plausibilidade, veracidade)) +
     y = "Veracidade factual",
     color = NULL
   ) +
-  ggplot2::theme_minimal(base_size = 11) +
+  tema_livro(ggplot2::theme_minimal()) +
   ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"),
         legend.position = "none")
 
@@ -348,51 +314,27 @@ gridExtra::grid.arrange(
 
 <br>
 
-### Por que modelos generativos alucinam?
-
-- Modelos generativos são treinados para maximizar a probabilidade do próximo token dado um contexto, e não para verificar fatos ou manter correspondência com a realidade externa.[@REF]
-
-- O critério de otimização privilegia a verossimilhança estatística da linguagem, não a veracidade epistemológica do conteúdo.[@REF]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *keras*[@keras] possuu funções para criar, treinar e avaliar modelos de redes neurais.
+:::
 
 <br>
 
-### Alucinações indicam erro do modelo?
-
-- Alucinações não indicam que o modelo “aprendeu errado”, mas que ele aprendeu exatamente o que foi solicitado: produzir linguagem plausível, não conhecimento verdadeiro.[@REF]
-
-- Do ponto de vista matemático, uma resposta alucinatória pode ser ótima segundo a função de perda, mesmo sendo incorreta no mundo real.[@REF]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *tensorflow*[@tensorflow] fornece uma interface para uma biblioteca de código aberto amplamente utilizada para aprendizado de máquina e redes neurais.
+:::
 
 <br>
 
-### Qual a diferença entre erro estatístico e alucinação?
-
-- Erros estatísticos decorrem de limitações de generalização, ruído nos dados ou inadequação do modelo ao problema.[@REF]
-
-- Alucinações decorrem da ausência de mecanismos internos de checagem factual e constituem um fenômeno semântico e comunicacional, não um erro numérico.[@REF]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *torch* permite criar e treinar redes neurais com alto desempenho.
+:::
 
 <br>
 
-### Quais tipos de alucinação são mais comuns?
-
-- Alucinação factual: afirmação de fatos inexistentes ou incorretos.[@REF]
-
-- Alucinação de fonte: citação de autores, artigos ou documentos inexistentes.[@REF]
-
-- Alucinação causal: inferência de relações de causa e efeito sem fundamento empírico.[@REF]
-
-<br>
-
-### Por que alucinações são um problema prático?
-
-- Porque a fluência linguística do modelo pode induzir confiança indevida em informações erradas, especialmente em contextos científicos, clínicos, jurídicos e educacionais.[@REF]
-
-<br>
-
-### É possível eliminar completamente as alucinações?
-
-- Até o momento, não. Alucinações são uma consequência estrutural do paradigma generativo probabilístico e podem apenas ser mitigadas, não eliminadas.[@REF]
-
-- Estratégias como *prompting* controlado, ajuste de temperatura, recuperação de informações externas e validação pós-geração reduzem sua frequência, mas não suprimem o fenômeno.[@REF]
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *reticulate*[@reticulate] integra R e Python em um mesmo ambiente de trabalho, permitindo chamar funções Python a partir de R e facilitar o uso de bibliotecas de IA disponíveis nesse ecossistema.
+:::
 
 <br>
 

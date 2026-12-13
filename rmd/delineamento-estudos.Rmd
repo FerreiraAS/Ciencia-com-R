@@ -135,11 +135,11 @@ allocation_plot <- function(n_left = 6,
     ggimage::geom_image(data = left_people,
                         ggplot2::aes(x, y, image = image), size = 0.08) +
     ggplot2::geom_text(data = left_people,
-                       ggplot2::aes(x, y, label = id), vjust = 3, size = 3) +
+                       ggplot2::aes(x, y, label = id), vjust = 3, size = fonte_mm) +
     ggimage::geom_image(data = right_people,
                         ggplot2::aes(x, y, image = image), size = 0.08) +
     ggplot2::geom_text(data = right_people,
-                       ggplot2::aes(x, y, label = id), vjust = 3, size = 3) +
+                       ggplot2::aes(x, y, label = id), vjust = 3, size = fonte_mm) +
 
     # setas
     ggplot2::annotate("segment",
@@ -163,21 +163,21 @@ allocation_plot <- function(n_left = 6,
     ) +
 
     # rótulos
-    ggplot2::annotate("text", x = 2, y = 5.6, label = "Amostra", size = 4) +
+    ggplot2::annotate("text", x = 2, y = 5.6, label = "Amostra", size = fonte_mm) +
     ggplot2::annotate("text",
       x = right_panel$xmin + 0.5, y = 5.5,
-      label = "Grupo A", hjust = 0, size = 4
+      label = "Grupo A", hjust = 0, size = fonte_mm
     ) +
     ggplot2::annotate("text",
       x = right_panel$xmin + 0.5, y = 2.0,
-      label = "Grupo B", hjust = 0, size = 4
+      label = "Grupo B", hjust = 0, size = fonte_mm
     ) +
 
     ggplot2::ggtitle(lab_title) +
-    ggplot2::theme_void() +
+    tema_livro(ggplot2::theme_void()) +
     ggplot2::theme(
       plot.background = ggplot2::element_rect(fill = "white", colour = NA),
-      plot.title = ggplot2::element_text(hjust = 0.5, size = 14),
+      plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
       plot.margin = ggplot2::margin(14, 14, 14, 14)
     )
 }
@@ -578,18 +578,24 @@ ggplot2::ggplot(poly_data, ggplot2::aes(x = x, y = y, group = level, fill = leve
   ggplot2::geom_text(
     data = pyramid_data,
     ggplot2::aes(x = 0, y = ymid, label = level),
-    size = 4,
+    size = fonte_mm,
     fontface = "bold"
   ) +
   ggplot2::scale_fill_manual(values = grey_palette) +
   ggplot2::coord_equal() +
-  ggplot2::theme_void() +
+  tema_livro(ggplot2::theme_void()) +
   ggplot2::theme(
     legend.position = "none",
-    plot.title = ggplot2::element_text(hjust = 0.5, face = "bold", size = 14),
-    plot.subtitle = ggplot2::element_text(hjust = 0.5, size = 10)
+    plot.title = ggplot2::element_text(hjust = 0.5, face = "bold", size = fonte_pt),
+    plot.subtitle = ggplot2::element_text(hjust = 0.5, size = fonte_pt)
   )
 ```
+
+<br>
+
+### Como a seleção da amostra afeta a validade externa?
+
+- A amostragem não probabilística pode limitar a generalização dos resultados. Para avaliar essa limitação, compare as características dos participantes descritas na Tabela 1 com as da população de interesse.[@findley2021; @Banerjee2010; @Westreich2013]
 
 <br>
 

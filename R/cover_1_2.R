@@ -67,7 +67,7 @@ draw_cover_1 <- function() {
   
   lines <- strsplit(wrappeds, "\n")[[1]]
   n_lines <- length(lines)
-  line_height <- (H / n_lines) * 1.16
+  line_height <- (H / n_lines) * 1.25
   y_positions <- H / 2 + ((n_lines + 1) / 2 - seq_along(lines)) * line_height
 
   for (i in seq_along(lines)) {

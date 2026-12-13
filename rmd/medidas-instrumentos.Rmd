@@ -162,7 +162,12 @@ dados_prom <- dados_prom %>%
   dplyr::mutate(across(everything(), ~ factor(.x, levels = niveis)))
 
 # Gráfico com rótulos solicitados
-ggstats::gglikert(dados_prom, symmetric = TRUE)
+ggstats::gglikert(dados_prom, symmetric = TRUE, labels_size = fonte_mm) +
+  ggplot2::theme(
+    text = ggplot2::element_text(size = fonte_pt),
+    axis.text = ggplot2::element_text(size = fonte_pt),
+    legend.text = ggplot2::element_text(size = fonte_pt)
+  )
 
 # quebra de linha
 cat("\n\n")
@@ -213,18 +218,6 @@ knitr::kable(
   kableExtra::column_spec(1, bold = TRUE) %>%
   kableExtra::row_spec(base::dim(dados)[1], extra_css = "border-bottom: 1px solid")
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *likert*[@likert] fornece a função `likert` para analisar respostas de instrumentos em escala tipo Likert.
-:::
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *ggstats*[@ggstats] fornece a função `gglikert` para gerar um gráfico em escalas tipo Likert.
-:::
 
 <br>
 
@@ -420,24 +413,6 @@ O pacote *ggstats*[@ggstats] fornece a função `gglikert` para gerar um gráfic
 
 <br>
 
-### O que são medidas diretas?
-
-- .[@REF]
-
-<br>
-
-### O que são medidas derivadas?
-
-- .[@REF]
-
-<br>
-
-### O que são medidas por teoria?
-
-- .[@REF]
-
-<br>
-
 ### O que são medidas únicas?
 
 ```{r k1, include = FALSE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "hide"}
@@ -489,10 +464,6 @@ knitr::kable(
   kableExtra::row_spec(10, extra_css = "border-bottom: 1px solid") %>%
   kableExtra::row_spec(k1, background = "#E6E6E6", bold = TRUE)
 ```
-
-- A medida única da pressão arterial sistólica no braço esquerdo resulta em um valor pontual.[@REF]
-
-- Medidas únicas obtidas de diferentes unidades de análise podem ser consideradas independentes se observadas outras condições na coleta de dados.[@REF]
 
 - O valor pontual será considerado representativo da variável para a unidade de análise (ex.: **`r VAR.1[k1]` mmHg** para o participante **\#`r k1`**).
 
@@ -563,8 +534,6 @@ knitr::kable(
   kableExtra::row_spec(k2, background = "#E6E6E6", bold = TRUE)
 ```
 
-- As medidas repetidas podem ser tabuladas separadamente, por exemplo para análise da confiabilidade de obtenção dessa medida.[@REF]
-
 - A medida repetida da pressão arterial no braço esquerdo resulta em um conjunto de valores pontuais (ex.: **`r VAR.1[k2]` mmHg**, **`r VAR.2[k2]` mmHg** e **`r VAR.3[k2]` mmHg** para o participante **\#`r k2`**).
 
 <br>
@@ -633,22 +602,12 @@ knitr::kable(
 
 <br>
 
-- As medidas repetidas podem ser agregadas por algum parâmetro --- ex.: média, mediana, máximo, mínimo, entre outros ---, observando-se a relevância biológica, clínica e/ou metodológica desta escolha.[@REF]
-
-- Medidas agregadas obtidas de diferentes unidades de análise podem ser consideradas independentes se observadas outras condições na coleta de dados.[@REF]
-
 - O valor agregado será considerado representativo da variável para a unidade de análise (ex.: média = **`r round(VAR.aggr[k2], digits = 0)` mmHg** para o participante **\#`r k2`**).
 
 <br>
 
 ```{r medidas-repetidas-agregadas, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE}
 ```
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `aggregate` para agregar medidas repetidas utilizando uma função personalizada.
-:::
 
 <br>
 
@@ -746,8 +705,6 @@ knitr::kable(
   kableExtra::row_spec(10, extra_css = "border-bottom: 1px solid") %>%
   kableExtra::row_spec(1:3, background = "#E6E6E6", bold = TRUE)
 ```
-
-- Medidas seriadas são possivelmente relacionadas e, portanto, dependentes na mesma unidade de análise.[@REF]
 
 - Por exemplo, a medida seriada da pressão arterial no braço esquerdo, em intervalos tipicamente regulares (ex.: **`r table.4[1,3]` mmHg**, **`r table.4[2,3]` mmHg** e **`r table.4[3,3]` mmHg** em **`r 1` min**, **`r 2` min** e **`r 3` min**, respectivamente, para o participante **#1**).
 
@@ -861,12 +818,6 @@ knitr::kable(
 
 <br>
 
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `aggregate` para agregar medidas repetidas utilizando uma função personalizada.
-:::
-
-<br>
-
 ### O que são medidas múltiplas?
 
 ```{r k4, include = FALSE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "hide"}
@@ -925,15 +876,9 @@ knitr::kable(
   kableExtra::row_spec(k4, background = "#E6E6E6", bold = TRUE)
 ```
 
-- Medidas múltiplas também são possivelmente relacionadas e, portanto, são dependentes na mesma unidade de análise. Medidas múltiplas podem ser obtidas de modo repetido para análise agregada ou seriada.[@REF]
+-   Medidas múltiplas também são possivelmente relacionadas e, portanto, são dependentes na mesma unidade de análise.
 
 - A medida de pressão arterial bilateral resulta em um conjunto de valores pontuais (ex.: braço esquerdo = **`r round(VAR.1[k4], digits = 0)` mmHg**, braço direito = **`r round(VAR.2[k4], digits = 0)` mmHg** para o participante **\#`r k4`**). Neste caso, ambos os valores pontuais são considerados representativos daquela unidade de análise.
-
-<br>
-
-::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *stats*[@stats] fornece a função `aggregate` para agregar medidas repetidas utilizando uma função personalizada.
-:::
 
 <br>
 
@@ -944,12 +889,6 @@ O pacote *stats*[@stats] fornece a função `aggregate` para agregar medidas rep
 ### O que são erros de medida?
 
 - A natureza dos erros de medida são em geral atribuídos aos (1) instrumentos utilizados e variações no protocolo, na medida em que o seu tamanho médio pode ser reduzido por modificações e melhorias nesses instrumentos; e (2) variações genuínas medida em de curto prazo.[@healy1978]
-
-- Estimativa pontual (um número exato) é um evento de probabilidade 0 sob um modelo contínuo.[@REF]
-
-- Precisão como faixa $±\epsilon$ tem probabilidade \> 0, mensurável e dependente de $\sigma$.[@REF]
-
-- Isso motiva trabalhar com intervalos (faixas) em vez de pontos.[@REF]
 
 <br>
 
@@ -1111,12 +1050,6 @@ g1 + g_mid + g2
 
 <br>
 
-### O que são instrumentos?
-
-- .[@REF]
-
-<br>
-
 ### Como a ordem das perguntas pode influenciar as respostas?
 
 -   Perguntas consecutivas sobre o preditor e o desfecho podem sugerir uma relação causal e induzir respostas coerentes com essa expectativa.[@Kock2021]
@@ -1265,7 +1198,7 @@ make_target_plot <- function(title, m_shift = 0, sd_spread = 0.1) {
     # pontos aleatórios
     ggplot2::geom_point(shape = 4, size = 4, stroke = 1.2, color = "black") +
     ggplot2::coord_fixed(xlim = c(-1.0, 1.0), ylim = c(-1.0, 1.0)) +
-    ggplot2::theme_void() +
+    tema_livro(ggplot2::theme_void()) +
     ggplot2::ggtitle(title)
 }
 
@@ -1485,7 +1418,7 @@ target_board_ggplot <- function(title,
     
     # Define as coordenadas e o tema
     ggplot2::coord_fixed(xlim = c(-1.0, 1.0), ylim = c(-1.0, 1.0)) +
-    ggplot2::theme_void() +
+    tema_livro(ggplot2::theme_void()) +
     ggplot2::ggtitle(title) +
     ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5))
 }
@@ -1503,6 +1436,24 @@ p3 <- target_board_ggplot("Viés baixo, Variância baixa",
 # Grid de 1x3 para exibir os plots
 gridExtra::grid.arrange(p1, p2, p3, ncol = 3)
 ```
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *likert*[@likert] fornece a função `likert` para analisar respostas de instrumentos em escala tipo Likert.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *ggstats*[@ggstats] fornece a função `gglikert` para gerar um gráfico em escalas tipo Likert.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *stats*[@stats] fornece a função `aggregate` para agregar medidas repetidas utilizando uma função personalizada.
+:::
 
 <br>
 
