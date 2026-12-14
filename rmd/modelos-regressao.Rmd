@@ -2012,6 +2012,52 @@ ggplot2::ggplot(means,
 
 <br>
 
+## Coeficientes padronizados e medidas de efeito
+
+<br>
+
+### Como interpretar um coeficiente de regressão linear padronizado?
+
+-   Para padronizar o coeficiente de regressão $b_X$, calcule $b_X^* = b_X s_X/s_Y$, em que $s_X$ e $s_Y$ são os desvios-padrão do preditor $X$ e do desfecho $Y$, respectivamente.[@greenland1986]
+
+-   Em um modelo linear aditivo, $b_X^*$ expressa a variação esperada na média de $Y$, em desvios-padrão de $Y$, para o aumento de um desvio-padrão de $X$, mantendo constantes os demais preditores.[@greenland1986]
+
+<br>
+
+### Por que o coeficiente padronizado pode variar entre populações com o mesmo efeito?
+
+-   Um desvio-padrão de $X$ pode corresponder a aumentos diferentes de $X$ na escala original.[@greenland1986]
+
+-   Considere duas populações em que $Y = a + X + \varepsilon$, com erro independente de $X$ e desvio-padrão do erro igual a 4. Em ambas, o aumento de uma unidade de $X$ corresponde ao aumento de uma unidade na média de $Y$.[@greenland1986]
+
+-   Na população A, o desvio-padrão de $X$ é 3 e o de $Y$ é 5. O coeficiente padronizado é $3/5 = 0{,}60$.[@greenland1986]
+
+-   Na população B, o desvio-padrão de $X$ é 2 e o de $Y$ é $\sqrt{20}$. O coeficiente padronizado é $2/\sqrt{20} \approx 0{,}45$.[@greenland1986]
+
+-   Na regressão linear simples com intercepto, o coeficiente padronizado coincide com a correlação de Pearson. Nesse exemplo, a proporção da variância de $Y$ explicada por $X$ também difere entre as populações, de 36% na população A para 20% na população B.[@greenland1986]
+
+<br>
+
+### O maior coeficiente padronizado identifica o preditor com maior efeito por unidade?
+
+-   Considere dois preditores $X$ e $Z$ com coeficientes de regressão iguais a 1 e 2 e desvios-padrão iguais a 4 e 1, respectivamente. O desvio-padrão do desfecho é 6.[@greenland1986]
+
+-   Para o aumento de uma unidade, a variação esperada na média do desfecho é duas vezes maior para $Z$ do que para $X$, mantendo constante o outro preditor.[@greenland1986]
+
+-   Para o aumento de um desvio-padrão, a ordem se inverte. Os coeficientes padronizados são $1 \times 4/6 \approx 0{,}67$ para $X$ e $2 \times 1/6 \approx 0{,}33$ para $Z$.[@greenland1986]
+
+<br>
+
+### Como comparar os efeitos de uma exposição entre estudos?
+
+-   Escolha um valor de referência e um ou mais valores de comparação com significado clínico ou epidemiológico.[@greenland1986]
+
+-   Por exemplo, para a pressão arterial diastólica, compare 95 e 110 mmHg com o mesmo valor de referência de 80 mmHg em cada estudo.[@greenland1986]
+
+-   Estime as diferenças ou razões entre as taxas do desfecho para cada contraste e compare as estimativas correspondentes entre os estudos.[@greenland1986]
+
+<br>
+
 ## Preparação de variáveis
 
 <br>
@@ -2490,7 +2536,7 @@ knitr::kable(
 ) %>%
   kableExtra::kable_styling(
     latex_options = c("HOLD_position"),
-    bootstrap_options = c("basic", "hover", "condensed", "responsive"),
+    bootstrap_options = c("basic", "condensed", "responsive"),
     full_width = ifelse(knitr::is_html_output(), TRUE, TRUE),
     position = "center"
   ) %>%
@@ -2498,6 +2544,10 @@ knitr::kable(
   kableExtra::column_spec(1, bold = TRUE) %>%
   kableExtra::row_spec(nrow(resultado_df), extra_css = "border-bottom: 1px solid")
 ```
+
+<br>
+
+## Pacotes
 
 <br>
 

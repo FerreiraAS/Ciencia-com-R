@@ -250,10 +250,18 @@ tibble::tibble(
     base::format.pval(resultado_icc_3$p.value, digits = 3, eps = 0.001)
   )
 ) %>%
-  gt::gt() %>%
-  gt::tab_options(latex.tbl.pos = "H") %>%
-  gt::fmt_number(columns = ICC, decimals = 3) %>%
-  gt::tab_caption("ICC estimado segundo três modelos")
+  knitr::kable(
+    format = "latex",
+    booktabs = TRUE,
+    digits = 3,
+    caption = "ICC estimado segundo três modelos",
+    align = c("c", "c", "l", "c", "c")
+  ) %>%
+  kableExtra::kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    full_width = TRUE,
+    font_size = 10
+  )
 ```
 
 <br>

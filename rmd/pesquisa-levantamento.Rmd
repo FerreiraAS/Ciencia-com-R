@@ -10,6 +10,109 @@
 
 <br>
 
+## Seleção dos participantes
+
+<br>
+
+### Que erros podem ocorrer entre a definição da população-alvo e a obtenção da amostra?
+
+-   O erro de cobertura ocorre quando o cadastro amostral não corresponde à população-alvo. Por exemplo, uma lista de usuários com endereço eletrônico exclui quem utiliza o serviço e não tem e-mail.[@Stantcheva2022]
+
+-   O erro de amostragem decorre da seleção de parte das pessoas do cadastro. Mesmo em um sorteio aleatório, a proporção de usuários satisfeitos na amostra planejada pode diferir da proporção no cadastro.[@Stantcheva2022]
+
+-   O erro de não resposta pode ocorrer quando os selecionados que respondem diferem dos que não respondem quanto à característica investigada. Por exemplo, a satisfação pode ser superestimada se os usuários satisfeitos tiverem maior probabilidade de responder.[@Stantcheva2022]
+
+<br>
+
+```{r selecao-levantamento,echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), fig.fullwidth=TRUE, fig.cap="Da população-alvo à amostra obtida. Os ícones ilustram a composição dos grupos e não quantificam os erros."}
+local({
+  if (!exists("fonte_mm")) fonte_mm <- 10 / ggplot2::.pt
+
+  # Cada linha representa um grupo.
+  grupos <- data.frame(
+    etapa = c("População-alvo", "Cadastro amostral", "Amostra planejada", "Amostra obtida"),
+    x = c(0, 4.65, 8.85, 12.55),
+    raio = c(1.92, 1.56, 1.18, 0.88)
+  )
+
+  # Centraliza as fileiras de pessoas em cada círculo.
+  fileiras <- list(c(3, 5, 7, 7, 7, 5, 3), c(3, 5, 6, 5, 3), c(3, 4, 4, 3), c(2, 3, 2))
+  pessoas <- do.call(rbind, lapply(seq_along(fileiras), function(i) {
+    n <- fileiras[[i]]
+    data.frame(
+      etapa = i,
+      x = grupos$x[i] + 0.43 * (sequence(n) - rep((n + 1) / 2, n)),
+      y = 0.46 * rep(seq_along(n) - (length(n) + 1) / 2, n)
+    )
+  }))
+
+  # Desenha a silhueta de cada pessoa diretamente no gráfico, sem arquivo externo.
+  angulo <- seq(0, pi, length.out = 25)
+  bustos <- data.frame(
+    id = rep(seq_len(nrow(pessoas)), each = length(angulo) + 2),
+    dx = c(0.14, 0.14 * cos(angulo), -0.14),
+    dy = c(-0.135, -0.09 + 0.07 * sin(angulo), -0.135)
+  )
+  bustos$x <- pessoas$x[bustos$id] + bustos$dx
+  bustos$y <- pessoas$y[bustos$id] + bustos$dy
+
+  # O ponto médio de cada seta identifica a transição sujeita ao erro.
+  erros <- data.frame(
+    inicio = head(grupos$x + grupos$raio, -1) + 0.10,
+    fim = tail(grupos$x - grupos$raio, -1) - 0.10,
+    nome = c("Erro de cobertura", "Erro de amostragem", "Erro de não resposta")
+  )
+  erros$x <- (erros$inicio + erros$fim) / 2
+
+  # Liga pessoas nas fileiras externas de duas etapas consecutivas.
+  ligacoes <- do.call(rbind, lapply(1:3, function(i) {
+    origem <- subset(pessoas, etapa == i & y > 0.3)
+    destino <- subset(pessoas, etapa == i + 1 & y > 0.3)
+    data.frame(x = max(origem$x) + 0.16, y = min(origem$y),
+               xfim = min(destino$x) - 0.16, yfim = min(destino$y))
+  }))
+  setas <- function(lado) {
+    ggplot2::geom_curve(
+      data = ligacoes,
+      ggplot2::aes(x = x, y = lado * y, xend = xfim, yend = lado * yfim),
+      curvature = -0.14 * lado, colour = "grey50", linewidth = 0.45,
+      arrow = grid::arrow(length = grid::unit(1.7, "mm"), type = "closed")
+    )
+  }
+
+  figura <- ggplot2::ggplot() +
+    ggforce::geom_circle(data = grupos, ggplot2::aes(x0 = x, y0 = 0, r = raio),
+                         linewidth = 0.7) +
+    setas(1) + setas(-1) +
+    ggplot2::geom_polygon(data = bustos, ggplot2::aes(x, y, group = id), fill = "black") +
+    ggforce::geom_circle(data = pessoas, ggplot2::aes(x0 = x, y0 = y + 0.073, r = 0.064),
+                         fill = "black", colour = NA) +
+    ggplot2::geom_text(data = grupos, ggplot2::aes(x, 2.35, label = etapa),
+                       fontface = "bold", size = fonte_mm) +
+    ggplot2::geom_segment(data = erros, ggplot2::aes(x = inicio, xend = fim, y = 0, yend = 0),
+                          arrow = grid::arrow(length = grid::unit(2.2, "mm"), type = "closed"),
+                          colour = "grey40", linewidth = 0.65) +
+    ggplot2::geom_segment(data = erros, ggplot2::aes(x = x, xend = x, y = -2.12, yend = -1.03),
+                          colour = "grey60", linewidth = 0.4) +
+    ggplot2::geom_text(data = erros, ggplot2::aes(x, -2.48, label = nome),
+                       fontface = "italic", colour = "grey25", size = fonte_mm) +
+    ggplot2::coord_fixed(xlim = c(-2.1, 14.1), ylim = c(-2.85, 2.75), expand = FALSE) +
+    ggplot2::theme_void()
+
+  print(figura)
+})
+```
+
+<br>
+
+### Como avaliar se a amostra representa a população-alvo?
+
+-   Compare a distribuição de características como idade, escolaridade e renda na amostra com a distribuição dessas características na população-alvo.[@Stantcheva2022]
+
+-   Mesmo que as distribuições sejam semelhantes, participantes e não participantes podem diferir quanto a características não observadas, como o interesse pelo tema do levantamento.[@Stantcheva2022]
+
+<br>
+
 ## Formulação de perguntas e opções de resposta
 
 <br>
@@ -32,6 +135,138 @@
 
 <br>
 
+### Por que evitar duas perguntas em uma só?
+
+-   A pergunta “Como você avalia a rapidez e a cordialidade do atendimento?” admite uma única resposta para duas características que podem receber avaliações diferentes.[@Stantcheva2022]
+
+-   Pergunte separadamente “Como você avalia a rapidez do atendimento?” e “Como você avalia a cordialidade da equipe?”.[@Stantcheva2022]
+
+<br>
+
+### Quando apresentar uma pergunta aberta antes de uma pergunta fechada?
+
+-   Para identificar o que o participante menciona espontaneamente, pergunte “O que mais influenciou sua avaliação do serviço?” antes de apresentar uma lista de possíveis motivos.[@Stantcheva2022]
+
+-   Se a lista for apresentada primeiro, o participante poderá mencionar aspectos sugeridos pelas opções de resposta.[@Stantcheva2022]
+
+<br>
+
+### A ordem das opções de resposta pode influenciar a escolha?
+
+-   O efeito de primazia ocorre quando o participante tende a escolher uma das primeiras opções. O efeito de recência ocorre quando tende a escolher uma das últimas.[@Stantcheva2022]
+
+-   Quando as opções não têm uma ordem natural, como os motivos para escolher um serviço, pode-se variar aleatoriamente a ordem de apresentação entre os participantes.[@Stantcheva2022]
+
+-   Em uma escala de “muito ruim” a “muito bom”, preserve a sequência das categorias.[@Stantcheva2022]
+
+<br>
+
+## Pré-teste e acompanhamento da coleta
+
+<br>
+
+### Como verificar se os participantes interpretam a pergunta como previsto?
+
+-   Durante uma entrevista cognitiva, peça a pessoas da população-alvo que expliquem como entenderam a pergunta e como escolheram a resposta.[@Stantcheva2022]
+
+-   Por exemplo, ao avaliar a rapidez do atendimento, o participante considerou o tempo de espera, a duração da consulta ou ambos?[@Stantcheva2022]
+
+<br>
+
+### Por que aplicar o questionário completo a um grupo pequeno antes de ampliar a coleta?
+
+-   Uma aplicação inicial em pequena escala permite verificar se cada resposta encaminha o participante às perguntas previstas e se o sistema registra os dados corretamente.[@Stantcheva2022]
+
+<br>
+
+### Como investigar o abandono do questionário?
+
+-   Calcule a proporção de participantes que iniciaram o questionário e não o concluíram. Identifique as páginas em que as interrupções se concentraram e verifique se houve falhas técnicas.[@Stantcheva2022]
+
+-   Compare as características disponíveis de quem interrompeu o preenchimento com as de quem o concluiu. Em levantamentos com grupos experimentais, compare também as proporções de abandono entre os grupos.[@Stantcheva2022]
+
+<br>
+
+### Respostas iguais em vários itens consecutivos indicam desatenção?
+
+-   Em uma série de itens com a mesma escala, pode-se contar o maior número de respostas idênticas consecutivas. A interpretação dessa contagem depende do conteúdo e da ordem dos itens.[@Stantcheva2022]
+
+-   Examine também o tempo de preenchimento e a coerência das respostas antes de atribuir a repetição à desatenção.[@Stantcheva2022]
+
+<br>
+
+## Experimentos em pesquisas por levantamento
+
+<br>
+
+### Como estimar o efeito do tempo de espera sobre a avaliação de um serviço?
+
+-   Apresente aos participantes versões de uma breve descrição de um atendimento (vinheta). Varie apenas o tempo de espera, por exemplo, 10 ou 40 minutos, e distribua as versões aleatoriamente entre os participantes.[@Stantcheva2022]
+
+-   Compare a proporção de avaliações favoráveis entre os grupos. A diferença estima o efeito do tempo de espera informado sobre a avaliação do atendimento hipotético.[@Stantcheva2022]
+
+<br>
+
+### Como estimar a frequência de um comportamento sensível sem perguntar diretamente quem o adotou?
+
+-   Em um experimento de lista, distribua os participantes aleatoriamente entre dois grupos. Apresente ao primeiro uma lista de comportamentos e ao segundo a mesma lista acrescida do comportamento sensível.[@Stantcheva2022]
+
+-   Peça a cada participante que informe apenas quantos comportamentos se aplicam a ele, sem indicar quais.[@Stantcheva2022]
+
+-   Subtraia a média do primeiro grupo da média do segundo. Se os participantes informarem as contagens corretamente e o item adicional não alterar as respostas aos demais itens, a diferença estima a prevalência do comportamento sensível.[@Stantcheva2022]
+
+<br>
+
+## Imputação de respostas ausentes pelo método *hot deck*
+
+<br>
+
+### O que é a não resposta a um item?
+
+-   Ocorre quando o participante responde ao levantamento, mas deixa de fornecer uma informação solicitada em uma pergunta que se aplica a ele.[@Andridge2010]
+
+<br>
+
+### Como funciona a imputação pelo método *hot deck*?
+
+-   Substitui-se a resposta ausente de um participante (receptor) pela resposta observada de outro participante do mesmo levantamento (doador) com características semelhantes.[@Andridge2010]
+
+-   Por exemplo, se um participante não informou como avalia o serviço, pode-se atribuir a ele a avaliação de outro usuário com perfil semelhante de utilização do serviço.[@Andridge2010]
+
+<br>
+
+### Como selecionar os possíveis doadores?
+
+-   Priorize as características que ajudam a prever a resposta ao item. Uma característica que ajuda a prever quem deixa de responder pode ter pouca relação com a resposta que se deseja imputar.[@Andridge2010]
+
+-   Agrupe os participantes em classes de acordo com essas características. Quanto mais critérios de classificação forem combinados, maior o risco de formar classes com poucos doadores ou sem doadores.[@Andridge2010]
+
+<br>
+
+### Qual é a diferença entre a imputação aleatória e a determinística?
+
+-   Na imputação aleatória, sorteia-se um doador entre os participantes elegíveis.[@Andridge2010]
+
+-   Na imputação determinística pelo método do vizinho mais próximo, seleciona-se o doador com a menor distância em relação ao receptor, segundo o critério de semelhança adotado.[@Andridge2010]
+
+<br>
+
+### Como utilizar a média predita para selecionar doadores?
+
+-   Ajuste um modelo de regressão com os dados dos participantes que responderam ao item e obtenha os valores preditos para os possíveis doadores e para o receptor.[@Andridge2010]
+
+-   Selecione um doador com valor predito próximo ao do receptor. Para a imputação, utilize a resposta observada do doador.[@Andridge2010]
+
+<br>
+
+### Por que considerar a incerteza da imputação no cálculo do erro-padrão?
+
+-   Tratar as respostas imputadas como se tivessem sido observadas pode subestimar o erro-padrão e produzir intervalos de confiança excessivamente estreitos.[@Andridge2010]
+
+-   Para incorporar essa incerteza, pode-se utilizar a imputação múltipla ou métodos de reamostragem que levem em conta o procedimento de imputação.[@Andridge2010]
+
+<br>
+
 ## Quais diretrizes orientam o relato de pesquisas por levantamento?
 
 - *A Consensus-BasedChecklist for Reporting of Survey Studies (CROSS)*.[@sharma2021]
@@ -41,6 +276,10 @@
 - *SURGE (The SUrvey Reporting GuidelinE)*.[@grimshaw2014]
 
 - *Improving the quality of Web surveys: the Checklist for Reporting Results of Internet E-Surveys (CHERRIES)*.[@eysenbach2004]
+
+<br>
+
+## Pacotes
 
 <br>
 

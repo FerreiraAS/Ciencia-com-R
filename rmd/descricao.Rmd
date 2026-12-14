@@ -283,9 +283,17 @@ tbl_dois_fatores <-
   gtsummary::bold_labels() |>
   gtsummary::modify_caption("Características dos participantes por grupo e sexo") |>
   gtsummary::as_gt() |>
-  gt::tab_options(latex.tbl.pos = "H") |>
+  gt::tab_options(
+    latex.tbl.pos = "H",
+    table.width = gt::pct(100),
+    table.font.size = gt::px(10),
+    data_row.padding = gt::px(3),
+    column_labels.padding = gt::px(3),
+    table_body.hlines.width = gt::px(0.5)
+  ) |>
   gt::tab_source_note(
-    "Idade e índice de massa corporal em média (DP). Diabetes em n (%), com percentuais calculados por coluna."
+    "Idade e índice de massa corporal em média (DP).
+    Diabetes em n (%), com percentuais calculados por coluna."
   )
 
 tbl_dois_fatores

@@ -65,7 +65,7 @@ data.frame(
 
 <br>
 
-```{r grafico-rn-frenagem-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Rede de regressão para a distância de frenagem. A espessura representa a magnitude do peso. B indica o viés."}
+```{r grafico-rn-frenagem-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Rede de regressão para a distância de frenagem. A espessura representa a magnitude do peso. B indica o viés."}
 par(mar = c(1, 1, 1, 1), xpd = NA)
 NeuralNetTools::plotnet(
   modelo_frenagem,
@@ -88,7 +88,7 @@ legend(
 
 <br>
 
-```{r rn-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva ROC no teste. A diagonal representa a classificação ao acaso."}
+```{r rn-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Curva ROC no teste. A diagonal representa a classificação ao acaso."}
 set.seed(7101)
 x <- matrix(rnorm(2400), ncol = 3)
 y <- rbinom(800, 1, plogis(1.6*x[, 1] - x[, 2] + x[, 1]*x[, 3]))
@@ -172,8 +172,8 @@ as.data.frame.matrix(matriz) |>
 
 <br>
 
-```{r grafico-rn-flores-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Rede de classificação das espécies fictícias de flores. A espessura representa a magnitude do peso. B indica o viés."}
-par(mar = c(1, 1, 1, 1), xpd = NA)
+```{r grafico-rn-flores-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Rede de classificação das espécies fictícias de flores. A espessura representa a magnitude do peso. B indica o viés."}
+par(mar = c(2, 3, 1, 3), xpd = TRUE)
 NeuralNetTools::plotnet(
   modelo_flores,
   x_names = c("Compr. da sépala", "Larg. da sépala",
@@ -196,7 +196,7 @@ legend(
 
 <br>
 
-```{r rn-quadratica-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva ajustada e relação quadrática usada na simulação."}
+```{r rn-quadratica-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Curva ajustada e relação quadrática usada na simulação."}
 set.seed(7102)
 x <- runif(300, -2, 2)
 y <- x^2 + rnorm(300, sd = 0.4)
@@ -233,7 +233,7 @@ resumo |>
 
 <br>
 
-```{r rn-circulos-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Classes observadas no teste e fronteira estimada com probabilidade de 0,50."}
+```{r rn-circulos-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Classes observadas no teste e fronteira estimada com probabilidade de 0,50."}
 set.seed(7103)
 y <- rep(0:1, each = 300)
 angulo <- runif(600, 0, 2*pi)
@@ -269,7 +269,7 @@ resumo |>
 
 <br>
 
-```{r rn-desbalanceamento-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curva precisão-revocação no teste. A linha tracejada indica a prevalência."}
+```{r rn-desbalanceamento-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Curva precisão-revocação no teste. A linha tracejada indica a prevalência."}
 set.seed(7104)
 y <- rep(0:1, c(1800, 200))
 x <- cbind(rnorm(2000, 1.5*y), rnorm(2000, y), rnorm(2000))
@@ -306,7 +306,7 @@ resumo |>
 
 <br>
 
-```{r rn-temporal-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Previsão dos últimos 24 meses a partir do mês 96."}
+```{r rn-temporal-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Previsão dos últimos 24 meses a partir do mês 96."}
 set.seed(7105)
 mes <- 1:120
 x <- cbind(mes/96, sin(2*pi*mes/12), cos(2*pi*mes/12))
@@ -340,7 +340,7 @@ resumo |>
 
 <br>
 
-```{r rn-validacao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Resíduos nas partições de validação. Cada observação foi predita uma única vez."}
+```{r rn-validacao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Resíduos nas partições de validação. Cada observação foi predita uma única vez."}
 set.seed(7112)
 x <- runif(160, -1, 1)
 y <- sin(5*x) + rnorm(160, sd = 0.25)
@@ -379,7 +379,7 @@ resumo |>
 
 <br>
 
-```{r rn-comparacao-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Curvas ROC dos dois modelos no mesmo conjunto de teste."}
+```{r rn-comparacao-binaria-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Curvas ROC dos dois modelos no mesmo conjunto de teste."}
 set.seed(7115)
 x <- matrix(rnorm(2400), ncol = 3)
 y <- rbinom(800, 1, plogis(1.6*x[, 1] - x[, 2] + x[, 1]*x[, 3]))
@@ -421,7 +421,7 @@ resumo |>
 
 <br>
 
-```{r rn-comparacao-continua-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 6, fig.cap = "Valores observados e preditos no teste. A diagonal indica concordância perfeita."}
+```{r rn-comparacao-continua-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Valores observados e preditos no teste. A diagonal indica concordância perfeita."}
 graphics::par(cex.main = 1)
 set.seed(7116)
 x <- matrix(rnorm(2400), ncol = 6)
@@ -468,7 +468,7 @@ resumo |>
 
 <br>
 
-```{r rn-multiclasse-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 4.5, fig.cap = "Sensibilidade por classe no conjunto de teste."}
+```{r rn-multiclasse-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Sensibilidade por classe no conjunto de teste."}
 set.seed(7117)
 y <- factor(rep(c("A", "B", "C"), each = 150))
 x <- cbind(rnorm(450, c(-1, 0, 1)[y]), rnorm(450, c(1, -1, 1)[y]),
@@ -543,7 +543,7 @@ resumo |>
 
 <br>
 
-```{r rn-convolucao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.width = 8, fig.height = 5, fig.cap = "Imagens de teste com a orientação observada e a probabilidade predita de barra vertical."}
+```{r rn-convolucao-parte7, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, fig.height = 4.5, fig.cap = "Imagens de teste com a orientação observada e a probabilidade predita de barra vertical."}
 graphics::par(cex.main = 1)
 set.seed(7118)
 y <- rep(0:1, each = 100)

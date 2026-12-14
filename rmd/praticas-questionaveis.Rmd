@@ -46,11 +46,11 @@
 
 <br>
 
-```{r praticas-questionaveis, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Classificação das práticas questionáveis em pesquisa segundo sua intencionalidade."}
+```{r dados-praticas-questionaveis, include = FALSE}
 # Carregar pacotes
 library(dplyr)
 
-# Criar a tibble com 3 categorias equilibradas
+# Criar a tibble com as três categorias
 praticas_questionaveis <- tibble::tibble(
   Prática = c(
     "Data fabrication",
@@ -82,7 +82,7 @@ praticas_questionaveis <- tibble::tibble(
     "Publication bias"
   ),
   Intencionalidade = c(
-    # 11 intencionais (inclui SPARKing)
+    # 12 intencionais
     rep("Má conduta", 12),
     
     # 8 zona cinzenta
@@ -122,46 +122,47 @@ praticas_questionaveis <- tibble::tibble(
   )
 )
 
-# Ordenar por categoria
-praticas_questionaveis <- praticas_questionaveis %>%
-  arrange(factor(
-    Intencionalidade,
-    levels = c("Má conduta", "Zona cinzenta", "Não intencional")
-  ))
+tabela_praticas <- function(categoria, cor_html, cor_latex) {
+  dados <- praticas_questionaveis %>%
+    filter(Intencionalidade == categoria) %>%
+    select(Prática, Definição)
 
-bg_color <- function(hex, latex) {
-  if (knitr::is_html_output()) hex else latex
+  knitr::kable(
+    dados,
+    align = "c",
+    format = if (knitr::is_html_output()) "html" else "latex",
+    booktabs = TRUE,
+    linesep = "",
+    escape = FALSE
+  ) %>%
+    kableExtra::kable_styling(
+      bootstrap_options = c("striped", "condensed", "responsive"),
+      full_width = TRUE,
+      position = "center"
+    ) %>%
+    kableExtra::row_spec(0, bold = TRUE, extra_css = "border-top: 1px solid; border-bottom: 1px solid") %>%
+    kableExtra::row_spec(
+      seq_len(nrow(dados)),
+      background = if (knitr::is_html_output()) cor_html else cor_latex
+    ) %>%
+    kableExtra::row_spec(nrow(dados), extra_css = "border-bottom: 1px solid")
 }
+```
 
-# Criar tabela com kableExtra
-knitr::kable(
-  praticas_questionaveis,
-  align = "c",
-  format = ifelse(knitr::is_html_output(), "html", "latex"),
-  booktabs = TRUE,
-  linesep = "",
-  escape = FALSE
-) %>%
-  kableExtra::kable_styling(
-    latex_options = c("striped"),
-    bootstrap_options = c("striped", "hover", "condensed", "responsive"),
-    full_width = TRUE,
-    position = "center"
-  ) %>%
-  kableExtra::row_spec(0, bold = TRUE, extra_css = "border-top: 1px solid; border-bottom: 1px solid") %>%
-  kableExtra::row_spec(
-    which(praticas_questionaveis$Intencionalidade == "Má conduta"),
-    background = bg_color("#FFCDD2", "lightred")
-  ) %>%
-  kableExtra::row_spec(
-    which(praticas_questionaveis$Intencionalidade == "Zona cinzenta"),
-    background = bg_color("#FFF9C4", "lightyellow")
-  ) %>%
-  kableExtra::row_spec(
-    which(praticas_questionaveis$Intencionalidade == "Não intencional"),
-    background = bg_color("#E8F5E9", "lightgreen")
-  ) %>%
-  kableExtra::row_spec(nrow(praticas_questionaveis), extra_css = "border-bottom: 1px solid")
+```{r praticas-questionaveis, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Práticas questionáveis em pesquisa classificadas como má conduta."}
+tabela_praticas("Má conduta", "#FFCDD2", "lightred")
+```
+
+<br>
+
+```{r praticas-questionaveis-zona-cinzenta, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Práticas questionáveis em pesquisa na zona cinzenta."}
+tabela_praticas("Zona cinzenta", "#FFF9C4", "lightyellow")
+```
+
+<br>
+
+```{r praticas-questionaveis-nao-intencionais, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.fullwidth = TRUE, tab.cap = "Práticas questionáveis não intencionais em pesquisa."}
+tabela_praticas("Não intencional", "#E8F5E9", "lightgreen")
 ```
 
 <br>
@@ -269,6 +270,10 @@ knitr::kable(
 - *Retraction* é a retirada formal de uma publicação científica quando há evidências de resultados não confiáveis, erro grave, má conduta científica, plágio, duplicação indevida ou pesquisa antiética.[@teixeiradasilva2016]
 
 - [*Retraction Watch*](https://retractionwatch.com) é um blog que monitora e relata casos de retratações e preocupações éticas em publicações científicas, fornecendo informações sobre práticas questionáveis e promovendo a transparência na pesquisa.[@collier2011]
+
+<br>
+
+## Pacotes
 
 <br>
 
