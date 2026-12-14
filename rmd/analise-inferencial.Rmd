@@ -1110,7 +1110,7 @@ set.seed(42)
 # Parâmetros da simulação
 n_tests <- 100
 n_samples <- 34  # Ajustado para obter ~80% de poder (20% de erro tipo II)
-true_mean <- 0.5  # H₀ é falsa: média real ≠ 0
+true_mean <- 0.5  # H0 é falsa: média real ≠ 0
 
 # Vetor para armazenar p-valores
 p_values <- numeric(n_tests)
@@ -1119,14 +1119,14 @@ for (i in 1:n_tests) {
   # Gerar amostra de uma normal com média ≠ 0
   sample_data <- rnorm(n_samples, mean = true_mean, sd = 1)
   
-  # Teste t contra H₀: mu = 0
+  # Teste t contra H0: mu = 0
   test_result <- t.test(sample_data, mu = 0)
   
   # Armazenar p-valor
   p_values[i] <- test_result$p.value
 }
 
-# Contar quantos testes NÃO rejeitaram H₀ (erro tipo II)
+# Contar quantos testes NÃO rejeitaram H0 (erro tipo II)
 p_greater_than_0_05 <- sum(p_values > 0.05)
 erro_tipo_II_percentual <- round(p_greater_than_0_05 / n_tests * 100)
 
