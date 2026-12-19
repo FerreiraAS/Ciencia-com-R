@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,14 +3057,14 @@ div.csl-indent {
 <div id="o-que-são-paradoxos-estatísticos" class="section level3 hasAnchor" number="79.1.1">
 <h3><span class="header-section-number">79.1.1</span> O que são paradoxos estatísticos?<a href="paradoxos-estatisticos.html#o-que-s%C3%A3o-paradoxos-estat%C3%ADsticos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Paradoxos podem originar da incompreensão ou mal informação da nossa intuição a respeito do fenômeno.<span class="citation"><sup><a href="#ref-meng2018">145</a></sup></span></li>
+<li>Paradoxos podem originar da incompreensão ou mal informação da nossa intuição a respeito do fenômeno.<span class="citation"><sup><a href="#ref-meng2018">160</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-o-paradoxo-de-abelson" class="section level3 hasAnchor" number="79.1.2">
 <h3><span class="header-section-number">79.1.2</span> O que é o paradoxo de Abelson?<a href="paradoxos-estatisticos.html#o-que-%C3%A9-o-paradoxo-de-abelson" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Um baixo percentual de variância explicada não implica que o fator causal seja irrelevante. Em processos cumulativos, efeitos pequenos podem produzir consequências grandes.<span class="citation"><sup><a href="#ref-abelson1985">669</a></sup></span></li>
+<li>Um baixo percentual de variância explicada não implica que o fator causal seja irrelevante. Em processos cumulativos, efeitos pequenos podem produzir consequências grandes.<span class="citation"><sup><a href="#ref-abelson1985">681</a></sup></span></li>
 </ul>
 <p><br></p>
 <div id="rtzegrrjep" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -3530,11 +3562,11 @@ div.csl-indent {
 <div id="o-que-é-o-paradoxo-de-freedman" class="section level3 hasAnchor" number="79.1.3">
 <h3><span class="header-section-number">79.1.3</span> O que é o paradoxo de Freedman?<a href="paradoxos-estatisticos.html#o-que-%C3%A9-o-paradoxo-de-freedman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O paradoxo de Freedman descreve como a busca entre muitas variáveis explicativas pode produzir um modelo aparentemente convincente mesmo quando nenhuma delas tem relação real com o desfecho.<span class="citation"><sup><a href="#ref-freedman1983">304</a>,<a href="#ref-freedman1989">670</a></sup></span></p></li>
-<li><p>Em uma amostra pequena, algumas variáveis de puro acaso tendem a se associar ao desfecho; selecionar as que parecem mais promissoras e avaliá-las nos mesmos dados favorece estimativas extremas, valores de <em>p</em> pequenos e um <span class="math inline">\(R^2\)</span> otimista.<span class="citation"><sup><a href="#ref-freedman1983">304</a>,<a href="#ref-freedman1989">670</a></sup></span></p></li>
-<li><p>O problema não é uma contradição matemática: os testes e intervalos usuais pressupõem que o modelo tenha sido definido sem usar os mesmos dados para escolher preditores.<span class="citation"><sup><a href="#ref-freedman1983">304</a></sup></span></p></li>
+<li><p>O paradoxo de Freedman descreve como a busca entre muitas variáveis explicativas pode produzir um modelo aparentemente convincente mesmo quando nenhuma delas tem relação real com o desfecho.<span class="citation"><sup><a href="#ref-freedman1983">316</a>,<a href="#ref-freedman1989">682</a></sup></span></p></li>
+<li><p>Em uma amostra pequena, algumas variáveis de puro acaso tendem a se associar ao desfecho; selecionar as que parecem mais promissoras e avaliá-las nos mesmos dados favorece estimativas extremas, valores de <em>p</em> pequenos e um <span class="math inline">\(R^2\)</span> otimista.<span class="citation"><sup><a href="#ref-freedman1983">316</a>,<a href="#ref-freedman1989">682</a></sup></span></p></li>
+<li><p>O problema não é uma contradição matemática: os testes e intervalos usuais pressupõem que o modelo tenha sido definido sem usar os mesmos dados para escolher preditores.<span class="citation"><sup><a href="#ref-freedman1983">316</a></sup></span></p></li>
 </ul>
-<p>Depois da seleção, esses resultados deixam de refletir adequadamente a incerteza introduzida pela busca. Assim, um modelo selecionado pode ajustar bem a amostra e prever mal novos dados.<span class="citation"><sup><a href="#ref-freedman1983">304</a></sup></span></p>
+<p>Depois da seleção, esses resultados deixam de refletir adequadamente a incerteza introduzida pela busca. Assim, um modelo selecionado pode ajustar bem a amostra e prever mal novos dados.<span class="citation"><sup><a href="#ref-freedman1983">316</a></sup></span></p>
 <p><br></p>
 <table class="table table-condensed table-responsive" style="margin-left: auto; margin-right: auto;">
 <caption>
@@ -3598,17 +3630,17 @@ R² na amostra de teste
 <div id="o-que-é-o-paradoxo-de-meng" class="section level3 hasAnchor" number="79.1.4">
 <h3><span class="header-section-number">79.1.4</span> O que é o paradoxo de Meng?<a href="paradoxos-estatisticos.html#o-que-%C3%A9-o-paradoxo-de-meng" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><em>Big Data</em>: “Quanto maior a quantidade de dados, maior a certeza de que vamos nos enganar”.<span class="citation"><sup><a href="#ref-meng2018">145</a></sup></span></li>
+<li><em>Big Data</em>: “Quanto maior a quantidade de dados, maior a certeza de que vamos nos enganar”.<span class="citation"><sup><a href="#ref-meng2018">160</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-o-paradoxo-de-simpson" class="section level3 hasAnchor" number="79.1.5">
 <h3><span class="header-section-number">79.1.5</span> O que é o paradoxo de Simpson?<a href="paradoxos-estatisticos.html#o-que-%C3%A9-o-paradoxo-de-simpson" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O paradoxo de Simpson ocorre quando a associação entre duas variáveis <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> desaparece ou mesmo reverte sua direção quando condicionadas em uma terceira variável <span class="math inline">\(Z\)</span>.<span class="citation"><sup><a href="#ref-simpson1951">671</a>,<a href="#ref-blyth1972">672</a></sup></span></p></li>
-<li><p>Para decisão do paradoxo de Simpson pode-se utilizar o conceito de <em>back door</em>, o qual considera os caminhos (isto é, associações) no gráfico acíclico direcionado e assegura que todos as associações espúrias do tratamento <span class="math inline">\(X\)</span> para o desfecho <span class="math inline">\(Y\)</span> nesse diagrama causal sejam interceptados pela variável <span class="math inline">\(Z\)</span>.<span class="citation"><sup><a href="#ref-pearl2014">673</a></sup></span></p></li>
-<li><p>Dependendo do contexto em que os dados foram obtidos (delineamento do estudo, escolha dos instrumentos e dos tipos de variáveis) a melhor escolha para a análise pode variar entre a análise da população agregada ou da subpopulação desagregada.<span class="citation"><sup><a href="#ref-pearl2014">673</a></sup></span></p></li>
-<li><p>É possível que em alguns contextos nem a análise agregada ou a desagregada podem oferecer a resposta correta, sendo necessário o uso de outras (mais) covariáveis.<span class="citation"><sup><a href="#ref-pearl2014">673</a></sup></span></p></li>
+<li><p>O paradoxo de Simpson ocorre quando a associação entre duas variáveis <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> desaparece ou mesmo reverte sua direção quando condicionadas em uma terceira variável <span class="math inline">\(Z\)</span>.<span class="citation"><sup><a href="#ref-simpson1951">683</a>,<a href="#ref-blyth1972">684</a></sup></span></p></li>
+<li><p>Para decisão do paradoxo de Simpson pode-se utilizar o conceito de <em>back door</em>, o qual considera os caminhos (isto é, associações) no gráfico acíclico direcionado e assegura que todos as associações espúrias do tratamento <span class="math inline">\(X\)</span> para o desfecho <span class="math inline">\(Y\)</span> nesse diagrama causal sejam interceptados pela variável <span class="math inline">\(Z\)</span>.<span class="citation"><sup><a href="#ref-pearl2014">685</a></sup></span></p></li>
+<li><p>Dependendo do contexto em que os dados foram obtidos (delineamento do estudo, escolha dos instrumentos e dos tipos de variáveis) a melhor escolha para a análise pode variar entre a análise da população agregada ou da subpopulação desagregada.<span class="citation"><sup><a href="#ref-pearl2014">685</a></sup></span></p></li>
+<li><p>É possível que em alguns contextos nem a análise agregada ou a desagregada podem oferecer a resposta correta, sendo necessário o uso de outras (mais) covariáveis.<span class="citation"><sup><a href="#ref-pearl2014">685</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:simpson"></span>
@@ -3622,8 +3654,8 @@ Figura 79.1: Os pontos representam observações individuais e as linhas de tend
 <div id="o-que-é-o-paradoxo-de-james-stein" class="section level3 hasAnchor" number="79.1.6">
 <h3><span class="header-section-number">79.1.6</span> O que é o paradoxo de James-Stein?<a href="paradoxos-estatisticos.html#o-que-%C3%A9-o-paradoxo-de-james-stein" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Ao estimar simultaneamente 3 ou mais médias de variáveis normais independentes (com perda quadrática), o estimador <span class="math inline">\(X_i\)</span> (ótimo para cada média isoladamente) deixa de ser ótimo no conjunto, existindo estimadores que têm erro médio total menor.<span class="citation"><sup><a href="#ref-stein1956">674</a>,<a href="#ref-james_estimation_1961">675</a></sup></span></p></li>
-<li><p>O resultado é paradoxal porque essa melhoria exige “misturar” as estimativas entre si (como no estimador de James–Stein), introduzindo um viés controlado que reduz o erro global, algo impossível quando <span class="math inline">\(n \leq 2\)</span>.<span class="citation"><sup><a href="#ref-stein1956">674</a>,<a href="#ref-james_estimation_1961">675</a></sup></span></p></li>
+<li><p>Ao estimar simultaneamente 3 ou mais médias de variáveis normais independentes (com perda quadrática), o estimador <span class="math inline">\(X_i\)</span> (ótimo para cada média isoladamente) deixa de ser ótimo no conjunto, existindo estimadores que têm erro médio total menor.<span class="citation"><sup><a href="#ref-stein1956">686</a>,<a href="#ref-james_estimation_1961">687</a></sup></span></p></li>
+<li><p>O resultado é paradoxal porque essa melhoria exige “misturar” as estimativas entre si (como no estimador de James–Stein), introduzindo um viés controlado que reduz o erro global, algo impossível quando <span class="math inline">\(n \leq 2\)</span>.<span class="citation"><sup><a href="#ref-stein1956">686</a>,<a href="#ref-james_estimation_1961">687</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:james-stein"></span>
@@ -3666,31 +3698,31 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-meng2018" class="csl-entry">
-<div class="csl-left-margin">145. </div><div class="csl-right-inline">Meng XL. Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election. <em>The Annals of Applied Statistics</em>. 2018;12(2). doi:<a href="https://doi.org/10.1214/18-aoas1161sf">10.1214/18-aoas1161sf</a></div>
+<div class="csl-left-margin">160. </div><div class="csl-right-inline">Meng XL. Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election. <em>The Annals of Applied Statistics</em>. 2018;12(2). doi:<a href="https://doi.org/10.1214/18-aoas1161sf">10.1214/18-aoas1161sf</a></div>
 </div>
 <div id="ref-freedman1983" class="csl-entry">
-<div class="csl-left-margin">304. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
+<div class="csl-left-margin">316. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
 </div>
 <div id="ref-abelson1985" class="csl-entry">
-<div class="csl-left-margin">669. </div><div class="csl-right-inline">Abelson RP. A variance explanation paradox: When a little is a lot. <em>Psychological Bulletin</em>. 1985;97(1):129–133. doi:<a href="https://doi.org/10.1037/0033-2909.97.1.129">10.1037/0033-2909.97.1.129</a></div>
+<div class="csl-left-margin">681. </div><div class="csl-right-inline">Abelson RP. A variance explanation paradox: When a little is a lot. <em>Psychological Bulletin</em>. 1985;97(1):129–133. doi:<a href="https://doi.org/10.1037/0033-2909.97.1.129">10.1037/0033-2909.97.1.129</a></div>
 </div>
 <div id="ref-freedman1989" class="csl-entry">
-<div class="csl-left-margin">670. </div><div class="csl-right-inline">Freedman LS, Pee D. Return to a Note on Screening Regression Equations. <em>The American Statistician</em>. 1989;43(4):279. doi:<a href="https://doi.org/10.2307/2685389">10.2307/2685389</a></div>
+<div class="csl-left-margin">682. </div><div class="csl-right-inline">Freedman LS, Pee D. Return to a Note on Screening Regression Equations. <em>The American Statistician</em>. 1989;43(4):279. doi:<a href="https://doi.org/10.2307/2685389">10.2307/2685389</a></div>
 </div>
 <div id="ref-simpson1951" class="csl-entry">
-<div class="csl-left-margin">671. </div><div class="csl-right-inline">Simpson EH. The Interpretation of Interaction in Contingency Tables. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>. 1951;13(2):238–241. doi:<a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">10.1111/j.2517-6161.1951.tb00088.x</a></div>
+<div class="csl-left-margin">683. </div><div class="csl-right-inline">Simpson EH. The Interpretation of Interaction in Contingency Tables. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>. 1951;13(2):238–241. doi:<a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">10.1111/j.2517-6161.1951.tb00088.x</a></div>
 </div>
 <div id="ref-blyth1972" class="csl-entry">
-<div class="csl-left-margin">672. </div><div class="csl-right-inline">Blyth CR. On Simpson’s Paradox and the Sure-Thing Principle. <em>Journal of the American Statistical Association</em>. 1972;67(338):364–366. doi:<a href="https://doi.org/10.1080/01621459.1972.10482387">10.1080/01621459.1972.10482387</a></div>
+<div class="csl-left-margin">684. </div><div class="csl-right-inline">Blyth CR. On Simpson’s Paradox and the Sure-Thing Principle. <em>Journal of the American Statistical Association</em>. 1972;67(338):364–366. doi:<a href="https://doi.org/10.1080/01621459.1972.10482387">10.1080/01621459.1972.10482387</a></div>
 </div>
 <div id="ref-pearl2014" class="csl-entry">
-<div class="csl-left-margin">673. </div><div class="csl-right-inline">Pearl J. Comment: Understanding Simpson<span>’</span>s Paradox. <em>The American Statistician</em>. 2014;68(1):8–13. doi:<a href="https://doi.org/10.1080/00031305.2014.876829">10.1080/00031305.2014.876829</a></div>
+<div class="csl-left-margin">685. </div><div class="csl-right-inline">Pearl J. Comment: Understanding Simpson<span>’</span>s Paradox. <em>The American Statistician</em>. 2014;68(1):8–13. doi:<a href="https://doi.org/10.1080/00031305.2014.876829">10.1080/00031305.2014.876829</a></div>
 </div>
 <div id="ref-stein1956" class="csl-entry">
-<div class="csl-left-margin">674. </div><div class="csl-right-inline">Stein C. INADMISSIBILITY OF THE USUAL ESTIMATOR FOR THE MEAN OF A MULTIVARIATE NORMAL DISTRIBUTION. Em: <em>Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability, Volume I</em>. University of California Press; 1956:197–206. doi:<a href="https://doi.org/10.1525/9780520313880-018">10.1525/9780520313880-018</a></div>
+<div class="csl-left-margin">686. </div><div class="csl-right-inline">Stein C. INADMISSIBILITY OF THE USUAL ESTIMATOR FOR THE MEAN OF A MULTIVARIATE NORMAL DISTRIBUTION. Em: <em>Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability, Volume I</em>. University of California Press; 1956:197–206. doi:<a href="https://doi.org/10.1525/9780520313880-018">10.1525/9780520313880-018</a></div>
 </div>
 <div id="ref-james_estimation_1961" class="csl-entry">
-<div class="csl-left-margin">675. </div><div class="csl-right-inline">James W, Stein C. Estimation with <span>Quadratic</span> <span>Loss</span>. Em: <em>Proceedings of the <span>Fourth</span> <span>Berkeley</span> <span>Symposium</span> on <span>Mathematical</span> <span>Statistics</span> and <span>Probability</span>, <span>Volume</span> 1: <span>Contributions</span> to the <span>Theory</span> of <span>Statistics</span></em>. Berkeley, Calif.: University of California Press; 1961:361–379. <a href="http://projecteuclid.org/euclid.bsmsp/1200512173">http://projecteuclid.org/euclid.bsmsp/1200512173.</a></div>
+<div class="csl-left-margin">687. </div><div class="csl-right-inline">James W, Stein C. Estimation with <span>Quadratic</span> <span>Loss</span>. Em: <em>Proceedings of the <span>Fourth</span> <span>Berkeley</span> <span>Symposium</span> on <span>Mathematical</span> <span>Statistics</span> and <span>Probability</span>, <span>Volume</span> 1: <span>Contributions</span> to the <span>Theory</span> of <span>Statistics</span></em>. Berkeley, Calif.: University of California Press; 1961:361–379. <a href="http://projecteuclid.org/euclid.bsmsp/1200512173">http://projecteuclid.org/euclid.bsmsp/1200512173.</a></div>
 </div>
 </div>
             </section>

@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,9 +3057,9 @@ div.csl-indent {
 <div id="o-que-é-análise-causal" class="section level3 hasAnchor" number="21.1.1">
 <h3><span class="header-section-number">21.1.1</span> O que é análise causal?<a href="analise-causal.html#o-que-%C3%A9-an%C3%A1lise-causal" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Análise causal é usada para explicar a relação entre causa e efeito em um conjunto de dados, respondendo a perguntas do tipo “por quê?”.<span class="citation"><sup><a href="#ref-gerring2012">219</a></sup></span></p></li>
-<li><p>Análise causal implica em contrafactual, no sentido de que a análise causal é baseada na comparação entre o que realmente aconteceu e o que teria acontecido se uma ou mais variáveis tivessem sido diferentes.<span class="citation"><sup><a href="#ref-gerring2012">219</a></sup></span></p></li>
-<li><p>Existe uma lacuna entre provar causalidade (requer experimentos com manipulação de efeitos) e interpretar parâmetros como efeitos causais (baseado em teoria sólida e experimentos prévios).<span class="citation"><sup><a href="#ref-pearl2012">268</a></sup></span></p></li>
+<li><p>Análise causal é usada para explicar a relação entre causa e efeito em um conjunto de dados, respondendo a perguntas do tipo “por quê?”.<span class="citation"><sup><a href="#ref-gerring2012">232</a></sup></span></p></li>
+<li><p>Análise causal implica em contrafactual, no sentido de que a análise causal é baseada na comparação entre o que realmente aconteceu e o que teria acontecido se uma ou mais variáveis tivessem sido diferentes.<span class="citation"><sup><a href="#ref-gerring2012">232</a></sup></span></p></li>
+<li><p>Existe uma lacuna entre provar causalidade (requer experimentos com manipulação de efeitos) e interpretar parâmetros como efeitos causais (baseado em teoria sólida e experimentos prévios).<span class="citation"><sup><a href="#ref-pearl2012">280</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3038,27 +3070,27 @@ div.csl-indent {
 <div id="como-diferenciar-associação-de-causalidade" class="section level3 hasAnchor" number="21.2.1">
 <h3><span class="header-section-number">21.2.1</span> Como diferenciar associação de causalidade?<a href="analise-causal.html#como-diferenciar-associa%C3%A7%C3%A3o-de-causalidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Associação descreve que duas variáveis variam juntas, mas não garante que uma afete a outra.<span class="citation"><sup><a href="#ref-Zou2003Correlation">237</a>,<a href="#ref-CurranEverett2010">240</a>,<a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Causalidade exige evidências (diretas ou indiretas) de que modificar a variável de exposição altera o desfecho.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
+<li><p>Associação descreve que duas variáveis variam juntas, mas não garante que uma afete a outra.<span class="citation"><sup><a href="#ref-Zou2003Correlation">249</a>,<a href="#ref-CurranEverett2010">252</a>,<a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Causalidade exige evidências (diretas ou indiretas) de que modificar a variável de exposição altera o desfecho.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-critérios-ajudam-a-sustentar-inferência-causal" class="section level3 hasAnchor" number="21.2.2">
 <h3><span class="header-section-number">21.2.2</span> Quais critérios ajudam a sustentar inferência causal?<a href="analise-causal.html#quais-crit%C3%A9rios-ajudam-a-sustentar-infer%C3%AAncia-causal" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Existência de um mecanismo plausível.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Controle adequado de confundidores (medidos e não medidos).<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Consistência com literatura prévia e plausibilidade do tamanho de efeito.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Avaliação de alternativas explicativas (ex.: viés de seleção, mediadores não controlados).<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
+<li><p>Existência de um mecanismo plausível.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Controle adequado de confundidores (medidos e não medidos).<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Consistência com literatura prévia e plausibilidade do tamanho de efeito.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Avaliação de alternativas explicativas (ex.: viés de seleção, mediadores não controlados).<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-lidar-com-confundimento-residual" class="section level3 hasAnchor" number="21.2.3">
 <h3><span class="header-section-number">21.2.3</span> Como lidar com confundimento residual?<a href="analise-causal.html#como-lidar-com-confundimento-residual" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Reconhecer que modelos multivariados e escores de propensão não eliminam completamente o confundimento.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Comparar características basais entre grupos para identificar diferenças persistentes.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Considerar análises de sensibilidade, mas com cautela na interpretação.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
+<li><p>Reconhecer que modelos multivariados e escores de propensão não eliminam completamente o confundimento.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Comparar características basais entre grupos para identificar diferenças persistentes.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Considerar análises de sensibilidade, mas com cautela na interpretação.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3069,22 +3101,22 @@ div.csl-indent {
 <div id="quais-são-os-nove-critérios" class="section level3 hasAnchor" number="21.3.1">
 <h3><span class="header-section-number">21.3.1</span> Quais são os nove critérios?<a href="analise-causal.html#quais-s%C3%A3o-os-nove-crit%C3%A9rios" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Temporalidade: A exposição deve preceder o desfecho. Único critério considerado essencial por Hill.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Força da associação: Associações mais fortes são mais prováveis de refletir causalidade.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Consistência: A associação é observada em diferentes estudos, populações e contextos.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Especificidade: Uma exposição leva a um efeito específico (embora nem sempre aplicável).<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Gradiente biológico (dose–resposta): Aumentos na exposição acompanham aumentos no risco.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Plausibilidade biológica: Compatibilidade com o conhecimento científico da época.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Coerência: A associação não deve contradizer a história natural ou biologia da doença.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Evidência experimental: Reduções na exposição devem reduzir o risco observado.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
-<li><p>Analogia: Comparação com relações causais já conhecidas.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></p></li>
+<li><p>Temporalidade: A exposição deve preceder o desfecho. Único critério considerado essencial por Hill.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Força da associação: Associações mais fortes são mais prováveis de refletir causalidade.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Consistência: A associação é observada em diferentes estudos, populações e contextos.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Especificidade: Uma exposição leva a um efeito específico (embora nem sempre aplicável).<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Gradiente biológico (dose–resposta): Aumentos na exposição acompanham aumentos no risco.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Plausibilidade biológica: Compatibilidade com o conhecimento científico da época.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Coerência: A associação não deve contradizer a história natural ou biologia da doença.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Evidência experimental: Reduções na exposição devem reduzir o risco observado.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
+<li><p>Analogia: Comparação com relações causais já conhecidas.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="hill-propôs-um-checklist-rígido" class="section level3 hasAnchor" number="21.3.2">
 <h3><span class="header-section-number">21.3.2</span> Hill propôs um checklist rígido?<a href="analise-causal.html#hill-prop%C3%B4s-um-checklist-r%C3%ADgido" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nenhum critério, isoladamente, prova ou refuta causalidade. Devem ser usados como guias para reflexão científica, não como requisitos obrigatórios.<span class="citation"><sup><a href="#ref-hill1965">270</a></sup></span></li>
+<li>Nenhum critério, isoladamente, prova ou refuta causalidade. Devem ser usados como guias para reflexão científica, não como requisitos obrigatórios.<span class="citation"><sup><a href="#ref-hill1965">282</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3095,57 +3127,57 @@ div.csl-indent {
 <div id="qual-critério-é-indispensável" class="section level3 hasAnchor" number="21.4.1">
 <h3><span class="header-section-number">21.4.1</span> Qual critério é indispensável?<a href="analise-causal.html#qual-crit%C3%A9rio-%C3%A9-indispens%C3%A1vel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A temporalidade: a exposição deve preceder o desfecho. Mesmo assim, observar uma ordem temporal inversa apenas invalida a hipótese em casos específicos, não em todos.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>A temporalidade: a exposição deve preceder o desfecho. Mesmo assim, observar uma ordem temporal inversa apenas invalida a hipótese em casos específicos, não em todos.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-força-da-associação-garante-causalidade" class="section level3 hasAnchor" number="21.4.2">
 <h3><span class="header-section-number">21.4.2</span> A força da associação garante causalidade?<a href="analise-causal.html#a-for%C3%A7a-da-associa%C3%A7%C3%A3o-garante-causalidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não. Associações fortes podem ainda ser não-causais e associações fracas podem ser causais.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Não. Associações fortes podem ainda ser não-causais e associações fracas podem ser causais.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-consistência-é-indispensável" class="section level3 hasAnchor" number="21.4.3">
 <h3><span class="header-section-number">21.4.3</span> A consistência é indispensável?<a href="analise-causal.html#a-consist%C3%AAncia-%C3%A9-indispens%C3%A1vel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Não. A ausência de consistência não elimina causalidade, pois alguns efeitos só se manifestam em condições específicas (ex.: transfusão só causa HIV se o vírus estiver presente).<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></p></li>
-<li><p>A consistência ajuda apenas a afastar a hipótese de viés ou erro em um estudo isolado:contentReference.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></p></li>
+<li><p>Não. A ausência de consistência não elimina causalidade, pois alguns efeitos só se manifestam em condições específicas (ex.: transfusão só causa HIV se o vírus estiver presente).<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></p></li>
+<li><p>A consistência ajuda apenas a afastar a hipótese de viés ou erro em um estudo isolado:contentReference.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-critério-da-especificidade-é-válido" class="section level3 hasAnchor" number="21.4.4">
 <h3><span class="header-section-number">21.4.4</span> O critério da especificidade é válido?<a href="analise-causal.html#o-crit%C3%A9rio-da-especificidade-%C3%A9-v%C3%A1lido" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não. É considerado um critério inválido e enganoso. Uma causa pode ter múltiplos efeitos (tabagismo → vários desfechos) e um efeito pode ter múltiplas causas.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Não. É considerado um critério inválido e enganoso. Uma causa pode ter múltiplos efeitos (tabagismo → vários desfechos) e um efeito pode ter múltiplas causas.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-gradiente-biológico-doseresposta-é-confiável" class="section level3 hasAnchor" number="21.4.5">
 <h3><span class="header-section-number">21.4.5</span> O gradiente biológico (dose–resposta) é confiável?<a href="analise-causal.html#o-gradiente-biol%C3%B3gico-doseresposta-%C3%A9-confi%C3%A1vel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nem sempre. Pode ser distorcido por confundimento. A ausência de gradiente não invalida a causalidade.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Nem sempre. Pode ser distorcido por confundimento. A ausência de gradiente não invalida a causalidade.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-plausibilidade-e-a-coerência-são-objetivas" class="section level3 hasAnchor" number="21.4.6">
 <h3><span class="header-section-number">21.4.6</span> A plausibilidade e a coerência são objetivas?<a href="analise-causal.html#a-plausibilidade-e-a-coer%C3%AAncia-s%C3%A3o-objetivas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não. Ambas são fortemente dependentes do conhecimento científico da época. O que parecia implausível no passado depois se confirmou como verdadeiro.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Não. Ambas são fortemente dependentes do conhecimento científico da época. O que parecia implausível no passado depois se confirmou como verdadeiro.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="evidência-experimental-é-decisiva" class="section level3 hasAnchor" number="21.4.7">
 <h3><span class="header-section-number">21.4.7</span> Evidência experimental é decisiva?<a href="analise-causal.html#evid%C3%AAncia-experimental-%C3%A9-decisiva" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Pode ser útil, mas raramente está disponível em epidemiologia. Mesmo quando disponível, pode ter explicações alternativas.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Pode ser útil, mas raramente está disponível em epidemiologia. Mesmo quando disponível, pode ter explicações alternativas.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="analogia-é-útil" class="section level3 hasAnchor" number="21.4.8">
 <h3><span class="header-section-number">21.4.8</span> Analogia é útil?<a href="analise-causal.html#analogia-%C3%A9-%C3%BAtil" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Tem pouco valor. Analogias podem sempre ser inventadas e, na prática, funcionam mais como fonte de hipóteses do que como prova.<span class="citation"><sup><a href="#ref-rothman2005">271</a></sup></span></li>
+<li>Tem pouco valor. Analogias podem sempre ser inventadas e, na prática, funcionam mais como fonte de hipóteses do que como prova.<span class="citation"><sup><a href="#ref-rothman2005">283</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3156,19 +3188,19 @@ div.csl-indent {
 <div id="como-os-critérios-de-hill-foram-revisitados" class="section level3 hasAnchor" number="21.5.1">
 <h3><span class="header-section-number">21.5.1</span> Como os critérios de Hill foram revisitados?<a href="analise-causal.html#como-os-crit%C3%A9rios-de-hill-foram-revisitados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Estudos recentes propõem integrá-los a três abordagens modernas: DAG (destacam estrutura causal e confundimento), modelos de causa suficiente (enfatizam multifatorialidade) e GRADE (orienta sobre a certeza da evidência em corpos de estudos).<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></li>
+<li>Estudos recentes propõem integrá-los a três abordagens modernas: DAG (destacam estrutura causal e confundimento), modelos de causa suficiente (enfatizam multifatorialidade) e GRADE (orienta sobre a certeza da evidência em corpos de estudos).<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-mudanças-na-interpretação" class="section level3 hasAnchor" number="21.5.2">
 <h3><span class="header-section-number">21.5.2</span> Quais mudanças na interpretação?<a href="analise-causal.html#quais-mudan%C3%A7as-na-interpreta%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Temporalidade e experimentos: seguem centrais, mas analisados com mais sofisticação.<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
-<li><p>Força da associação: relevante, mas não garante causalidade (pode haver confundimento).<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
-<li><p>Consistência: pensada como transportabilidade entre populações.<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
-<li><p>Especificidade: pouco útil hoje; substituída por falsificação (controles negativos).<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
-<li><p>Dose–resposta: pode ser espúria, cautela é necessária.<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
-<li><p>Coerência e analogia: utilidade limitada.<span class="citation"><sup><a href="#ref-shimonovich2020">272</a></sup></span></p></li>
+<li><p>Temporalidade e experimentos: seguem centrais, mas analisados com mais sofisticação.<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
+<li><p>Força da associação: relevante, mas não garante causalidade (pode haver confundimento).<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
+<li><p>Consistência: pensada como transportabilidade entre populações.<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
+<li><p>Especificidade: pouco útil hoje; substituída por falsificação (controles negativos).<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
+<li><p>Dose–resposta: pode ser espúria, cautela é necessária.<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
+<li><p>Coerência e analogia: utilidade limitada.<span class="citation"><sup><a href="#ref-shimonovich2020">284</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3179,8 +3211,8 @@ div.csl-indent {
 <div id="como-distinguir-efeitos-diretos-de-indiretos" class="section level3 hasAnchor" number="21.6.1">
 <h3><span class="header-section-number">21.6.1</span> Como distinguir efeitos diretos de indiretos?<a href="analise-causal.html#como-distinguir-efeitos-diretos-de-indiretos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um efeito direto ocorre quando uma variável influencia outra sem mediação.<span class="citation"><sup><a href="#ref-aalen2007">21</a></sup></span></p></li>
-<li><p>Um efeito indireto acontece quando a influência é mediada por variáveis intermediárias.<span class="citation"><sup><a href="#ref-aalen2007">21</a></sup></span></p></li>
+<li><p>Um efeito direto ocorre quando uma variável influencia outra sem mediação.<span class="citation"><sup><a href="#ref-aalen2007">37</a></sup></span></p></li>
+<li><p>Um efeito indireto acontece quando a influência é mediada por variáveis intermediárias.<span class="citation"><sup><a href="#ref-aalen2007">37</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3191,27 +3223,27 @@ div.csl-indent {
 <div id="o-que-são-diagramas-acíclicos-direcionados" class="section level3 hasAnchor" number="21.7.1">
 <h3><span class="header-section-number">21.7.1</span> O que são diagramas acíclicos direcionados?<a href="analise-causal.html#o-que-s%C3%A3o-diagramas-ac%C3%ADclicos-direcionados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Diagramas acíclicos direcionados são representações gráficas de relações causais entre variáveis, usando nós (variáveis) e arestas direcionadas (relações causais).<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
-<li><p>Diagramas acíclicos direcionados ajudam a identificar confundidores, mediadores e colisores, orientando a seleção de variáveis para ajuste em análises estatísticas.<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
-<li><p>Diagramas acíclicos direcionados não permitem ciclos ou alças, refletindo a natureza unidirecional das relações causais.<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
+<li><p>Diagramas acíclicos direcionados são representações gráficas de relações causais entre variáveis, usando nós (variáveis) e arestas direcionadas (relações causais).<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
+<li><p>Diagramas acíclicos direcionados ajudam a identificar confundidores, mediadores e colisores, orientando a seleção de variáveis para ajuste em análises estatísticas.<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
+<li><p>Diagramas acíclicos direcionados não permitem ciclos ou alças, refletindo a natureza unidirecional das relações causais.<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-padrões-causais-básicos" class="section level3 hasAnchor" number="21.7.2">
 <h3><span class="header-section-number">21.7.2</span> Quais são os padrões causais básicos?<a href="analise-causal.html#quais-s%C3%A3o-os-padr%C3%B5es-causais-b%C3%A1sicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Independência: duas variáveis não têm relação causal direta ou indireta.<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
-<li><p>Cadeia: uma variável causa outra, que por sua vez causa uma terceira (X → M → Y).<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
-<li><p>Garfo: uma variável causa duas outras (X ← Z → Y), onde Z é um confundidor.<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
-<li><p>Colisor: duas variáveis causam uma terceira (X → Z ← Y), onde Z é um colisor.<span class="citation"><sup><a href="#ref-tennant2020">273</a></sup></span></p></li>
+<li><p>Independência: duas variáveis não têm relação causal direta ou indireta.<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
+<li><p>Cadeia: uma variável causa outra, que por sua vez causa uma terceira (X → M → Y).<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
+<li><p>Garfo: uma variável causa duas outras (X ← Z → Y), onde Z é um confundidor.<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
+<li><p>Colisor: duas variáveis causam uma terceira (X → Z ← Y), onde Z é um colisor.<span class="citation"><sup><a href="#ref-tennant2020">285</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-o-papel-dos-caminhos-causais" class="section level3 hasAnchor" number="21.7.3">
 <h3><span class="header-section-number">21.7.3</span> Qual o papel dos caminhos causais?<a href="analise-causal.html#qual-o-papel-dos-caminhos-causais" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Ajudam a identificar quais variáveis precisam ser medidas e ajustadas.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Evitam ajustes indevidos (ex.: em colisores), que podem introduzir viés.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
+<li><p>Ajudam a identificar quais variáveis precisam ser medidas e ajustadas.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Evitam ajustes indevidos (ex.: em colisores), que podem introduzir viés.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3222,14 +3254,14 @@ div.csl-indent {
 <div id="quais-são-as-principais-recomendações-para-relatar-causalidade" class="section level3 hasAnchor" number="21.8.1">
 <h3><span class="header-section-number">21.8.1</span> Quais são as principais recomendações para relatar causalidade?<a href="analise-causal.html#quais-s%C3%A3o-as-principais-recomenda%C3%A7%C3%B5es-para-relatar-causalidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Usar termos causais de forma explícita e criteriosa (“causa”, “efeito”, “reduzir”, “aumentar”), evitando expressões ambíguas como “fator de risco”.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Contextualizar a causalidade em termos práticos, explicando por que identificar a causa é relevante para intervenções.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Declarar claramente na introdução se existe hipótese causal, justificando quando não houver.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Descrever caminhos causais (mediadores, confundidores, colisores) em texto claro ou com diagramas.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Justificar a seleção de covariáveis com base nas relações causais previstas.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Avaliar o controle de confundimento, reconhecendo limitações e possível confundimento residual.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Discutir as inferências causais considerando estimativas, vieses e plausibilidade biológica.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
-<li><p>Indicar recomendações específicas para pesquisas futuras ou prática clínica baseadas nas conclusões causais.<span class="citation"><sup><a href="#ref-vickers2023">269</a></sup></span></p></li>
+<li><p>Usar termos causais de forma explícita e criteriosa (“causa”, “efeito”, “reduzir”, “aumentar”), evitando expressões ambíguas como “fator de risco”.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Contextualizar a causalidade em termos práticos, explicando por que identificar a causa é relevante para intervenções.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Declarar claramente na introdução se existe hipótese causal, justificando quando não houver.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Descrever caminhos causais (mediadores, confundidores, colisores) em texto claro ou com diagramas.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Justificar a seleção de covariáveis com base nas relações causais previstas.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Avaliar o controle de confundimento, reconhecendo limitações e possível confundimento residual.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Discutir as inferências causais considerando estimativas, vieses e plausibilidade biológica.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
+<li><p>Indicar recomendações específicas para pesquisas futuras ou prática clínica baseadas nas conclusões causais.<span class="citation"><sup><a href="#ref-vickers2023">281</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:dag"></span>
@@ -3245,15 +3277,15 @@ Figura 21.1: Padrões causais básicos: independência, cadeia, garfo e colisor.
 <h2><span class="header-section-number">21.9</span> Pacotes<a href="analise-causal.html#pacotes-15" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>dagitty</em><span class="citation"><sup><a href="#ref-dagitty">274</a></sup></span> fornece a função <code>dagitty</code> para criar um objeto grafo a partir de uma descrição textual.</p>
+<p>O pacote <em>dagitty</em><span class="citation"><sup><a href="#ref-dagitty">286</a></sup></span> fornece a função <code>dagitty</code> para criar um objeto grafo a partir de uma descrição textual.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>ggdag</em><span class="citation"><sup><a href="#ref-ggdag">275</a></sup></span> fornece a função <code>ggdag</code> para criar figuras de grafos.</p>
+<p>O pacote <em>ggdag</em><span class="citation"><sup><a href="#ref-ggdag">287</a></sup></span> fornece a função <code>ggdag</code> para criar figuras de grafos.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>performance</em><span class="citation"><sup><a href="#ref-performance">276</a></sup></span> fornece a função <code>check_dag</code> para criar, verificar e visualizar os modelos em grafos.</p>
+<p>O pacote <em>performance</em><span class="citation"><sup><a href="#ref-performance">288</a></sup></span> fornece a função <code>check_dag</code> para criar, verificar e visualizar os modelos em grafos.</p>
 </div>
 <p><br></p>
 <style>
@@ -3288,43 +3320,43 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-aalen2007" class="csl-entry">
-<div class="csl-left-margin">21. </div><div class="csl-right-inline">AALEN OO, FRIGESSI A. What can Statistics Contribute to a Causal Understanding? <em>Scandinavian Journal of Statistics</em>. 2007;34(1):155–168. doi:<a href="https://doi.org/10.1111/j.1467-9469.2006.00549.x">10.1111/j.1467-9469.2006.00549.x</a></div>
+<div class="csl-left-margin">37. </div><div class="csl-right-inline">AALEN OO, FRIGESSI A. What can Statistics Contribute to a Causal Understanding? <em>Scandinavian Journal of Statistics</em>. 2007;34(1):155–168. doi:<a href="https://doi.org/10.1111/j.1467-9469.2006.00549.x">10.1111/j.1467-9469.2006.00549.x</a></div>
 </div>
 <div id="ref-gerring2012" class="csl-entry">
-<div class="csl-left-margin">219. </div><div class="csl-right-inline">Gerring J. Mere Description. <em>British Journal of Political Science</em>. 2012;42(4):721–746. doi:<a href="https://doi.org/10.1017/s0007123412000130">10.1017/s0007123412000130</a></div>
+<div class="csl-left-margin">232. </div><div class="csl-right-inline">Gerring J. Mere Description. <em>British Journal of Political Science</em>. 2012;42(4):721–746. doi:<a href="https://doi.org/10.1017/s0007123412000130">10.1017/s0007123412000130</a></div>
 </div>
 <div id="ref-Zou2003Correlation" class="csl-entry">
-<div class="csl-left-margin">237. </div><div class="csl-right-inline">Zou KH, Tuncali K, Silverman SG. Correlation and simple linear regression. <em>Radiology</em>. 2003;227(3):617–628. doi:<a href="https://doi.org/10.1148/radiol.2273011499">10.1148/radiol.2273011499</a></div>
+<div class="csl-left-margin">249. </div><div class="csl-right-inline">Zou KH, Tuncali K, Silverman SG. Correlation and simple linear regression. <em>Radiology</em>. 2003;227(3):617–628. doi:<a href="https://doi.org/10.1148/radiol.2273011499">10.1148/radiol.2273011499</a></div>
 </div>
 <div id="ref-CurranEverett2010" class="csl-entry">
-<div class="csl-left-margin">240. </div><div class="csl-right-inline">Curran-Everett D. Explorations in statistics: Correlation. <em>Advances in Physiology Education</em>. 2010;34(4):186–191. doi:<a href="https://doi.org/10.1152/advan.00068.2010">10.1152/advan.00068.2010</a></div>
+<div class="csl-left-margin">252. </div><div class="csl-right-inline">Curran-Everett D. Explorations in statistics: Correlation. <em>Advances in Physiology Education</em>. 2010;34(4):186–191. doi:<a href="https://doi.org/10.1152/advan.00068.2010">10.1152/advan.00068.2010</a></div>
 </div>
 <div id="ref-pearl2012" class="csl-entry">
-<div class="csl-left-margin">268. </div><div class="csl-right-inline">Pearl J. <em>The Causal Foundations of Structural Equation Modeling</em>. Defense Technical Information Center; 2012. doi:<a href="https://doi.org/10.21236/ada557445">10.21236/ada557445</a></div>
+<div class="csl-left-margin">280. </div><div class="csl-right-inline">Pearl J. <em>The Causal Foundations of Structural Equation Modeling</em>. Defense Technical Information Center; 2012. doi:<a href="https://doi.org/10.21236/ada557445">10.21236/ada557445</a></div>
 </div>
 <div id="ref-vickers2023" class="csl-entry">
-<div class="csl-left-margin">269. </div><div class="csl-right-inline">Vickers AJ, Assel M, Dunn RL, et al. Guidelines for Reporting Observational Research in Urology: The Importance of Clear Reference to Causality. <em>European Urology</em>. 2023;84(2):147–151. doi:<a href="https://doi.org/10.1016/j.eururo.2023.04.027">10.1016/j.eururo.2023.04.027</a></div>
+<div class="csl-left-margin">281. </div><div class="csl-right-inline">Vickers AJ, Assel M, Dunn RL, et al. Guidelines for Reporting Observational Research in Urology: The Importance of Clear Reference to Causality. <em>European Urology</em>. 2023;84(2):147–151. doi:<a href="https://doi.org/10.1016/j.eururo.2023.04.027">10.1016/j.eururo.2023.04.027</a></div>
 </div>
 <div id="ref-hill1965" class="csl-entry">
-<div class="csl-left-margin">270. </div><div class="csl-right-inline">Hill AB. The Environment and Disease: Association or Causation? <em>Proceedings of the Royal Society of Medicine</em>. 1965;58(5):295–300. doi:<a href="https://doi.org/10.1177/003591576505800503">10.1177/003591576505800503</a></div>
+<div class="csl-left-margin">282. </div><div class="csl-right-inline">Hill AB. The Environment and Disease: Association or Causation? <em>Proceedings of the Royal Society of Medicine</em>. 1965;58(5):295–300. doi:<a href="https://doi.org/10.1177/003591576505800503">10.1177/003591576505800503</a></div>
 </div>
 <div id="ref-rothman2005" class="csl-entry">
-<div class="csl-left-margin">271. </div><div class="csl-right-inline">Rothman KJ, Greenland S. H ill’s Criteria for Causality. <em>Encyclopedia of Biostatistics</em>. fevereiro 2005. doi:<a href="https://doi.org/10.1002/0470011815.b2a03072">10.1002/0470011815.b2a03072</a></div>
+<div class="csl-left-margin">283. </div><div class="csl-right-inline">Rothman KJ, Greenland S. H ill’s Criteria for Causality. <em>Encyclopedia of Biostatistics</em>. fevereiro 2005. doi:<a href="https://doi.org/10.1002/0470011815.b2a03072">10.1002/0470011815.b2a03072</a></div>
 </div>
 <div id="ref-shimonovich2020" class="csl-entry">
-<div class="csl-left-margin">272. </div><div class="csl-right-inline">Shimonovich M, Pearce A, Thomson H, Keyes K, Katikireddi SV. Assessing causality in epidemiology: revisiting Bradford Hill to incorporate developments in causal thinking. <em>European Journal of Epidemiology</em>. 2020;36(9):873–887. doi:<a href="https://doi.org/10.1007/s10654-020-00703-7">10.1007/s10654-020-00703-7</a></div>
+<div class="csl-left-margin">284. </div><div class="csl-right-inline">Shimonovich M, Pearce A, Thomson H, Keyes K, Katikireddi SV. Assessing causality in epidemiology: revisiting Bradford Hill to incorporate developments in causal thinking. <em>European Journal of Epidemiology</em>. 2020;36(9):873–887. doi:<a href="https://doi.org/10.1007/s10654-020-00703-7">10.1007/s10654-020-00703-7</a></div>
 </div>
 <div id="ref-tennant2020" class="csl-entry">
-<div class="csl-left-margin">273. </div><div class="csl-right-inline">Tennant PWG, Murray EJ, Arnold KF, et al. Use of directed acyclic graphs (DAGs) to identify confounders in applied health research: review and recommendations. <em>International Journal of Epidemiology</em>. 2020;50(2):620–632. doi:<a href="https://doi.org/10.1093/ije/dyaa213">10.1093/ije/dyaa213</a></div>
+<div class="csl-left-margin">285. </div><div class="csl-right-inline">Tennant PWG, Murray EJ, Arnold KF, et al. Use of directed acyclic graphs (DAGs) to identify confounders in applied health research: review and recommendations. <em>International Journal of Epidemiology</em>. 2020;50(2):620–632. doi:<a href="https://doi.org/10.1093/ije/dyaa213">10.1093/ije/dyaa213</a></div>
 </div>
 <div id="ref-dagitty" class="csl-entry">
-<div class="csl-left-margin">274. </div><div class="csl-right-inline">Textor J, Zander B van der, Gilthorpe MS, Liskiewicz M, Ellison GT. Robust causal inference using directed acyclic graphs: the R package <span></span>dagitty<span></span>. <em>International Journal of Epidemiology</em>. 2016;45:1887–1894. doi:<a href="https://doi.org/10.1093/ije/dyw341">10.1093/ije/dyw341</a></div>
+<div class="csl-left-margin">286. </div><div class="csl-right-inline">Textor J, Zander B van der, Gilthorpe MS, Liskiewicz M, Ellison GT. Robust causal inference using directed acyclic graphs: the R package <span></span>dagitty<span></span>. <em>International Journal of Epidemiology</em>. 2016;45:1887–1894. doi:<a href="https://doi.org/10.1093/ije/dyw341">10.1093/ije/dyw341</a></div>
 </div>
 <div id="ref-ggdag" class="csl-entry">
-<div class="csl-left-margin">275. </div><div class="csl-right-inline">Barrett M. <em>ggdag: Analyze and Create Elegant Directed Acyclic Graphs</em>.; 2024. <a href="https://CRAN.R-project.org/package=ggdag">https://CRAN.R-project.org/package=ggdag.</a></div>
+<div class="csl-left-margin">287. </div><div class="csl-right-inline">Barrett M. <em>ggdag: Analyze and Create Elegant Directed Acyclic Graphs</em>.; 2024. <a href="https://CRAN.R-project.org/package=ggdag">https://CRAN.R-project.org/package=ggdag.</a></div>
 </div>
 <div id="ref-performance" class="csl-entry">
-<div class="csl-left-margin">276. </div><div class="csl-right-inline">Lüdecke D, Ben-Shachar MS, Patil I, Waggoner P, Makowski D. <span></span>performance<span></span>: An <span></span>R<span></span> Package for Assessment, Comparison and Testing of Statistical Models. <em>Journal of Open Source Software</em>. 2021;6:3139. doi:<a href="https://doi.org/10.21105/joss.03139">10.21105/joss.03139</a></div>
+<div class="csl-left-margin">288. </div><div class="csl-right-inline">Lüdecke D, Ben-Shachar MS, Patil I, Waggoner P, Makowski D. <span></span>performance<span></span>: An <span></span>R<span></span> Package for Assessment, Comparison and Testing of Statistical Models. <em>Journal of Open Source Software</em>. 2021;6:3139. doi:<a href="https://doi.org/10.21105/joss.03139">10.21105/joss.03139</a></div>
 </div>
 </div>
             </section>

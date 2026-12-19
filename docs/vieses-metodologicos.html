@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,10 +3057,10 @@ div.csl-indent {
 <div id="o-que-são-vieses-metodológicos" class="section level3 hasAnchor" number="77.1.1">
 <h3><span class="header-section-number">77.1.1</span> O que são vieses metodológicos?<a href="vieses-metodologicos.html#o-que-s%C3%A3o-vieses-metodol%C3%B3gicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Vieses metodológicos são distorções sistemáticas que podem ocorrer no planejamento, condução, análise ou interpretação de um estudo científico, levando a estimativas imprecisas ou conclusões potencialmente equivocadas.<span class="citation"><sup><a href="#ref-sackett1979">658</a></sup></span></p></li>
-<li><p>Diferentemente dos erros aleatórios, os vieses metodológicos não ocorrem por acaso, mas resultam de processos sistemáticos que afetam a validade interna ou externa da pesquisa.<span class="citation"><sup><a href="#ref-grimes2002">659</a></sup></span></p></li>
-<li><p>Esses vieses podem surgir em diferentes etapas do processo científico, como na seleção dos participantes, na coleta de dados, na mensuração das variáveis ou na análise estatística.<span class="citation"><sup><a href="#ref-grimes2002">659</a></sup></span></p></li>
-<li><p>Quando presentes, os vieses podem influenciar tanto a magnitude quanto a direção das estimativas obtidas, comprometendo a confiabilidade e a interpretação das evidências produzidas.<span class="citation"><sup><a href="#ref-grimes2002">659</a></sup></span></p></li>
+<li><p>Vieses metodológicos são distorções sistemáticas que podem ocorrer no planejamento, condução, análise ou interpretação de um estudo científico, levando a estimativas imprecisas ou conclusões potencialmente equivocadas.<span class="citation"><sup><a href="#ref-sackett1979">671</a></sup></span></p></li>
+<li><p>Diferentemente dos erros aleatórios, os vieses metodológicos não ocorrem por acaso, mas resultam de processos sistemáticos que afetam a validade interna ou externa da pesquisa.<span class="citation"><sup><a href="#ref-grimes2002">672</a></sup></span></p></li>
+<li><p>Esses vieses podem surgir em diferentes etapas do processo científico, como na seleção dos participantes, na coleta de dados, na mensuração das variáveis ou na análise estatística.<span class="citation"><sup><a href="#ref-grimes2002">672</a></sup></span></p></li>
+<li><p>Quando presentes, os vieses podem influenciar tanto a magnitude quanto a direção das estimativas obtidas, comprometendo a confiabilidade e a interpretação das evidências produzidas.<span class="citation"><sup><a href="#ref-grimes2002">672</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3039,16 +3071,16 @@ div.csl-indent {
 <div id="quais-são-os-tipos-de-vieses-metodológicos" class="section level3 hasAnchor" number="77.2.1">
 <h3><span class="header-section-number">77.2.1</span> Quais são os tipos de vieses metodológicos?<a href="vieses-metodologicos.html#quais-s%C3%A3o-os-tipos-de-vieses-metodol%C3%B3gicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Viés de análise: ocorre quando o pesquisador privilegia resultados que confirmam suas hipóteses ou expectativas, negligenciando dados que apontam para conclusões diferentes.<span class="citation"><sup><a href="#ref-smith2014">660</a></sup></span></p></li>
-<li><p>Viés de coleta de dados: ocorre quando as crenças ou expectativas do pesquisador influenciam a forma como os dados são coletados ou registrados.<span class="citation"><sup><a href="#ref-smith2014">660</a></sup></span></p></li>
-<li><p>Viés de confirmação: tendência de pesquisadores ou avaliadores interpretarem evidências de forma consistente com suas hipóteses ou crenças prévias, influenciando a interpretação dos resultados.<span class="citation"><sup><a href="#ref-nickerson1998">661</a></sup></span></p></li>
-<li><p>Viés de confusão: ocorre quando uma variável externa está associada simultaneamente à exposição e ao desfecho, produzindo uma associação aparente que não corresponde a uma relação causal real.<span class="citation"><sup><a href="#ref-sackett1979">658</a></sup></span></p></li>
-<li><p>Viés de desenho do estudo (design bias): ocorre quando há inadequação entre a pergunta de pesquisa, o desenho metodológico e os métodos utilizados, aumentando a probabilidade de conclusões distorcidas.<span class="citation"><sup><a href="#ref-smith2014">660</a></sup></span></p></li>
-<li><p>Viés de informação (ou viés de mensuração): refere-se a erros sistemáticos na coleta, classificação ou mensuração das variáveis do estudo, podendo ocorrer devido a instrumentos inadequados, erro de registro ou diferenças na forma de coleta de dados.<span class="citation"><sup><a href="#ref-grimes2002">659</a></sup></span></p></li>
-<li><p>Viés de participação: relacionado ao processo de recrutamento e inclusão de participantes no estudo, podendo ocorrer quando determinados grupos têm maior probabilidade de participar da pesquisa.<span class="citation"><sup><a href="#ref-smith2014">660</a></sup></span></p></li>
-<li><p>Viés de publicação: refere-se à maior probabilidade de estudos com resultados positivos ou estatisticamente significativos serem publicados, enquanto estudos com resultados negativos ou nulos permanecem não publicados.<span class="citation"><sup><a href="#ref-song2000">645</a>,<a href="#ref-smith2014">660</a></sup></span></p></li>
-<li><p>Viés de seleção: ocorre quando os participantes incluídos no estudo não representam adequadamente a população de interesse. Isso pode acontecer, por exemplo, quando determinados grupos têm maior probabilidade de serem recrutados ou permanecerem no estudo.<span class="citation"><sup><a href="#ref-grimes2002">659</a></sup></span></p></li>
-<li><p>Viés de recordação: ocorre quando participantes não lembram com precisão de eventos passados, levando a erros sistemáticos em estudos retrospectivos.<span class="citation"><sup><a href="#ref-smith2014">660</a></sup></span></p></li>
+<li><p>Viés de análise: ocorre quando o pesquisador privilegia resultados que confirmam suas hipóteses ou expectativas, negligenciando dados que apontam para conclusões diferentes.<span class="citation"><sup><a href="#ref-smith2014">27</a></sup></span></p></li>
+<li><p>Viés de coleta de dados: ocorre quando as crenças ou expectativas do pesquisador influenciam a forma como os dados são coletados ou registrados.<span class="citation"><sup><a href="#ref-smith2014">27</a></sup></span></p></li>
+<li><p>Viés de confirmação: tendência de pesquisadores ou avaliadores interpretarem evidências de forma consistente com suas hipóteses ou crenças prévias, influenciando a interpretação dos resultados.<span class="citation"><sup><a href="#ref-nickerson1998">673</a></sup></span></p></li>
+<li><p>Viés de confusão: ocorre quando uma variável externa está associada simultaneamente à exposição e ao desfecho, produzindo uma associação aparente que não corresponde a uma relação causal real.<span class="citation"><sup><a href="#ref-sackett1979">671</a></sup></span></p></li>
+<li><p>Viés de desenho do estudo (design bias): ocorre quando há inadequação entre a pergunta de pesquisa, o desenho metodológico e os métodos utilizados, aumentando a probabilidade de conclusões distorcidas.<span class="citation"><sup><a href="#ref-smith2014">27</a></sup></span></p></li>
+<li><p>Viés de informação (ou viés de mensuração): refere-se a erros sistemáticos na coleta, classificação ou mensuração das variáveis do estudo, podendo ocorrer devido a instrumentos inadequados, erro de registro ou diferenças na forma de coleta de dados.<span class="citation"><sup><a href="#ref-grimes2002">672</a></sup></span></p></li>
+<li><p>Viés de participação: relacionado ao processo de recrutamento e inclusão de participantes no estudo, podendo ocorrer quando determinados grupos têm maior probabilidade de participar da pesquisa.<span class="citation"><sup><a href="#ref-smith2014">27</a></sup></span></p></li>
+<li><p>Viés de publicação: refere-se à maior probabilidade de estudos com resultados positivos ou estatisticamente significativos serem publicados, enquanto estudos com resultados negativos ou nulos permanecem não publicados.<span class="citation"><sup><a href="#ref-smith2014">27</a>,<a href="#ref-song2000">658</a></sup></span></p></li>
+<li><p>Viés de seleção: ocorre quando os participantes incluídos no estudo não representam adequadamente a população de interesse. Isso pode acontecer, por exemplo, quando determinados grupos têm maior probabilidade de serem recrutados ou permanecerem no estudo.<span class="citation"><sup><a href="#ref-grimes2002">672</a></sup></span></p></li>
+<li><p>Viés de recordação: ocorre quando participantes não lembram com precisão de eventos passados, levando a erros sistemáticos em estudos retrospectivos.<span class="citation"><sup><a href="#ref-smith2014">27</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3059,32 +3091,32 @@ div.csl-indent {
 <div id="o-que-é-o-viés-de-método-comum" class="section level3 hasAnchor" number="77.3.1">
 <h3><span class="header-section-number">77.3.1</span> O que é o viés de método comum?<a href="vieses-metodologicos.html#o-que-%C3%A9-o-vi%C3%A9s-de-m%C3%A9todo-comum" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>É a distorção da associação entre variáveis causada por erros sistemáticos do método usado para medir ambas.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>É a distorção da associação entre variáveis causada por erros sistemáticos do método usado para medir ambas.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 </div>
 <div id="o-viés-de-método-comum-sempre-aumenta-a-correlação-observada" class="section level3 hasAnchor" number="77.3.2">
 <h3><span class="header-section-number">77.3.2</span> O viés de método comum sempre aumenta a correlação observada?<a href="vieses-metodologicos.html#o-vi%C3%A9s-de-m%C3%A9todo-comum-sempre-aumenta-a-correla%C3%A7%C3%A3o-observada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O método de mensuração pode tanto aumentar quanto reduzir a magnitude da correlação observada.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>O método de mensuração pode tanto aumentar quanto reduzir a magnitude da correlação observada.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 </div>
 <div id="como-reduzir-esse-risco-no-planejamento-do-estudo" class="section level3 hasAnchor" number="77.3.3">
 <h3><span class="header-section-number">77.3.3</span> Como reduzir esse risco no planejamento do estudo?<a href="vieses-metodologicos.html#como-reduzir-esse-risco-no-planejamento-do-estudo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Quando a pergunta de pesquisa permitir, obtenha o preditor e o desfecho de fontes distintas, como funcionários e supervisores.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>Quando a pergunta de pesquisa permitir, obtenha o preditor e o desfecho de fontes distintas, como funcionários e supervisores.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="medir-o-preditor-e-o-desfecho-em-momentos-diferentes-elimina-o-viés-de-método-comum" class="section level3 hasAnchor" number="77.3.4">
 <h3><span class="header-section-number">77.3.4</span> Medir o preditor e o desfecho em momentos diferentes elimina o viés de método comum?<a href="vieses-metodologicos.html#medir-o-preditor-e-o-desfecho-em-momentos-diferentes-elimina-o-vi%C3%A9s-de-m%C3%A9todo-comum" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O intervalo entre as medições pode reduzir a influência do humor passageiro, mas a tendência de dar respostas socialmente desejáveis pode persistir.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>O intervalo entre as medições pode reduzir a influência do humor passageiro, mas a tendência de dar respostas socialmente desejáveis pode persistir.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 </div>
 <div id="por-que-considerar-a-estabilidade-da-relação-entre-as-variáveis-ao-espaçar-as-medições" class="section level3 hasAnchor" number="77.3.5">
 <h3><span class="header-section-number">77.3.5</span> Por que considerar a estabilidade da relação entre as variáveis ao espaçar as medições?<a href="vieses-metodologicos.html#por-que-considerar-a-estabilidade-da-rela%C3%A7%C3%A3o-entre-as-vari%C3%A1veis-ao-espa%C3%A7ar-as-medi%C3%A7%C3%B5es" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Se a relação mudar com o tempo, uma correlação mais fraca pode refletir uma mudança real que o pesquisador atribui à redução do viés.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>Se a relação mudar com o tempo, uma correlação mais fraca pode refletir uma mudança real que o pesquisador atribui à redução do viés.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3095,14 +3127,14 @@ div.csl-indent {
 <div id="por-que-o-formato-de-arrastar-e-soltar-pode-reduzir-a-influência-dos-estilos-de-resposta" class="section level3 hasAnchor" number="77.4.1">
 <h3><span class="header-section-number">77.4.1</span> Por que o formato de arrastar e soltar pode reduzir a influência dos estilos de resposta?<a href="vieses-metodologicos.html#por-que-o-formato-de-arrastar-e-soltar-pode-reduzir-a-influ%C3%AAncia-dos-estilos-de-resposta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Ao reunir afirmações na mesma categoria, o participante pode comparar o conteúdo delas antes de confirmar sua escolha.<span class="citation"><sup><a href="#ref-Bockenholt2017">124</a></sup></span></li>
+<li>Ao reunir afirmações na mesma categoria, o participante pode comparar o conteúdo delas antes de confirmar sua escolha.<span class="citation"><sup><a href="#ref-Bockenholt2017">139</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="que-explicação-alternativa-pode-justificar-o-resultado-observado-por-böckenholt" class="section level3 hasAnchor" number="77.4.2">
 <h3><span class="header-section-number">77.4.2</span> Que explicação alternativa pode justificar o resultado observado por Böckenholt?<a href="vieses-metodologicos.html#que-explica%C3%A7%C3%A3o-alternativa-pode-justificar-o-resultado-observado-por-b%C3%B6ckenholt" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A novidade do formato pode ter levado os participantes a prestar mais atenção aos itens durante o estudo.<span class="citation"><sup><a href="#ref-Bockenholt2017">124</a></sup></span></li>
+<li>A novidade do formato pode ter levado os participantes a prestar mais atenção aos itens durante o estudo.<span class="citation"><sup><a href="#ref-Bockenholt2017">139</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3113,12 +3145,12 @@ div.csl-indent {
 <div id="quais-diretrizes-orientam-o-relato-de-avaliações-de-risco-de-viés" class="section level3 hasAnchor" number="77.5.1">
 <h3><span class="header-section-number">77.5.1</span> Quais diretrizes orientam o relato de avaliações de risco de viés?<a href="vieses-metodologicos.html#quais-diretrizes-orientam-o-relato-de-avalia%C3%A7%C3%B5es-de-risco-de-vi%C3%A9s" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p><em>PROBAST: A Tool to Assess the Risk of Bias and Applicability of Prediction Model Studies</em>.<span class="citation"><sup><a href="#ref-wolff2019">662</a></sup></span></p></li>
-<li><p><em>RoB 2: A Revised Tool for Assessing Risk of Bias in Randomized Trials</em>.<span class="citation"><sup><a href="#ref-sterne2019">663</a></sup></span></p></li>
-<li><p><em>AMSTAR 2: A Critical Appraisal Tool for Systematic Reviews that Include Randomised or Non-Randomised Studies of Healthcare Interventions</em>.<span class="citation"><sup><a href="#ref-shea2017">664</a></sup></span></p></li>
-<li><p><em>ROBINS-I: A Tool for Assessing Risk of Bias in Non-randomized Studies of Interventions</em>.<span class="citation"><sup><a href="#ref-sterne2016">665</a></sup></span></p></li>
-<li><p><em>ROBIS: A New Tool to Assess Risk of Bias in Systematic Reviews</em>.<span class="citation"><sup><a href="#ref-whiting2016">666</a></sup></span></p></li>
-<li><p><em>QUADAS-2: A Revised Tool for the Quality Assessment of Diagnostic Accuracy Studies</em>.<span class="citation"><sup><a href="#ref-whiting2011">667</a></sup></span></p></li>
+<li><p><em>PROBAST: A Tool to Assess the Risk of Bias and Applicability of Prediction Model Studies</em>.<span class="citation"><sup><a href="#ref-wolff2019">674</a></sup></span></p></li>
+<li><p><em>RoB 2: A Revised Tool for Assessing Risk of Bias in Randomized Trials</em>.<span class="citation"><sup><a href="#ref-sterne2019">675</a></sup></span></p></li>
+<li><p><em>AMSTAR 2: A Critical Appraisal Tool for Systematic Reviews that Include Randomised or Non-Randomised Studies of Healthcare Interventions</em>.<span class="citation"><sup><a href="#ref-shea2017">676</a></sup></span></p></li>
+<li><p><em>ROBINS-I: A Tool for Assessing Risk of Bias in Non-randomized Studies of Interventions</em>.<span class="citation"><sup><a href="#ref-sterne2016">677</a></sup></span></p></li>
+<li><p><em>ROBIS: A New Tool to Assess Risk of Bias in Systematic Reviews</em>.<span class="citation"><sup><a href="#ref-whiting2016">678</a></sup></span></p></li>
+<li><p><em>QUADAS-2: A Revised Tool for the Quality Assessment of Diagnostic Accuracy Studies</em>.<span class="citation"><sup><a href="#ref-whiting2011">679</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <style>
@@ -3153,47 +3185,47 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 </div>
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
+<div id="ref-smith2014" class="csl-entry">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">Smith J, Noble H. Bias in research. <em>Evidence Based Nursing</em>. 2014;17(4):100–101. doi:<a href="https://doi.org/10.1136/eb-2014-101946">10.1136/eb-2014-101946</a></div>
+</div>
 <div id="ref-Bockenholt2017" class="csl-entry">
-<div class="csl-left-margin">124. </div><div class="csl-right-inline">Böckenholt U. Measuring Response Styles in <span>Likert</span> Items. <em>Psychological Methods</em>. 2017;22(1):69–83. doi:<a href="https://doi.org/10.1037/met0000106">10.1037/met0000106</a></div>
+<div class="csl-left-margin">139. </div><div class="csl-right-inline">Böckenholt U. Measuring Response Styles in <span>Likert</span> Items. <em>Psychological Methods</em>. 2017;22(1):69–83. doi:<a href="https://doi.org/10.1037/met0000106">10.1037/met0000106</a></div>
 </div>
 <div id="ref-Kock2021" class="csl-entry">
-<div class="csl-left-margin">129. </div><div class="csl-right-inline">Kock F, Berbekova A, Assaf AG. Understanding and managing the threat of common method bias: Detection, prevention and control. <em>Tourism Management</em>. 2021;86:104330. doi:<a href="https://doi.org/10.1016/j.tourman.2021.104330">10.1016/j.tourman.2021.104330</a></div>
+<div class="csl-left-margin">144. </div><div class="csl-right-inline">Kock F, Berbekova A, Assaf AG. Understanding and managing the threat of common method bias: Detection, prevention and control. <em>Tourism Management</em>. 2021;86:104330. doi:<a href="https://doi.org/10.1016/j.tourman.2021.104330">10.1016/j.tourman.2021.104330</a></div>
 </div>
 <div id="ref-Podsakoff2024" class="csl-entry">
-<div class="csl-left-margin">130. </div><div class="csl-right-inline">Podsakoff PM, Podsakoff NP, Williams LJ, Huang C, Yang J. Common Method Bias: It’s Bad, It’s Complex, It’s Widespread, and It’s Not Easy to Fix. <em>Annual Review of Organizational Psychology and Organizational Behavior</em>. 2024;11:17–61. doi:<a href="https://doi.org/10.1146/annurev-orgpsych-110721-040030">10.1146/annurev-orgpsych-110721-040030</a></div>
+<div class="csl-left-margin">145. </div><div class="csl-right-inline">Podsakoff PM, Podsakoff NP, Williams LJ, Huang C, Yang J. Common Method Bias: It’s Bad, It’s Complex, It’s Widespread, and It’s Not Easy to Fix. <em>Annual Review of Organizational Psychology and Organizational Behavior</em>. 2024;11:17–61. doi:<a href="https://doi.org/10.1146/annurev-orgpsych-110721-040030">10.1146/annurev-orgpsych-110721-040030</a></div>
 </div>
 <div id="ref-song2000" class="csl-entry">
-<div class="csl-left-margin">645. </div><div class="csl-right-inline">Song, Eastwood, Gilbody, Duley, Sutton. Publication and related biases. <em>Health Technology Assessment</em>. 2000;4(10). doi:<a href="https://doi.org/10.3310/hta4100">10.3310/hta4100</a></div>
+<div class="csl-left-margin">658. </div><div class="csl-right-inline">Song, Eastwood, Gilbody, Duley, Sutton. Publication and related biases. <em>Health Technology Assessment</em>. 2000;4(10). doi:<a href="https://doi.org/10.3310/hta4100">10.3310/hta4100</a></div>
 </div>
 <div id="ref-sackett1979" class="csl-entry">
-<div class="csl-left-margin">658. </div><div class="csl-right-inline">Sackett DL. Bias in analytic research. <em>Journal of Chronic Diseases</em>. 1979;32(1-2):51–63. doi:<a href="https://doi.org/10.1016/0021-9681(79)90012-2">10.1016/0021-9681(79)90012-2</a></div>
+<div class="csl-left-margin">671. </div><div class="csl-right-inline">Sackett DL. Bias in analytic research. <em>Journal of Chronic Diseases</em>. 1979;32(1-2):51–63. doi:<a href="https://doi.org/10.1016/0021-9681(79)90012-2">10.1016/0021-9681(79)90012-2</a></div>
 </div>
 <div id="ref-grimes2002" class="csl-entry">
-<div class="csl-left-margin">659. </div><div class="csl-right-inline">Grimes DA, Schulz KF. Bias and causal associations in observational research. <em>The Lancet</em>. 2002;359(9302):248–252. doi:<a href="https://doi.org/10.1016/s0140-6736(02)07451-2">10.1016/s0140-6736(02)07451-2</a></div>
-</div>
-<div id="ref-smith2014" class="csl-entry">
-<div class="csl-left-margin">660. </div><div class="csl-right-inline">Smith J, Noble H. Bias in research. <em>Evidence Based Nursing</em>. 2014;17(4):100–101. doi:<a href="https://doi.org/10.1136/eb-2014-101946">10.1136/eb-2014-101946</a></div>
+<div class="csl-left-margin">672. </div><div class="csl-right-inline">Grimes DA, Schulz KF. Bias and causal associations in observational research. <em>The Lancet</em>. 2002;359(9302):248–252. doi:<a href="https://doi.org/10.1016/s0140-6736(02)07451-2">10.1016/s0140-6736(02)07451-2</a></div>
 </div>
 <div id="ref-nickerson1998" class="csl-entry">
-<div class="csl-left-margin">661. </div><div class="csl-right-inline">Nickerson RS. Confirmation Bias: A Ubiquitous Phenomenon in Many Guises. <em>Review of General Psychology</em>. 1998;2(2):175–220. doi:<a href="https://doi.org/10.1037/1089-2680.2.2.175">10.1037/1089-2680.2.2.175</a></div>
+<div class="csl-left-margin">673. </div><div class="csl-right-inline">Nickerson RS. Confirmation Bias: A Ubiquitous Phenomenon in Many Guises. <em>Review of General Psychology</em>. 1998;2(2):175–220. doi:<a href="https://doi.org/10.1037/1089-2680.2.2.175">10.1037/1089-2680.2.2.175</a></div>
 </div>
 <div id="ref-wolff2019" class="csl-entry">
-<div class="csl-left-margin">662. </div><div class="csl-right-inline">Wolff RF, Moons KGM, Riley RD, et al. PROBAST: A Tool to Assess the Risk of Bias and Applicability of Prediction Model Studies. <em>Annals of Internal Medicine</em>. 2019;170(1):51–58. doi:<a href="https://doi.org/10.7326/m18-1376">10.7326/m18-1376</a></div>
+<div class="csl-left-margin">674. </div><div class="csl-right-inline">Wolff RF, Moons KGM, Riley RD, et al. PROBAST: A Tool to Assess the Risk of Bias and Applicability of Prediction Model Studies. <em>Annals of Internal Medicine</em>. 2019;170(1):51–58. doi:<a href="https://doi.org/10.7326/m18-1376">10.7326/m18-1376</a></div>
 </div>
 <div id="ref-sterne2019" class="csl-entry">
-<div class="csl-left-margin">663. </div><div class="csl-right-inline">Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. <em>BMJ</em>. agosto 2019:l4898. doi:<a href="https://doi.org/10.1136/bmj.l4898">10.1136/bmj.l4898</a></div>
+<div class="csl-left-margin">675. </div><div class="csl-right-inline">Sterne JAC, Savović J, Page MJ, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. <em>BMJ</em>. agosto 2019:l4898. doi:<a href="https://doi.org/10.1136/bmj.l4898">10.1136/bmj.l4898</a></div>
 </div>
 <div id="ref-shea2017" class="csl-entry">
-<div class="csl-left-margin">664. </div><div class="csl-right-inline">Shea BJ, Reeves BC, Wells G, et al. AMSTAR 2: a critical appraisal tool for systematic reviews that include randomised or non-randomised studies of healthcare interventions, or both. <em>BMJ</em>. setembro 2017:j4008. doi:<a href="https://doi.org/10.1136/bmj.j4008">10.1136/bmj.j4008</a></div>
+<div class="csl-left-margin">676. </div><div class="csl-right-inline">Shea BJ, Reeves BC, Wells G, et al. AMSTAR 2: a critical appraisal tool for systematic reviews that include randomised or non-randomised studies of healthcare interventions, or both. <em>BMJ</em>. setembro 2017:j4008. doi:<a href="https://doi.org/10.1136/bmj.j4008">10.1136/bmj.j4008</a></div>
 </div>
 <div id="ref-sterne2016" class="csl-entry">
-<div class="csl-left-margin">665. </div><div class="csl-right-inline">Sterne JA, Hernán MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. <em>BMJ</em>. outubro 2016:i4919. doi:<a href="https://doi.org/10.1136/bmj.i4919">10.1136/bmj.i4919</a></div>
+<div class="csl-left-margin">677. </div><div class="csl-right-inline">Sterne JA, Hernán MA, Reeves BC, et al. ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. <em>BMJ</em>. outubro 2016:i4919. doi:<a href="https://doi.org/10.1136/bmj.i4919">10.1136/bmj.i4919</a></div>
 </div>
 <div id="ref-whiting2016" class="csl-entry">
-<div class="csl-left-margin">666. </div><div class="csl-right-inline">Whiting P, Savović J, Higgins JPT, et al. ROBIS: A new tool to assess risk of bias in systematic reviews was developed. <em>Journal of Clinical Epidemiology</em>. 2016;69:225–234. doi:<a href="https://doi.org/10.1016/j.jclinepi.2015.06.005">10.1016/j.jclinepi.2015.06.005</a></div>
+<div class="csl-left-margin">678. </div><div class="csl-right-inline">Whiting P, Savović J, Higgins JPT, et al. ROBIS: A new tool to assess risk of bias in systematic reviews was developed. <em>Journal of Clinical Epidemiology</em>. 2016;69:225–234. doi:<a href="https://doi.org/10.1016/j.jclinepi.2015.06.005">10.1016/j.jclinepi.2015.06.005</a></div>
 </div>
 <div id="ref-whiting2011" class="csl-entry">
-<div class="csl-left-margin">667. </div><div class="csl-right-inline">Whiting PF, Rutjes AWS, Westwood ME, et al. QUADAS-2: A Revised Tool for the Quality Assessment of Diagnostic Accuracy Studies. <em>Annals of Internal Medicine</em>. 2011;155(8):529–536. doi:<a href="https://doi.org/10.7326/0003-4819-155-8-201110180-00009">10.7326/0003-4819-155-8-201110180-00009</a></div>
+<div class="csl-left-margin">679. </div><div class="csl-right-inline">Whiting PF, Rutjes AWS, Westwood ME, et al. QUADAS-2: A Revised Tool for the Quality Assessment of Diagnostic Accuracy Studies. <em>Annals of Internal Medicine</em>. 2011;155(8):529–536. doi:<a href="https://doi.org/10.7326/0003-4819-155-8-201110180-00009">10.7326/0003-4819-155-8-201110180-00009</a></div>
 </div>
 </div>
             </section>

@@ -3,7 +3,7 @@ title: '**Ciência com R**'
 subtitle: 'Perguntas e respostas para pesquisadores e analistas de dados'
 
 author: >
-  © 2023–2026 by Arthur de Sá Ferreira
+  © 2023–`r format(Sys.Date(), "%Y")` by Arthur de Sá Ferreira
   <br>
   <a href="https://orcid.org/0000-0001-7014-2002" target="orcid.widget" rel="me noopener noreferrer">
     <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" style="width: 1em; margin-inline-start: 0.0em" alt="ORCID iD icon"/>
@@ -48,6 +48,19 @@ options(scipen = 999)
 
 ```{=latex}
 \DisableFootNotes
+```
+
+```{r atualizar-copyright, include=FALSE, cache=FALSE}
+if (file.exists("README.md")) {
+  local({
+    linhas <- readLines("README.md", encoding = "UTF-8")
+    aviso <- paste0("© 2023–", format(Sys.Date(), "%Y"), " by Arthur de Sá Ferreira")
+    novas <- sub("^© 2023[-–][0-9]{4} by Arthur de Sá Ferreira$", aviso, linhas)
+    if (!identical(linhas, novas)) {
+      writeLines(enc2utf8(novas), "README.md", useBytes = TRUE)
+    }
+  })
+}
 ```
 
 ```{r nojekyll, results = "hide", include = FALSE}

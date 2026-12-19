@@ -1,3 +1,91 @@
+```{r disponibilidade-orcid, include=FALSE, cache=FALSE}
+# Sem conexão, não gravar um resultado vazio sobre a produção em cache.
+orcid_online <- isTRUE(tryCatch(curl::has_internet(), error = function(e) FALSE))
+```
+
+```{r read-papers, echo = FALSE, warning = FALSE, message = FALSE, fig.align = 'center', results = "asis", out.width = "100%", cache = orcid_online, cache.path = "cache/", eval = orcid_online}
+library(dplyr)
+
+my_orcid <- c("0000-0001-7014-2002")
+my_name <- c("Arthur de Sá Ferreira")
+
+options(timeout = 60)
+
+# baixa todos os artigos (com repetições)
+my_works <- rorcid::works(my_orcid) %>%
+  tibble::as_tibble() %>%
+  janitor::clean_names()
+
+# check if has data to continue
+if (!sjmisc::is_empty(my_works)) {
+  my_works <- my_works %>%
+    dplyr::mutate(created_date_value = anytime::anydate(created_date_value / 1000))
+
+  # drop empty elements from external_ids_external_id list
+  my_works <-
+    my_works[lapply(my_works$external_ids_external_id, length) > 0,]
+
+  my_works_ids <- my_works %>%
+    tidyr::unnest(external_ids_external_id) %>%
+    janitor::clean_names()
+
+  # get ISSN first
+    my_dois_works_issn <-
+    my_works_ids[my_works_ids$external_id_type == 'issn', ]
+  # select put_code and issn
+  my_dois_works_issn <-
+    my_dois_works_issn[, c("put_code", "external_id_value")]
+  # parse issn (if length == 9 remove -)
+  my_dois_works_issn$external_id_value <-
+    gsub("-", "", my_dois_works_issn$external_id_value)
+  # mutate issn string into two columns (strings separated by space)
+  my_dois_works_issn <-
+    tidyr::separate(my_dois_works_issn,
+                    external_id_value,
+                    into = c("ISSN", "issn_2"),
+                    sep = " ",
+                    fill = "right")
+
+  # seleciona os artigos com DOI
+  my_dois_works <-
+    my_works_ids[my_works_ids$external_id_type == 'doi', ]
+  my_dois_works$external_id_value <-
+    tolower(my_dois_works$external_id_value)
+
+  # remove as repetições pelo DOI
+  my_dois_works <-
+    my_dois_works[!duplicated(my_dois_works[, "external_id_value"]),]
+
+  # Mantém o primeiro ISSN já associado à obra pelo identificador do ORCID.
+  indice_issn <- match(my_dois_works$put_code, my_dois_works_issn$put_code)
+  my_dois_works$ISSN <- my_dois_works_issn$ISSN[indice_issn]
+
+  # Um DOI pode aparecer em várias obras. Para completar os ISSNs,
+  # só usamos registros que identificam um único DOI.
+  por_doi <- my_works_ids %>%
+    dplyr::filter(external_id_type == "doi", !is.na(put_code)) %>%
+    dplyr::distinct(put_code, doi = tolower(external_id_value)) %>%
+    dplyr::add_count(put_code) %>%
+    dplyr::filter(n == 1L, !is.na(doi), nzchar(doi)) %>%
+    dplyr::inner_join(my_dois_works_issn, by = "put_code") %>%
+    tidyr::pivot_longer(c(ISSN, issn_2), values_to = "issn", values_drop_na = TRUE) %>%
+    dplyr::filter(nzchar(issn)) %>%
+    dplyr::distinct(doi, issn)
+
+  grupos_issn <- split(por_doi$issn, por_doi$doi)
+  pares_issn <- lapply(seq_len(nrow(my_dois_works)), function(i) {
+    doi <- my_dois_works$external_id_value[i]
+    valores <- c(my_dois_works$ISSN[i], grupos_issn[[doi]])
+    unique(valores[!is.na(valores) & nzchar(valores)])[1:2]
+  })
+  my_dois_works$ISSN <- vapply(pares_issn, `[`, character(1), 1L)
+  my_dois_works$issn_2 <- vapply(pares_issn, `[`, character(1), 2L)
+
+  # sort by year
+  my_dois_works <- my_dois_works[order(my_dois_works$publication_date_year_value, decreasing = TRUE),]
+}
+```
+
 ```{=openxml}
 <w:p>
   <w:r>
@@ -20,32 +108,49 @@
 
 </center>
 
-```{r load-caches-autor, echo = FALSE, include = FALSE}
-folders <- list.dirs(file.path("cache/"), full.names = FALSE, recursive = FALSE)
-for(folder in folders){
-  knitr::load_cache(label = folder, path = paste0(file.path("cache", folder), "/"))
-}
-```
+```{r read-peer-review, include=FALSE, cache=FALSE}
+# Mantém a última lista válida mesmo quando a consulta ao ORCID falha.
+journals_str <- local({
+  id <- "0000-0001-7014-2002"
+  arquivo <- file.path("cache", paste0("periodicos-", id, ".rds"))
+  valida <- function(x) {
+    is.character(x) && length(x) == 1L && !is.na(x) &&
+      !toupper(trimws(x)) %in% c("", "NA", "NULL", "NOT AVAILABLE")
+  }
 
-```{r read-peer-review, echo=FALSE, warning=FALSE, message=FALSE, fig.align='center', results='asis', out.width='100%', cache = TRUE, cache.path = 'cache/', eval=curl::has_internet()}
-library(rorcid)
+  atual <- tryCatch({
+    if (orcid_online) {
+      revisoes <- rorcid::orcid_peer_reviews(id)
+      ids <- revisoes[[id]]$group[["external-ids.external-id"]]
+      issn <- unlist(lapply(ids, `[[`, "external-id-value"))
+      titulos <- rorcid::issn_title[sub("^issn:", "", issn)]
+      paste(unique(titulos[!is.na(titulos) & nzchar(trimws(titulos))]), collapse = ", ")
+    }
+  }, error = function(e) NULL)
 
-my_orcid <- "0000-0001-7014-2002"
-options(timeout = 60)
-
-# Obtém os periódicos nos quais atuo como revisor
-my_peer_review <- rorcid::orcid_peer_reviews(my_orcid)
-
-issn <- my_peer_review$`0000-0001-7014-2002`$group$`external-ids.external-id`
-issn <- unlist(lapply(issn, `[[`, "external-id-value"))
-issn <- unique(issn)
-issn <- gsub("issn:", "", issn)
-
-journals <- issn_title[issn]
-journals <- unique(journals)
-journals <- journals[!is.na(journals)]
-
-journals_str <- paste0(journals, collapse = ", ")
+  if (valida(atual)) {
+    # Grava primeiro em arquivo temporário para preservar o cache anterior.
+    tryCatch({
+      dir.create("cache", showWarnings = FALSE)
+      tmp <- tempfile(tmpdir = "cache")
+      saveRDS(atual, tmp)
+      if (!file.rename(tmp, arquivo)) unlink(tmp)
+    }, error = function(e) warning(conditionMessage(e)))
+    atual
+  } else {
+    anterior <- if (file.exists(arquivo)) {
+      tryCatch(readRDS(arquivo), error = function(e) NULL)
+    }
+    if (!valida(anterior)) {
+      # Compatibilidade com o cache criado pelo bloco antigo do knitr.
+      anterior <- tryCatch(knitr::load_cache(
+        "read-peer-review", "journals_str", path = "cache/",
+        notfound = NULL, envir = new.env()
+      ), error = function(e) NULL)
+    }
+    if (valida(anterior)) anterior else ""
+  }
+})
 ```
 
 <br>
@@ -62,31 +167,52 @@ Como gestor, atuei como Coordenador do Programa de Pós-Graduação *stricto sen
 
 Sou membro da Associação Brasileira de Pesquisa e Pós-Graduação em Fisioterapia ([ABRAPG-FT](https://abrapg-ft.org.br/portal/); 2007-atual), do Consórcio Acadêmico Brasileiro de Saúde Integrativa ([CABSIN](https://cabsin.org.br); 2019-atual) e da Royal Statistical Society ([RSS](https://rss.org.uk); 2021-atual). Fui membro do Committee on Publication Ethics ([COPE](https://publicationethics.org); 2018-2024).
 
-Componho o corpo editorial e de revisores de periódicos nacionais e internacionais como `r journals_str`.
+```{r texto-periodicos, echo=FALSE, results="asis"}
+if (nzchar(journals_str)) {
+  cat("Componho o corpo editorial e de revisores de periódicos nacionais e internacionais como ",
+      journals_str, ".\n\n", sep = "")
+}
+```
 
 ```{r resumo-producao, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
 
-# Recupera os objetos armazenados no cache de read-papers
-# sem realizar uma nova consulta ao ORCID
-knitr::load_cache(
-  "read-papers",
-  path = "cache/",
-  envir = knitr::knit_global()
-)
+# Usa os dados desta compilação. Só consulta o cache se o bloco foi ignorado.
+if (!exists("my_dois_works", inherits = FALSE)) {
+  my_dois_works <- knitr::load_cache(
+    "read-papers", "my_dois_works", path = "cache/"
+  )
+}
 
-# Descrições e ordem das categorias de produção
-tipos <- c(
-  "journal-article" = "artigos em periódicos científicos",
-  "preprint" = "preprints",
-  "conference-paper" = "trabalhos em eventos científicos",
-  "book" = "livros",
-  "edited-book" = "livros organizados",
-  "book-chapter" = "capítulos de livros",
-  "software" = "programas de computador",
-  "data-set" = "bancos de dados",
-  "lecture-speech" = "aulas",
-  "public-speech" = "palestras",
-  "other" = "outras produções"
+# Conta apenas a maior versão numérica de cada preprint (.vN ou /vN).
+# Aplica a regra após a leitura do cache, sem alterar os dados originais.
+preprints_recentes <- function(dados) {
+  if (!is.data.frame(dados)) return(dados)
+  doi <- tolower(dados$external_id_value)
+  sufixo <- "[./]v[0-9]+$"
+  idx <- which(dados$type == "preprint" & grepl(sufixo, doi))
+  if (!length(idx)) return(dados)
+
+  obra <- sub(sufixo, "", doi[idx])
+  versao <- as.numeric(sub("^.*[./]v", "", doi[idx]))
+  manter <- rep(TRUE, nrow(dados))
+  manter[idx] <- versao == ave(versao, obra, FUN = max)
+  dados[manter, , drop = FALSE]
+}
+my_dois_works <- preprints_recentes(my_dois_works)
+
+# Cada categoria traz o singular e o plural, nessa ordem.
+tipos <- list(
+  "journal-article" = c("artigo em periódico científico", "artigos em periódicos científicos"),
+  "preprint" = c("preprint", "preprints"),
+  "conference-paper" = c("trabalho em evento científico", "trabalhos em eventos científicos"),
+  "book" = c("livro", "livros"),
+  "edited-book" = c("livro organizado", "livros organizados"),
+  "book-chapter" = c("capítulo de livro", "capítulos de livros"),
+  "software" = c("programa de computador", "programas de computador"),
+  "data-set" = c("banco de dados", "bancos de dados"),
+  "lecture-speech" = c("aula", "aulas"),
+  "public-speech" = c("palestra", "palestras"),
+  "other" = c("outra produção", "outras produções")
 )
 
 if (exists("my_dois_works") &&
@@ -104,11 +230,11 @@ if (exists("my_dois_works") &&
   # Exclui categorias sem registros
   contagens <- contagens[contagens > 0]
 
-  # Formata cada categoria
-  itens <- paste(
-    as.integer(contagens),
-    unname(tipos[names(contagens)])
-  )
+  itens <- vapply(names(contagens), function(tipo) {
+    quantidade <- contagens[[tipo]]
+    forma <- if (quantidade == 1L) 1L else 2L
+    paste(quantidade, tipos[[tipo]][forma])
+  }, character(1), USE.NAMES = FALSE)
 
   if (length(itens) > 0) {
 

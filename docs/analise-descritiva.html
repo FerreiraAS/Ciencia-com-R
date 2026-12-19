@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,19 +3057,19 @@ div.csl-indent {
 <div id="o-que-é-análise-descritiva" class="section level3 hasAnchor" number="16.1.1">
 <h3><span class="header-section-number">16.1.1</span> O que é análise descritiva?<a href="analise-descritiva.html#o-que-%C3%A9-an%C3%A1lise-descritiva" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Análise descritiva é usada para compreendermos algum aspecto de um conjunto de dados, respondendo a perguntas do tipo “quando?”, “onde?”, “quem?”, “o quê?”, “como?” e “e daí?”.<span class="citation"><sup><a href="#ref-vetter2017">86</a>,<a href="#ref-gerring2012">219</a></sup></span></p></li>
-<li><p>A análise descritiva utiliza métodos para calcular, descrever e resumir os dados coletados da(s) amostra(s) de modo que sejam interpretadas adequadamente.<span class="citation"><sup><a href="#ref-vetter2017">86</a></sup></span></p></li>
-<li><p>As análises descritivas geralmente compreendem a apresentação quantitativa (numérica) em tabelas e/ou gráficos.<span class="citation"><sup><a href="#ref-vetter2017">86</a></sup></span></p></li>
+<li><p>Análise descritiva é usada para compreendermos algum aspecto de um conjunto de dados, respondendo a perguntas do tipo “quando?”, “onde?”, “quem?”, “o quê?”, “como?” e “e daí?”.<span class="citation"><sup><a href="#ref-vetter2017">101</a>,<a href="#ref-gerring2012">232</a></sup></span></p></li>
+<li><p>A análise descritiva utiliza métodos para calcular, descrever e resumir os dados coletados da(s) amostra(s) de modo que sejam interpretadas adequadamente.<span class="citation"><sup><a href="#ref-vetter2017">101</a></sup></span></p></li>
+<li><p>As análises descritivas geralmente compreendem a apresentação quantitativa (numérica) em tabelas e/ou gráficos.<span class="citation"><sup><a href="#ref-vetter2017">101</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-apresentar-os-resultados-descritivos" class="section level3 hasAnchor" number="16.1.2">
 <h3><span class="header-section-number">16.1.2</span> Como apresentar os resultados descritivos?<a href="analise-descritiva.html#como-apresentar-os-resultados-descritivos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Variáveis categóricas: Reporte valores de frequência absoluta e relativa (n, percentual).<span class="citation"><sup><a href="#ref-Cummings2003">220</a></sup></span></p></li>
-<li><p>Organização das tabelas: as variáveis são exibidas em linhas e os grupos são exibidos em colunas.<span class="citation"><sup><a href="#ref-Cummings2003">220</a></sup></span></p></li>
-<li><p>Calcule percentagens para as colunas (isto é, entre grupos) e não entre linhas.<span class="citation"><sup><a href="#ref-Cummings2003">220</a></sup></span></p></li>
-<li><p>Em caso de dados perdidos, não inclua uma linha com total de dados perdidos, pois distorce as proporções entre colunas e as análises de tabela de contingência. Indique no texto ou em uma coluna separada o total de dados perdidos por variável.<span class="citation"><sup><a href="#ref-Cummings2003">220</a></sup></span></p></li>
+<li><p>Variáveis categóricas: Reporte valores de frequência absoluta e relativa (n, percentual).<span class="citation"><sup><a href="#ref-Cummings2003">233</a></sup></span></p></li>
+<li><p>Organização das tabelas: as variáveis são exibidas em linhas e os grupos são exibidos em colunas.<span class="citation"><sup><a href="#ref-Cummings2003">233</a></sup></span></p></li>
+<li><p>Calcule percentagens para as colunas (isto é, entre grupos) e não entre linhas.<span class="citation"><sup><a href="#ref-Cummings2003">233</a></sup></span></p></li>
+<li><p>Em caso de dados perdidos, não inclua uma linha com total de dados perdidos, pois distorce as proporções entre colunas e as análises de tabela de contingência. Indique no texto ou em uma coluna separada o total de dados perdidos por variável.<span class="citation"><sup><a href="#ref-Cummings2003">233</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3048,40 +3080,40 @@ div.csl-indent {
 <div id="como-distinguir-dois-grupos-com-a-mesma-média-em-um-item-tipo-likert" class="section level3 hasAnchor" number="16.2.1">
 <h3><span class="header-section-number">16.2.1</span> Como distinguir dois grupos com a mesma média em um item tipo Likert?<a href="analise-descritiva.html#como-distinguir-dois-grupos-com-a-mesma-m%C3%A9dia-em-um-item-tipo-likert" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>No exemplo de Bishop e Herron, ambos os grupos tiveram média 3, mas um registrou 20% das respostas em cada uma das cinco categorias e o outro concentrou todas nos extremos.<span class="citation"><sup><a href="#ref-BishopHerron2015">93</a></sup></span></li>
+<li>No exemplo de Bishop e Herron, ambos os grupos tiveram média 3, mas um registrou 20% das respostas em cada uma das cinco categorias e o outro concentrou todas nos extremos.<span class="citation"><sup><a href="#ref-BishopHerron2015">108</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-são-casas-decimais" class="section level3 hasAnchor" number="16.2.2">
 <h3><span class="header-section-number">16.2.2</span> O que são casas decimais?<a href="analise-descritiva.html#o-que-s%C3%A3o-casas-decimais" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O número de casas decimais refere-se à quantidade de dígitos que aparecem após a vírgula decimal.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></p></li>
-<li><p>Para tamanhos de efeito: use 2–3 dígitos significativos.<span class="citation"><sup><a href="#ref-Weissgerber2019">223</a></sup></span></p></li>
-<li><p>Para medidas de variabilidade: use 1–2 dígitos significativos.<span class="citation"><sup><a href="#ref-Weissgerber2019">223</a></sup></span></p></li>
+<li><p>O número de casas decimais refere-se à quantidade de dígitos que aparecem após a vírgula decimal.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></p></li>
+<li><p>Para tamanhos de efeito: use 2–3 dígitos significativos.<span class="citation"><sup><a href="#ref-Weissgerber2019">236</a></sup></span></p></li>
+<li><p>Para medidas de variabilidade: use 1–2 dígitos significativos.<span class="citation"><sup><a href="#ref-Weissgerber2019">236</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-são-dígitos-significativos" class="section level3 hasAnchor" number="16.2.3">
 <h3><span class="header-section-number">16.2.3</span> O que são dígitos significativos?<a href="analise-descritiva.html#o-que-s%C3%A3o-d%C3%ADgitos-significativos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O termo “dígitos significativos” é preferido a “algarismos significativos” ou “dígitos efetivos” e não se relaciona com significância estatística.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></p></li>
-<li><p>O número de dígitos significativos é a soma total de dígitos, desconsiderando a vírgula decimal e os zeros à esquerda; os zeros à direita são considerados informativos, salvo exceções.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></p></li>
+<li><p>O termo “dígitos significativos” é preferido a “algarismos significativos” ou “dígitos efetivos” e não se relaciona com significância estatística.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></p></li>
+<li><p>O número de dígitos significativos é a soma total de dígitos, desconsiderando a vírgula decimal e os zeros à esquerda; os zeros à direita são considerados informativos, salvo exceções.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-arredondar-dados-numéricos" class="section level3 hasAnchor" number="16.2.4">
 <h3><span class="header-section-number">16.2.4</span> Como arredondar dados numéricos?<a href="analise-descritiva.html#como-arredondar-dados-num%C3%A9ricos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Apresentar dados com quantidade excessiva de casas decimais pode dificultar a interpretação e induzir erroneamente uma precisão espúria.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></p></li>
-<li><p>O grau de arredondamento determina quantas casas decimais ou dígitos significativos aparecem no resultado.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></p></li>
-<li><p>Evite relatar médias e medidas de dispersão com precisão superior à capacidade de medida dos dados, pois isso comunica uma exatidão que não existe.<span class="citation"><sup><a href="#ref-Habibzadeh2015">224</a></sup></span></p></li>
+<li><p>Apresentar dados com quantidade excessiva de casas decimais pode dificultar a interpretação e induzir erroneamente uma precisão espúria.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></p></li>
+<li><p>O grau de arredondamento determina quantas casas decimais ou dígitos significativos aparecem no resultado.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></p></li>
+<li><p>Evite relatar médias e medidas de dispersão com precisão superior à capacidade de medida dos dados, pois isso comunica uma exatidão que não existe.<span class="citation"><sup><a href="#ref-Habibzadeh2015">237</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="apresentar-mais-casas-decimais-torna-a-medição-mais-precisa" class="section level3 hasAnchor" number="16.2.5">
 <h3><span class="header-section-number">16.2.5</span> Apresentar mais casas decimais torna a medição mais precisa?<a href="analise-descritiva.html#apresentar-mais-casas-decimais-torna-a-medi%C3%A7%C3%A3o-mais-precisa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Acrescentar casas decimais ao resultado não reduz a variabilidade dos erros de medição.<span class="citation"><sup><a href="#ref-Grubbs1973">132</a>,<a href="#ref-Cole2015a">221</a></sup></span></li>
+<li>Acrescentar casas decimais ao resultado não reduz a variabilidade dos erros de medição.<span class="citation"><sup><a href="#ref-Grubbs1973">147</a>,<a href="#ref-Cole2015a">234</a></sup></span></li>
 </ul>
 <p><br></p>
 <table class="table table-condensed table-responsive" style="margin-left: auto; margin-right: auto;">
@@ -3161,7 +3193,7 @@ Dígitos Significativos
 </table>
 <p><br></p>
 <ul>
-<li>O arredondamento também introduz erros, uma vez que aumenta a imprecisão (isto é, incerteza) em torno do valor original.<span class="citation"><sup><a href="#ref-Cole2015a">221</a>,<a href="#ref-cole2015b">222</a></sup></span></li>
+<li>O arredondamento também introduz erros, uma vez que aumenta a imprecisão (isto é, incerteza) em torno do valor original.<span class="citation"><sup><a href="#ref-Cole2015a">234</a>,<a href="#ref-cole2015b">235</a></sup></span></li>
 </ul>
 <p><br></p>
 <table class="table table-condensed table-responsive" style="margin-left: auto; margin-right: auto;">
@@ -3295,9 +3327,9 @@ Sem casa decimal [Margem de erro]
 </table>
 <p><br></p>
 <ul>
-<li><p>A regra geral é utilizar 2 ou 3 dígitos significativos para tamanhos de efeito e 1 ou 2 dígitos significativos para medidas de variabilidade.<span class="citation"><sup><a href="#ref-cole2015b">222</a></sup></span></p></li>
-<li><p>Regra dos 3 dígitos significativos para proporção de risco: em média, o erro de arredondamento é menor que os 0,5% exigidos, de modo que três dígitos significativos são mais precisos do que o necessário.<span class="citation"><sup><a href="#ref-Cole2015a">221</a></sup></span></p></li>
-<li><p>Regra dos 4 dígitos significativos para proporção de risco: divida a proporção de risco por quatro e arredonde para dois dígitos significativos e, em seguida, relate a proporção para esse número de casas decimais.<span class="citation"><sup><a href="#ref-Cole2015a">221</a></sup></span></p></li>
+<li><p>A regra geral é utilizar 2 ou 3 dígitos significativos para tamanhos de efeito e 1 ou 2 dígitos significativos para medidas de variabilidade.<span class="citation"><sup><a href="#ref-cole2015b">235</a></sup></span></p></li>
+<li><p>Regra dos 3 dígitos significativos para proporção de risco: em média, o erro de arredondamento é menor que os 0,5% exigidos, de modo que três dígitos significativos são mais precisos do que o necessário.<span class="citation"><sup><a href="#ref-Cole2015a">234</a></sup></span></p></li>
+<li><p>Regra dos 4 dígitos significativos para proporção de risco: divida a proporção de risco por quatro e arredonde para dois dígitos significativos e, em seguida, relate a proporção para esse número de casas decimais.<span class="citation"><sup><a href="#ref-Cole2015a">234</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3306,7 +3338,7 @@ Sem casa decimal [Margem de erro]
 <h2><span class="header-section-number">16.3</span> Pacotes<a href="analise-descritiva.html#pacotes-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>Use <code>base::summary(dados)</code> para obter um resumo de cada coluna do banco de dados.<span class="citation"><sup><a href="#ref-base">82</a></sup></span></p>
+<p>Use <code>base::summary(dados)</code> para obter um resumo de cada coluna do banco de dados.<span class="citation"><sup><a href="#ref-base">97</a></sup></span></p>
 </div>
 <p><br></p>
 <style>
@@ -3341,34 +3373,34 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-base" class="csl-entry">
-<div class="csl-left-margin">82. </div><div class="csl-right-inline">R Core Team. <em><span>R</span>: A Language and Environment for Statistical Computing</em>. Vienna, Austria: R Foundation for Statistical Computing; 2023. <a href="https://www.R-project.org/">https://www.R-project.org/.</a></div>
+<div class="csl-left-margin">97. </div><div class="csl-right-inline">R Core Team. <em><span>R</span>: A Language and Environment for Statistical Computing</em>. Vienna, Austria: R Foundation for Statistical Computing; 2023. <a href="https://www.R-project.org/">https://www.R-project.org/.</a></div>
 </div>
 <div id="ref-vetter2017" class="csl-entry">
-<div class="csl-left-margin">86. </div><div class="csl-right-inline">Vetter TR. Fundamentals of Research Data and Variables. <em>Anesthesia &amp; Analgesia</em>. 2017;125(4):1375–1380. doi:<a href="https://doi.org/10.1213/ane.0000000000002370">10.1213/ane.0000000000002370</a></div>
+<div class="csl-left-margin">101. </div><div class="csl-right-inline">Vetter TR. Fundamentals of Research Data and Variables. <em>Anesthesia &amp; Analgesia</em>. 2017;125(4):1375–1380. doi:<a href="https://doi.org/10.1213/ane.0000000000002370">10.1213/ane.0000000000002370</a></div>
 </div>
 <div id="ref-BishopHerron2015" class="csl-entry">
-<div class="csl-left-margin">93. </div><div class="csl-right-inline">Bishop PA, Herron RL. Use and Misuse of the <span>Likert</span> Item Responses and Other Ordinal Measures. <em>International Journal of Exercise Science</em>. 2015;8(3):297–302. doi:<a href="https://doi.org/10.70252/LANZ1453">10.70252/LANZ1453</a></div>
+<div class="csl-left-margin">108. </div><div class="csl-right-inline">Bishop PA, Herron RL. Use and Misuse of the <span>Likert</span> Item Responses and Other Ordinal Measures. <em>International Journal of Exercise Science</em>. 2015;8(3):297–302. doi:<a href="https://doi.org/10.70252/LANZ1453">10.70252/LANZ1453</a></div>
 </div>
 <div id="ref-Grubbs1973" class="csl-entry">
-<div class="csl-left-margin">132. </div><div class="csl-right-inline">Grubbs FE. Errors of Measurement, Precision, Accuracy and the Statistical Comparison of Measuring Instruments. <em>Technometrics</em>. 1973;15(1):53–66. doi:<a href="https://doi.org/10.1080/00401706.1973.10489010">10.1080/00401706.1973.10489010</a></div>
+<div class="csl-left-margin">147. </div><div class="csl-right-inline">Grubbs FE. Errors of Measurement, Precision, Accuracy and the Statistical Comparison of Measuring Instruments. <em>Technometrics</em>. 1973;15(1):53–66. doi:<a href="https://doi.org/10.1080/00401706.1973.10489010">10.1080/00401706.1973.10489010</a></div>
 </div>
 <div id="ref-gerring2012" class="csl-entry">
-<div class="csl-left-margin">219. </div><div class="csl-right-inline">Gerring J. Mere Description. <em>British Journal of Political Science</em>. 2012;42(4):721–746. doi:<a href="https://doi.org/10.1017/s0007123412000130">10.1017/s0007123412000130</a></div>
+<div class="csl-left-margin">232. </div><div class="csl-right-inline">Gerring J. Mere Description. <em>British Journal of Political Science</em>. 2012;42(4):721–746. doi:<a href="https://doi.org/10.1017/s0007123412000130">10.1017/s0007123412000130</a></div>
 </div>
 <div id="ref-Cummings2003" class="csl-entry">
-<div class="csl-left-margin">220. </div><div class="csl-right-inline">Cummings P, Rivara FP. Reporting Statistical Information in Medical Journal Articles. <em>Archives of Pediatrics &amp; Adolescent Medicine</em>. 2003;157(4):321. doi:<a href="https://doi.org/10.1001/archpedi.157.4.321">10.1001/archpedi.157.4.321</a></div>
+<div class="csl-left-margin">233. </div><div class="csl-right-inline">Cummings P, Rivara FP. Reporting Statistical Information in Medical Journal Articles. <em>Archives of Pediatrics &amp; Adolescent Medicine</em>. 2003;157(4):321. doi:<a href="https://doi.org/10.1001/archpedi.157.4.321">10.1001/archpedi.157.4.321</a></div>
 </div>
 <div id="ref-Cole2015a" class="csl-entry">
-<div class="csl-left-margin">221. </div><div class="csl-right-inline">Cole TJ. Setting number of decimal places for reporting risk ratios: rule of four. <em>BMJ</em>. 2015;350(apr27 3):h1845–h1845. doi:<a href="https://doi.org/10.1136/bmj.h1845">10.1136/bmj.h1845</a></div>
+<div class="csl-left-margin">234. </div><div class="csl-right-inline">Cole TJ. Setting number of decimal places for reporting risk ratios: rule of four. <em>BMJ</em>. 2015;350(apr27 3):h1845–h1845. doi:<a href="https://doi.org/10.1136/bmj.h1845">10.1136/bmj.h1845</a></div>
 </div>
 <div id="ref-cole2015b" class="csl-entry">
-<div class="csl-left-margin">222. </div><div class="csl-right-inline">Cole TJ. Too many digits: the presentation of numerical data. <em>Archives of Disease in Childhood</em>. 2015;100(7):608–609. doi:<a href="https://doi.org/10.1136/archdischild-2014-307149">10.1136/archdischild-2014-307149</a></div>
+<div class="csl-left-margin">235. </div><div class="csl-right-inline">Cole TJ. Too many digits: the presentation of numerical data. <em>Archives of Disease in Childhood</em>. 2015;100(7):608–609. doi:<a href="https://doi.org/10.1136/archdischild-2014-307149">10.1136/archdischild-2014-307149</a></div>
 </div>
 <div id="ref-Weissgerber2019" class="csl-entry">
-<div class="csl-left-margin">223. </div><div class="csl-right-inline">Weissgerber TL, Winham SJ, Heinzen EP, et al. Reveal, Don<span>’</span>t Conceal. <em>Circulation</em>. 2019;140(18):1506–1518. doi:<a href="https://doi.org/10.1161/circulationaha.118.037777">10.1161/circulationaha.118.037777</a></div>
+<div class="csl-left-margin">236. </div><div class="csl-right-inline">Weissgerber TL, Winham SJ, Heinzen EP, et al. Reveal, Don<span>’</span>t Conceal. <em>Circulation</em>. 2019;140(18):1506–1518. doi:<a href="https://doi.org/10.1161/circulationaha.118.037777">10.1161/circulationaha.118.037777</a></div>
 </div>
 <div id="ref-Habibzadeh2015" class="csl-entry">
-<div class="csl-left-margin">224. </div><div class="csl-right-inline">Habibzadeh F, Habibzadeh P. How much precision in reporting statistics is enough? <em>Croatian Medical Journal</em>. 2015;56(5):490–492. doi:<a href="https://doi.org/10.3325/cmj.2015.56.490">10.3325/cmj.2015.56.490</a></div>
+<div class="csl-left-margin">237. </div><div class="csl-right-inline">Habibzadeh F, Habibzadeh P. How much precision in reporting statistics is enough? <em>Croatian Medical Journal</em>. 2015;56(5):490–492. doi:<a href="https://doi.org/10.3325/cmj.2015.56.490">10.3325/cmj.2015.56.490</a></div>
 </div>
 </div>
             </section>

@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,27 +3057,27 @@ div.csl-indent {
 <div id="o-que-é-análise-robusta" class="section level3 hasAnchor" number="19.1.1">
 <h3><span class="header-section-number">19.1.1</span> O que é análise robusta?<a href="analise-robusta.html#o-que-%C3%A9-an%C3%A1lise-robusta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A análise robusta compreende métodos estatísticos desenvolvidos para produzir estimativas e inferências menos sensíveis a valores extremos, desvios das suposições dos modelos e determinadas formas de contaminação dos dados.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Técnicas robustas mantêm um desempenho satisfatório mesmo quando os dados apresentam assimetria, heterogeneidade de variâncias ou observações discrepantes.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>A análise robusta compreende métodos estatísticos desenvolvidos para produzir estimativas e inferências menos sensíveis a valores extremos, desvios das suposições dos modelos e determinadas formas de contaminação dos dados.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Técnicas robustas mantêm um desempenho satisfatório mesmo quando os dados apresentam assimetria, heterogeneidade de variâncias ou observações discrepantes.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-usar-análise-robusta" class="section level3 hasAnchor" number="19.1.2">
 <h3><span class="header-section-number">19.1.2</span> Por que usar análise robusta?<a href="analise-robusta.html#por-que-usar-an%C3%A1lise-robusta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Métodos clássicos podem apresentar limitações diante de valores extremos, heterocedasticidade e determinadas violações das suposições dos modelos.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Essas violações podem comprometer as estimativas dos parâmetros, os erros-padrão, os intervalos de confiança e os testes de hipóteses, dependendo do método empregado e das características dos dados.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Testes preliminares de normalidade e homogeneidade de variâncias não garantem a adequação dos métodos clássicos, pois seus resultados dependem, entre outros fatores, do tamanho amostral e do poder estatístico.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Métodos robustos constituem alternativas que podem reduzir a influência de observações extremas e melhorar a confiabilidade das inferências em condições não ideais.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>Métodos clássicos podem apresentar limitações diante de valores extremos, heterocedasticidade e determinadas violações das suposições dos modelos.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Essas violações podem comprometer as estimativas dos parâmetros, os erros-padrão, os intervalos de confiança e os testes de hipóteses, dependendo do método empregado e das características dos dados.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Testes preliminares de normalidade e homogeneidade de variâncias não garantem a adequação dos métodos clássicos, pois seus resultados dependem, entre outros fatores, do tamanho amostral e do poder estatístico.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Métodos robustos constituem alternativas que podem reduzir a influência de observações extremas e melhorar a confiabilidade das inferências em condições não ideais.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quando-usar-análise-robusta" class="section level3 hasAnchor" number="19.1.3">
 <h3><span class="header-section-number">19.1.3</span> Quando usar análise robusta?<a href="analise-robusta.html#quando-usar-an%C3%A1lise-robusta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Métodos robustos são particularmente úteis quando existem valores discrepantes, distribuições assimétricas, caudas pesadas ou heterogeneidade de variâncias.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Em determinadas situações, métodos clássicos e robustos produzem resultados semelhantes; em outras, podem conduzir a conclusões substancialmente diferentes.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>A comparação entre abordagens clássicas e robustas pode ser utilizada como análise de sensibilidade, desde que os métodos sejam apropriados à pergunta de pesquisa e aos parâmetros de interesse.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>Métodos robustos são particularmente úteis quando existem valores discrepantes, distribuições assimétricas, caudas pesadas ou heterogeneidade de variâncias.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Em determinadas situações, métodos clássicos e robustos produzem resultados semelhantes; em outras, podem conduzir a conclusões substancialmente diferentes.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>A comparação entre abordagens clássicas e robustas pode ser utilizada como análise de sensibilidade, desde que os métodos sejam apropriados à pergunta de pesquisa e aos parâmetros de interesse.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3056,9 +3088,9 @@ div.csl-indent {
 <div id="o-que-são-valores-discrepantes-outliers" class="section level3 hasAnchor" number="19.2.1">
 <h3><span class="header-section-number">19.2.1</span> O que são valores discrepantes (<em>outliers</em>)?<a href="analise-robusta.html#o-que-s%C3%A3o-valores-discrepantes-outliers" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Valores discrepantes são observações que apresentam características incomuns ou valores relativamente extremos em comparação com a maioria das observações de um conjunto de dados.<span class="citation"><sup><a href="#ref-zuur2009">225</a>,<a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Valores discrepantes podem ocorrer em uma única variável, em combinações de variáveis ou nos resíduos de um modelo estatístico.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Uma observação discrepante não é necessariamente um erro de mensuração nem exerce obrigatoriamente influência significativa sobre os resultados de uma análise.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>Valores discrepantes são observações que apresentam características incomuns ou valores relativamente extremos em comparação com a maioria das observações de um conjunto de dados.<span class="citation"><sup><a href="#ref-zuur2009">238</a>,<a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Valores discrepantes podem ocorrer em uma única variável, em combinações de variáveis ou nos resíduos de um modelo estatístico.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Uma observação discrepante não é necessariamente um erro de mensuração nem exerce obrigatoriamente influência significativa sobre os resultados de uma análise.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:regressao-linear-discrepantes"></span>
@@ -3072,67 +3104,67 @@ Figura 19.1: Regressão linear com valores discrepantes
 <div id="quais-são-os-tipos-de-valores-discrepantes" class="section level3 hasAnchor" number="19.2.2">
 <h3><span class="header-section-number">19.2.2</span> Quais são os tipos de valores discrepantes?<a href="analise-robusta.html#quais-s%C3%A3o-os-tipos-de-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Valores discrepantes podem ser classificados, de acordo com sua origem, em três categorias: <em>outlierss</em> de erro, <em>outlierss</em> interessantes e <em>outlierss</em> aleatórios.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p><em>Outlierss</em> de erro resultam de problemas de mensuração, registro, codificação ou processamento e não representam adequadamente o fenômeno investigado.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p><em>Outlierss</em> interessantes representam observações legítimas que podem revelar mecanismos, processos ou características relevantes para a pesquisa.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p><em>Outlierss</em> aleatórios são observações extremas que ocorrem por variação amostral, sem necessariamente indicar erros ou mecanismos específicos.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Os valores discrepantes podem ser univariados, quando apresentam valores extremos em uma variável, ou multivariados, quando exibem combinações incomuns de valores em duas ou mais variáveis.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>Valores discrepantes podem ser classificados, de acordo com sua origem, em três categorias: <em>outlierss</em> de erro, <em>outlierss</em> interessantes e <em>outlierss</em> aleatórios.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p><em>Outlierss</em> de erro resultam de problemas de mensuração, registro, codificação ou processamento e não representam adequadamente o fenômeno investigado.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p><em>Outlierss</em> interessantes representam observações legítimas que podem revelar mecanismos, processos ou características relevantes para a pesquisa.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p><em>Outlierss</em> aleatórios são observações extremas que ocorrem por variação amostral, sem necessariamente indicar erros ou mecanismos específicos.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Os valores discrepantes podem ser univariados, quando apresentam valores extremos em uma variável, ou multivariados, quando exibem combinações incomuns de valores em duas ou mais variáveis.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-é-importante-avaliar-valores-discrepantes" class="section level3 hasAnchor" number="19.2.3">
 <h3><span class="header-section-number">19.2.3</span> Por que é importante avaliar valores discrepantes?<a href="analise-robusta.html#por-que-%C3%A9-importante-avaliar-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Valores discrepantes podem alterar medidas de tendência central e dispersão, estimativas de parâmetros e resultados de testes estatísticos.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A exclusão indevida de observações legítimas pode reduzir artificialmente a variabilidade dos dados e produzir estimativas enviesadas.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A manutenção de observações decorrentes de erros ou pertencentes a processos distintos pode comprometer a representação da população de interesse.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Decisões inadequadas sobre valores discrepantes podem afetar as taxas de erro tipo I (<span class="math inline">\(\alpha\)</span>, rejeitar uma hipótese verdadeira) ou tipo II (<span class="math inline">\(\beta\)</span>, não rejeitar uma hipótese falsa), bem como a precisão das estimativas.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>Valores discrepantes podem alterar medidas de tendência central e dispersão, estimativas de parâmetros e resultados de testes estatísticos.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A exclusão indevida de observações legítimas pode reduzir artificialmente a variabilidade dos dados e produzir estimativas enviesadas.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A manutenção de observações decorrentes de erros ou pertencentes a processos distintos pode comprometer a representação da população de interesse.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Decisões inadequadas sobre valores discrepantes podem afetar as taxas de erro tipo I (<span class="math inline">\(\alpha\)</span>, rejeitar uma hipótese verdadeira) ou tipo II (<span class="math inline">\(\beta\)</span>, não rejeitar uma hipótese falsa), bem como a precisão das estimativas.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-detectar-valores-discrepantes" class="section level3 hasAnchor" number="19.2.4">
 <h3><span class="header-section-number">19.2.4</span> Como detectar valores discrepantes?<a href="analise-robusta.html#como-detectar-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A detecção de valores discrepantes consiste na identificação de observações potencialmente incomuns por meio de procedimentos gráficos e quantitativos.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Recomenda-se um procedimento em duas etapas: inicialmente, identificar possíveis valores discrepantes por critérios quantitativos; posteriormente, avaliar sua legitimidade e relevância com base no contexto da pesquisa.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A identificação estatística de um valor discrepante não constitui, isoladamente, justificativa suficiente para sua exclusão.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Procedimentos iterativos de exclusão e reaplicação dos mesmos critérios de detecção devem ser evitados quando não estiverem fundamentados em um método previamente definido.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Os critérios de detecção e tratamento devem ser estabelecidos preferencialmente antes da análise inferencial, reduzindo o risco de decisões orientadas pelos resultados.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>A detecção de valores discrepantes consiste na identificação de observações potencialmente incomuns por meio de procedimentos gráficos e quantitativos.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Recomenda-se um procedimento em duas etapas: inicialmente, identificar possíveis valores discrepantes por critérios quantitativos; posteriormente, avaliar sua legitimidade e relevância com base no contexto da pesquisa.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A identificação estatística de um valor discrepante não constitui, isoladamente, justificativa suficiente para sua exclusão.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Procedimentos iterativos de exclusão e reaplicação dos mesmos critérios de detecção devem ser evitados quando não estiverem fundamentados em um método previamente definido.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Os critérios de detecção e tratamento devem ser estabelecidos preferencialmente antes da análise inferencial, reduzindo o risco de decisões orientadas pelos resultados.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-métodos-são-recomendados-para-detectar-valores-discrepantes" class="section level3 hasAnchor" number="19.2.5">
 <h3><span class="header-section-number">19.2.5</span> Quais métodos são recomendados para detectar valores discrepantes?<a href="analise-robusta.html#quais-m%C3%A9todos-s%C3%A3o-recomendados-para-detectar-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O boxplot permite identificar observações situadas além dos limites definidos por 1,5 vez o intervalo interquartílico abaixo do primeiro quartil ou acima do terceiro quartil.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
-<li><p>O escore padronizado clássico (z-score) expressa o afastamento de uma observação em relação à média, em unidades de desvio-padrão. Limites como <span class="math inline">\(|z| &gt; 2,5\)</span> ou <span class="math inline">\(|z| &gt; 3\)</span> são utilizados como critérios exploratórios.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
-<li><p>O Desvio Absoluto Mediano (Median Absolute Deviation, MAD) constitui uma alternativa robusta ao desvio-padrão, sendo calculado a partir da mediana dos desvios absolutos em relação à mediana dos dados.<span class="citation"><sup><a href="#ref-leys2019">247</a>,<a href="#ref-leys2013">248</a></sup></span></p></li>
-<li><p>O MAD pode ser multiplicado por aproximadamente 1,4826 para obter uma estimativa de escala consistente com o desvio-padrão sob normalidade. A identificação de valores discrepantes exige a definição adicional de um limiar, como 2,5 ou 3 unidades de MAD ajustado.<span class="citation"><sup><a href="#ref-leys2013">248</a></sup></span></p></li>
-<li><p>A distância de Mahalanobis quantifica o afastamento multivariado de uma observação em relação ao centro dos dados, considerando a estrutura de covariância entre as variáveis.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
-<li><p>O Determinante de Mínima Covariância (Minimum Covariance Determinant, MCD) permite estimar robustamente a localização e a matriz de covariância, reduzindo a influência de observações extremas.<span class="citation"><sup><a href="#ref-leys2019">247</a>,<a href="#ref-leys2018">249</a></sup></span></p></li>
-<li><p>A distância robusta de Mahalanobis, calculada com estimativas robustas de localização e covariância, pode melhorar a identificação de valores discrepantes multivariados.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
-<li><p>Técnicas de análise de componentes principais robusta (<em>Robust Principal Component Analysis</em>, RPCA) também podem auxiliar na identificação de padrões multivariados incomuns, especialmente em conjuntos de dados de maior dimensionalidade.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
+<li><p>O boxplot permite identificar observações situadas além dos limites definidos por 1,5 vez o intervalo interquartílico abaixo do primeiro quartil ou acima do terceiro quartil.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
+<li><p>O escore padronizado clássico (z-score) expressa o afastamento de uma observação em relação à média, em unidades de desvio-padrão. Limites como <span class="math inline">\(|z| &gt; 2,5\)</span> ou <span class="math inline">\(|z| &gt; 3\)</span> são utilizados como critérios exploratórios.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
+<li><p>O Desvio Absoluto Mediano (Median Absolute Deviation, MAD) constitui uma alternativa robusta ao desvio-padrão, sendo calculado a partir da mediana dos desvios absolutos em relação à mediana dos dados.<span class="citation"><sup><a href="#ref-leys2019">259</a>,<a href="#ref-leys2013">260</a></sup></span></p></li>
+<li><p>O MAD pode ser multiplicado por aproximadamente 1,4826 para obter uma estimativa de escala consistente com o desvio-padrão sob normalidade. A identificação de valores discrepantes exige a definição adicional de um limiar, como 2,5 ou 3 unidades de MAD ajustado.<span class="citation"><sup><a href="#ref-leys2013">260</a></sup></span></p></li>
+<li><p>A distância de Mahalanobis quantifica o afastamento multivariado de uma observação em relação ao centro dos dados, considerando a estrutura de covariância entre as variáveis.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
+<li><p>O Determinante de Mínima Covariância (Minimum Covariance Determinant, MCD) permite estimar robustamente a localização e a matriz de covariância, reduzindo a influência de observações extremas.<span class="citation"><sup><a href="#ref-leys2019">259</a>,<a href="#ref-leys2018">261</a></sup></span></p></li>
+<li><p>A distância robusta de Mahalanobis, calculada com estimativas robustas de localização e covariância, pode melhorar a identificação de valores discrepantes multivariados.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
+<li><p>Técnicas de análise de componentes principais robusta (<em>Robust Principal Component Analysis</em>, RPCA) também podem auxiliar na identificação de padrões multivariados incomuns, especialmente em conjuntos de dados de maior dimensionalidade.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-manejar-os-valores-discrepantes" class="section level3 hasAnchor" number="19.2.6">
 <h3><span class="header-section-number">19.2.6</span> Como manejar os valores discrepantes?<a href="analise-robusta.html#como-manejar-os-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Após a identificação, três estratégias principais podem ser consideradas: manter, remover ou recodificar os valores discrepantes.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A manutenção é apropriada quando as observações são legítimas e representam a variabilidade do fenômeno investigado.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A remoção pode ser justificada quando existem evidências de erros de mensuração, registro ou processamento que não podem ser corrigidos.<span class="citation"><sup><a href="#ref-zuur2009">225</a>,<a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A recodificação pode ser considerada quando existem justificativas metodológicas para modificar valores extremos, mas deve preservar a coerência com o objetivo da análise.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>A escolha da estratégia deve considerar a origem das observações, o desenho da pesquisa e as consequências estatísticas do tratamento adotado.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>Após a identificação, três estratégias principais podem ser consideradas: manter, remover ou recodificar os valores discrepantes.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A manutenção é apropriada quando as observações são legítimas e representam a variabilidade do fenômeno investigado.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A remoção pode ser justificada quando existem evidências de erros de mensuração, registro ou processamento que não podem ser corrigidos.<span class="citation"><sup><a href="#ref-zuur2009">238</a>,<a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A recodificação pode ser considerada quando existem justificativas metodológicas para modificar valores extremos, mas deve preservar a coerência com o objetivo da análise.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>A escolha da estratégia deve considerar a origem das observações, o desenho da pesquisa e as consequências estatísticas do tratamento adotado.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-conduzir-análises-com-valores-discrepantes" class="section level3 hasAnchor" number="19.2.7">
 <h3><span class="header-section-number">19.2.7</span> Como conduzir análises com valores discrepantes?<a href="analise-robusta.html#como-conduzir-an%C3%A1lises-com-valores-discrepantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A presença de valores discrepantes e os procedimentos utilizados para identificá-los e tratá-los devem ser descritos de forma transparente.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></p></li>
-<li><p>Sempre que apropriado, recomenda-se realizar análises de sensibilidade para avaliar se os resultados dependem de observações específicas ou de decisões sobre seu tratamento.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Métodos robustos podem constituir alternativas à exclusão ou modificação de observações legítimas, permitindo reduzir sua influência sem necessariamente eliminar informações.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>As decisões sobre o manejo dos valores discrepantes devem ser justificadas e, preferencialmente, definidas a priori, podendo ser documentadas em protocolos ou registros prévios de pesquisa.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
+<li><p>A presença de valores discrepantes e os procedimentos utilizados para identificá-los e tratá-los devem ser descritos de forma transparente.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></p></li>
+<li><p>Sempre que apropriado, recomenda-se realizar análises de sensibilidade para avaliar se os resultados dependem de observações específicas ou de decisões sobre seu tratamento.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Métodos robustos podem constituir alternativas à exclusão ou modificação de observações legítimas, permitindo reduzir sua influência sem necessariamente eliminar informações.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>As decisões sobre o manejo dos valores discrepantes devem ser justificadas e, preferencialmente, definidas a priori, podendo ser documentadas em protocolos ou registros prévios de pesquisa.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3169,44 +3201,44 @@ Figura 19.3: Alavancagem versus Resíduos Padronizados com distância de Cook pa
 <div id="o-que-caracteriza-um-estimador-robusto" class="section level3 hasAnchor" number="19.4.1">
 <h3><span class="header-section-number">19.4.1</span> O que caracteriza um estimador robusto?<a href="analise-robusta.html#o-que-caracteriza-um-estimador-robusto" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um estimador robusto apresenta sensibilidade reduzida a determinados desvios das suposições estatísticas, especialmente à presença de observações extremas ou contaminações nos dados.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>A robustez de um estimador pode ser avaliada por diferentes propriedades, incluindo sua função de influência, seu ponto de quebra e sua eficiência estatística.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
+<li><p>Um estimador robusto apresenta sensibilidade reduzida a determinados desvios das suposições estatísticas, especialmente à presença de observações extremas ou contaminações nos dados.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>A robustez de um estimador pode ser avaliada por diferentes propriedades, incluindo sua função de influência, seu ponto de quebra e sua eficiência estatística.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-função-de-influência" class="section level3 hasAnchor" number="19.4.2">
 <h3><span class="header-section-number">19.4.2</span> O que é função de influência?<a href="analise-robusta.html#o-que-%C3%A9-fun%C3%A7%C3%A3o-de-influ%C3%AAncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A função de influência descreve a sensibilidade de um estimador à introdução de uma pequena quantidade de contaminação em determinado ponto da distribuição.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
-<li><p>Uma função de influência limitada indica que a contribuição de uma observação isolada para a alteração do estimador permanece controlada, constituindo uma propriedade desejável em diversos métodos robustos.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
-<li><p>A função de influência permite comparar a sensibilidade de diferentes estimadores, como a média e a mediana, diante de observações extremas.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
+<li><p>A função de influência descreve a sensibilidade de um estimador à introdução de uma pequena quantidade de contaminação em determinado ponto da distribuição.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
+<li><p>Uma função de influência limitada indica que a contribuição de uma observação isolada para a alteração do estimador permanece controlada, constituindo uma propriedade desejável em diversos métodos robustos.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
+<li><p>A função de influência permite comparar a sensibilidade de diferentes estimadores, como a média e a mediana, diante de observações extremas.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-ponto-de-quebra" class="section level3 hasAnchor" number="19.4.3">
 <h3><span class="header-section-number">19.4.3</span> O que é ponto de quebra?<a href="analise-robusta.html#o-que-%C3%A9-ponto-de-quebra" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O ponto de quebra representa a menor proporção de contaminação capaz de provocar uma deterioração arbitrariamente grande em um estimador, conforme a definição adotada.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
-<li><p>A média aritmética apresenta ponto de quebra assintótico igual a zero, pois uma única observação suficientemente extrema pode deslocar sua estimativa de maneira arbitrária.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
-<li><p>A mediana apresenta ponto de quebra assintótico de 50%, representando elevada resistência à contaminação dos dados.<span class="citation"><sup><a href="#ref-loh2025">250</a></sup></span></p></li>
-<li><p>Alguns estimadores robustos multivariados, como determinadas configurações do MCD, podem alcançar pontos de quebra próximos de 50%, dependendo de sua construção e das condições de aplicação.<span class="citation"><sup><a href="#ref-daszykowski2007">208</a></sup></span></p></li>
+<li><p>O ponto de quebra representa a menor proporção de contaminação capaz de provocar uma deterioração arbitrariamente grande em um estimador, conforme a definição adotada.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
+<li><p>A média aritmética apresenta ponto de quebra assintótico igual a zero, pois uma única observação suficientemente extrema pode deslocar sua estimativa de maneira arbitrária.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
+<li><p>A mediana apresenta ponto de quebra assintótico de 50%, representando elevada resistência à contaminação dos dados.<span class="citation"><sup><a href="#ref-loh2025">262</a></sup></span></p></li>
+<li><p>Alguns estimadores robustos multivariados, como determinadas configurações do MCD, podem alcançar pontos de quebra próximos de 50%, dependendo de sua construção e das condições de aplicação.<span class="citation"><sup><a href="#ref-daszykowski2007">221</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-principais-métodos-robustos" class="section level3 hasAnchor" number="19.4.4">
 <h3><span class="header-section-number">19.4.4</span> Quais são os principais métodos robustos?<a href="analise-robusta.html#quais-s%C3%A3o-os-principais-m%C3%A9todos-robustos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Médias aparadas (<em>trimmed means</em>) são calculadas após a exclusão de uma proporção previamente definida das observações em cada extremidade da distribuição.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Médias Winsorizadas (<em>Winsorized means</em>) substituem valores extremos por valores correspondentes aos limites de corte estabelecidos, mantendo o número original de observações.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>Médias aparadas (<em>trimmed means</em>) são calculadas após a exclusão de uma proporção previamente definida das observações em cada extremidade da distribuição.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Médias Winsorizadas (<em>Winsorized means</em>) substituem valores extremos por valores correspondentes aos limites de corte estabelecidos, mantendo o número original de observações.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-winsorização" class="section level3 hasAnchor" number="19.4.5">
 <h3><span class="header-section-number">19.4.5</span> O que é Winsorização?<a href="analise-robusta.html#o-que-%C3%A9-winsoriza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Winsorização é uma técnica que substitui valores situados além de limites inferiores ou superiores previamente definidos pelos próprios valores desses limites.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Os limites podem ser estabelecidos com base em percentis da distribuição, como o 5º e o 95º percentis.<span class="citation"><sup><a href="#ref-leys2019">247</a></sup></span></p></li>
-<li><p>Diferentemente da poda (trimming), a Winsorização mantém o número de observações, mas modifica os valores localizados nas extremidades da distribuição.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>Winsorização é uma técnica que substitui valores situados além de limites inferiores ou superiores previamente definidos pelos próprios valores desses limites.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Os limites podem ser estabelecidos com base em percentis da distribuição, como o 5º e o 95º percentis.<span class="citation"><sup><a href="#ref-leys2019">259</a></sup></span></p></li>
+<li><p>Diferentemente da poda (trimming), a Winsorização mantém o número de observações, mas modifica os valores localizados nas extremidades da distribuição.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:winsorizacao"></span>
@@ -3220,8 +3252,8 @@ Figura 19.4: Boxplots comparando dados originais e dados Winsorizados.
 <div id="quais-são-as-alternativas-à-winsorização" class="section level3 hasAnchor" number="19.4.6">
 <h3><span class="header-section-number">19.4.6</span> Quais são as alternativas à Winsorização?<a href="analise-robusta.html#quais-s%C3%A3o-as-alternativas-%C3%A0-winsoriza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A poda (trimming) consiste na exclusão de uma proporção fixa das observações mais extremas para calcular determinadas estatísticas, como a média aparada.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
-<li><p>Estimadores robustos permitem reduzir a influência de valores extremos sem necessariamente modificar ou excluir os dados originais.<span class="citation"><sup><a href="#ref-WRS2">246</a></sup></span></p></li>
+<li><p>A poda (trimming) consiste na exclusão de uma proporção fixa das observações mais extremas para calcular determinadas estatísticas, como a média aparada.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
+<li><p>Estimadores robustos permitem reduzir a influência de valores extremos sem necessariamente modificar ou excluir os dados originais.<span class="citation"><sup><a href="#ref-WRS2">258</a></sup></span></p></li>
 <li><p>Transformações de variáveis, como transformações logarítmicas, podem reduzir a assimetria e a influência de valores elevados, embora alterem a escala de interpretação dos resultados.</p></li>
 <li><p>A escolha entre Winsorização, poda, transformações e estimadores robustos deve considerar a pergunta de pesquisa, as características dos dados e o parâmetro estatístico que se pretende estimar.</p></li>
 </ul>
@@ -3232,27 +3264,27 @@ Figura 19.4: Boxplots comparando dados originais e dados Winsorizados.
 <h2><span class="header-section-number">19.5</span> Pacotes<a href="analise-robusta.html#pacotes-13" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>outliers</em><span class="citation"><sup><a href="#ref-outliers">251</a></sup></span> fornece a função <code>outlier</code> para identificar os valores mais distantes da média.</p>
+<p>O pacote <em>outliers</em><span class="citation"><sup><a href="#ref-outliers">263</a></sup></span> fornece a função <code>outlier</code> para identificar os valores mais distantes da média.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>outliers</em><span class="citation"><sup><a href="#ref-outliers">251</a></sup></span> fornece a função <code>rm.outlier</code> para remover os valores mais distantes da média detectados por testes de hipótese e/ou substitui-los pela média ou mediana.</p>
+<p>O pacote <em>outliers</em><span class="citation"><sup><a href="#ref-outliers">263</a></sup></span> fornece a função <code>rm.outlier</code> para remover os valores mais distantes da média detectados por testes de hipótese e/ou substitui-los pela média ou mediana.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">252</a></sup></span> fornece as funções <code>winmean</code> e <code>winvar</code> para calcular a média e variância Winsorizadas.</p>
+<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">264</a></sup></span> fornece as funções <code>winmean</code> e <code>winvar</code> para calcular a média e variância Winsorizadas.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">252</a></sup></span> fornece a função <code>yuen</code> para realizar o teste de comparação de Yuen de médias Winsorizadas para amostras independentes ou dependentes.</p>
+<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">264</a></sup></span> fornece a função <code>yuen</code> para realizar o teste de comparação de Yuen de médias Winsorizadas para amostras independentes ou dependentes.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">252</a></sup></span> fornece a função <code>wincor</code> para calcular a correlação Winsorizada.</p>
+<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">264</a></sup></span> fornece a função <code>wincor</code> para calcular a correlação Winsorizada.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">252</a></sup></span> fornece as funções <code>t1way</code>, <code>t2way</code> e <code>t3way</code> para realizar testes de comparação de médias Winsorizadas para análise de variância para 1, 2 ou 3 fatores, respectivamente.</p>
+<p>O pacote <em>WRS2</em><span class="citation"><sup><a href="#ref-WRS2-2">264</a></sup></span> fornece as funções <code>t1way</code>, <code>t2way</code> e <code>t3way</code> para realizar testes de comparação de médias Winsorizadas para análise de variância para 1, 2 ou 3 fatores, respectivamente.</p>
 </div>
 <p><br></p>
 <style>
@@ -3287,31 +3319,31 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-daszykowski2007" class="csl-entry">
-<div class="csl-left-margin">208. </div><div class="csl-right-inline">Daszykowski M, Kaczmarek K, Vander Heyden Y, Walczak B. Robust statistics in data analysis <span></span> A review. <em>Chemometrics and Intelligent Laboratory Systems</em>. 2007;85(2):203–219. doi:<a href="https://doi.org/10.1016/j.chemolab.2006.06.016">10.1016/j.chemolab.2006.06.016</a></div>
+<div class="csl-left-margin">221. </div><div class="csl-right-inline">Daszykowski M, Kaczmarek K, Vander Heyden Y, Walczak B. Robust statistics in data analysis <span></span> A review. <em>Chemometrics and Intelligent Laboratory Systems</em>. 2007;85(2):203–219. doi:<a href="https://doi.org/10.1016/j.chemolab.2006.06.016">10.1016/j.chemolab.2006.06.016</a></div>
 </div>
 <div id="ref-zuur2009" class="csl-entry">
-<div class="csl-left-margin">225. </div><div class="csl-right-inline">Zuur AF, Ieno EN, Elphick CS. A protocol for data exploration to avoid common statistical problems. <em>Methods in Ecology and Evolution</em>. 2009;1(1):3–14. doi:<a href="https://doi.org/10.1111/j.2041-210x.2009.00001.x">10.1111/j.2041-210x.2009.00001.x</a></div>
+<div class="csl-left-margin">238. </div><div class="csl-right-inline">Zuur AF, Ieno EN, Elphick CS. A protocol for data exploration to avoid common statistical problems. <em>Methods in Ecology and Evolution</em>. 2009;1(1):3–14. doi:<a href="https://doi.org/10.1111/j.2041-210x.2009.00001.x">10.1111/j.2041-210x.2009.00001.x</a></div>
 </div>
 <div id="ref-WRS2" class="csl-entry">
-<div class="csl-left-margin">246. </div><div class="csl-right-inline">Mair P, Wilcox R. Robust Statistical Methods in R Using the WRS2 Package. <em>Behavior Research Methods</em>. 2020;52:464–488. doi:<a href="https://doi.org/10.3758/s13428-019-01246-w">10.3758/s13428-019-01246-w</a></div>
+<div class="csl-left-margin">258. </div><div class="csl-right-inline">Mair P, Wilcox R. Robust Statistical Methods in R Using the WRS2 Package. <em>Behavior Research Methods</em>. 2020;52:464–488. doi:<a href="https://doi.org/10.3758/s13428-019-01246-w">10.3758/s13428-019-01246-w</a></div>
 </div>
 <div id="ref-leys2019" class="csl-entry">
-<div class="csl-left-margin">247. </div><div class="csl-right-inline">Leys C, Delacre M, Mora YL, Lakens D, Ley C. How to Classify, Detect, and Manage Univariate and Multivariate Outliers, With Emphasis on Pre-Registration. <em>International Review of Social Psychology</em>. 2019;32(1). doi:<a href="https://doi.org/10.5334/irsp.289">10.5334/irsp.289</a></div>
+<div class="csl-left-margin">259. </div><div class="csl-right-inline">Leys C, Delacre M, Mora YL, Lakens D, Ley C. How to Classify, Detect, and Manage Univariate and Multivariate Outliers, With Emphasis on Pre-Registration. <em>International Review of Social Psychology</em>. 2019;32(1). doi:<a href="https://doi.org/10.5334/irsp.289">10.5334/irsp.289</a></div>
 </div>
 <div id="ref-leys2013" class="csl-entry">
-<div class="csl-left-margin">248. </div><div class="csl-right-inline">Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. <em>Journal of Experimental Social Psychology</em>. 2013;49(4):764–766. doi:<a href="https://doi.org/10.1016/j.jesp.2013.03.013">10.1016/j.jesp.2013.03.013</a></div>
+<div class="csl-left-margin">260. </div><div class="csl-right-inline">Leys C, Ley C, Klein O, Bernard P, Licata L. Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median. <em>Journal of Experimental Social Psychology</em>. 2013;49(4):764–766. doi:<a href="https://doi.org/10.1016/j.jesp.2013.03.013">10.1016/j.jesp.2013.03.013</a></div>
 </div>
 <div id="ref-leys2018" class="csl-entry">
-<div class="csl-left-margin">249. </div><div class="csl-right-inline">Leys C, Klein O, Dominicy Y, Ley C. Detecting multivariate outliers: Use a robust variant of the Mahalanobis distance. <em>Journal of Experimental Social Psychology</em>. 2018;74:150–156. doi:<a href="https://doi.org/10.1016/j.jesp.2017.09.011">10.1016/j.jesp.2017.09.011</a></div>
+<div class="csl-left-margin">261. </div><div class="csl-right-inline">Leys C, Klein O, Dominicy Y, Ley C. Detecting multivariate outliers: Use a robust variant of the Mahalanobis distance. <em>Journal of Experimental Social Psychology</em>. 2018;74:150–156. doi:<a href="https://doi.org/10.1016/j.jesp.2017.09.011">10.1016/j.jesp.2017.09.011</a></div>
 </div>
 <div id="ref-loh2025" class="csl-entry">
-<div class="csl-left-margin">250. </div><div class="csl-right-inline">Loh PL. A Theoretical Review of Modern Robust Statistics. <em>Annual Review of Statistics and Its Application</em>. 2025;12(1):477–496. doi:<a href="https://doi.org/10.1146/annurev-statistics-112723-034446">10.1146/annurev-statistics-112723-034446</a></div>
+<div class="csl-left-margin">262. </div><div class="csl-right-inline">Loh PL. A Theoretical Review of Modern Robust Statistics. <em>Annual Review of Statistics and Its Application</em>. 2025;12(1):477–496. doi:<a href="https://doi.org/10.1146/annurev-statistics-112723-034446">10.1146/annurev-statistics-112723-034446</a></div>
 </div>
 <div id="ref-outliers" class="csl-entry">
-<div class="csl-left-margin">251. </div><div class="csl-right-inline">Komsta L. <em>outliers: Tests for Outliers</em>.; 2022. <a href="https://CRAN.R-project.org/package=outliers">https://CRAN.R-project.org/package=outliers.</a></div>
+<div class="csl-left-margin">263. </div><div class="csl-right-inline">Komsta L. <em>outliers: Tests for Outliers</em>.; 2022. <a href="https://CRAN.R-project.org/package=outliers">https://CRAN.R-project.org/package=outliers.</a></div>
 </div>
 <div id="ref-WRS2-2" class="csl-entry">
-<div class="csl-left-margin">252. </div><div class="csl-right-inline">Mair P, Wilcox R, Indrajeet P. <em>A Collection of Robust Statistical Methods</em>.; 2025. <a href="https://CRAN.R-project.org/package=WRS2">https://CRAN.R-project.org/package=WRS2.</a></div>
+<div class="csl-left-margin">264. </div><div class="csl-right-inline">Mair P, Wilcox R, Indrajeet P. <em>A Collection of Robust Statistical Methods</em>.; 2025. <a href="https://CRAN.R-project.org/package=WRS2">https://CRAN.R-project.org/package=WRS2.</a></div>
 </div>
 </div>
             </section>

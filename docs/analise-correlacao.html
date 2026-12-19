@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,16 +3057,16 @@ div.csl-indent {
 <div id="o-que-a-análise-correlacional-avalia" class="section level3 hasAnchor" number="18.1.1">
 <h3><span class="header-section-number">18.1.1</span> O que a análise correlacional avalia?<a href="analise-correlacao.html#o-que-a-an%C3%A1lise-correlacional-avalia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A análise correlacional quantifica a direção e a intensidade da associação entre variáveis, sem especificar uma variável como resposta e outra como preditora.<span class="citation"><sup><a href="#ref-Schober2018">236</a>,<a href="#ref-Zou2003Correlation">237</a></sup></span></li>
+<li>A análise correlacional quantifica a direção e a intensidade da associação entre variáveis, sem especificar uma variável como resposta e outra como preditora.<span class="citation"><sup><a href="#ref-Schober2018">248</a>,<a href="#ref-Zou2003Correlation">249</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-escolher-entre-pearson-spearman-e-kendall" class="section level3 hasAnchor" number="18.1.2">
 <h3><span class="header-section-number">18.1.2</span> Como escolher entre Pearson, Spearman e Kendall?<a href="analise-correlacao.html#como-escolher-entre-pearson-spearman-e-kendall" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Pearson descreve associação linear entre variáveis quantitativas, enquanto Spearman e Kendall avaliam associação monotônica por meio das posições relativas dos valores.<span class="citation"><sup><a href="#ref-Schober2018">236</a>,<a href="#ref-Makowski2020Correlation">238</a></sup></span></p></li>
-<li><p>Spearman ou Kendall são alternativas quando a relação é monotônica, mas não linear, quando há dados ordinais ou quando valores extremos tornam a associação baseada nos valores originais pouco representativa.<span class="citation"><sup><a href="#ref-Schober2018">236</a>,<a href="#ref-Liu2016Correlation">239</a></sup></span></p></li>
-<li><p>Um coeficiente de Pearson próximo de zero indica ausência de associação linear, mas não exclui uma associação não linear entre as variáveis.<span class="citation"><sup><a href="#ref-Zou2003Correlation">237</a>,<a href="#ref-Liu2016Correlation">239</a></sup></span></p></li>
+<li><p>Pearson descreve associação linear entre variáveis quantitativas, enquanto Spearman e Kendall avaliam associação monotônica por meio das posições relativas dos valores.<span class="citation"><sup><a href="#ref-Schober2018">248</a>,<a href="#ref-Makowski2020Correlation">250</a></sup></span></p></li>
+<li><p>Spearman ou Kendall são alternativas quando a relação é monotônica, mas não linear, quando há dados ordinais ou quando valores extremos tornam a associação baseada nos valores originais pouco representativa.<span class="citation"><sup><a href="#ref-Schober2018">248</a>,<a href="#ref-Liu2016Correlation">251</a></sup></span></p></li>
+<li><p>Um coeficiente de Pearson próximo de zero indica ausência de associação linear, mas não exclui uma associação não linear entre as variáveis.<span class="citation"><sup><a href="#ref-Zou2003Correlation">249</a>,<a href="#ref-Liu2016Correlation">251</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div id="xckvpfvfad" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -3525,14 +3557,14 @@ Figura 18.1: Relação não linear em formato de U.
 <div id="como-norman-comparou-as-correlações-de-pearson-e-spearman" class="section level3 hasAnchor" number="18.2.1">
 <h3><span class="header-section-number">18.2.1</span> Como Norman comparou as correlações de Pearson e Spearman?<a href="analise-correlacao.html#como-norman-comparou-as-correla%C3%A7%C3%B5es-de-pearson-e-spearman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Com dados de 93 pacientes, Norman correlacionou cada um dos oito itens da primeira avaliação com cada um dos oito da segunda, obtendo 64 pares de coeficientes.<span class="citation"><sup><a href="#ref-norman2010a">120</a></sup></span></li>
+<li>Com dados de 93 pacientes, Norman correlacionou cada um dos oito itens da primeira avaliação com cada um dos oito da segunda, obtendo 64 pares de coeficientes.<span class="citation"><sup><a href="#ref-norman2010a">135</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-ocorreu-quando-norman-agrupou-as-respostas-em-quatro-categorias" class="section level3 hasAnchor" number="18.2.2">
 <h3><span class="header-section-number">18.2.2</span> O que ocorreu quando Norman agrupou as respostas em quatro categorias?<a href="analise-correlacao.html#o-que-ocorreu-quando-norman-agrupou-as-respostas-em-quatro-categorias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Mesmo com respostas assimétricas, as médias dos 64 coeficientes foram próximas nesse conjunto de dados, com 0,485 para Pearson e 0,488 para Spearman.<span class="citation"><sup><a href="#ref-norman2010a">120</a></sup></span></li>
+<li>Mesmo com respostas assimétricas, as médias dos 64 coeficientes foram próximas nesse conjunto de dados, com 0,485 para Pearson e 0,488 para Spearman.<span class="citation"><sup><a href="#ref-norman2010a">135</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3543,9 +3575,9 @@ Figura 18.1: Relação não linear em formato de U.
 <div id="como-interpretar-o-coeficiente-de-correlação" class="section level3 hasAnchor" number="18.3.1">
 <h3><span class="header-section-number">18.3.1</span> Como interpretar o coeficiente de correlação?<a href="analise-correlacao.html#como-interpretar-o-coeficiente-de-correla%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O sinal do coeficiente indica a direção da associação e seu valor absoluto expressa a intensidade da relação capturada pelo método escolhido, em uma escala de −1 a 1.<span class="citation"><sup><a href="#ref-Schober2018">236</a></sup></span></p></li>
-<li><p>A interpretação deve considerar o gráfico de dispersão, a forma da relação, a distribuição dos dados e a presença de observações influentes, pois um único coeficiente pode ocultar padrões distintos.<span class="citation"><sup><a href="#ref-Zou2003Correlation">237</a>,<a href="#ref-CurranEverett2010">240</a></sup></span></p></li>
-<li><p>A restrição da variabilidade de uma das variáveis pode reduzir a magnitude observada da correlação e limitar sua interpretação para populações com maior amplitude de valores.<span class="citation"><sup><a href="#ref-CurranEverett2010">240</a></sup></span></p></li>
+<li><p>O sinal do coeficiente indica a direção da associação e seu valor absoluto expressa a intensidade da relação capturada pelo método escolhido, em uma escala de −1 a 1.<span class="citation"><sup><a href="#ref-Schober2018">248</a></sup></span></p></li>
+<li><p>A interpretação deve considerar o gráfico de dispersão, a forma da relação, a distribuição dos dados e a presença de observações influentes, pois um único coeficiente pode ocultar padrões distintos.<span class="citation"><sup><a href="#ref-Zou2003Correlation">249</a>,<a href="#ref-CurranEverett2010">252</a></sup></span></p></li>
+<li><p>A restrição da variabilidade de uma das variáveis pode reduzir a magnitude observada da correlação e limitar sua interpretação para populações com maior amplitude de valores.<span class="citation"><sup><a href="#ref-CurranEverett2010">252</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div id="zbqbjmjxnu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -4029,22 +4061,22 @@ Figura 18.2: Observação influente em um gráfico de dispersão.
 <div id="quanto-a-divisão-pela-mediana-pode-reduzir-a-correlação-de-pearson" class="section level3 hasAnchor" number="18.3.2">
 <h3><span class="header-section-number">18.3.2</span> Quanto a divisão pela mediana pode reduzir a correlação de Pearson?<a href="analise-correlacao.html#quanto-a-divis%C3%A3o-pela-mediana-pode-reduzir-a-correla%C3%A7%C3%A3o-de-pearson" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Sob normalidade bivariada, dividir uma variável pela mediana preserva cerca de 80% da magnitude da correlação populacional (por exemplo, de 0,60 para 0,48).<span class="citation"><sup><a href="#ref-Iacobucci2015">108</a></sup></span></li>
+<li>Sob normalidade bivariada, dividir uma variável pela mediana preserva cerca de 80% da magnitude da correlação populacional (por exemplo, de 0,60 para 0,48).<span class="citation"><sup><a href="#ref-Iacobucci2015">123</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-a-amplitude-dos-valores-medidos-afeta-a-correlação-entre-métodos" class="section level3 hasAnchor" number="18.3.3">
 <h3><span class="header-section-number">18.3.3</span> Como a amplitude dos valores medidos afeta a correlação entre métodos?<a href="analise-correlacao.html#como-a-amplitude-dos-valores-medidos-afeta-a-correla%C3%A7%C3%A3o-entre-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Na simulação de Bland e Altman, a correlação foi de 0,86 na amostra completa e caiu para 0,60 e 0,62 nos dois subgrupos definidos pelo valor verdadeiro da medida.<span class="citation"><sup><a href="#ref-BlandAltman2003">131</a></sup></span></li>
+<li>Na simulação de Bland e Altman, a correlação foi de 0,86 na amostra completa e caiu para 0,60 e 0,62 nos dois subgrupos definidos pelo valor verdadeiro da medida.<span class="citation"><sup><a href="#ref-BlandAltman2003">146</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="correlação-demonstra-causalidade-ou-concordância" class="section level3 hasAnchor" number="18.3.4">
 <h3><span class="header-section-number">18.3.4</span> Correlação demonstra causalidade ou concordância?<a href="analise-correlacao.html#correla%C3%A7%C3%A3o-demonstra-causalidade-ou-concord%C3%A2ncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Uma correlação observada não demonstra que uma variável causa a outra, pois a associação também pode refletir causalidade reversa, causas comuns ou outras estruturas do estudo.<span class="citation"><sup><a href="#ref-Zou2003Correlation">237</a>,<a href="#ref-CurranEverett2010">240</a></sup></span></p></li>
-<li><p>Correlação e concordância respondem a perguntas diferentes: a primeira mede como duas variáveis variam conjuntamente e a segunda avalia se medidas do mesmo construto produzem valores suficientemente semelhantes.<span class="citation"><sup><a href="#ref-Liu2016Correlation">239</a></sup></span></p></li>
+<li><p>Uma correlação observada não demonstra que uma variável causa a outra, pois a associação também pode refletir causalidade reversa, causas comuns ou outras estruturas do estudo.<span class="citation"><sup><a href="#ref-Zou2003Correlation">249</a>,<a href="#ref-CurranEverett2010">252</a></sup></span></p></li>
+<li><p>Correlação e concordância respondem a perguntas diferentes: a primeira mede como duas variáveis variam conjuntamente e a segunda avalia se medidas do mesmo construto produzem valores suficientemente semelhantes.<span class="citation"><sup><a href="#ref-Liu2016Correlation">251</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div id="iufrksxdim" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -4530,20 +4562,20 @@ Figura 18.2: Observação influente em um gráfico de dispersão.
 <div id="como-relatar-a-incerteza-e-a-significância" class="section level3 hasAnchor" number="18.4.1">
 <h3><span class="header-section-number">18.4.1</span> Como relatar a incerteza e a significância?<a href="analise-correlacao.html#como-relatar-a-incerteza-e-a-signific%C3%A2ncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Na inferência clássica exata para a correlação de Pearson, a distribuição amostral de <span class="math inline">\(r\)</span> é derivada sob normalidade bivariada; Fisher estudou essa distribuição, e essa condição deve ser considerada ao interpretar testes e intervalos de confiança.<span class="citation"><sup><a href="#ref-Schober2018">236</a>,<a href="#ref-Fisher1915">241</a></sup></span></p></li>
-<li><p>O coeficiente deve ser acompanhado por intervalo de confiança e tamanho amostral, pois o intervalo descreve a precisão da estimativa e o valor de <em>p</em> avalia compatibilidade dos dados com uma hipótese nula especificada.<span class="citation"><sup><a href="#ref-Schober2018">236</a></sup></span></p></li>
-<li><p>Um valor de <em>p</em> pequeno não implica que a associação seja importante na prática, e sua interpretação deve ser feita junto à magnitude estimada e ao intervalo de confiança.<span class="citation"><sup><a href="#ref-CurranEverett2010">240</a>,<a href="#ref-KnudsonLindsey2014">242</a></sup></span></p></li>
-<li><p>Amostras pequenas podem produzir baixa potência e estimativas instáveis, de modo que a ausência de significância não deve ser interpretada como evidência de ausência de associação.<span class="citation"><sup><a href="#ref-KnudsonLindsey2014">242</a></sup></span></p></li>
+<li><p>Na inferência clássica exata para a correlação de Pearson, a distribuição amostral de <span class="math inline">\(r\)</span> é derivada sob normalidade bivariada; Fisher estudou essa distribuição, e essa condição deve ser considerada ao interpretar testes e intervalos de confiança.<span class="citation"><sup><a href="#ref-Schober2018">248</a>,<a href="#ref-Fisher1915">253</a></sup></span></p></li>
+<li><p>O coeficiente deve ser acompanhado por intervalo de confiança e tamanho amostral, pois o intervalo descreve a precisão da estimativa e o valor de <em>p</em> avalia compatibilidade dos dados com uma hipótese nula especificada.<span class="citation"><sup><a href="#ref-Schober2018">248</a></sup></span></p></li>
+<li><p>Um valor de <em>p</em> pequeno não implica que a associação seja importante na prática, e sua interpretação deve ser feita junto à magnitude estimada e ao intervalo de confiança.<span class="citation"><sup><a href="#ref-CurranEverett2010">252</a>,<a href="#ref-KnudsonLindsey2014">254</a></sup></span></p></li>
+<li><p>Amostras pequenas podem produzir baixa potência e estimativas instáveis, de modo que a ausência de significância não deve ser interpretada como evidência de ausência de associação.<span class="citation"><sup><a href="#ref-KnudsonLindsey2014">254</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-planejar-o-tamanho-amostral-e-comparar-correlações" class="section level3 hasAnchor" number="18.4.2">
 <h3><span class="header-section-number">18.4.2</span> Como planejar o tamanho amostral e comparar correlações?<a href="analise-correlacao.html#como-planejar-o-tamanho-amostral-e-comparar-correla%C3%A7%C3%B5es" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O planejamento amostral deve definir a associação de interesse, o nível de significância e a potência desejada, e cálculos para correlação múltipla podem ser feitos sob pressupostos distribucionais explícitos.<span class="citation"><sup><a href="#ref-GatsonisSampson1989">243</a></sup></span></p></li>
-<li><p>Comparações entre coeficientes exigem métodos que considerem se as correlações vêm de amostras independentes, de variáveis medidas nas mesmas pessoas ou de estratos distintos.<span class="citation"><sup><a href="#ref-Schober2018">236</a>,<a href="#ref-RubensteinDavis1999">244</a></sup></span></p></li>
-<li><p>Em dados estratificados, uma estimativa média ajustada pode resumir a associação entre estratos, desde que sua interpretação e o método de estimação sejam compatíveis com as diferenças entre eles.<span class="citation"><sup><a href="#ref-RubensteinDavis1999">244</a></sup></span></p></li>
-<li><p>Em amostras pequenas, o coeficiente amostral de Pearson pode apresentar viés, embora existam estimadores corrigidos sob condições específicas, como a normalidade bivariada.<span class="citation"><sup><a href="#ref-OlkinPratt1958">245</a></sup></span></p></li>
+<li><p>O planejamento amostral deve definir a associação de interesse, o nível de significância e a potência desejada, e cálculos para correlação múltipla podem ser feitos sob pressupostos distribucionais explícitos.<span class="citation"><sup><a href="#ref-GatsonisSampson1989">255</a></sup></span></p></li>
+<li><p>Comparações entre coeficientes exigem métodos que considerem se as correlações vêm de amostras independentes, de variáveis medidas nas mesmas pessoas ou de estratos distintos.<span class="citation"><sup><a href="#ref-Schober2018">248</a>,<a href="#ref-RubensteinDavis1999">256</a></sup></span></p></li>
+<li><p>Em dados estratificados, uma estimativa média ajustada pode resumir a associação entre estratos, desde que sua interpretação e o método de estimação sejam compatíveis com as diferenças entre eles.<span class="citation"><sup><a href="#ref-RubensteinDavis1999">256</a></sup></span></p></li>
+<li><p>Em amostras pequenas, o coeficiente amostral de Pearson pode apresentar viés, embora existam estimadores corrigidos sob condições específicas, como a normalidade bivariada.<span class="citation"><sup><a href="#ref-OlkinPratt1958">257</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div id="gloldmjuxs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -5056,43 +5088,43 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-Iacobucci2015" class="csl-entry">
-<div class="csl-left-margin">108. </div><div class="csl-right-inline">Iacobucci D, Posavac SS, Kardes FR, Schneider MJ, Popovich DL. Toward a More Nuanced Understanding of the Statistical Properties of a Median Split. <em>Journal of Consumer Psychology</em>. 2015;25(4):652–665. doi:<a href="https://doi.org/10.1016/j.jcps.2014.12.002">10.1016/j.jcps.2014.12.002</a></div>
+<div class="csl-left-margin">123. </div><div class="csl-right-inline">Iacobucci D, Posavac SS, Kardes FR, Schneider MJ, Popovich DL. Toward a More Nuanced Understanding of the Statistical Properties of a Median Split. <em>Journal of Consumer Psychology</em>. 2015;25(4):652–665. doi:<a href="https://doi.org/10.1016/j.jcps.2014.12.002">10.1016/j.jcps.2014.12.002</a></div>
 </div>
 <div id="ref-norman2010a" class="csl-entry">
-<div class="csl-left-margin">120. </div><div class="csl-right-inline">Norman G. Likert scales, levels of measurement and the <span>“</span>laws<span>”</span> of statistics. <em>Advances in Health Sciences Education</em>. 2010;15(5):625–632. doi:<a href="https://doi.org/10.1007/s10459-010-9222-y">10.1007/s10459-010-9222-y</a></div>
+<div class="csl-left-margin">135. </div><div class="csl-right-inline">Norman G. Likert scales, levels of measurement and the <span>“</span>laws<span>”</span> of statistics. <em>Advances in Health Sciences Education</em>. 2010;15(5):625–632. doi:<a href="https://doi.org/10.1007/s10459-010-9222-y">10.1007/s10459-010-9222-y</a></div>
 </div>
 <div id="ref-BlandAltman2003" class="csl-entry">
-<div class="csl-left-margin">131. </div><div class="csl-right-inline">Bland JM, Altman DG. Applying the right statistics: analyses of measurement studies. <em>Ultrasound in Obstetrics &amp; Gynecology</em>. 2003;22(1):85–93. doi:<a href="https://doi.org/10.1002/uog.122">10.1002/uog.122</a></div>
+<div class="csl-left-margin">146. </div><div class="csl-right-inline">Bland JM, Altman DG. Applying the right statistics: analyses of measurement studies. <em>Ultrasound in Obstetrics &amp; Gynecology</em>. 2003;22(1):85–93. doi:<a href="https://doi.org/10.1002/uog.122">10.1002/uog.122</a></div>
 </div>
 <div id="ref-Schober2018" class="csl-entry">
-<div class="csl-left-margin">236. </div><div class="csl-right-inline">Schober P, Boer C, Schwarte LA. Correlation coefficients: Appropriate use and interpretation. <em>Anesthesia and Analgesia</em>. 2018;126(5):1763–1768. doi:<a href="https://doi.org/10.1213/ANE.0000000000002864">10.1213/ANE.0000000000002864</a></div>
+<div class="csl-left-margin">248. </div><div class="csl-right-inline">Schober P, Boer C, Schwarte LA. Correlation coefficients: Appropriate use and interpretation. <em>Anesthesia and Analgesia</em>. 2018;126(5):1763–1768. doi:<a href="https://doi.org/10.1213/ANE.0000000000002864">10.1213/ANE.0000000000002864</a></div>
 </div>
 <div id="ref-Zou2003Correlation" class="csl-entry">
-<div class="csl-left-margin">237. </div><div class="csl-right-inline">Zou KH, Tuncali K, Silverman SG. Correlation and simple linear regression. <em>Radiology</em>. 2003;227(3):617–628. doi:<a href="https://doi.org/10.1148/radiol.2273011499">10.1148/radiol.2273011499</a></div>
+<div class="csl-left-margin">249. </div><div class="csl-right-inline">Zou KH, Tuncali K, Silverman SG. Correlation and simple linear regression. <em>Radiology</em>. 2003;227(3):617–628. doi:<a href="https://doi.org/10.1148/radiol.2273011499">10.1148/radiol.2273011499</a></div>
 </div>
 <div id="ref-Makowski2020Correlation" class="csl-entry">
-<div class="csl-left-margin">238. </div><div class="csl-right-inline">Makowski D, Ben-Shachar MS, Patil I, Lüdecke D. Methods and algorithms for correlation analysis in R. <em>Journal of Open Source Software</em>. 2020;5(51):2306. doi:<a href="https://doi.org/10.21105/joss.02306">10.21105/joss.02306</a></div>
+<div class="csl-left-margin">250. </div><div class="csl-right-inline">Makowski D, Ben-Shachar MS, Patil I, Lüdecke D. Methods and algorithms for correlation analysis in R. <em>Journal of Open Source Software</em>. 2020;5(51):2306. doi:<a href="https://doi.org/10.21105/joss.02306">10.21105/joss.02306</a></div>
 </div>
 <div id="ref-Liu2016Correlation" class="csl-entry">
-<div class="csl-left-margin">239. </div><div class="csl-right-inline">Liu J, Tang W, Chen G, Lu Y, Feng C, Tu XM. Correlation and agreement: Overview and clarification of competing concepts and measures. <em>Shanghai Archives of Psychiatry</em>. 2016;28(2):115–120. doi:<a href="https://doi.org/10.11919/j.issn.1002-0829.216045">10.11919/j.issn.1002-0829.216045</a></div>
+<div class="csl-left-margin">251. </div><div class="csl-right-inline">Liu J, Tang W, Chen G, Lu Y, Feng C, Tu XM. Correlation and agreement: Overview and clarification of competing concepts and measures. <em>Shanghai Archives of Psychiatry</em>. 2016;28(2):115–120. doi:<a href="https://doi.org/10.11919/j.issn.1002-0829.216045">10.11919/j.issn.1002-0829.216045</a></div>
 </div>
 <div id="ref-CurranEverett2010" class="csl-entry">
-<div class="csl-left-margin">240. </div><div class="csl-right-inline">Curran-Everett D. Explorations in statistics: Correlation. <em>Advances in Physiology Education</em>. 2010;34(4):186–191. doi:<a href="https://doi.org/10.1152/advan.00068.2010">10.1152/advan.00068.2010</a></div>
+<div class="csl-left-margin">252. </div><div class="csl-right-inline">Curran-Everett D. Explorations in statistics: Correlation. <em>Advances in Physiology Education</em>. 2010;34(4):186–191. doi:<a href="https://doi.org/10.1152/advan.00068.2010">10.1152/advan.00068.2010</a></div>
 </div>
 <div id="ref-Fisher1915" class="csl-entry">
-<div class="csl-left-margin">241. </div><div class="csl-right-inline">Fisher RA. Frequency Distribution of the Values of the Correlation Coefficient in Samples from an Indefinitely Large Population. <em>Biometrika</em>. 1915;10(4):507–521. <a href="https://www.jstor.org/stable/2331838">https://www.jstor.org/stable/2331838.</a></div>
+<div class="csl-left-margin">253. </div><div class="csl-right-inline">Fisher RA. Frequency Distribution of the Values of the Correlation Coefficient in Samples from an Indefinitely Large Population. <em>Biometrika</em>. 1915;10(4):507–521. <a href="https://www.jstor.org/stable/2331838">https://www.jstor.org/stable/2331838.</a></div>
 </div>
 <div id="ref-KnudsonLindsey2014" class="csl-entry">
-<div class="csl-left-margin">242. </div><div class="csl-right-inline">Knudson DV, Lindsey C. Type I and Type II errors in correlations of various sample sizes. <em>Comprehensive Psychology</em>. 2014;3:1. doi:<a href="https://doi.org/10.2466/03.CP.3.1">10.2466/03.CP.3.1</a></div>
+<div class="csl-left-margin">254. </div><div class="csl-right-inline">Knudson DV, Lindsey C. Type I and Type II errors in correlations of various sample sizes. <em>Comprehensive Psychology</em>. 2014;3:1. doi:<a href="https://doi.org/10.2466/03.CP.3.1">10.2466/03.CP.3.1</a></div>
 </div>
 <div id="ref-GatsonisSampson1989" class="csl-entry">
-<div class="csl-left-margin">243. </div><div class="csl-right-inline">Gatsonis C, Sampson AR. Multiple correlation: Exact power and sample size calculations. <em>Psychological Bulletin</em>. 1989;106(3):516–524. doi:<a href="https://doi.org/10.1037/0033-2909.106.3.516">10.1037/0033-2909.106.3.516</a></div>
+<div class="csl-left-margin">255. </div><div class="csl-right-inline">Gatsonis C, Sampson AR. Multiple correlation: Exact power and sample size calculations. <em>Psychological Bulletin</em>. 1989;106(3):516–524. doi:<a href="https://doi.org/10.1037/0033-2909.106.3.516">10.1037/0033-2909.106.3.516</a></div>
 </div>
 <div id="ref-RubensteinDavis1999" class="csl-entry">
-<div class="csl-left-margin">244. </div><div class="csl-right-inline">Rubenstein LM, Davis CS. Estimation of the average correlation coefficient for stratified bivariate data. <em>Statistics in Medicine</em>. 1999;18(5):567–580. doi:<a href="https://doi.org/10.1002/(SICI)1097-0258(19990315)18:5%3C567::AID-SIM52%3E3.0.CO;2-F">10.1002/(SICI)1097-0258(19990315)18:5&lt;567::AID-SIM52&gt;3.0.CO;2-F</a></div>
+<div class="csl-left-margin">256. </div><div class="csl-right-inline">Rubenstein LM, Davis CS. Estimation of the average correlation coefficient for stratified bivariate data. <em>Statistics in Medicine</em>. 1999;18(5):567–580. doi:<a href="https://doi.org/10.1002/(SICI)1097-0258(19990315)18:5%3C567::AID-SIM52%3E3.0.CO;2-F">10.1002/(SICI)1097-0258(19990315)18:5&lt;567::AID-SIM52&gt;3.0.CO;2-F</a></div>
 </div>
 <div id="ref-OlkinPratt1958" class="csl-entry">
-<div class="csl-left-margin">245. </div><div class="csl-right-inline">Olkin I, Pratt JW. Unbiased estimation of certain correlation coefficients. <em>The Annals of Mathematical Statistics</em>. 1958;29(1):201–211. doi:<a href="https://doi.org/10.1214/aoms/1177706717">10.1214/aoms/1177706717</a></div>
+<div class="csl-left-margin">257. </div><div class="csl-right-inline">Olkin I, Pratt JW. Unbiased estimation of certain correlation coefficients. <em>The Annals of Mathematical Statistics</em>. 1958;29(1):201–211. doi:<a href="https://doi.org/10.1214/aoms/1177706717">10.1214/aoms/1177706717</a></div>
 </div>
 </div>
             </section>

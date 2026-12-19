@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,52 +3057,52 @@ div.csl-indent {
 <div id="o-que-é-plano-de-análise-estatística" class="section level3 hasAnchor" number="55.1.1">
 <h3><span class="header-section-number">55.1.1</span> O que é plano de análise estatística?<a href="plano-analise.html#o-que-%C3%A9-plano-de-an%C3%A1lise-estat%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O plano de análise estatística é um documento que descreve, de forma pré-especificada, os métodos estatísticos que serão utilizados para analisar os dados de um estudo científico.<span class="citation"><sup><a href="#ref-Gamble2017">16</a></sup></span></p></li>
-<li><p>O plano de análise estatística define como os dados serão analisados, quais estimativas serão produzidas, quais populações serão consideradas, como eventos intercorrentes serão tratados e quais procedimentos serão usados para lidar com dados incompletos.<span class="citation"><sup><a href="#ref-Gamble2017">16</a></sup></span></p></li>
+<li><p>O plano de análise estatística é um documento que descreve, de forma pré-especificada, os métodos estatísticos que serão utilizados para analisar os dados de um estudo científico.<span class="citation"><sup><a href="#ref-Gamble2017">18</a></sup></span></p></li>
+<li><p>O plano de análise estatística define como os dados serão analisados, quais estimativas serão produzidas, quais populações serão consideradas, como eventos intercorrentes serão tratados e quais procedimentos serão usados para lidar com dados incompletos.<span class="citation"><sup><a href="#ref-Gamble2017">18</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-a-relação-entre-pergunta-científica-e-plano-de-análise" class="section level3 hasAnchor" number="55.1.2">
 <h3><span class="header-section-number">55.1.2</span> Qual é a relação entre pergunta científica e plano de análise?<a href="plano-analise.html#qual-%C3%A9-a-rela%C3%A7%C3%A3o-entre-pergunta-cient%C3%ADfica-e-plano-de-an%C3%A1lise" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O plano de análise estatística deve ser consequência direta da pergunta científica do estudo e não apenas da disponibilidade dos dados ou da familiaridade com determinados métodos analíticos.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>Perguntas cientificamente distintas exigem estimativas distintas, mesmo quando os dados observados são os mesmos.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>A ausência de uma definição explícita da pergunta científica pode resultar em análises tecnicamente corretas, porém conceitualmente desalinhadas com o objetivo do estudo.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>O plano de análise estatística deve ser consequência direta da pergunta científica do estudo e não apenas da disponibilidade dos dados ou da familiaridade com determinados métodos analíticos.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>Perguntas cientificamente distintas exigem estimativas distintas, mesmo quando os dados observados são os mesmos.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>A ausência de uma definição explícita da pergunta científica pode resultar em análises tecnicamente corretas, porém conceitualmente desalinhadas com o objetivo do estudo.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-a-pré-especificação-do-plano-de-análise-é-fundamental" class="section level3 hasAnchor" number="55.1.3">
 <h3><span class="header-section-number">55.1.3</span> Por que a pré-especificação do plano de análise é fundamental?<a href="plano-analise.html#por-que-a-pr%C3%A9-especifica%C3%A7%C3%A3o-do-plano-de-an%C3%A1lise-%C3%A9-fundamental" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A pré-especificação do plano de análise estatística reduz o risco de flexibilidade analítica, <em>data dredging</em> e <em>p-hacking</em>, inclusive os problemas de multiplicidade e seleção de análises que distorcem a interpretação dos P-valores.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-WangLong2022">383</a>,<a href="#ref-VidgenYasseri2016">411</a></sup></span></p></li>
-<li><p>Quando a análise envolver seleção de preditores, definir previamente as variáveis candidatas e o modelo principal ajuda a evitar que a mesma amostra seja usada tanto para escolher o modelo quanto para apresentar seus testes como confirmatórios.<span class="citation"><sup><a href="#ref-freedman1983">304</a></sup></span></p></li>
-<li><p>A pré-especificação permite distinguir análises confirmatórias de análises exploratórias, preservando a interpretação inferencial dos resultados.<span class="citation"><sup><a href="#ref-Gamble2017">16</a></sup></span></p></li>
-<li><p>Em estudos clínicos e observacionais, a existência de um SAP claro fortalece a avaliação crítica da qualidade metodológica do estudo.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>A pré-especificação do plano de análise estatística reduz o risco de flexibilidade analítica, <em>data dredging</em> e <em>p-hacking</em>, inclusive os problemas de multiplicidade e seleção de análises que distorcem a interpretação dos P-valores.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-WangLong2022">395</a>,<a href="#ref-VidgenYasseri2016">423</a></sup></span></p></li>
+<li><p>Quando a análise envolver seleção de preditores, definir previamente as variáveis candidatas e o modelo principal ajuda a evitar que a mesma amostra seja usada tanto para escolher o modelo quanto para apresentar seus testes como confirmatórios.<span class="citation"><sup><a href="#ref-freedman1983">316</a></sup></span></p></li>
+<li><p>A pré-especificação permite distinguir análises confirmatórias de análises exploratórias, preservando a interpretação inferencial dos resultados.<span class="citation"><sup><a href="#ref-Gamble2017">18</a></sup></span></p></li>
+<li><p>Em estudos clínicos e observacionais, a existência de um SAP claro fortalece a avaliação crítica da qualidade metodológica do estudo.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-decisões-estatísticas-devem-ser-planejadas" class="section level3 hasAnchor" number="55.1.4">
 <h3><span class="header-section-number">55.1.4</span> Quais decisões estatísticas devem ser planejadas?<a href="plano-analise.html#quais-decis%C3%B5es-estat%C3%ADsticas-devem-ser-planejadas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Planejamento amostral: definir o desfecho principal, o desenho do estudo, a diferença de interesse e a variabilidade esperada para justificar o tamanho amostral. Prever perdas e exclusões antes da coleta.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
-<li><p>Alocação e unidade de análise: em estudos experimentais, descrever o procedimento de randomização. Identificar as unidades experimentais e considerar a dependência quando houver medidas repetidas ou observações agrupadas.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
-<li><p>Resumo dos dados: apresentar frequências para variáveis categóricas e escolher medidas de centro e dispersão compatíveis com a escala e a distribuição dos dados. O desvio-padrão descreve a variabilidade entre observações; o erro-padrão descreve a precisão da média estimada, não a dispersão dos dados.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
+<li><p>Planejamento amostral: definir o desfecho principal, o desenho do estudo, a diferença de interesse e a variabilidade esperada para justificar o tamanho amostral. Prever perdas e exclusões antes da coleta.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
+<li><p>Alocação e unidade de análise: em estudos experimentais, descrever o procedimento de randomização. Identificar as unidades experimentais e considerar a dependência quando houver medidas repetidas ou observações agrupadas.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
+<li><p>Resumo dos dados: apresentar frequências para variáveis categóricas e escolher medidas de centro e dispersão compatíveis com a escala e a distribuição dos dados. O desvio-padrão descreve a variabilidade entre observações; o erro-padrão descreve a precisão da média estimada, não a dispersão dos dados.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
 <li><p>Escolha dos métodos: selecionar os testes de acordo com a pergunta, o delineamento, o tipo de desfecho e os pressupostos pertinentes.</p></li>
-<li><p>Para medidas repetidas, usar métodos que considerem a dependência entre observações.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
-<li><p>Planeje também como tratar comparações múltiplas entre grupos, desfechos ou hipóteses.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
-<li><p>Para três ou mais grupos independentes, planeje uma ANOVA e comparações pós-teste apropriadas em vez de aplicar vários testes <em>t</em> par a par.<span class="citation"><sup><a href="#ref-VetterMascha2018">436</a></sup></span></p></li>
-<li><p>Para medições sequenciais, planeje um método de medidas repetidas que considere a dependência entre observações e avalie a interação grupo × tempo quando ela corresponder à pergunta científica.<span class="citation"><sup><a href="#ref-VetterMascha2018">436</a></sup></span></p></li>
-<li><p>As decisões devem ser justificadas e registradas antes de interpretar os resultados.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span></p></li>
-<li><p>A escolha posterior dos métodos em função dos padrões observados pode aumentar a flexibilidade analítica e dificultar a distinção entre análises confirmatórias e exploratórias.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-Yan2017">511</a></sup></span>]</p></li>
+<li><p>Para medidas repetidas, usar métodos que considerem a dependência entre observações.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
+<li><p>Planeje também como tratar comparações múltiplas entre grupos, desfechos ou hipóteses.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
+<li><p>Para três ou mais grupos independentes, planeje uma ANOVA e comparações pós-teste apropriadas em vez de aplicar vários testes <em>t</em> par a par.<span class="citation"><sup><a href="#ref-VetterMascha2018">448</a></sup></span></p></li>
+<li><p>Para medições sequenciais, planeje um método de medidas repetidas que considere a dependência entre observações e avalie a interação grupo × tempo quando ela corresponder à pergunta científica.<span class="citation"><sup><a href="#ref-VetterMascha2018">448</a></sup></span></p></li>
+<li><p>As decisões devem ser justificadas e registradas antes de interpretar os resultados.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span></p></li>
+<li><p>A escolha posterior dos métodos em função dos padrões observados pode aumentar a flexibilidade analítica e dificultar a distinção entre análises confirmatórias e exploratórias.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-Yan2017">527</a></sup></span>]</p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-o-plano-de-análise-lida-com-dados-perdidos" class="section level3 hasAnchor" number="55.1.5">
 <h3><span class="header-section-number">55.1.5</span> Como o plano de análise lida com dados perdidos?<a href="plano-analise.html#como-o-plano-de-an%C3%A1lise-lida-com-dados-perdidos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O tratamento de dados perdidos deve ser especificado no plano de análise estatística de forma explícita e justificada.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>A escolha do método de tratamento de dados perdidos está diretamente relacionada ao estimando de interesse e às suposições feitas sobre o mecanismo de ausência dos dados.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>Métodos como imputação múltipla, análise de casos completos ou modelos baseados em máxima verossimilhança não são intercambiáveis do ponto de vista conceitual e podem corresponder a estimandos distintos.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>O tratamento de dados perdidos deve ser especificado no plano de análise estatística de forma explícita e justificada.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>A escolha do método de tratamento de dados perdidos está diretamente relacionada ao estimando de interesse e às suposições feitas sobre o mecanismo de ausência dos dados.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>Métodos como imputação múltipla, análise de casos completos ou modelos baseados em máxima verossimilhança não são intercambiáveis do ponto de vista conceitual e podem corresponder a estimandos distintos.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3081,33 +3113,33 @@ div.csl-indent {
 <div id="o-que-é-fluxo-estatístico" class="section level3 hasAnchor" number="55.2.1">
 <h3><span class="header-section-number">55.2.1</span> O que é fluxo estatístico?<a href="plano-analise.html#o-que-%C3%A9-fluxo-estat%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Fluxo (<em>workflow</em>) estatístico é o conjunto de etapas iterativas utilizadas para transformar uma pergunta científica em evidência quantitativa confiável.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Diferentemente da visão tradicional centrada em um único modelo estatístico, o workflow reconhece que a análise envolve múltiplos ciclos de exploração, modelagem, diagnóstico, revisão de pressupostos e interpretação.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>O objetivo do workflow não é apenas produzir estimativas, mas compreender a relação entre dados, modelos, suposições e conclusões científicas.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
+<li><p>Fluxo (<em>workflow</em>) estatístico é o conjunto de etapas iterativas utilizadas para transformar uma pergunta científica em evidência quantitativa confiável.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Diferentemente da visão tradicional centrada em um único modelo estatístico, o workflow reconhece que a análise envolve múltiplos ciclos de exploração, modelagem, diagnóstico, revisão de pressupostos e interpretação.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>O objetivo do workflow não é apenas produzir estimativas, mas compreender a relação entre dados, modelos, suposições e conclusões científicas.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-etapas-costumam-compor-um-workflow-estatístico" class="section level3 hasAnchor" number="55.2.2">
 <h3><span class="header-section-number">55.2.2</span> Quais etapas costumam compor um workflow estatístico?<a href="plano-analise.html#quais-etapas-costumam-compor-um-workflow-estat%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Formulação da pergunta científica.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Definição do estimando.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Planejamento da coleta e mensuração dos dados.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Construção do modelo estatístico.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Avaliação da qualidade dos dados.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Diagnóstico do modelo e verificação de pressupostos.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Análises de sensibilidade.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Interpretação dos resultados à luz dos objetivos científicos.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>Comunicação transparente das limitações e incertezas.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
+<li><p>Formulação da pergunta científica.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Definição do estimando.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Planejamento da coleta e mensuração dos dados.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Construção do modelo estatístico.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Avaliação da qualidade dos dados.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Diagnóstico do modelo e verificação de pressupostos.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Análises de sensibilidade.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Interpretação dos resultados à luz dos objetivos científicos.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>Comunicação transparente das limitações e incertezas.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-o-workflow-é-importante-para-um-plano-de-análise-estatística" class="section level3 hasAnchor" number="55.2.3">
 <h3><span class="header-section-number">55.2.3</span> Por que o workflow é importante para um Plano de Análise Estatística?<a href="plano-analise.html#por-que-o-workflow-%C3%A9-importante-para-um-plano-de-an%C3%A1lise-estat%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O plano de análise estatística não deve ser visto apenas como uma lista de testes estatísticos, mas como parte de um processo mais amplo de produção de evidências científicas.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>A documentação explícita do workflow aumenta a transparência, a reprodutibilidade e a credibilidade das conclusões do estudo.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
-<li><p>O workflow ajuda a distinguir decisões pré-especificadas de decisões tomadas após a observação dos dados.<span class="citation"><sup><a href="#ref-gelman2026">512</a></sup></span></p></li>
+<li><p>O plano de análise estatística não deve ser visto apenas como uma lista de testes estatísticos, mas como parte de um processo mais amplo de produção de evidências científicas.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>A documentação explícita do workflow aumenta a transparência, a reprodutibilidade e a credibilidade das conclusões do estudo.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
+<li><p>O workflow ajuda a distinguir decisões pré-especificadas de decisões tomadas após a observação dos dados.<span class="citation"><sup><a href="#ref-gelman2026">528</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3118,68 +3150,68 @@ div.csl-indent {
 <div id="o-que-são-estimandos-e-por-que-eles-são-importantes" class="section level3 hasAnchor" number="55.3.1">
 <h3><span class="header-section-number">55.3.1</span> O que são estimandos e por que eles são importantes?<a href="plano-analise.html#o-que-s%C3%A3o-estimandos-e-por-que-eles-s%C3%A3o-importantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um estimando define precisamente o efeito ou quantidade de interesse que se pretende estimar em um estudo.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>A definição explícita do estimando reduz ambiguidades frequentes em análises estatísticas, como interpretações divergentes entre análises por intenção de tratar, por protocolo ou análises com imputação de dados.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>Um estimando define precisamente o efeito ou quantidade de interesse que se pretende estimar em um estudo.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>A definição explícita do estimando reduz ambiguidades frequentes em análises estatísticas, como interpretações divergentes entre análises por intenção de tratar, por protocolo ou análises com imputação de dados.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-a-diferença-entre-estimando-teórico-e-estimando-empírico" class="section level3 hasAnchor" number="55.3.2">
 <h3><span class="header-section-number">55.3.2</span> Qual é a diferença entre estimando teórico e estimando empírico?<a href="plano-analise.html#qual-%C3%A9-a-diferen%C3%A7a-entre-estimando-te%C3%B3rico-e-estimando-emp%C3%ADrico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O estimando teórico é a quantidade de interesse definida em termos conceituais, podendo envolver contrafactuais ou quantidades não observáveis (por exemplo, o efeito médio de um tratamento na população-alvo).<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>O estimando empírico é a quantidade que pode ser expressa apenas com dados observáveis e que se conecta ao estimando teórico por meio de suposições de identificação.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>A distinção entre estimando teórico e empírico torna explícitas as suposições necessárias para interpretar uma estimativa como evidência sobre uma questão científica.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Essa distinção evita que o leitor confunda uma associação observada com o efeito causal pretendido.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
+<li><p>O estimando teórico é a quantidade de interesse definida em termos conceituais, podendo envolver contrafactuais ou quantidades não observáveis (por exemplo, o efeito médio de um tratamento na população-alvo).<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>O estimando empírico é a quantidade que pode ser expressa apenas com dados observáveis e que se conecta ao estimando teórico por meio de suposições de identificação.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>A distinção entre estimando teórico e empírico torna explícitas as suposições necessárias para interpretar uma estimativa como evidência sobre uma questão científica.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Essa distinção evita que o leitor confunda uma associação observada com o efeito causal pretendido.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-definir-o-estimando-antes-do-método-estatístico" class="section level3 hasAnchor" number="55.3.3">
 <h3><span class="header-section-number">55.3.3</span> Por que definir o estimando antes do método estatístico?<a href="plano-analise.html#por-que-definir-o-estimando-antes-do-m%C3%A9todo-estat%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Todo estudo quantitativo deve ser capaz de responder explicitamente à pergunta: qual é o seu estimando?<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>O estimando é o objeto de interesse — a quantidade precisa sobre a qual desejamos fazer inferência — e não deve ser confundido com o coeficiente de um modelo específico.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Definir o objetivo dentro de um modelo (por exemplo, “o coeficiente da regressão logística”) restringe artificialmente a pergunta científica ao formato daquele modelo estatístico.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Ao declarar o estimando fora do modelo estatístico (por exemplo, uma diferença média populacional ou um efeito causal médio), ampliamos as possibilidades metodológicas e fortalecemos a conexão entre teoria e evidência empírica.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
+<li><p>Todo estudo quantitativo deve ser capaz de responder explicitamente à pergunta: qual é o seu estimando?<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>O estimando é o objeto de interesse — a quantidade precisa sobre a qual desejamos fazer inferência — e não deve ser confundido com o coeficiente de um modelo específico.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Definir o objetivo dentro de um modelo (por exemplo, “o coeficiente da regressão logística”) restringe artificialmente a pergunta científica ao formato daquele modelo estatístico.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Ao declarar o estimando fora do modelo estatístico (por exemplo, uma diferença média populacional ou um efeito causal médio), ampliamos as possibilidades metodológicas e fortalecemos a conexão entre teoria e evidência empírica.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-componentes-devem-ser-definidos-em-um-estimando" class="section level3 hasAnchor" number="55.3.4">
 <h3><span class="header-section-number">55.3.4</span> Quais componentes devem ser definidos em um estimando?<a href="plano-analise.html#quais-componentes-devem-ser-definidos-em-um-estimando" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Quantidade específica por unidade (por exemplo, desfecho observado ou potencial sob intervenção).<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>População-alvo à qual a inferência se refere.<span class="citation"><sup><a href="#ref-kahan2024">17</a>,<a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Variável de interesse (desfecho).<span class="citation"><sup><a href="#ref-kahan2024">17</a>,<a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Forma de tratamento de eventos intercorrentes (por exemplo, abandono do tratamento, uso de terapias concomitantes ou morte).<span class="citation"><sup><a href="#ref-kahan2024">17</a>,<a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Medida resumo que expressa o efeito de interesse (por exemplo, diferença de médias, razão de riscos ou razão de chances).<span class="citation"><sup><a href="#ref-kahan2024">17</a>,<a href="#ref-lundberg2021">513</a></sup></span></p></li>
+<li><p>Quantidade específica por unidade (por exemplo, desfecho observado ou potencial sob intervenção).<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>População-alvo à qual a inferência se refere.<span class="citation"><sup><a href="#ref-kahan2024">33</a>,<a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Variável de interesse (desfecho).<span class="citation"><sup><a href="#ref-kahan2024">33</a>,<a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Forma de tratamento de eventos intercorrentes (por exemplo, abandono do tratamento, uso de terapias concomitantes ou morte).<span class="citation"><sup><a href="#ref-kahan2024">33</a>,<a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Medida resumo que expressa o efeito de interesse (por exemplo, diferença de médias, razão de riscos ou razão de chances).<span class="citation"><sup><a href="#ref-kahan2024">33</a>,<a href="#ref-lundberg2021">529</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-a-relação-entre-estimando-estimador-e-método-estatístico" class="section level3 hasAnchor" number="55.3.5">
 <h3><span class="header-section-number">55.3.5</span> Qual é a relação entre estimando, estimador e método estatístico?<a href="plano-analise.html#qual-%C3%A9-a-rela%C3%A7%C3%A3o-entre-estimando-estimador-e-m%C3%A9todo-estat%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O estimando descreve o que se deseja estimar.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>O estimador descreve como o estimando será estimado a partir dos dados observados.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>O método estatístico descreve o procedimento matemático e computacional usado para calcular o estimador.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
-<li><p>Diferentes métodos estatísticos podem produzir estimativas válidas para o mesmo estimando, assim como o mesmo método pode estimar estimandos diferentes, dependendo das decisões analíticas adotadas.<span class="citation"><sup><a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>O estimando descreve o que se deseja estimar.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>O estimador descreve como o estimando será estimado a partir dos dados observados.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>O método estatístico descreve o procedimento matemático e computacional usado para calcular o estimador.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
+<li><p>Diferentes métodos estatísticos podem produzir estimativas válidas para o mesmo estimando, assim como o mesmo método pode estimar estimandos diferentes, dependendo das decisões analíticas adotadas.<span class="citation"><sup><a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-a-definição-explícita-do-estimando-melhora-o-plano-de-análise-estatística" class="section level3 hasAnchor" number="55.3.6">
 <h3><span class="header-section-number">55.3.6</span> Como a definição explícita do estimando melhora o Plano de Análise Estatística?<a href="plano-analise.html#como-a-defini%C3%A7%C3%A3o-expl%C3%ADcita-do-estimando-melhora-o-plano-de-an%C3%A1lise-estat%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Obriga o pesquisador a declarar a pergunta científica em termos formais antes da escolha do método.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Separa claramente três decisões distintas: definir o estimando teórico, estabelecer o estimando empírico sob hipóteses de identificação e escolher a estratégia de estimação.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Reduz ambiguidades interpretativas, especialmente em estudos observacionais.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Facilita a avaliação crítica por revisores e leitores, pois torna explícitas as suposições necessárias para que a evidência empírica sustente a conclusão teórica.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
+<li><p>Obriga o pesquisador a declarar a pergunta científica em termos formais antes da escolha do método.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Separa claramente três decisões distintas: definir o estimando teórico, estabelecer o estimando empírico sob hipóteses de identificação e escolher a estratégia de estimação.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Reduz ambiguidades interpretativas, especialmente em estudos observacionais.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Facilita a avaliação crítica por revisores e leitores, pois torna explícitas as suposições necessárias para que a evidência empírica sustente a conclusão teórica.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-o-estimando-deve-existir-fora-do-modelo-estatístico" class="section level3 hasAnchor" number="55.3.7">
 <h3><span class="header-section-number">55.3.7</span> Por que o estimando deve existir fora do modelo estatístico?<a href="plano-analise.html#por-que-o-estimando-deve-existir-fora-do-modelo-estat%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O estimando deve ser definido independentemente do modelo estatístico que será utilizado para estimá-lo.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>Quando o objetivo científico é formulado como um parâmetro específico de um modelo (por exemplo, um coeficiente de regressão), a pergunta científica passa a depender das suposições daquele modelo.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
-<li><p>A definição do estimando fora do modelo amplia o espaço de possíveis estratégias analíticas e permite avaliar métodos alternativos sob os mesmos objetivos científicos.<span class="citation"><sup><a href="#ref-lundberg2021">513</a></sup></span></p></li>
+<li><p>O estimando deve ser definido independentemente do modelo estatístico que será utilizado para estimá-lo.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>Quando o objetivo científico é formulado como um parâmetro específico de um modelo (por exemplo, um coeficiente de regressão), a pergunta científica passa a depender das suposições daquele modelo.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
+<li><p>A definição do estimando fora do modelo amplia o espaço de possíveis estratégias analíticas e permite avaliar métodos alternativos sob os mesmos objetivos científicos.<span class="citation"><sup><a href="#ref-lundberg2021">529</a></sup></span></p></li>
 <li><p>No contexto de um plano de análise estatística, isso significa que o método é escolhido para estimar o estimando — e não o estimando para justificar o método.</p></li>
 </ul>
 <p><br></p>
@@ -3191,7 +3223,7 @@ div.csl-indent {
 <div id="quais-diretrizes-orientam-o-relato-de-planos-de-análise-estatística" class="section level3 hasAnchor" number="55.4.1">
 <h3><span class="header-section-number">55.4.1</span> Quais diretrizes orientam o relato de planos de análise estatística?<a href="plano-analise.html#quais-diretrizes-orientam-o-relato-de-planos-de-an%C3%A1lise-estat%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><em>Guidelines for the Content of Statistical Analysis Plans in Clinical Trials</em>.<span class="citation"><sup><a href="#ref-Gamble2017">16</a></sup></span></li>
+<li><em>Guidelines for the Content of Statistical Analysis Plans in Clinical Trials</em>.<span class="citation"><sup><a href="#ref-Gamble2017">18</a></sup></span></li>
 </ul>
 <p><br></p>
 <style>
@@ -3227,31 +3259,31 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-Gamble2017" class="csl-entry">
-<div class="csl-left-margin">16. </div><div class="csl-right-inline">Gamble C, Krishan A, Stocken D, et al. Guidelines for the Content of Statistical Analysis Plans in Clinical Trials. <em>JAMA</em>. 2017;318(23):2337. doi:<a href="https://doi.org/10.1001/jama.2017.18556">10.1001/jama.2017.18556</a></div>
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Gamble C, Krishan A, Stocken D, et al. Guidelines for the Content of Statistical Analysis Plans in Clinical Trials. <em>JAMA</em>. 2017;318(23):2337. doi:<a href="https://doi.org/10.1001/jama.2017.18556">10.1001/jama.2017.18556</a></div>
 </div>
 <div id="ref-kahan2024" class="csl-entry">
-<div class="csl-left-margin">17. </div><div class="csl-right-inline">Kahan BC, Hindley J, Edwards M, Cro S, Morris TP. The estimands framework: a primer on the ICH E9(R1) addendum. <em>BMJ</em>. janeiro 2024:e076316. doi:<a href="https://doi.org/10.1136/bmj-2023-076316">10.1136/bmj-2023-076316</a></div>
+<div class="csl-left-margin">33. </div><div class="csl-right-inline">Kahan BC, Hindley J, Edwards M, Cro S, Morris TP. The estimands framework: a primer on the ICH E9(R1) addendum. <em>BMJ</em>. janeiro 2024:e076316. doi:<a href="https://doi.org/10.1136/bmj-2023-076316">10.1136/bmj-2023-076316</a></div>
 </div>
 <div id="ref-freedman1983" class="csl-entry">
-<div class="csl-left-margin">304. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
+<div class="csl-left-margin">316. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
 </div>
 <div id="ref-WangLong2022" class="csl-entry">
-<div class="csl-left-margin">383. </div><div class="csl-right-inline">Wang M, Long Q. Addressing Common Misuses and Pitfalls of <span>P</span> Values in Biomedical Research. <em>Cancer Research</em>. 2022;82(14):2674–2677. doi:<a href="https://doi.org/10.1158/0008-5472.CAN-21-2978">10.1158/0008-5472.CAN-21-2978</a></div>
+<div class="csl-left-margin">395. </div><div class="csl-right-inline">Wang M, Long Q. Addressing Common Misuses and Pitfalls of <span>P</span> Values in Biomedical Research. <em>Cancer Research</em>. 2022;82(14):2674–2677. doi:<a href="https://doi.org/10.1158/0008-5472.CAN-21-2978">10.1158/0008-5472.CAN-21-2978</a></div>
 </div>
 <div id="ref-VidgenYasseri2016" class="csl-entry">
-<div class="csl-left-margin">411. </div><div class="csl-right-inline">Vidgen B, Yasseri T. <span>P</span>-Values: Misunderstood and Misused. <em>Frontiers in Physics</em>. 2016;4:6. doi:<a href="https://doi.org/10.3389/fphy.2016.00006">10.3389/fphy.2016.00006</a></div>
+<div class="csl-left-margin">423. </div><div class="csl-right-inline">Vidgen B, Yasseri T. <span>P</span>-Values: Misunderstood and Misused. <em>Frontiers in Physics</em>. 2016;4:6. doi:<a href="https://doi.org/10.3389/fphy.2016.00006">10.3389/fphy.2016.00006</a></div>
 </div>
 <div id="ref-VetterMascha2018" class="csl-entry">
-<div class="csl-left-margin">436. </div><div class="csl-right-inline">Vetter TR, Mascha EJ. Unadjusted Bivariate Two-Group Comparisons: When Simpler is Better. <em>Anesthesia and Analgesia</em>. 2018;126(1):338–342. doi:<a href="https://doi.org/10.1213/ANE.0000000000002636">10.1213/ANE.0000000000002636</a></div>
+<div class="csl-left-margin">448. </div><div class="csl-right-inline">Vetter TR, Mascha EJ. Unadjusted Bivariate Two-Group Comparisons: When Simpler is Better. <em>Anesthesia and Analgesia</em>. 2018;126(1):338–342. doi:<a href="https://doi.org/10.1213/ANE.0000000000002636">10.1213/ANE.0000000000002636</a></div>
 </div>
 <div id="ref-Yan2017" class="csl-entry">
-<div class="csl-left-margin">511. </div><div class="csl-right-inline">Yan F, Mayberry R, Li Y. Statistical methods and common problems in medical or biomedical science research. <em>International Journal of Physiology, Pathophysiology and Pharmacology</em>. 2017;9(5):157–163.</div>
+<div class="csl-left-margin">527. </div><div class="csl-right-inline">Yan F, Mayberry R, Li Y. Statistical methods and common problems in medical or biomedical science research. <em>International Journal of Physiology, Pathophysiology and Pharmacology</em>. 2017;9(5):157–163.</div>
 </div>
 <div id="ref-gelman2026" class="csl-entry">
-<div class="csl-left-margin">512. </div><div class="csl-right-inline">Gelman A, Vehtari A, McElreath R. Statistical workflow. <em>Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences</em>. 2026;384(2321). doi:<a href="https://doi.org/10.1098/rsta.2025.0293">10.1098/rsta.2025.0293</a></div>
+<div class="csl-left-margin">528. </div><div class="csl-right-inline">Gelman A, Vehtari A, McElreath R. Statistical workflow. <em>Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences</em>. 2026;384(2321). doi:<a href="https://doi.org/10.1098/rsta.2025.0293">10.1098/rsta.2025.0293</a></div>
 </div>
 <div id="ref-lundberg2021" class="csl-entry">
-<div class="csl-left-margin">513. </div><div class="csl-right-inline">Lundberg I, Johnson R, Stewart BM. What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory. <em>American Sociological Review</em>. 2021;86(3):532–565. doi:<a href="https://doi.org/10.1177/00031224211004187">10.1177/00031224211004187</a></div>
+<div class="csl-left-margin">529. </div><div class="csl-right-inline">Lundberg I, Johnson R, Stewart BM. What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory. <em>American Sociological Review</em>. 2021;86(3):532–565. doi:<a href="https://doi.org/10.1177/00031224211004187">10.1177/00031224211004187</a></div>
 </div>
 </div>
             </section>

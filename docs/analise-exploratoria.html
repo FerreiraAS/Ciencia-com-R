@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,25 +3057,25 @@ div.csl-indent {
 <div id="o-que-é-análise-exploratória-de-dados" class="section level3 hasAnchor" number="17.1.1">
 <h3><span class="header-section-number">17.1.1</span> O que é análise exploratória de dados?<a href="analise-exploratoria.html#o-que-%C3%A9-an%C3%A1lise-explorat%C3%B3ria-de-dados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Análise exploratória de dados consiste em um processo iterativo de elaboração e interpretação da síntese de dados, tabelas e gráficos, considerando os aspectos teóricos do estudo.<span class="citation"><sup><a href="#ref-Ferketich1986">215</a></sup></span></p></li>
-<li><p>Análise exploratória deve ser separada da análise inferencial de testes de hipóteses; a decisão sobre os modelos a testar deve ser feita <em>a priori</em>.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></p></li>
+<li><p>Análise exploratória de dados consiste em um processo iterativo de elaboração e interpretação da síntese de dados, tabelas e gráficos, considerando os aspectos teóricos do estudo.<span class="citation"><sup><a href="#ref-Ferketich1986">228</a></sup></span></p></li>
+<li><p>Análise exploratória deve ser separada da análise inferencial de testes de hipóteses; a decisão sobre os modelos a testar deve ser feita <em>a priori</em>.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-objetivos-centrais-da-análise-exploratória-de-dados" class="section level3 hasAnchor" number="17.1.2">
 <h3><span class="header-section-number">17.1.2</span> Quais são os objetivos centrais da análise exploratória de dados?<a href="analise-exploratoria.html#quais-s%C3%A3o-os-objetivos-centrais-da-an%C3%A1lise-explorat%C3%B3ria-de-dados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A análise exploratória de dados (EDA) tem dois objetivos principais: (a) descrição dos dados e (b) formulação de modelos.<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
-<li><p>A descrição envolve resumir os dados e destacar características essenciais.<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
-<li><p>A formulação de modelos auxilia na geração de hipóteses e na escolha de procedimentos estatísticos adequados.<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
+<li><p>A análise exploratória de dados (EDA) tem dois objetivos principais: (a) descrição dos dados e (b) formulação de modelos.<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
+<li><p>A descrição envolve resumir os dados e destacar características essenciais.<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
+<li><p>A formulação de modelos auxilia na geração de hipóteses e na escolha de procedimentos estatísticos adequados.<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-conduzir-a-análise-exploratória-de-dados" class="section level3 hasAnchor" number="17.1.3">
 <h3><span class="header-section-number">17.1.3</span> Por que conduzir a análise exploratória de dados?<a href="analise-exploratoria.html#por-que-conduzir-a-an%C3%A1lise-explorat%C3%B3ria-de-dados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A condução de análise exploratória de dados pode ajudar a identificar padrões e pode orientar trabalhos futuros, mas os resultados não devem ser interpretados como inferências sobre uma população.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></p></li>
-<li><p>A análise exploratória não deve ser usada para definir as questões e hipóteses científicas do estudo.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></p></li>
+<li><p>A condução de análise exploratória de dados pode ajudar a identificar padrões e pode orientar trabalhos futuros, mas os resultados não devem ser interpretados como inferências sobre uma população.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></p></li>
+<li><p>A análise exploratória não deve ser usada para definir as questões e hipóteses científicas do estudo.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3054,50 +3086,50 @@ div.csl-indent {
 <div id="quais-são-os-principais-elementos-que-compõem-a-análise-exploratória-de-dados" class="section level3 hasAnchor" number="17.2.1">
 <h3><span class="header-section-number">17.2.1</span> Quais são os principais elementos que compõem a análise exploratória de dados?<a href="analise-exploratoria.html#quais-s%C3%A3o-os-principais-elementos-que-comp%C3%B5em-a-an%C3%A1lise-explorat%C3%B3ria-de-dados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Verificação da qualidade dos dados (erros, ausências, <em>outliers</em>).<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
-<li><p>Representações gráficas como histogramas, diagramas de dispersão, <em>boxplots</em> e gráficos de séries temporais.<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
-<li><p>Cálculo de estatísticas descritivas (média, desvio-padrão, intervalos, correlações).<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
-<li><p>Técnicas multivariadas exploratórias, como análise de componentes principais e análise de clusters, podem revelar padrões em dados complexos.<span class="citation"><sup><a href="#ref-chatfield1986">214</a></sup></span></p></li>
+<li><p>Verificação da qualidade dos dados (erros, ausências, <em>outliers</em>).<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
+<li><p>Representações gráficas como histogramas, diagramas de dispersão, <em>boxplots</em> e gráficos de séries temporais.<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
+<li><p>Cálculo de estatísticas descritivas (média, desvio-padrão, intervalos, correlações).<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
+<li><p>Técnicas multivariadas exploratórias, como análise de componentes principais e análise de clusters, podem revelar padrões em dados complexos.<span class="citation"><sup><a href="#ref-chatfield1986">227</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-etapas-constituem-a-análise-exploratória-de-dados" class="section level3 hasAnchor" number="17.2.2">
 <h3><span class="header-section-number">17.2.2</span> Quais etapas constituem a análise exploratória de dados?<a href="analise-exploratoria.html#quais-etapas-constituem-a-an%C3%A1lise-explorat%C3%B3ria-de-dados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Cada combinação de problema de pesquisa e delineamento de estudo pode demandar um plano de análise exploratório distinto.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></p></li>
-<li><p>Verifique a existência e/ou influência de valores discrepantes (“fora da curva” ou <em>outliers</em>) com boxplots e gráficos quantil-quantil (Q-Q).<span class="citation"><sup><a href="#ref-chatfield1986">214</a>,<a href="#ref-Ferketich1986">215</a>,<a href="#ref-zuur2009">225</a></sup></span></p></li>
-<li><p>A análise exploratória valoriza o uso de gráficos interativos e técnicas de <em>brushing</em> e <em>linking</em>, que permitem explorar padrões ocultos, relacionar múltiplas variáveis e destacar subconjuntos de observações.<span class="citation"><sup><a href="#ref-behrens1997">226</a></sup></span></p></li>
+<li><p>Cada combinação de problema de pesquisa e delineamento de estudo pode demandar um plano de análise exploratório distinto.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></p></li>
+<li><p>Verifique a existência e/ou influência de valores discrepantes (“fora da curva” ou <em>outliers</em>) com boxplots e gráficos quantil-quantil (Q-Q).<span class="citation"><sup><a href="#ref-chatfield1986">227</a>,<a href="#ref-Ferketich1986">228</a>,<a href="#ref-zuur2009">238</a></sup></span></p></li>
+<li><p>A análise exploratória valoriza o uso de gráficos interativos e técnicas de <em>brushing</em> e <em>linking</em>, que permitem explorar padrões ocultos, relacionar múltiplas variáveis e destacar subconjuntos de observações.<span class="citation"><sup><a href="#ref-behrens1997">16</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique a homoscedasticidade (homogeneidade da variância) utilizando boxplots condicionais (por fator de análise), análise dos resíduos do modelo de regressão, ou gráfico resíduos vs. valores ajustados.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique a homoscedasticidade (homogeneidade da variância) utilizando boxplots condicionais (por fator de análise), análise dos resíduos do modelo de regressão, ou gráfico resíduos vs. valores ajustados.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique a normalidade da distribuição dos dados utilizando histograma das variáveis (por fator de análise) ou histograma dos resíduos da regressão.<span class="citation"><sup><a href="#ref-chatfield1986">214</a>,<a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique a normalidade da distribuição dos dados utilizando histograma das variáveis (por fator de análise) ou histograma dos resíduos da regressão.<span class="citation"><sup><a href="#ref-chatfield1986">227</a>,<a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique a existência de grande quantidade de valores nulos (=0) utilizando histograma das variáveis (por fator de análise).<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique a existência de grande quantidade de valores nulos (=0) utilizando histograma das variáveis (por fator de análise).<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique a existência de colinearidade entre variáveis independentes de um modelo de regressão utilizando fator de inflação de variância (<em>variance inflation factor</em>, VIF), coeficiente de correlação de Pearson (<span class="math inline">\(r\)</span>) ou gráfico de dispersão entre variáveis.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique a existência de colinearidade entre variáveis independentes de um modelo de regressão utilizando fator de inflação de variância (<em>variance inflation factor</em>, VIF), coeficiente de correlação de Pearson (<span class="math inline">\(r\)</span>) ou gráfico de dispersão entre variáveis.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique possíveis relações entre as variáveis dependente(s) e independente(s) de um modelo de regressão utilizando gráfico de dispersão entre variáveis independente e dependente.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique possíveis relações entre as variáveis dependente(s) e independente(s) de um modelo de regressão utilizando gráfico de dispersão entre variáveis independente e dependente.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li>Verifique possíveis interações entre as variáveis dependente(s) de um modelo de regressão utilizando gráfico <em>coplot</em> de dispersão entre variáveis dependentes.<span class="citation"><sup><a href="#ref-zuur2009">225</a></sup></span></li>
+<li>Verifique possíveis interações entre as variáveis dependente(s) de um modelo de regressão utilizando gráfico <em>coplot</em> de dispersão entre variáveis dependentes.<span class="citation"><sup><a href="#ref-zuur2009">238</a></sup></span></li>
 </ul>
 <p><br></p>
 <ul>
-<li><p>Medidas como mediana, <em>trimean</em>, distância absoluta mediana e procedimentos de <em>winsorizing</em> ou <em>trimming</em> são preferidos, pois reduzem a influência de valores extremos e oferecem resumos mais fiéis.<span class="citation"><sup><a href="#ref-behrens1997">226</a></sup></span></p></li>
-<li><p>A análise exploratória adota o esquema <code>dados = ajuste + resíduo</code>, no qual o analista ajusta modelos provisórios, examina resíduos e refina os modelos em ciclos sucessivos de aproximação.<span class="citation"><sup><a href="#ref-behrens1997">226</a></sup></span></p></li>
-<li><p>Valores discrepantes (<em>outliers</em>) não devem ser ignorados; eles podem indicar erros de coleta ou fenômenos relevantes.<span class="citation"><sup><a href="#ref-behrens1997">226</a></sup></span></p></li>
-<li><p>Transformar variáveis em novas formas (por exemplo, log ou inverso) pode revelar simetrias ocultas e tornar relações mais claras e lineares.<span class="citation"><sup><a href="#ref-behrens1997">226</a></sup></span></p></li>
+<li><p>Medidas como mediana, <em>trimean</em>, distância absoluta mediana e procedimentos de <em>winsorizing</em> ou <em>trimming</em> são preferidos, pois reduzem a influência de valores extremos e oferecem resumos mais fiéis.<span class="citation"><sup><a href="#ref-behrens1997">16</a></sup></span></p></li>
+<li><p>A análise exploratória adota o esquema <code>dados = ajuste + resíduo</code>, no qual o analista ajusta modelos provisórios, examina resíduos e refina os modelos em ciclos sucessivos de aproximação.<span class="citation"><sup><a href="#ref-behrens1997">16</a></sup></span></p></li>
+<li><p>Valores discrepantes (<em>outliers</em>) não devem ser ignorados; eles podem indicar erros de coleta ou fenômenos relevantes.<span class="citation"><sup><a href="#ref-behrens1997">16</a></sup></span></p></li>
+<li><p>Transformar variáveis em novas formas (por exemplo, log ou inverso) pode revelar simetrias ocultas e tornar relações mais claras e lineares.<span class="citation"><sup><a href="#ref-behrens1997">16</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3106,43 +3138,43 @@ div.csl-indent {
 <h2><span class="header-section-number">17.3</span> Pacotes<a href="analise-exploratoria.html#pacotes-12" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>explore</em><span class="citation"><sup><a href="#ref-explore">227</a></sup></span> fornece a função <code>explore</code> para análise exploratória de um banco de dados.</p>
+<p>O pacote <em>explore</em><span class="citation"><sup><a href="#ref-explore">239</a></sup></span> fornece a função <code>explore</code> para análise exploratória de um banco de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>dataMaid</em><span class="citation"><sup><a href="#ref-dataMaid">228</a></sup></span> fornece a função <code>makeDataReport</code> para criar um relatório de análise exploratória de um banco de dados.</p>
+<p>O pacote <em>dataMaid</em><span class="citation"><sup><a href="#ref-dataMaid">240</a></sup></span> fornece a função <code>makeDataReport</code> para criar um relatório de análise exploratória de um banco de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>DataExplorer</em><span class="citation"><sup><a href="#ref-DataExplorer">229</a></sup></span> fornece a função <code>create_report</code> para criar um relatório de análise exploratória de um banco de dados.</p>
+<p>O pacote <em>DataExplorer</em><span class="citation"><sup><a href="#ref-DataExplorer">241</a></sup></span> fornece a função <code>create_report</code> para criar um relatório de análise exploratória de um banco de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>SmartEDA</em><span class="citation"><sup><a href="#ref-SmartEDA">230</a></sup></span> fornece a função <code>ExpReport</code> para criar um relatório de análise exploratória de um banco de dados.</p>
+<p>O pacote <em>SmartEDA</em><span class="citation"><sup><a href="#ref-SmartEDA">242</a></sup></span> fornece a função <code>ExpReport</code> para criar um relatório de análise exploratória de um banco de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>gtExtras</em><span class="citation"><sup><a href="#ref-gtExtras">231</a></sup></span> fornece a função <code>gt_plt_summary</code> para criar uma tabela descritiva síntese com histogramas ou gráficos de barra a partir de um banco de dados.</p>
+<p>O pacote <em>gtExtras</em><span class="citation"><sup><a href="#ref-gtExtras">243</a></sup></span> fornece a função <code>gt_plt_summary</code> para criar uma tabela descritiva síntese com histogramas ou gráficos de barra a partir de um banco de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>esquisse</em><span class="citation"><sup><a href="#ref-esquisse">232</a></sup></span> fornece a função <code>esquisser</code> para executar uma interface interativa para visualização de dados.</p>
+<p>O pacote <em>esquisse</em><span class="citation"><sup><a href="#ref-esquisse">244</a></sup></span> fornece a função <code>esquisser</code> para executar uma interface interativa para visualização de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>radiant</em><span class="citation"><sup><a href="#ref-radiant">233</a></sup></span> fornece a função <code>radiant</code> para executar uma interface interativa para análise exploratória de dados.</p>
+<p>O pacote <em>radiant</em><span class="citation"><sup><a href="#ref-radiant">245</a></sup></span> fornece a função <code>radiant</code> para executar uma interface interativa para análise exploratória de dados.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>mixdist</em><span class="citation"><sup><a href="#ref-mixdist">234</a></sup></span> fornece a função <code>summary</code> para análise exploratória de modelos de mistura de distribuições.</p>
+<p>O pacote <em>mixdist</em><span class="citation"><sup><a href="#ref-mixdist">246</a></sup></span> fornece a função <code>summary</code> para análise exploratória de modelos de mistura de distribuições.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>ggplot2</em><span class="citation"><sup><a href="#ref-ggplot2">211</a></sup></span> fornece a função <code>geom_boxplot</code> para construção de gráficos <em>boxplot</em>.</p>
+<p>O pacote <em>ggplot2</em><span class="citation"><sup><a href="#ref-ggplot2">224</a></sup></span> fornece a função <code>geom_boxplot</code> para construção de gráficos <em>boxplot</em>.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>ggcleveland</em><span class="citation"><sup><a href="#ref-ggcleveland">235</a></sup></span> fornece a função <code>gg_coplot</code> para construção de gráficos <em>boxplot</em> condicionais.</p>
+<p>O pacote <em>ggcleveland</em><span class="citation"><sup><a href="#ref-ggcleveland">247</a></sup></span> fornece a função <code>gg_coplot</code> para construção de gráficos <em>boxplot</em> condicionais.</p>
 </div>
 <p><br></p>
 <style>
@@ -3176,47 +3208,47 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 </div>
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
+<div id="ref-behrens1997" class="csl-entry">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Behrens JT. Principles and procedures of exploratory data analysis. <em>Psychological Methods</em>. 1997;2(2):131–160. doi:<a href="https://doi.org/10.1037/1082-989x.2.2.131">10.1037/1082-989x.2.2.131</a></div>
+</div>
 <div id="ref-ggplot2" class="csl-entry">
-<div class="csl-left-margin">211. </div><div class="csl-right-inline">Wickham H. <em>ggplot2: Elegant Graphics for Data Analysis</em>. Springer; 2016. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org.</a></div>
+<div class="csl-left-margin">224. </div><div class="csl-right-inline">Wickham H. <em>ggplot2: Elegant Graphics for Data Analysis</em>. Springer; 2016. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org.</a></div>
 </div>
 <div id="ref-chatfield1986" class="csl-entry">
-<div class="csl-left-margin">214. </div><div class="csl-right-inline">Chatfield C. Exploratory data analysis. <em>European Journal of Operational Research</em>. 1986;23(1):5–13. doi:<a href="https://doi.org/10.1016/0377-2217(86)90209-2">10.1016/0377-2217(86)90209-2</a></div>
+<div class="csl-left-margin">227. </div><div class="csl-right-inline">Chatfield C. Exploratory data analysis. <em>European Journal of Operational Research</em>. 1986;23(1):5–13. doi:<a href="https://doi.org/10.1016/0377-2217(86)90209-2">10.1016/0377-2217(86)90209-2</a></div>
 </div>
 <div id="ref-Ferketich1986" class="csl-entry">
-<div class="csl-left-margin">215. </div><div class="csl-right-inline">Ferketich S, Verran J. Technical Notes. <em>Western Journal of Nursing Research</em>. 1986;8(4):464–466. doi:<a href="https://doi.org/10.1177/019394598600800409">10.1177/019394598600800409</a></div>
+<div class="csl-left-margin">228. </div><div class="csl-right-inline">Ferketich S, Verran J. Technical Notes. <em>Western Journal of Nursing Research</em>. 1986;8(4):464–466. doi:<a href="https://doi.org/10.1177/019394598600800409">10.1177/019394598600800409</a></div>
 </div>
 <div id="ref-zuur2009" class="csl-entry">
-<div class="csl-left-margin">225. </div><div class="csl-right-inline">Zuur AF, Ieno EN, Elphick CS. A protocol for data exploration to avoid common statistical problems. <em>Methods in Ecology and Evolution</em>. 2009;1(1):3–14. doi:<a href="https://doi.org/10.1111/j.2041-210x.2009.00001.x">10.1111/j.2041-210x.2009.00001.x</a></div>
-</div>
-<div id="ref-behrens1997" class="csl-entry">
-<div class="csl-left-margin">226. </div><div class="csl-right-inline">Behrens JT. Principles and procedures of exploratory data analysis. <em>Psychological Methods</em>. 1997;2(2):131–160. doi:<a href="https://doi.org/10.1037/1082-989x.2.2.131">10.1037/1082-989x.2.2.131</a></div>
+<div class="csl-left-margin">238. </div><div class="csl-right-inline">Zuur AF, Ieno EN, Elphick CS. A protocol for data exploration to avoid common statistical problems. <em>Methods in Ecology and Evolution</em>. 2009;1(1):3–14. doi:<a href="https://doi.org/10.1111/j.2041-210x.2009.00001.x">10.1111/j.2041-210x.2009.00001.x</a></div>
 </div>
 <div id="ref-explore" class="csl-entry">
-<div class="csl-left-margin">227. </div><div class="csl-right-inline">Krasser R. <em>explore: Simplifies Exploratory Data Analysis</em>.; 2023. <a href="https://CRAN.R-project.org/package=explore">https://CRAN.R-project.org/package=explore.</a></div>
+<div class="csl-left-margin">239. </div><div class="csl-right-inline">Krasser R. <em>explore: Simplifies Exploratory Data Analysis</em>.; 2023. <a href="https://CRAN.R-project.org/package=explore">https://CRAN.R-project.org/package=explore.</a></div>
 </div>
 <div id="ref-dataMaid" class="csl-entry">
-<div class="csl-left-margin">228. </div><div class="csl-right-inline">Petersen AH, Ekstrøm CT. <span></span>dataMaid<span></span>: Your Assistant for Documenting Supervised Data Quality Screening in <span></span>R<span></span>. <em>Journal of Statistical Software</em>. 2019;90. doi:<a href="https://doi.org/10.18637/jss.v090.i06">10.18637/jss.v090.i06</a></div>
+<div class="csl-left-margin">240. </div><div class="csl-right-inline">Petersen AH, Ekstrøm CT. <span></span>dataMaid<span></span>: Your Assistant for Documenting Supervised Data Quality Screening in <span></span>R<span></span>. <em>Journal of Statistical Software</em>. 2019;90. doi:<a href="https://doi.org/10.18637/jss.v090.i06">10.18637/jss.v090.i06</a></div>
 </div>
 <div id="ref-DataExplorer" class="csl-entry">
-<div class="csl-left-margin">229. </div><div class="csl-right-inline">Cui B. <em>DataExplorer: Automate Data Exploration and Treatment</em>.; 2020. <a href="https://CRAN.R-project.org/package=DataExplorer">https://CRAN.R-project.org/package=DataExplorer.</a></div>
+<div class="csl-left-margin">241. </div><div class="csl-right-inline">Cui B. <em>DataExplorer: Automate Data Exploration and Treatment</em>.; 2020. <a href="https://CRAN.R-project.org/package=DataExplorer">https://CRAN.R-project.org/package=DataExplorer.</a></div>
 </div>
 <div id="ref-SmartEDA" class="csl-entry">
-<div class="csl-left-margin">230. </div><div class="csl-right-inline">Dayanand Ubrangala, R K, Prasad Kondapalli R, Putatunda S. <em>SmartEDA: Summarize and Explore the Data</em>.; 2022. <a href="https://CRAN.R-project.org/package=SmartEDA">https://CRAN.R-project.org/package=SmartEDA.</a></div>
+<div class="csl-left-margin">242. </div><div class="csl-right-inline">Dayanand Ubrangala, R K, Prasad Kondapalli R, Putatunda S. <em>SmartEDA: Summarize and Explore the Data</em>.; 2022. <a href="https://CRAN.R-project.org/package=SmartEDA">https://CRAN.R-project.org/package=SmartEDA.</a></div>
 </div>
 <div id="ref-gtExtras" class="csl-entry">
-<div class="csl-left-margin">231. </div><div class="csl-right-inline">Mock T. <em>gtExtras: Extending <span></span>gt<span></span> for Beautiful HTML Tables</em>.; 2023. <a href="https://CRAN.R-project.org/package=gtExtras">https://CRAN.R-project.org/package=gtExtras.</a></div>
+<div class="csl-left-margin">243. </div><div class="csl-right-inline">Mock T. <em>gtExtras: Extending <span></span>gt<span></span> for Beautiful HTML Tables</em>.; 2023. <a href="https://CRAN.R-project.org/package=gtExtras">https://CRAN.R-project.org/package=gtExtras.</a></div>
 </div>
 <div id="ref-esquisse" class="csl-entry">
-<div class="csl-left-margin">232. </div><div class="csl-right-inline">Meyer F, Perrier V. <em>esquisse: Explore and Visualize Your Data Interactively</em>.; 2022. <a href="https://CRAN.R-project.org/package=esquisse">https://CRAN.R-project.org/package=esquisse.</a></div>
+<div class="csl-left-margin">244. </div><div class="csl-right-inline">Meyer F, Perrier V. <em>esquisse: Explore and Visualize Your Data Interactively</em>.; 2022. <a href="https://CRAN.R-project.org/package=esquisse">https://CRAN.R-project.org/package=esquisse.</a></div>
 </div>
 <div id="ref-radiant" class="csl-entry">
-<div class="csl-left-margin">233. </div><div class="csl-right-inline">Nijs V. <em>radiant: Business Analytics using R and Shiny</em>.; 2023. <a href="https://CRAN.R-project.org/package=radiant">https://CRAN.R-project.org/package=radiant.</a></div>
+<div class="csl-left-margin">245. </div><div class="csl-right-inline">Nijs V. <em>radiant: Business Analytics using R and Shiny</em>.; 2023. <a href="https://CRAN.R-project.org/package=radiant">https://CRAN.R-project.org/package=radiant.</a></div>
 </div>
 <div id="ref-mixdist" class="csl-entry">
-<div class="csl-left-margin">234. </div><div class="csl-right-inline"><span class="nocase">Macdonald P, Du with contributions from J</span>. <em>mixdist: Finite Mixture Distribution Models</em>.; 2018. doi:<a href="https://doi.org/10.32614/CRAN.package.mixdist">10.32614/CRAN.package.mixdist</a></div>
+<div class="csl-left-margin">246. </div><div class="csl-right-inline"><span class="nocase">Macdonald P, Du with contributions from J</span>. <em>mixdist: Finite Mixture Distribution Models</em>.; 2018. doi:<a href="https://doi.org/10.32614/CRAN.package.mixdist">10.32614/CRAN.package.mixdist</a></div>
 </div>
 <div id="ref-ggcleveland" class="csl-entry">
-<div class="csl-left-margin">235. </div><div class="csl-right-inline">Prunello M, Mari G. <em>ggcleveland: Implementation of Plots from Cleveland’s Visualizing Data Book</em>.; 2021. doi:<a href="https://doi.org/10.32614/CRAN.package.ggcleveland">10.32614/CRAN.package.ggcleveland</a></div>
+<div class="csl-left-margin">247. </div><div class="csl-right-inline">Prunello M, Mari G. <em>ggcleveland: Implementation of Plots from Cleveland’s Visualizing Data Book</em>.; 2021. doi:<a href="https://doi.org/10.32614/CRAN.package.ggcleveland">10.32614/CRAN.package.ggcleveland</a></div>
 </div>
 </div>
             </section>

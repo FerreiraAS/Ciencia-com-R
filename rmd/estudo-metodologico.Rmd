@@ -131,7 +131,7 @@ knitr::kable(
 
 - Comparação de médias: dois métodos apresentarem médias similares (sem diferença estatística) após um teste inferencial de hipótese nula $H_{0}:\mu_{1} = \mu_{2}$ não informa sobre a concordância deles.[@altman1983]
 
-- Correlação bivariada: o coeficiente de correlação dependente tanto da variação entre indivíduos (entre os valores verdadeiros) quanto da variação intraindividual (erro de medida).[@altman1983]
+- Correlação bivariada: o coeficiente de correlação depende tanto da variação entre indivíduos (entre os valores verdadeiros) quanto da variação intraindividual (erro de medida).[@altman1983]
 
 -   Regressão linear: o teste da hipótese nula da inclinação da reta de regressão ($H_{0}:\beta = 0$) é equivalente a testar a correlação bivariada ($H_{0}:\rho = 0$).[@altman1983]
 
@@ -139,11 +139,11 @@ knitr::kable(
 
 ### Quais métodos não são adequados para análise de concordância de variáveis dicotômicas?
 
--   Concordância absoluta $C_{A}$: quantidade de casos em que examinadores concordam não é recomendada porque não corrige a estimativa para possíveis concordâncias ao acaso.[@banerjee1999]
+-   Concordância absoluta $C_{A}$: o número de casos em que os examinadores concordam não considera a concordância esperada ao acaso.[@banerjee1999]
 
--   Concordância percentual $C_{\%}$: proporção de casos em que examinadores concordam pela quantidade total de casos não é recomendada porque não corrige a estimativa para possíveis concordâncias ao acaso.[@banerjee1999]
+-   Concordância percentual $C_{\%}$: a porcentagem de casos em que os examinadores concordam não considera a concordância esperada ao acaso.[@banerjee1999]
 
--   Qui-quadrado $\chi^2$: calculada a partir da tabela de contigência não é recomendado porque tal teste analisa associação.[@banerjee1999]
+-   Qui-quadrado $\chi^2$: o teste não é recomendado para avaliar a concordância porque analisa a associação entre variáveis categóricas.[@banerjee1999]
 
 -   A família de coeficientes de Cohen $\kappa$ não é adequada para analisar concordância quando as variáveis são aparentemente (e não originalmente) dicotômicas.[@banerjee1999]
 
@@ -218,67 +218,73 @@ knitr::kable(
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappa2` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Cohen para 2 examinadores.
+O pacote *irr*[@irr] fornece a função `kappa2` para calcular o coeficiente $\kappa$ de Cohen, ponderado ou não ponderado, entre dois examinadores.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappam.fleiss` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Fleiss para mais de 2 examinadores.
+O pacote *irr*[@irr] fornece a função `kappam.fleiss` para calcular o coeficiente $\kappa$ de Fleiss de concordância entre múltiplos examinadores em dados categóricos.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kappam.light` para estimar a confiabilidade utilizando coeficiente $\kappa$ de Light para mais de 2 examinadores em dados categóricos.
+O pacote *irr*[@irr] fornece a função `kappam.light` para calcular o coeficiente $\kappa$ de Light de concordância entre múltiplos examinadores em dados categóricos.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `agree` para estimar a concordância percentual entre examinadores.
+O pacote *irr*[@irr] fornece a função `agree` para calcular a concordância percentual entre examinadores, com ou sem tolerância a diferenças nas avaliações.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece as funções `bland.altman.stats` e `bland.altman.plot` para calcular e apresentar, respectivamente, o gráfico com os limites de concordância entre dois métodos.
+O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece a função `bland.altman.stats` para calcular os limites de concordância entre dois métodos.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *semTools*[@semTools] fornece a função `reliability` para analisar a confiabilidade de um instrumento.
+O pacote *BlandAltmanLeh*[@BlandAltmanLeh] fornece a função `bland.altman.plot` para gerar o gráfico de Bland-Altman.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *psych*[@psych] fornece a função `icc` para estimar a confiabilidade utilizando coeficientes de correlação intraclasse.
+O pacote *semTools*[@semTools] fornece a função `compRelSEM` para estimar a confiabilidade composta de um instrumento.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *multilevel*[@jomo] fornece a função `mult.icc` para estimar a confiabilidade utlizando diversos coeficientes de correlação intraclasse.
+O pacote *psych*[@psych] fornece a função `ICC` para estimar a confiabilidade utilizando coeficientes de correlação intraclasse.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *multilevel*[@jomo] fornece a função `cronbach` para estimar a confiabilidade utlizando o $\alpha$ de Cronbach.
+O pacote *multilevel*[@multilevel] fornece a função `mult.icc` para estimar a confiabilidade utilizando diversos coeficientes de correlação intraclasse.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `kripp.alpha` para estimar a confiabilidade utilizando coeficiente $\alpha$ de Krippendorff.
+O pacote *multilevel*[@multilevel] fornece a função `cronbach` para estimar a confiabilidade utilizando o $\alpha$ de Cronbach.
 :::
 
 <br>
 
 ::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
-O pacote *irr*[@irr] fornece a função `iota` para estimar a confiabilidade utilizando coeficiente $\iota$.
+O pacote *irr*[@irr] fornece a função `kripp.alpha` para calcular o coeficiente $\alpha$ de Krippendorff.
+:::
+
+<br>
+
+::: {.infobox .Rlogo data-latex="{images/Rlogo}"}
+O pacote *irr*[@irr] fornece a função `iota` para calcular o coeficiente $\iota$ de concordância entre examinadores em observações multivariadas.
 :::
 
 <br>

@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,25 +3057,25 @@ div.csl-indent {
 <div id="o-que-é-análise-de-rede" class="section level3 hasAnchor" number="30.1.1">
 <h3><span class="header-section-number">30.1.1</span> O que é análise de rede?<a href="analise-redes.html#o-que-%C3%A9-an%C3%A1lise-de-rede" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A análise de redes é uma abordagem estatística gráfica baseada na teoria dos grafos que permite representar, explorar e interpretar relações complexas entre múltiplas variáveis analisadas simultaneamente.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Nessa abordagem, as variáveis são representadas por nodos (ou nós) e as relações entre elas por arestas, formando uma estrutura relacional que evidencia padrões de associação, interdependência e organização do sistema estudado.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Diferentemente de métodos tradicionais, como análises univariadas ou modelos de regressão clássicos, a análise de redes não foca relações isoladas entre variáveis, mas sim o comportamento conjunto do sistema, permitindo observar fenômenos emergentes que não seriam detectáveis individualmente.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>A análise de redes representa uma mudança conceitual importante em relação às abordagens estatísticas tradicionais, ao enfatizar sistemas, interações e complexidade.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>A análise de redes é uma abordagem estatística gráfica baseada na teoria dos grafos que permite representar, explorar e interpretar relações complexas entre múltiplas variáveis analisadas simultaneamente.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Nessa abordagem, as variáveis são representadas por nodos (ou nós) e as relações entre elas por arestas, formando uma estrutura relacional que evidencia padrões de associação, interdependência e organização do sistema estudado.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Diferentemente de métodos tradicionais, como análises univariadas ou modelos de regressão clássicos, a análise de redes não foca relações isoladas entre variáveis, mas sim o comportamento conjunto do sistema, permitindo observar fenômenos emergentes que não seriam detectáveis individualmente.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>A análise de redes representa uma mudança conceitual importante em relação às abordagens estatísticas tradicionais, ao enfatizar sistemas, interações e complexidade.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-a-análise-de-redes-é-útil-em-pesquisa-científica" class="section level3 hasAnchor" number="30.1.2">
 <h3><span class="header-section-number">30.1.2</span> Por que a análise de redes é útil em pesquisa científica?<a href="analise-redes.html#por-que-a-an%C3%A1lise-de-redes-%C3%A9-%C3%BAtil-em-pesquisa-cient%C3%ADfica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Muitos fenômenos científicos, especialmente nas ciências da saúde, são multifatoriais, interdependentes e não lineares, envolvendo variáveis biológicas, comportamentais, psicológicas e sociais.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Análises univariadas tendem a simplificar esses fenômenos ao avaliar efeitos médios ou relações diretas entre pares de variáveis, o que pode ocultar padrões relevantes.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>A análise de redes permite: visualizar associações simultâneas entre diversas variáveis; identificar variáveis centrais em um sistema; detectar subestruturas densas ou agrupamentos de variáveis fortemente associadas; explorar potenciais mecanismos intermediários ou mediadores.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Muitos fenômenos científicos, especialmente nas ciências da saúde, são multifatoriais, interdependentes e não lineares, envolvendo variáveis biológicas, comportamentais, psicológicas e sociais.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Análises univariadas tendem a simplificar esses fenômenos ao avaliar efeitos médios ou relações diretas entre pares de variáveis, o que pode ocultar padrões relevantes.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>A análise de redes permite: visualizar associações simultâneas entre diversas variáveis; identificar variáveis centrais em um sistema; detectar subestruturas densas ou agrupamentos de variáveis fortemente associadas; explorar potenciais mecanismos intermediários ou mediadores.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-as-limitações-da-análise-de-redes" class="section level3 hasAnchor" number="30.1.3">
 <h3><span class="header-section-number">30.1.3</span> Quais são as limitações da análise de redes?<a href="analise-redes.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-an%C3%A1lise-de-redes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Apesar de seu potencial, a interpretação dos resultados deve ser cuidadosa, especialmente em estudos observacionais, evitando inferências causais indevidas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p>
+<p>Apesar de seu potencial, a interpretação dos resultados deve ser cuidadosa, especialmente em estudos observacionais, evitando inferências causais indevidas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p>
 <p><br></p>
 </div>
 </div>
@@ -3053,9 +3085,9 @@ div.csl-indent {
 <div id="o-que-é-uma-matriz-de-incidência" class="section level3 hasAnchor" number="30.2.1">
 <h3><span class="header-section-number">30.2.1</span> O que é uma matriz de incidência?<a href="analise-redes.html#o-que-%C3%A9-uma-matriz-de-incid%C3%AAncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Uma matriz de incidência é uma representação tabular que descreve a relação entre dois conjuntos distintos de entidades, como nodos e arestas em uma rede.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Em uma matriz de incidência, as linhas representam um conjunto de entidades (nodos) e as colunas representam outro conjunto (arestas).<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>A presença ou ausência de uma relação entre as entidades é indicada por valores binários (0 ou 1) ou por pesos numéricos que refletem a intensidade da relação.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Uma matriz de incidência é uma representação tabular que descreve a relação entre dois conjuntos distintos de entidades, como nodos e arestas em uma rede.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Em uma matriz de incidência, as linhas representam um conjunto de entidades (nodos) e as colunas representam outro conjunto (arestas).<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>A presença ou ausência de uma relação entre as entidades é indicada por valores binários (0 ou 1) ou por pesos numéricos que refletem a intensidade da relação.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <table class="table table-condensed table-responsive" style="margin-left: auto; margin-right: auto;">
@@ -3254,10 +3286,10 @@ AtividadeModerada
 <div id="quais-são-os-principais-elementos-de-uma-rede" class="section level3 hasAnchor" number="30.3.1">
 <h3><span class="header-section-number">30.3.1</span> Quais são os principais elementos de uma rede?<a href="analise-redes.html#quais-s%C3%A3o-os-principais-elementos-de-uma-rede" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Nodos (nós): representam as variáveis do estudo, como sintomas, doenças, características clínicas, sociais ou psicológicas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Arestas: representam as relações entre os nodos. Podem indicar correlação, associação parcial, dependência condicional ou outro tipo de relação estatística.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Peso das arestas: em redes ponderadas, a espessura da aresta indica a magnitude da relação; relações mais fortes são representadas por conexões mais espessas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Sinal das arestas: geralmente codificado por cores, indicando associações positivas ou negativas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Nodos (nós): representam as variáveis do estudo, como sintomas, doenças, características clínicas, sociais ou psicológicas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Arestas: representam as relações entre os nodos. Podem indicar correlação, associação parcial, dependência condicional ou outro tipo de relação estatística.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Peso das arestas: em redes ponderadas, a espessura da aresta indica a magnitude da relação; relações mais fortes são representadas por conexões mais espessas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Sinal das arestas: geralmente codificado por cores, indicando associações positivas ou negativas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:rede-exemplo"></span>
@@ -3271,19 +3303,19 @@ Figura 30.1: Grafo de rede com nodos e arestas ponderadas.
 <div id="como-as-redes-podem-ser-classificadas" class="section level3 hasAnchor" number="30.3.2">
 <h3><span class="header-section-number">30.3.2</span> Como as redes podem ser classificadas?<a href="analise-redes.html#como-as-redes-podem-ser-classificadas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Redes não ponderadas: indicam apenas a presença ou ausência de relação entre os nodos.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Redes ponderadas: representam também a intensidade da relação.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Redes direcionais: possuem setas nas arestas, indicando direção da relação (por exemplo, causalidade hipotética).<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Redes não direcionais: não assumem direção causal e são mais apropriadas para estudos observacionais e transversais.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Em pesquisas transversais, especialmente em saúde, redes não direcionais e ponderadas são geralmente preferidas, pois evitam inferências causais indevidas quando não há informação temporal adequada.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Redes não ponderadas: indicam apenas a presença ou ausência de relação entre os nodos.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Redes ponderadas: representam também a intensidade da relação.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Redes direcionais: possuem setas nas arestas, indicando direção da relação (por exemplo, causalidade hipotética).<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Redes não direcionais: não assumem direção causal e são mais apropriadas para estudos observacionais e transversais.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Em pesquisas transversais, especialmente em saúde, redes não direcionais e ponderadas são geralmente preferidas, pois evitam inferências causais indevidas quando não há informação temporal adequada.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-define-a-posição-dos-nodos-em-um-grafo-de-rede" class="section level3 hasAnchor" number="30.3.3">
 <h3><span class="header-section-number">30.3.3</span> O que define a posição dos nodos em um grafo de rede?<a href="analise-redes.html#o-que-define-a-posi%C3%A7%C3%A3o-dos-nodos-em-um-grafo-de-rede" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A posição espacial dos nodos é determinada por algoritmos de disposição (layout), que organizam a rede de modo a facilitar a interpretação visual.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Um dos algoritmos mais utilizados é o Fruchterman–Reingold<span class="citation"><sup><a href="#ref-fruchterman1991">334</a></sup></span>, que simula forças de atração e repulsão entre os nodos, posicionando nodos mais fortemente associados mais próximos entre si.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>A posição espacial dos nodos é determinada por algoritmos de disposição (layout), que organizam a rede de modo a facilitar a interpretação visual.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Um dos algoritmos mais utilizados é o Fruchterman–Reingold<span class="citation"><sup><a href="#ref-fruchterman1991">346</a></sup></span>, que simula forças de atração e repulsão entre os nodos, posicionando nodos mais fortemente associados mais próximos entre si.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3294,18 +3326,18 @@ Figura 30.1: Grafo de rede com nodos e arestas ponderadas.
 <div id="quais-são-os-principais-tipos-de-redes-estatísticas" class="section level3 hasAnchor" number="30.4.1">
 <h3><span class="header-section-number">30.4.1</span> Quais são os principais tipos de redes estatísticas?<a href="analise-redes.html#quais-s%C3%A3o-os-principais-tipos-de-redes-estat%C3%ADsticas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Redes de correlação: baseadas em matrizes de correlação simples; são fáceis de interpretar, mas podem conter associações espúrias.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Redes de correlação parcial: representam relações entre dois nodos controlando todas as demais variáveis do sistema, reduzindo associações indiretas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Modelos gráficos gaussianos: uma forma específica de rede de correlação parcial, muito utilizada em psicometria e epidemiologia.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Modelos gráficos mistos: permitem a análise conjunta de variáveis contínuas, ordinais e dicotômicas, comuns em dados reais de saúde.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Redes de correlação: baseadas em matrizes de correlação simples; são fáceis de interpretar, mas podem conter associações espúrias.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Redes de correlação parcial: representam relações entre dois nodos controlando todas as demais variáveis do sistema, reduzindo associações indiretas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Modelos gráficos gaussianos: uma forma específica de rede de correlação parcial, muito utilizada em psicometria e epidemiologia.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Modelos gráficos mistos: permitem a análise conjunta de variáveis contínuas, ordinais e dicotômicas, comuns em dados reais de saúde.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-reduzir-associações-espúrias-em-redes" class="section level3 hasAnchor" number="30.4.2">
 <h3><span class="header-section-number">30.4.2</span> Como reduzir associações espúrias em redes?<a href="analise-redes.html#como-reduzir-associa%C3%A7%C3%B5es-esp%C3%BArias-em-redes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em conjuntos de dados com muitas variáveis, redes podem se tornar densas e difíceis de interpretar.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Para contornar esse problema, utiliza-se penalização estatística, como o método <em>Least Absolute Shrinkage and Selection Operator</em> (LASSO), que elimina associações fracas, resultando em redes mais parcimoniosas e interpretáveis.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Em conjuntos de dados com muitas variáveis, redes podem se tornar densas e difíceis de interpretar.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Para contornar esse problema, utiliza-se penalização estatística, como o método <em>Least Absolute Shrinkage and Selection Operator</em> (LASSO), que elimina associações fracas, resultando em redes mais parcimoniosas e interpretáveis.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3316,12 +3348,12 @@ Figura 30.1: Grafo de rede com nodos e arestas ponderadas.
 <div id="o-que-são-medidas-de-centralidade" class="section level3 hasAnchor" number="30.5.1">
 <h3><span class="header-section-number">30.5.1</span> O que são medidas de centralidade?<a href="analise-redes.html#o-que-s%C3%A3o-medidas-de-centralidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Medidas de centralidade quantificam a importância relativa de cada nodo no sistema.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Grau: número de conexões diretas de um nodo.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Força: soma dos pesos das conexões de um nodo, sendo uma das medidas mais utilizadas em redes ponderadas.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Intermediação: frequência com que um nodo atua como ponte entre outros nodos.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Proximidade: quão próximo um nodo está de todos os outros.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
-<li><p>Agrupamento: tendência de um nodo formar grupos com seus vizinhos.<span class="citation"><sup><a href="#ref-leme2020">333</a></sup></span></p></li>
+<li><p>Medidas de centralidade quantificam a importância relativa de cada nodo no sistema.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Grau: número de conexões diretas de um nodo.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Força: soma dos pesos das conexões de um nodo, sendo uma das medidas mais utilizadas em redes ponderadas.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Intermediação: frequência com que um nodo atua como ponte entre outros nodos.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Proximidade: quão próximo um nodo está de todos os outros.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
+<li><p>Agrupamento: tendência de um nodo formar grupos com seus vizinhos.<span class="citation"><sup><a href="#ref-leme2020">345</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:rede-metricas"></span>
@@ -3461,19 +3493,19 @@ D
 <p><br></p>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>stats</em><span class="citation"><sup><a href="#ref-stats">119</a></sup></span> fornece a função <code>model.matrix</code> para criar uma matrix de incidência por expansão de variáveis indicadoras.</p>
+<p>O pacote <em>stats</em><span class="citation"><sup><a href="#ref-stats">134</a></sup></span> fornece a função <code>model.matrix</code> para criar uma matrix de incidência por expansão de variáveis indicadoras.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>igraph</em><span class="citation"><sup><a href="#ref-igraph">335</a></sup></span> fornece a função <code>graph_from_incidence_matrix</code> para criar uma rede a partir de uma matriz de incidência.</p>
+<p>O pacote <em>igraph</em><span class="citation"><sup><a href="#ref-igraph">347</a></sup></span> fornece a função <code>graph_from_incidence_matrix</code> para criar uma rede a partir de uma matriz de incidência.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>bootnet</em><span class="citation"><sup><a href="#ref-bootnet">336</a></sup></span> fornece a função <code>bootnet</code> para avaliação da estabilidade e precisão das redes por reamostragem.</p>
+<p>O pacote <em>bootnet</em><span class="citation"><sup><a href="#ref-bootnet">348</a></sup></span> fornece a função <code>bootnet</code> para avaliação da estabilidade e precisão das redes por reamostragem.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>mgm</em><span class="citation"><sup><a href="#ref-mgm">337</a></sup></span> fornece a função <code>mgm</code> para estimação de modelos gráficos mistos.</p>
+<p>O pacote <em>mgm</em><span class="citation"><sup><a href="#ref-mgm">349</a></sup></span> fornece a função <code>mgm</code> para estimação de modelos gráficos mistos.</p>
 </div>
 <p><br></p>
 <style>
@@ -3508,22 +3540,22 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-stats" class="csl-entry">
-<div class="csl-left-margin">119. </div><div class="csl-right-inline">R Core Team. <em>R: A Language and Environment for Statistical Computing</em>.; 2025. <a href="https://www.R-project.org/">https://www.R-project.org/.</a></div>
+<div class="csl-left-margin">134. </div><div class="csl-right-inline">R Core Team. <em>R: A Language and Environment for Statistical Computing</em>.; 2025. <a href="https://www.R-project.org/">https://www.R-project.org/.</a></div>
 </div>
 <div id="ref-leme2020" class="csl-entry">
-<div class="csl-left-margin">333. </div><div class="csl-right-inline">Leme DE da C, Alves EV da C, Lemos V do CO, Fattori A. NETWORK ANALYSIS: A MULTIVARIATE STATISTICAL APPROACH FOR HEALTH SCIENCE RESEARCH. <em>Geriatrics, Gerontology and Aging</em>. 2020;14(1):43–51. doi:<a href="https://doi.org/10.5327/z2447-212320201900073">10.5327/z2447-212320201900073</a></div>
+<div class="csl-left-margin">345. </div><div class="csl-right-inline">Leme DE da C, Alves EV da C, Lemos V do CO, Fattori A. NETWORK ANALYSIS: A MULTIVARIATE STATISTICAL APPROACH FOR HEALTH SCIENCE RESEARCH. <em>Geriatrics, Gerontology and Aging</em>. 2020;14(1):43–51. doi:<a href="https://doi.org/10.5327/z2447-212320201900073">10.5327/z2447-212320201900073</a></div>
 </div>
 <div id="ref-fruchterman1991" class="csl-entry">
-<div class="csl-left-margin">334. </div><div class="csl-right-inline">Fruchterman TMJ, Reingold EM. Graph drawing by force<span>-</span>directed placement. <em>Software: Practice and Experience</em>. 1991;21(11):1129–1164. doi:<a href="https://doi.org/10.1002/spe.4380211102">10.1002/spe.4380211102</a></div>
+<div class="csl-left-margin">346. </div><div class="csl-right-inline">Fruchterman TMJ, Reingold EM. Graph drawing by force<span>-</span>directed placement. <em>Software: Practice and Experience</em>. 1991;21(11):1129–1164. doi:<a href="https://doi.org/10.1002/spe.4380211102">10.1002/spe.4380211102</a></div>
 </div>
 <div id="ref-igraph" class="csl-entry">
-<div class="csl-left-margin">335. </div><div class="csl-right-inline">Csárdi G, Nepusz T. <em>The igraph software package for complex network research</em>. V Complex Systems.; 2006:1695. <a href="https://igraph.org">https://igraph.org.</a></div>
+<div class="csl-left-margin">347. </div><div class="csl-right-inline">Csárdi G, Nepusz T. <em>The igraph software package for complex network research</em>. V Complex Systems.; 2006:1695. <a href="https://igraph.org">https://igraph.org.</a></div>
 </div>
 <div id="ref-bootnet" class="csl-entry">
-<div class="csl-left-margin">336. </div><div class="csl-right-inline">Epskamp S, Borsboom D, Fried EI. <em>Estimating Psychological Networks and their Accuracy: A Tutorial Paper</em>. V 50.; 2018.</div>
+<div class="csl-left-margin">348. </div><div class="csl-right-inline">Epskamp S, Borsboom D, Fried EI. <em>Estimating Psychological Networks and their Accuracy: A Tutorial Paper</em>. V 50.; 2018.</div>
 </div>
 <div id="ref-mgm" class="csl-entry">
-<div class="csl-left-margin">337. </div><div class="csl-right-inline">Haslbeck JMB, Waldorp LJ. <em><span></span>mgm<span></span>: Estimating Time-Varying Mixed Graphical Models in High-Dimensional Data</em>. V 93.; 2020. doi:<a href="https://doi.org/10.18637/jss.v093.i08">10.18637/jss.v093.i08</a></div>
+<div class="csl-left-margin">349. </div><div class="csl-right-inline">Haslbeck JMB, Waldorp LJ. <em><span></span>mgm<span></span>: Estimating Time-Varying Mixed Graphical Models in High-Dimensional Data</em>. V 93.; 2020. doi:<a href="https://doi.org/10.18637/jss.v093.i08">10.18637/jss.v093.i08</a></div>
 </div>
 </div>
             </section>

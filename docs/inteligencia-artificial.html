@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,20 +3057,20 @@ div.csl-indent {
 <div id="o-que-é-inteligência-artificial" class="section level3 hasAnchor" number="31.1.1">
 <h3><span class="header-section-number">31.1.1</span> O que é inteligência artificial?<a href="inteligencia-artificial.html#o-que-%C3%A9-intelig%C3%AAncia-artificial" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>No contexto deste capítulo, inteligência artificial refere-se a sistemas computacionais que aprendem padrões dos dados para produzir previsões ou apoiar decisões.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Para que esses resultados sustentem conhecimento ou ações, é necessário explicitar os pressupostos, avaliar a incerteza e definir a população ou o contexto aos quais se aplicam.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
+<li><p>No contexto deste capítulo, inteligência artificial refere-se a sistemas computacionais que aprendem padrões dos dados para produzir previsões ou apoiar decisões.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Para que esses resultados sustentem conhecimento ou ações, é necessário explicitar os pressupostos, avaliar a incerteza e definir a população ou o contexto aos quais se aplicam.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-princípios-fundamentais-da-inteligência-artificial" class="section level3 hasAnchor" number="31.1.2">
 <h3><span class="header-section-number">31.1.2</span> Quais são os princípios fundamentais da inteligência artificial?<a href="inteligencia-artificial.html#quais-s%C3%A3o-os-princ%C3%ADpios-fundamentais-da-intelig%C3%AAncia-artificial" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A ciência de dados e a inteligência artificial não substituem o projeto estatístico: ambas dependem de hipóteses sobre os dados, de inferências justificáveis e da avaliação explícita da incerteza.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Epistemologia dos dados: verificar a origem dos dados, a população que representam, quem está ausente e se o processo de seleção permite sustentar a inferência pretendida. Um grande volume de dados não torna uma amostra automaticamente representativa.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Fundamento estatístico do aprendizado de máquina: reconhecer que funções de perda, regularização e saídas probabilísticas incorporam pressupostos estatísticos. Por exemplo, a entropia cruzada corresponde à log-verossimilhança negativa de uma distribuição categórica, enquanto o erro quadrático médio pode ser interpretado sob uma hipótese de erros Gaussianos.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Métodos para uma IA confiável: avaliar calibração e incerteza, robustez a mudanças na distribuição dos dados, privacidade, equidade, interpretabilidade e limites das explicações. Acurácia em dados de teste, isoladamente, não demonstra confiabilidade em outros contextos.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Decisão sob incerteza: transformar previsões em ações considerando os custos de diferentes erros. O limiar de decisão deve refletir consequências clínicas, sociais e éticas; uma probabilidade estimada não determina, por si só, qual ação é adequada.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
-<li><p>Comunicação científica: relatar incerteza, tamanhos de efeito, escolhas analíticas e limitações; avaliar resultados em diferentes divisões dos dados ou sementes aleatórias; e favorecer pré-registro e replicação quando apropriados. Isso ajuda a distinguir avanços reproduzíveis de resultados dependentes de uma configuração específica.<span class="citation"><sup><a href="#ref-Oliver2026">338</a></sup></span></p></li>
+<li><p>A ciência de dados e a inteligência artificial não substituem o projeto estatístico: ambas dependem de hipóteses sobre os dados, de inferências justificáveis e da avaliação explícita da incerteza.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Epistemologia dos dados: verificar a origem dos dados, a população que representam, quem está ausente e se o processo de seleção permite sustentar a inferência pretendida. Um grande volume de dados não torna uma amostra automaticamente representativa.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Fundamento estatístico do aprendizado de máquina: reconhecer que funções de perda, regularização e saídas probabilísticas incorporam pressupostos estatísticos. Por exemplo, a entropia cruzada corresponde à log-verossimilhança negativa de uma distribuição categórica, enquanto o erro quadrático médio pode ser interpretado sob uma hipótese de erros Gaussianos.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Métodos para uma IA confiável: avaliar calibração e incerteza, robustez a mudanças na distribuição dos dados, privacidade, equidade, interpretabilidade e limites das explicações. Acurácia em dados de teste, isoladamente, não demonstra confiabilidade em outros contextos.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Decisão sob incerteza: transformar previsões em ações considerando os custos de diferentes erros. O limiar de decisão deve refletir consequências clínicas, sociais e éticas; uma probabilidade estimada não determina, por si só, qual ação é adequada.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
+<li><p>Comunicação científica: relatar incerteza, tamanhos de efeito, escolhas analíticas e limitações; avaliar resultados em diferentes divisões dos dados ou sementes aleatórias; e favorecer pré-registro e replicação quando apropriados. Isso ajuda a distinguir avanços reproduzíveis de resultados dependentes de uma configuração específica.<span class="citation"><sup><a href="#ref-Oliver2026">350</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3049,24 +3081,24 @@ div.csl-indent {
 <div id="o-que-é-inteligência-artificial-explicável" class="section level3 hasAnchor" number="31.2.1">
 <h3><span class="header-section-number">31.2.1</span> O que é inteligência artificial explicável?<a href="inteligencia-artificial.html#o-que-%C3%A9-intelig%C3%AAncia-artificial-explic%C3%A1vel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Explicabilidade: capacidade de revelar e resumir, em termos compreensíveis, os motivos por trás das decisões de um modelo, incluindo métodos post-hoc que explicam resultados após a predição.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Interpretabilidade: capacidade de compreender o funcionamento interno do modelo a partir de suas próprias estruturas, por meio de técnicas intrínsecas que tornam o processo decisório inteligível.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Transparência: geração de explicações claras e legíveis por humanos sobre as decisões do modelo, essencial para avaliar sua qualidade e resistir a usos adversariais.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Equidade: capacidade do modelo de tomar decisões imparciais, sem favorecer ou discriminar grupos, mitigando vieses associados a características sociais, econômicas ou demográficas.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Robustez: capacidade do modelo de manter desempenho estável diante de incertezas ou pequenas perturbações nos dados de entrada, incluindo ataques adversariais.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Satisfação: grau em que técnicas de explicabilidade aumentam a utilidade, a usabilidade e a aceitação do sistema baseado em aprendizado de máquina.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Estabilidade: capacidade de produzir explicações consistentes para entradas semelhantes, evitando variações arbitrárias nas interpretações.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
-<li><p>Responsabilidade: alinhamento do modelo a valores sociais, éticos e morais, sustentado por transparência, responsabilização, equidade e ética, como base para uma IA responsável.<span class="citation"><sup><a href="#ref-ali2023">339</a></sup></span></p></li>
+<li><p>Explicabilidade: capacidade de revelar e resumir, em termos compreensíveis, os motivos por trás das decisões de um modelo, incluindo métodos post-hoc que explicam resultados após a predição.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Interpretabilidade: capacidade de compreender o funcionamento interno do modelo a partir de suas próprias estruturas, por meio de técnicas intrínsecas que tornam o processo decisório inteligível.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Transparência: geração de explicações claras e legíveis por humanos sobre as decisões do modelo, essencial para avaliar sua qualidade e resistir a usos adversariais.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Equidade: capacidade do modelo de tomar decisões imparciais, sem favorecer ou discriminar grupos, mitigando vieses associados a características sociais, econômicas ou demográficas.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Robustez: capacidade do modelo de manter desempenho estável diante de incertezas ou pequenas perturbações nos dados de entrada, incluindo ataques adversariais.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Satisfação: grau em que técnicas de explicabilidade aumentam a utilidade, a usabilidade e a aceitação do sistema baseado em aprendizado de máquina.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Estabilidade: capacidade de produzir explicações consistentes para entradas semelhantes, evitando variações arbitrárias nas interpretações.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
+<li><p>Responsabilidade: alinhamento do modelo a valores sociais, éticos e morais, sustentado por transparência, responsabilização, equidade e ética, como base para uma IA responsável.<span class="citation"><sup><a href="#ref-ali2023">351</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-explicar-modelos-de-ia" class="section level3 hasAnchor" number="31.2.2">
 <h3><span class="header-section-number">31.2.2</span> Por que explicar modelos de IA?<a href="inteligencia-artificial.html#por-que-explicar-modelos-de-ia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Para tornar as decisões defensáveis: compreender como e por que um modelo chega a determinado resultado é essencial para avaliar a legitimidade de suas decisões e sustentar seu uso em contextos críticos.<span class="citation"><sup><a href="#ref-adadi2018">340</a>,<a href="#ref-vilone2021">341</a></sup></span></p></li>
-<li><p>Para tornar o sistema governável: explicações permitem enxergar o funcionamento interno do modelo, facilitando sua supervisão, auditoria, correção de erros e detecção de vieses ou fragilidades.<span class="citation"><sup><a href="#ref-adadi2018">340</a>,<a href="#ref-vilone2021">341</a></sup></span></p></li>
-<li><p>Para aperfeiçoar o desempenho: ao revelar como o modelo utiliza informações, as explicações orientam ajustes que aumentam sua precisão, eficiência e robustez.<span class="citation"><sup><a href="#ref-adadi2018">340</a>,<a href="#ref-vilone2021">341</a></sup></span></p></li>
-<li><p>Para ampliar o conhecimento: modelos explicáveis não apenas produzem previsões, mas também ajudam a identificar padrões, relações e hipóteses novas, contribuindo para a geração de conhecimento científico.<span class="citation"><sup><a href="#ref-adadi2018">340</a>,<a href="#ref-vilone2021">341</a></sup></span></p></li>
+<li><p>Para tornar as decisões defensáveis: compreender como e por que um modelo chega a determinado resultado é essencial para avaliar a legitimidade de suas decisões e sustentar seu uso em contextos críticos.<span class="citation"><sup><a href="#ref-adadi2018">352</a>,<a href="#ref-vilone2021">353</a></sup></span></p></li>
+<li><p>Para tornar o sistema governável: explicações permitem enxergar o funcionamento interno do modelo, facilitando sua supervisão, auditoria, correção de erros e detecção de vieses ou fragilidades.<span class="citation"><sup><a href="#ref-adadi2018">352</a>,<a href="#ref-vilone2021">353</a></sup></span></p></li>
+<li><p>Para aperfeiçoar o desempenho: ao revelar como o modelo utiliza informações, as explicações orientam ajustes que aumentam sua precisão, eficiência e robustez.<span class="citation"><sup><a href="#ref-adadi2018">352</a>,<a href="#ref-vilone2021">353</a></sup></span></p></li>
+<li><p>Para ampliar o conhecimento: modelos explicáveis não apenas produzem previsões, mas também ajudam a identificar padrões, relações e hipóteses novas, contribuindo para a geração de conhecimento científico.<span class="citation"><sup><a href="#ref-adadi2018">352</a>,<a href="#ref-vilone2021">353</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3105,11 +3137,11 @@ Figura 31.2: Funcionamento conceitual de modelos de linguagem e origem das aluci
 <h2><span class="header-section-number">31.5</span> Pacotes<a href="inteligencia-artificial.html#pacotes-24" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>keras</em><span class="citation"><sup><a href="#ref-keras">342</a></sup></span> possuu funções para criar, treinar e avaliar modelos de redes neurais.</p>
+<p>O pacote <em>keras</em><span class="citation"><sup><a href="#ref-keras">354</a></sup></span> possuu funções para criar, treinar e avaliar modelos de redes neurais.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>tensorflow</em><span class="citation"><sup><a href="#ref-tensorflow">343</a></sup></span> fornece uma interface para uma biblioteca de código aberto amplamente utilizada para aprendizado de máquina e redes neurais.</p>
+<p>O pacote <em>tensorflow</em><span class="citation"><sup><a href="#ref-tensorflow">355</a></sup></span> fornece uma interface para uma biblioteca de código aberto amplamente utilizada para aprendizado de máquina e redes neurais.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
@@ -3117,7 +3149,7 @@ Figura 31.2: Funcionamento conceitual de modelos de linguagem e origem das aluci
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>reticulate</em><span class="citation"><sup><a href="#ref-reticulate">344</a></sup></span> integra R e Python em um mesmo ambiente de trabalho, permitindo chamar funções Python a partir de R e facilitar o uso de bibliotecas de IA disponíveis nesse ecossistema.</p>
+<p>O pacote <em>reticulate</em><span class="citation"><sup><a href="#ref-reticulate">356</a></sup></span> integra R e Python em um mesmo ambiente de trabalho, permitindo chamar funções Python a partir de R e facilitar o uso de bibliotecas de IA disponíveis nesse ecossistema.</p>
 </div>
 <p><br></p>
 <style>
@@ -3152,25 +3184,25 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-Oliver2026" class="csl-entry">
-<div class="csl-left-margin">338. </div><div class="csl-right-inline">Oliver N. Statistics at the heart of artificial intelligence and data science. <em>The Canadian Journal of Statistics</em>. 2026:e70096. doi:<a href="https://doi.org/10.1002/cjs.70096">10.1002/cjs.70096</a></div>
+<div class="csl-left-margin">350. </div><div class="csl-right-inline">Oliver N. Statistics at the heart of artificial intelligence and data science. <em>The Canadian Journal of Statistics</em>. 2026:e70096. doi:<a href="https://doi.org/10.1002/cjs.70096">10.1002/cjs.70096</a></div>
 </div>
 <div id="ref-ali2023" class="csl-entry">
-<div class="csl-left-margin">339. </div><div class="csl-right-inline">Ali S, Abuhmed T, El-Sappagh S, et al. Explainable Artificial Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial Intelligence. <em>Information Fusion</em>. 2023;99:101805. doi:<a href="https://doi.org/10.1016/j.inffus.2023.101805">10.1016/j.inffus.2023.101805</a></div>
+<div class="csl-left-margin">351. </div><div class="csl-right-inline">Ali S, Abuhmed T, El-Sappagh S, et al. Explainable Artificial Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial Intelligence. <em>Information Fusion</em>. 2023;99:101805. doi:<a href="https://doi.org/10.1016/j.inffus.2023.101805">10.1016/j.inffus.2023.101805</a></div>
 </div>
 <div id="ref-adadi2018" class="csl-entry">
-<div class="csl-left-margin">340. </div><div class="csl-right-inline">Adadi A, Berrada M. Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI). <em>IEEE Access</em>. 2018;6:52138–52160. doi:<a href="https://doi.org/10.1109/access.2018.2870052">10.1109/access.2018.2870052</a></div>
+<div class="csl-left-margin">352. </div><div class="csl-right-inline">Adadi A, Berrada M. Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI). <em>IEEE Access</em>. 2018;6:52138–52160. doi:<a href="https://doi.org/10.1109/access.2018.2870052">10.1109/access.2018.2870052</a></div>
 </div>
 <div id="ref-vilone2021" class="csl-entry">
-<div class="csl-left-margin">341. </div><div class="csl-right-inline">Vilone G, Longo L. Notions of explainability and evaluation approaches for explainable artificial intelligence. <em>Information Fusion</em>. 2021;76:89–106. doi:<a href="https://doi.org/10.1016/j.inffus.2021.05.009">10.1016/j.inffus.2021.05.009</a></div>
+<div class="csl-left-margin">353. </div><div class="csl-right-inline">Vilone G, Longo L. Notions of explainability and evaluation approaches for explainable artificial intelligence. <em>Information Fusion</em>. 2021;76:89–106. doi:<a href="https://doi.org/10.1016/j.inffus.2021.05.009">10.1016/j.inffus.2021.05.009</a></div>
 </div>
 <div id="ref-keras" class="csl-entry">
-<div class="csl-left-margin">342. </div><div class="csl-right-inline">Allaire J, Chollet F. <em>keras: R Interface to Keras</em>.; 2024. doi:<a href="https://doi.org/10.32614/CRAN.package.keras">10.32614/CRAN.package.keras</a></div>
+<div class="csl-left-margin">354. </div><div class="csl-right-inline">Allaire J, Chollet F. <em>keras: R Interface to Keras</em>.; 2024. doi:<a href="https://doi.org/10.32614/CRAN.package.keras">10.32614/CRAN.package.keras</a></div>
 </div>
 <div id="ref-tensorflow" class="csl-entry">
-<div class="csl-left-margin">343. </div><div class="csl-right-inline">Allaire J, Tang Y. <em>tensorflow: R Interface to ’TensorFlow’</em>.; 2025. doi:<a href="https://doi.org/10.32614/CRAN.package.tensorflow">10.32614/CRAN.package.tensorflow</a></div>
+<div class="csl-left-margin">355. </div><div class="csl-right-inline">Allaire J, Tang Y. <em>tensorflow: R Interface to ’TensorFlow’</em>.; 2025. doi:<a href="https://doi.org/10.32614/CRAN.package.tensorflow">10.32614/CRAN.package.tensorflow</a></div>
 </div>
 <div id="ref-reticulate" class="csl-entry">
-<div class="csl-left-margin">344. </div><div class="csl-right-inline">Ushey K, Allaire J, Tang Y. <em>reticulate: Interface to Python</em>.; 2025. doi:<a href="https://doi.org/10.32614/CRAN.package.reticulate">10.32614/CRAN.package.reticulate</a></div>
+<div class="csl-left-margin">356. </div><div class="csl-right-inline">Ushey K, Allaire J, Tang Y. <em>reticulate: Interface to Python</em>.; 2025. doi:<a href="https://doi.org/10.32614/CRAN.package.reticulate">10.32614/CRAN.package.reticulate</a></div>
 </div>
 </div>
             </section>

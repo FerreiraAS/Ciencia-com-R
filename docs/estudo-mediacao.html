@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,37 +3057,37 @@ div.csl-indent {
 <div id="o-que-é-análise-de-mediação" class="section level3 hasAnchor" number="65.1.1">
 <h3><span class="header-section-number">65.1.1</span> O que é análise de mediação?<a href="estudo-mediacao.html#o-que-%C3%A9-an%C3%A1lise-de-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Análise de mediação investiga se, e por quais caminhos, uma exposição ou intervenção (<span class="math inline">\(X\)</span>) afeta um desfecho (<span class="math inline">\(Y\)</span>) por meio de uma variável intermediária (<span class="math inline">\(M\)</span>), chamada mediador.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>A hipótese de mediação deve ser fundamentada em uma teoria ou evidência sobre a relação entre exposição, mediador e desfecho; a associação observada entre essas variáveis, por si só, não comprova um mecanismo causal.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a>,<a href="#ref-BullockGreen2021">569</a></sup></span></p></li>
+<li><p>Análise de mediação investiga se, e por quais caminhos, uma exposição ou intervenção (<span class="math inline">\(X\)</span>) afeta um desfecho (<span class="math inline">\(Y\)</span>) por meio de uma variável intermediária (<span class="math inline">\(M\)</span>), chamada mediador.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>A hipótese de mediação deve ser fundamentada em uma teoria ou evidência sobre a relação entre exposição, mediador e desfecho; a associação observada entre essas variáveis, por si só, não comprova um mecanismo causal.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a>,<a href="#ref-BullockGreen2021">584</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-componentes-de-um-modelo-de-mediação" class="section level3 hasAnchor" number="65.1.2">
 <h3><span class="header-section-number">65.1.2</span> Quais são os componentes de um modelo de mediação?<a href="estudo-mediacao.html#quais-s%C3%A3o-os-componentes-de-um-modelo-de-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Exposição ou intervenção (<span class="math inline">\(X\)</span>): variável cujo efeito sobre o desfecho está sendo investigado.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Mediador (<span class="math inline">\(M\)</span>): variável intermediária que representa um possível mecanismo pelo qual <span class="math inline">\(X\)</span> afeta <span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>Desfecho (<span class="math inline">\(Y\)</span>): resultado de interesse que pode ser afetado por <span class="math inline">\(X\)</span> diretamente ou por caminhos que passam por <span class="math inline">\(M\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>Confundidores: causas comuns de pares de variáveis que podem distorcer as relações <span class="math inline">\(X\)</span>–<span class="math inline">\(M\)</span>, <span class="math inline">\(X\)</span>–<span class="math inline">\(Y\)</span> ou <span class="math inline">\(M\)</span>–<span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Exposição ou intervenção (<span class="math inline">\(X\)</span>): variável cujo efeito sobre o desfecho está sendo investigado.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Mediador (<span class="math inline">\(M\)</span>): variável intermediária que representa um possível mecanismo pelo qual <span class="math inline">\(X\)</span> afeta <span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>Desfecho (<span class="math inline">\(Y\)</span>): resultado de interesse que pode ser afetado por <span class="math inline">\(X\)</span> diretamente ou por caminhos que passam por <span class="math inline">\(M\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>Confundidores: causas comuns de pares de variáveis que podem distorcer as relações <span class="math inline">\(X\)</span>–<span class="math inline">\(M\)</span>, <span class="math inline">\(X\)</span>–<span class="math inline">\(Y\)</span> ou <span class="math inline">\(M\)</span>–<span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-são-efeitos-total-direto-e-indireto" class="section level3 hasAnchor" number="65.1.3">
 <h3><span class="header-section-number">65.1.3</span> O que são efeitos total, direto e indireto?<a href="estudo-mediacao.html#o-que-s%C3%A3o-efeitos-total-direto-e-indireto" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O efeito total descreve a mudança em <span class="math inline">\(Y\)</span> associada à mudança em <span class="math inline">\(X\)</span>, sem separar os caminhos que passam pelo mediador.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>O efeito indireto descreve a parte do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> transmitida por um ou mais mediadores.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>O efeito direto descreve a parte do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> que não passa pelo mediador especificado na análise.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>Em modelos lineares aditivos sem interação entre <span class="math inline">\(X\)</span> e <span class="math inline">\(M\)</span> e com a mesma especificação de covariáveis, o efeito total pode ser decomposto como <span class="math inline">\(c = c&#39; + ab\)</span>, em que <span class="math inline">\(a\)</span> representa o caminho <span class="math inline">\(X \rightarrow M\)</span>, <span class="math inline">\(b\)</span> representa o caminho <span class="math inline">\(M \rightarrow Y\)</span> ajustado por <span class="math inline">\(X\)</span>, e <span class="math inline">\(c&#39;\)</span> representa o caminho direto <span class="math inline">\(X \rightarrow Y\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>Essa decomposição algébrica não deve ser transportada automaticamente para modelos não lineares, outras escalas de efeito ou modelos com interação.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
+<li><p>O efeito total descreve a mudança em <span class="math inline">\(Y\)</span> associada à mudança em <span class="math inline">\(X\)</span>, sem separar os caminhos que passam pelo mediador.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>O efeito indireto descreve a parte do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> transmitida por um ou mais mediadores.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>O efeito direto descreve a parte do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> que não passa pelo mediador especificado na análise.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>Em modelos lineares aditivos sem interação entre <span class="math inline">\(X\)</span> e <span class="math inline">\(M\)</span> e com a mesma especificação de covariáveis, o efeito total pode ser decomposto como <span class="math inline">\(c = c&#39; + ab\)</span>, em que <span class="math inline">\(a\)</span> representa o caminho <span class="math inline">\(X \rightarrow M\)</span>, <span class="math inline">\(b\)</span> representa o caminho <span class="math inline">\(M \rightarrow Y\)</span> ajustado por <span class="math inline">\(X\)</span>, e <span class="math inline">\(c&#39;\)</span> representa o caminho direto <span class="math inline">\(X \rightarrow Y\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>Essa decomposição algébrica não deve ser transportada automaticamente para modelos não lineares, outras escalas de efeito ou modelos com interação.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="é-necessário-haver-um-efeito-total-estatisticamente-significativo" class="section level3 hasAnchor" number="65.1.4">
 <h3><span class="header-section-number">65.1.4</span> É necessário haver um efeito total estatisticamente significativo?<a href="estudo-mediacao.html#%C3%A9-necess%C3%A1rio-haver-um-efeito-total-estatisticamente-significativo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Não necessariamente. Efeitos indiretos em direções opostas podem se compensar, de modo que o efeito total seja pequeno mesmo quando há caminhos indiretos relevantes.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>A interpretação deve se concentrar na estimativa do efeito de interesse e em sua incerteza, sem reduzir a conclusão a uma sequência de testes de significância.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Não necessariamente. Efeitos indiretos em direções opostas podem se compensar, de modo que o efeito total seja pequeno mesmo quando há caminhos indiretos relevantes.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>A interpretação deve se concentrar na estimativa do efeito de interesse e em sua incerteza, sem reduzir a conclusão a uma sequência de testes de significância.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3066,41 +3098,41 @@ div.csl-indent {
 <div id="quais-abordagens-podem-ser-usadas-para-estimar-efeitos-de-mediação" class="section level3 hasAnchor" number="65.2.1">
 <h3><span class="header-section-number">65.2.1</span> Quais abordagens podem ser usadas para estimar efeitos de mediação?<a href="estudo-mediacao.html#quais-abordagens-podem-ser-usadas-para-estimar-efeitos-de-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Abordagens baseadas em regressão estimam caminhos entre exposição, mediador e desfecho e podem quantificar efeitos indiretos sob condições específicas do modelo.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>Abordagens baseadas em resultados potenciais definem efeitos diretos e indiretos contrafactuais e explicitam os pressupostos necessários para interpretá-los causalmente.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a>,<a href="#ref-YuLi2017">570</a></sup></span></p></li>
-<li><p>A escolha da abordagem deve corresponder à pergunta científica e ao efeito de interesse; estimativas de abordagens diferentes não são necessariamente equivalentes.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Abordagens baseadas em regressão estimam caminhos entre exposição, mediador e desfecho e podem quantificar efeitos indiretos sob condições específicas do modelo.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>Abordagens baseadas em resultados potenciais definem efeitos diretos e indiretos contrafactuais e explicitam os pressupostos necessários para interpretá-los causalmente.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a>,<a href="#ref-YuLi2017">585</a></sup></span></p></li>
+<li><p>A escolha da abordagem deve corresponder à pergunta científica e ao efeito de interesse; estimativas de abordagens diferentes não são necessariamente equivalentes.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-analisar-modelos-com-mais-de-um-mediador" class="section level3 hasAnchor" number="65.2.2">
 <h3><span class="header-section-number">65.2.2</span> Como analisar modelos com mais de um mediador?<a href="estudo-mediacao.html#como-analisar-modelos-com-mais-de-um-mediador" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Mediadores paralelos representam caminhos distintos entre <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> que podem ocorrer sem uma ordem causal especificada entre eles.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
-<li><p>Mediadores seriais representam uma sequência em que um mediador afeta outro, formando caminhos como <span class="math inline">\(X \rightarrow M_1 \rightarrow M_2 \rightarrow Y\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a></sup></span></p></li>
-<li><p>A análise deve especificar quais efeitos indiretos serão estimados e justificar teoricamente a ordem dos mediadores; separar efeitos individuais requer considerar a dependência entre eles.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
-<li><p>O pacote <em>mma</em> apresenta métodos para estimar efeitos mediados por múltiplos mediadores e permite considerar variáveis de diferentes tipos e modelos preditivos flexíveis; a escolha da implementação deve respeitar o estimando e os pressupostos do estudo.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
+<li><p>Mediadores paralelos representam caminhos distintos entre <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> que podem ocorrer sem uma ordem causal especificada entre eles.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
+<li><p>Mediadores seriais representam uma sequência em que um mediador afeta outro, formando caminhos como <span class="math inline">\(X \rightarrow M_1 \rightarrow M_2 \rightarrow Y\)</span>.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a></sup></span></p></li>
+<li><p>A análise deve especificar quais efeitos indiretos serão estimados e justificar teoricamente a ordem dos mediadores; separar efeitos individuais requer considerar a dependência entre eles.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
+<li><p>O pacote <em>mma</em> apresenta métodos para estimar efeitos mediados por múltiplos mediadores e permite considerar variáveis de diferentes tipos e modelos preditivos flexíveis; a escolha da implementação deve respeitar o estimando e os pressupostos do estudo.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-a-mediação-muda-em-modelos-não-lineares" class="section level3 hasAnchor" number="65.2.3">
 <h3><span class="header-section-number">65.2.3</span> Como a mediação muda em modelos não lineares?<a href="estudo-mediacao.html#como-a-media%C3%A7%C3%A3o-muda-em-modelos-n%C3%A3o-lineares" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em modelos logísticos, probit ou outros modelos não lineares, os coeficientes podem estar em escalas diferentes quando mediadores são adicionados ao modelo.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
-<li><p>Por isso, o produto de coeficientes <span class="math inline">\(ab\)</span> não deve ser usado automaticamente como medida de efeito indireto; é necessário especificar a escala e um método compatível com o estimando.<span class="citation"><sup><a href="#ref-YuLi2017">570</a></sup></span></p></li>
+<li><p>Em modelos logísticos, probit ou outros modelos não lineares, os coeficientes podem estar em escalas diferentes quando mediadores são adicionados ao modelo.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
+<li><p>Por isso, o produto de coeficientes <span class="math inline">\(ab\)</span> não deve ser usado automaticamente como medida de efeito indireto; é necessário especificar a escala e um método compatível com o estimando.<span class="citation"><sup><a href="#ref-YuLi2017">585</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-uso-de-bootstrap-elimina-a-diferença-de-precisão-entre-os-efeitos-direto-e-indireto" class="section level3 hasAnchor" number="65.2.4">
 <h3><span class="header-section-number">65.2.4</span> O uso de <em>bootstrap</em> elimina a diferença de precisão entre os efeitos direto e indireto?<a href="estudo-mediacao.html#o-uso-de-bootstrap-elimina-a-diferen%C3%A7a-de-precis%C3%A3o-entre-os-efeitos-direto-e-indireto" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nas simulações de Twisk, a diferença de precisão também apareceu na largura dos intervalos de confiança obtidos por <em>bootstrap</em>.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>Nas simulações de Twisk, a diferença de precisão também apareceu na largura dos intervalos de confiança obtidos por <em>bootstrap</em>.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="um-erro-padrão-menor-para-o-efeito-indireto-indica-que-o-método-subestimou-a-incerteza" class="section level3 hasAnchor" number="65.2.5">
 <h3><span class="header-section-number">65.2.5</span> Um erro-padrão menor para o efeito indireto indica que o método subestimou a incerteza?<a href="estudo-mediacao.html#um-erro-padr%C3%A3o-menor-para-o-efeito-indireto-indica-que-o-m%C3%A9todo-subestimou-a-incerteza" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nas simulações de Twisk, o erro-padrão estimado do efeito indireto foi próximo ao desvio-padrão das estimativas obtidas em 1.000 repetições.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>Nas simulações de Twisk, o erro-padrão estimado do efeito indireto foi próximo ao desvio-padrão das estimativas obtidas em 1.000 repetições.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3111,48 +3143,48 @@ div.csl-indent {
 <div id="quais-pressupostos-sustentam-uma-interpretação-causal" class="section level3 hasAnchor" number="65.3.1">
 <h3><span class="header-section-number">65.3.1</span> Quais pressupostos sustentam uma interpretação causal?<a href="estudo-mediacao.html#quais-pressupostos-sustentam-uma-interpreta%C3%A7%C3%A3o-causal" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A exposição deve preceder o mediador, e o mediador deve preceder o desfecho, para sustentar a direção temporal proposta.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Devem ser consideradas causas comuns dos caminhos exposição–mediador, exposição–desfecho e mediador–desfecho, incluindo confundidores que não foram medidos.<span class="citation"><sup><a href="#ref-Fritz2016">45</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Em análises de efeitos naturais, é especialmente importante avaliar confundidores da relação mediador–desfecho que possam ter sido causados pela exposição, pois o ajuste convencional pode não identificar o efeito pretendido.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Consistência, positividade, ausência de confundimento não controlado e especificação adequada dos modelos também sustentam a interpretação causal.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Randomizar <span class="math inline">\(X\)</span> pode reduzir o confundimento da relação exposição–desfecho, mas não randomiza <span class="math inline">\(M\)</span> nem elimina automaticamente o confundimento da relação mediador–desfecho.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a>,<a href="#ref-BullockGreen2021">569</a></sup></span></p></li>
+<li><p>A exposição deve preceder o mediador, e o mediador deve preceder o desfecho, para sustentar a direção temporal proposta.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Devem ser consideradas causas comuns dos caminhos exposição–mediador, exposição–desfecho e mediador–desfecho, incluindo confundidores que não foram medidos.<span class="citation"><sup><a href="#ref-Fritz2016">61</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Em análises de efeitos naturais, é especialmente importante avaliar confundidores da relação mediador–desfecho que possam ter sido causados pela exposição, pois o ajuste convencional pode não identificar o efeito pretendido.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Consistência, positividade, ausência de confundimento não controlado e especificação adequada dos modelos também sustentam a interpretação causal.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Randomizar <span class="math inline">\(X\)</span> pode reduzir o confundimento da relação exposição–desfecho, mas não randomiza <span class="math inline">\(M\)</span> nem elimina automaticamente o confundimento da relação mediador–desfecho.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a>,<a href="#ref-BullockGreen2021">584</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-representar-o-modelo-causal" class="section level3 hasAnchor" number="65.3.2">
 <h3><span class="header-section-number">65.3.2</span> Como representar o modelo causal?<a href="estudo-mediacao.html#como-representar-o-modelo-causal" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um diagrama acíclico direcionado deve representar exposição, mediador, desfecho, confundidores relevantes e os caminhos causais assumidos.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>O diagrama deve indicar quais confundidores foram medidos e ajustados e quais permaneceram sem controle.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Ajustar por um colisor pode introduzir viés; a seleção de covariáveis deve se basear no modelo causal e no estimando, não apenas em associações observadas.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Um diagrama acíclico direcionado deve representar exposição, mediador, desfecho, confundidores relevantes e os caminhos causais assumidos.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>O diagrama deve indicar quais confundidores foram medidos e ajustados e quais permaneceram sem controle.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Ajustar por um colisor pode introduzir viés; a seleção de covariáveis deve se basear no modelo causal e no estimando, não apenas em associações observadas.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-erro-de-mensuração-e-confundimento-podem-afetar-as-estimativas" class="section level3 hasAnchor" number="65.3.3">
 <h3><span class="header-section-number">65.3.3</span> Como erro de mensuração e confundimento podem afetar as estimativas?<a href="estudo-mediacao.html#como-erro-de-mensura%C3%A7%C3%A3o-e-confundimento-podem-afetar-as-estimativas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Erro de mensuração no mediador e omissão de confundidores da relação mediador–desfecho podem enviesar os coeficientes e o efeito indireto estimado.<span class="citation"><sup><a href="#ref-Fritz2016">45</a></sup></span></p></li>
-<li><p>Em algumas condições, o erro de mensuração no mediador tende a reduzir o efeito mediado estimado, enquanto a omissão de confundidores pode aumentar esse efeito; quando ocorrem juntos, o viés resultante depende da magnitude de cada problema.<span class="citation"><sup><a href="#ref-Fritz2016">45</a></sup></span></p></li>
-<li><p>A direção do viés não é universal; a qualidade das medidas e as fontes de confundimento devem ser discutidas para cada estudo.<span class="citation"><sup><a href="#ref-Fritz2016">45</a></sup></span></p></li>
+<li><p>Erro de mensuração no mediador e omissão de confundidores da relação mediador–desfecho podem enviesar os coeficientes e o efeito indireto estimado.<span class="citation"><sup><a href="#ref-Fritz2016">61</a></sup></span></p></li>
+<li><p>Em algumas condições, o erro de mensuração no mediador tende a reduzir o efeito mediado estimado, enquanto a omissão de confundidores pode aumentar esse efeito; quando ocorrem juntos, o viés resultante depende da magnitude de cada problema.<span class="citation"><sup><a href="#ref-Fritz2016">61</a></sup></span></p></li>
+<li><p>A direção do viés não é universal; a qualidade das medidas e as fontes de confundimento devem ser discutidas para cada estudo.<span class="citation"><sup><a href="#ref-Fritz2016">61</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-limites-da-mediação-convencional-por-regressão" class="section level3 hasAnchor" number="65.3.4">
 <h3><span class="header-section-number">65.3.4</span> Quais são os limites da mediação convencional por regressão?<a href="estudo-mediacao.html#quais-s%C3%A3o-os-limites-da-media%C3%A7%C3%A3o-convencional-por-regress%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A associação entre mediador e desfecho pode estar confundida, mesmo quando a exposição foi randomizada; por isso, a decomposição de regressão não demonstra, sozinha, que o mediador transmitiu causalmente o efeito.<span class="citation"><sup><a href="#ref-BullockGreen2021">569</a></sup></span></p></li>
-<li><p>Bullock e Green discutem uma alternativa baseada em desenho experimental, na qual intervenções são planejadas para alterar mecanismos candidatos e seus efeitos são avaliados com pressupostos próprios.<span class="citation"><sup><a href="#ref-BullockGreen2021">569</a></sup></span></p></li>
-<li><p>Essa proposta é uma alternativa metodológica, não uma solução universal; o desenho deve ser viável e adequado à pergunta, e os pressupostos de cada abordagem precisam ser explicitados.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a>,<a href="#ref-BullockGreen2021">569</a></sup></span></p></li>
+<li><p>A associação entre mediador e desfecho pode estar confundida, mesmo quando a exposição foi randomizada; por isso, a decomposição de regressão não demonstra, sozinha, que o mediador transmitiu causalmente o efeito.<span class="citation"><sup><a href="#ref-BullockGreen2021">584</a></sup></span></p></li>
+<li><p>Bullock e Green discutem uma alternativa baseada em desenho experimental, na qual intervenções são planejadas para alterar mecanismos candidatos e seus efeitos são avaliados com pressupostos próprios.<span class="citation"><sup><a href="#ref-BullockGreen2021">584</a></sup></span></p></li>
+<li><p>Essa proposta é uma alternativa metodológica, não uma solução universal; o desenho deve ser viável e adequado à pergunta, e os pressupostos de cada abordagem precisam ser explicitados.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a>,<a href="#ref-BullockGreen2021">584</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="mediação-é-o-mesmo-que-modificação-de-efeito-ou-interação" class="section level3 hasAnchor" number="65.3.5">
 <h3><span class="header-section-number">65.3.5</span> Mediação é o mesmo que modificação de efeito ou interação?<a href="estudo-mediacao.html#media%C3%A7%C3%A3o-%C3%A9-o-mesmo-que-modifica%C3%A7%C3%A3o-de-efeito-ou-intera%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Não. Mediação descreve um caminho intermediário pelo qual <span class="math inline">\(X\)</span> pode afetar <span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>Modificação de efeito descreve a variação do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> entre níveis de uma terceira variável.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>Interação descreve uma situação em que, na escala de efeito escolhida, o efeito conjunto de duas exposições difere do esperado a partir dos efeitos de cada uma isoladamente.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
-<li><p>Mediação, modificação de efeito e interação podem coexistir, mas respondem a perguntas diferentes e exigem estimandos distintos.<span class="citation"><sup><a href="#ref-Bours2023">290</a></sup></span></p></li>
+<li><p>Não. Mediação descreve um caminho intermediário pelo qual <span class="math inline">\(X\)</span> pode afetar <span class="math inline">\(Y\)</span>.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>Modificação de efeito descreve a variação do efeito de <span class="math inline">\(X\)</span> sobre <span class="math inline">\(Y\)</span> entre níveis de uma terceira variável.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>Interação descreve uma situação em que, na escala de efeito escolhida, o efeito conjunto de duas exposições difere do esperado a partir dos efeitos de cada uma isoladamente.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
+<li><p>Mediação, modificação de efeito e interação podem coexistir, mas respondem a perguntas diferentes e exigem estimandos distintos.<span class="citation"><sup><a href="#ref-Bours2023">302</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3163,49 +3195,49 @@ div.csl-indent {
 <div id="o-que-deve-ser-definido-antes-da-análise" class="section level3 hasAnchor" number="65.4.1">
 <h3><span class="header-section-number">65.4.1</span> O que deve ser definido antes da análise?<a href="estudo-mediacao.html#o-que-deve-ser-definido-antes-da-an%C3%A1lise" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A hipótese sobre o mecanismo e a ordem temporal esperada entre exposição, mediador e desfecho.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>O efeito de interesse, como efeito indireto natural, efeito direto natural, efeito direto controlado ou efeito interventional.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>As medidas, possíveis confundidores, moderadores, interações, modelo estatístico e estratégia para dados ausentes.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>O tamanho da amostra incluído na análise e se houve cálculo específico de poder para os efeitos mediados.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>A hipótese sobre o mecanismo e a ordem temporal esperada entre exposição, mediador e desfecho.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>O efeito de interesse, como efeito indireto natural, efeito direto natural, efeito direto controlado ou efeito interventional.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>As medidas, possíveis confundidores, moderadores, interações, modelo estatístico e estratégia para dados ausentes.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>O tamanho da amostra incluído na análise e se houve cálculo específico de poder para os efeitos mediados.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="para-que-servem-as-análises-de-sensibilidade" class="section level3 hasAnchor" number="65.4.2">
 <h3><span class="header-section-number">65.4.2</span> Para que servem as análises de sensibilidade?<a href="estudo-mediacao.html#para-que-servem-as-an%C3%A1lises-de-sensibilidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Avaliam quanto as conclusões mudariam sob violações plausíveis de pressupostos causais ou estatísticos, como confundimento não medido, erro de mensuração ou diferentes estratégias para dados ausentes.<span class="citation"><sup><a href="#ref-Fritz2016">45</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Não provam que os pressupostos são verdadeiros; ajudam a mostrar a robustez das estimativas e a magnitude de viés que poderia alterar a interpretação.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Avaliam quanto as conclusões mudariam sob violações plausíveis de pressupostos causais ou estatísticos, como confundimento não medido, erro de mensuração ou diferentes estratégias para dados ausentes.<span class="citation"><sup><a href="#ref-Fritz2016">61</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Não provam que os pressupostos são verdadeiros; ajudam a mostrar a robustez das estimativas e a magnitude de viés que poderia alterar a interpretação.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-interpretar-um-efeito-indireto-estimado" class="section level3 hasAnchor" number="65.4.3">
 <h3><span class="header-section-number">65.4.3</span> Como interpretar um efeito indireto estimado?<a href="estudo-mediacao.html#como-interpretar-um-efeito-indireto-estimado" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A interpretação deve considerar magnitude, escala, intervalo de confiança, plausibilidade do mecanismo e robustez aos pressupostos causais.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">297</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>Um intervalo que não inclua o valor nulo não elimina viés por confundimento, erro de mensuração, seleção ou especificação inadequada do modelo.<span class="citation"><sup><a href="#ref-Fritz2016">45</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
-<li><p>A ausência de evidência de mediação para um mediador específico não demonstra que nenhum mecanismo intermediário exista; a conclusão se limita aos mediadores, medidas, desenho e precisão avaliados.<span class="citation"><sup><a href="#ref-Paz2023">46</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>A interpretação deve considerar magnitude, escala, intervalo de confiança, plausibilidade do mecanismo e robustez aos pressupostos causais.<span class="citation"><sup><a href="#ref-AglerDeBoeck2017">309</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>Um intervalo que não inclua o valor nulo não elimina viés por confundimento, erro de mensuração, seleção ou especificação inadequada do modelo.<span class="citation"><sup><a href="#ref-Fritz2016">61</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
+<li><p>A ausência de evidência de mediação para um mediador específico não demonstra que nenhum mecanismo intermediário exista; a conclusão se limita aos mediadores, medidas, desenho e precisão avaliados.<span class="citation"><sup><a href="#ref-Paz2023">62</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-twisk-investigou-a-frequência-cardíaca-como-possível-mediadora" class="section level3 hasAnchor" number="65.4.4">
 <h3><span class="header-section-number">65.4.4</span> Como Twisk investigou a frequência cardíaca como possível mediadora?<a href="estudo-mediacao.html#como-twisk-investigou-a-frequ%C3%AAncia-card%C3%ADaca-como-poss%C3%ADvel-mediadora" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Em 360 participantes, Twisk avaliou se a frequência cardíaca mediava a associação entre a soma de quatro dobras cutâneas e a distensibilidade da carótida.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>Em 360 participantes, Twisk avaliou se a frequência cardíaca mediava a associação entre a soma de quatro dobras cutâneas e a distensibilidade da carótida.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-variou-a-precisão-das-estimativas-nesse-exemplo" class="section level3 hasAnchor" number="65.4.5">
 <h3><span class="header-section-number">65.4.5</span> Como variou a precisão das estimativas nesse exemplo?<a href="estudo-mediacao.html#como-variou-a-precis%C3%A3o-das-estimativas-nesse-exemplo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O erro-padrão do efeito indireto foi de 0,039 pela fórmula de Sobel, frente a 0,165 para o efeito direto e 0,167 para o total.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>O erro-padrão do efeito indireto foi de 0,039 pela fórmula de Sobel, frente a 0,165 para o efeito direto e 0,167 para o total.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="que-exemplo-aplicado-ilustra-uma-análise-de-mediação" class="section level3 hasAnchor" number="65.4.6">
 <h3><span class="header-section-number">65.4.6</span> Que exemplo aplicado ilustra uma análise de mediação?<a href="estudo-mediacao.html#que-exemplo-aplicado-ilustra-uma-an%C3%A1lise-de-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Paz e colaboradores realizaram uma análise secundária de um ensaio clínico randomizado de três braços em terapia manual, investigando se intensidade e duração da dor e mudança na pressão arterial sistólica mediavam efeitos sobre medidas de variabilidade da frequência cardíaca.<span class="citation"><sup><a href="#ref-Paz2023">46</a></sup></span></p></li>
-<li><p>O artigo pode ser usado para discutir como formular uma hipótese de mecanismo e como interpretar resultados para mediadores candidatos sem transformar uma análise secundária em prova definitiva do mecanismo causal.<span class="citation"><sup><a href="#ref-Paz2023">46</a>,<a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p>Paz e colaboradores realizaram uma análise secundária de um ensaio clínico randomizado de três braços em terapia manual, investigando se intensidade e duração da dor e mudança na pressão arterial sistólica mediavam efeitos sobre medidas de variabilidade da frequência cardíaca.<span class="citation"><sup><a href="#ref-Paz2023">62</a></sup></span></p></li>
+<li><p>O artigo pode ser usado para discutir como formular uma hipótese de mecanismo e como interpretar resultados para mediadores candidatos sem transformar uma análise secundária em prova definitiva do mecanismo causal.<span class="citation"><sup><a href="#ref-Paz2023">62</a>,<a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3217,7 +3249,7 @@ div.csl-indent {
 <h3><span class="header-section-number">65.5.1</span> Quais diretrizes orientam o relato de estudos de mediação?<a href="estudo-mediacao.html#quais-diretrizes-orientam-o-relato-de-estudos-de-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
 <li><p>A rede <em>Enhancing the QUAlity and Transparency Of health Research</em> (<a href="https://www.equator-network.org/">EQUATOR Network</a>) reúne diretrizes de relato para diferentes desenhos de estudo.</p></li>
-<li><p><em>A Guideline for Reporting Mediation Analyses of Randomized Trials and Observational Studies: The AGReMA Statement</em>.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">568</a></sup></span></p></li>
+<li><p><em>A Guideline for Reporting Mediation Analyses of Randomized Trials and Observational Studies: The AGReMA Statement</em>.<span class="citation"><sup><a href="#ref-Lee2021AGReMA">414</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <style>
@@ -3253,28 +3285,28 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-Fritz2016" class="csl-entry">
-<div class="csl-left-margin">45. </div><div class="csl-right-inline">Fritz MS, Kenny DA, MacKinnon DP. The Combined Effects of Measurement Error and Omitting Confounders in the Single-Mediator Model. <em>Multivariate Behavioral Research</em>. 2016;51(5):681–697. doi:<a href="https://doi.org/10.1080/00273171.2016.1224154">10.1080/00273171.2016.1224154</a></div>
+<div class="csl-left-margin">61. </div><div class="csl-right-inline">Fritz MS, Kenny DA, MacKinnon DP. The Combined Effects of Measurement Error and Omitting Confounders in the Single-Mediator Model. <em>Multivariate Behavioral Research</em>. 2016;51(5):681–697. doi:<a href="https://doi.org/10.1080/00273171.2016.1224154">10.1080/00273171.2016.1224154</a></div>
 </div>
 <div id="ref-Paz2023" class="csl-entry">
-<div class="csl-left-margin">46. </div><div class="csl-right-inline">Paz T da SR, Rodrigues PTV, Silva BM, Ferreira A de S, Nogueira LAC. Mediation Analysis in Manual Therapy Research. <em>Journal of Chiropractic Medicine</em>. 2023;22:35–44. doi:<a href="https://doi.org/10.1016/j.jcm.2022.04.007">10.1016/j.jcm.2022.04.007</a></div>
+<div class="csl-left-margin">62. </div><div class="csl-right-inline">Paz T da SR, Rodrigues PTV, Silva BM, Ferreira A de S, Nogueira LAC. Mediation Analysis in Manual Therapy Research. <em>Journal of Chiropractic Medicine</em>. 2023;22:35–44. doi:<a href="https://doi.org/10.1016/j.jcm.2022.04.007">10.1016/j.jcm.2022.04.007</a></div>
 </div>
 <div id="ref-Bours2023" class="csl-entry">
-<div class="csl-left-margin">290. </div><div class="csl-right-inline">Bours MJL. Using Mediators to Understand Effect Modification and Interaction. <em>Journal of Clinical Epidemiology</em>. 2023;163:117–121. doi:<a href="https://doi.org/10.1016/j.jclinepi.2023.09.005">10.1016/j.jclinepi.2023.09.005</a></div>
+<div class="csl-left-margin">302. </div><div class="csl-right-inline">Bours MJL. Using mediators to understand effect modification and interaction. <em>Journal of Clinical Epidemiology</em>. 2023;163:117–121. doi:<a href="https://doi.org/10.1016/j.jclinepi.2023.09.005">10.1016/j.jclinepi.2023.09.005</a></div>
 </div>
 <div id="ref-Twisk2024" class="csl-entry">
-<div class="csl-left-margin">296. </div><div class="csl-right-inline">Twisk JWR. Indirect effects in mediation analyses should not be tested for statistical significance. <em>Journal of Clinical Epidemiology</em>. 2024;171:111393. doi:<a href="https://doi.org/10.1016/j.jclinepi.2024.111393">10.1016/j.jclinepi.2024.111393</a></div>
+<div class="csl-left-margin">308. </div><div class="csl-right-inline">Twisk JWR. Indirect effects in mediation analyses should not be tested for statistical significance. <em>Journal of Clinical Epidemiology</em>. 2024;171:111393. doi:<a href="https://doi.org/10.1016/j.jclinepi.2024.111393">10.1016/j.jclinepi.2024.111393</a></div>
 </div>
 <div id="ref-AglerDeBoeck2017" class="csl-entry">
-<div class="csl-left-margin">297. </div><div class="csl-right-inline">Agler R, De Boeck P. On the Interpretation and Use of Mediation: Multiple Perspectives on Mediation Analysis. <em>Frontiers in Psychology</em>. 2017;8:1984. doi:<a href="https://doi.org/10.3389/fpsyg.2017.01984">10.3389/fpsyg.2017.01984</a></div>
+<div class="csl-left-margin">309. </div><div class="csl-right-inline">Agler R, De Boeck P. On the Interpretation and Use of Mediation: Multiple Perspectives on Mediation Analysis. <em>Frontiers in Psychology</em>. 2017;8:1984. doi:<a href="https://doi.org/10.3389/fpsyg.2017.01984">10.3389/fpsyg.2017.01984</a></div>
 </div>
 <div id="ref-Lee2021AGReMA" class="csl-entry">
-<div class="csl-left-margin">568. </div><div class="csl-right-inline">Lee H, Cashin AG, Lamb SE, et al. A Guideline for Reporting Mediation Analyses of Randomized Trials and Observational Studies: The <span>AGReMA</span> Statement. <em>JAMA</em>. 2021;326(11):1045–1056. doi:<a href="https://doi.org/10.1001/jama.2021.14075">10.1001/jama.2021.14075</a></div>
+<div class="csl-left-margin">414. </div><div class="csl-right-inline">Lee H, Cashin AG, Lamb SE, et al. A Guideline for Reporting Mediation Analyses of Randomized Trials and Observational Studies: The <span>AGReMA</span> Statement. <em>JAMA</em>. 2021;326(11):1045–1056. doi:<a href="https://doi.org/10.1001/jama.2021.14075">10.1001/jama.2021.14075</a></div>
 </div>
 <div id="ref-BullockGreen2021" class="csl-entry">
-<div class="csl-left-margin">569. </div><div class="csl-right-inline">Bullock JG, Green DP. The Failings of Conventional Mediation Analysis and a Design-Based Alternative. <em>Advances in Methods and Practices in Psychological Science</em>. 2021;4(4):1–18. doi:<a href="https://doi.org/10.1177/25152459211047227">10.1177/25152459211047227</a></div>
+<div class="csl-left-margin">584. </div><div class="csl-right-inline">Bullock JG, Green DP. The Failings of Conventional Mediation Analysis and a Design-Based Alternative. <em>Advances in Methods and Practices in Psychological Science</em>. 2021;4(4):1–18. doi:<a href="https://doi.org/10.1177/25152459211047227">10.1177/25152459211047227</a></div>
 </div>
 <div id="ref-YuLi2017" class="csl-entry">
-<div class="csl-left-margin">570. </div><div class="csl-right-inline">Yu Q, Li B. <span>mma</span>: An <span>R</span> Package for Mediation Analysis with Multiple Mediators. <em>Journal of Open Research Software</em>. 2017;5:11. doi:<a href="https://doi.org/10.5334/jors.160">10.5334/jors.160</a></div>
+<div class="csl-left-margin">585. </div><div class="csl-right-inline">Yu Q, Li B. <span>mma</span>: An <span>R</span> Package for Mediation Analysis with Multiple Mediators. <em>Journal of Open Research Software</em>. 2017;5:11. doi:<a href="https://doi.org/10.5334/jors.160">10.5334/jors.160</a></div>
 </div>
 </div>
             </section>

@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,7 +3057,7 @@ div.csl-indent {
 <div id="o-que-é-metodologia-da-pesquisa" class="section level3 hasAnchor" number="2.1.1">
 <h3><span class="header-section-number">2.1.1</span> O que é metodologia da pesquisa?<a href="pensamento-metodologico.html#o-que-%C3%A9-metodologia-da-pesquisa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A utilização de um vocabulário próprio — incluindo termos frequentemente usados em metodologia, epidemiologia e estatística — facilita a discussão na comunidade científica e melhora a compreensão das publicações.<span class="citation"><sup><a href="#ref-amatuzzi2006">3</a>,<a href="#ref-amatuzzi2006a">4</a></sup></span></li>
+<li>A utilização de um vocabulário próprio — incluindo termos frequentemente usados em metodologia, epidemiologia e estatística — facilita a discussão na comunidade científica e melhora a compreensão das publicações.<span class="citation"><sup><a href="#ref-amatuzzi2006">5</a>,<a href="#ref-amatuzzi2006a">6</a></sup></span></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:mapa-mental"></span>
@@ -3043,17 +3075,17 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-pesquisa-quantitativa-e-qualitativa" class="section level3 hasAnchor" number="2.2.1">
 <h3><span class="header-section-number">2.2.1</span> O que é pesquisa quantitativa e qualitativa?<a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-quantitativa-e-qualitativa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A divisão entre quantitativo e qualitativo é amplamente usada, mas é considerada por muitos autores como superficial ou imprecisa.<span class="citation"><sup><a href="#ref-wood2010">5</a></sup></span></p></li>
-<li><p>Em geral, associa-se o qualitativo à exploração detalhada de casos e significados, e o quantitativo ao uso de estatística e amostras maiores.<span class="citation"><sup><a href="#ref-wood2010">5</a></sup></span></p></li>
-<li><p>Tais associações ocultam múltiplas dimensões — por exemplo, análise estatística vs. não estatística e teste de hipóteses vs. indução — que não coincidem perfeitamente.<span class="citation"><sup><a href="#ref-wood2010">5</a></sup></span></p></li>
+<li><p>A divisão entre quantitativo e qualitativo é amplamente usada, mas é considerada por muitos autores como superficial ou imprecisa.<span class="citation"><sup><a href="#ref-wood2010">7</a></sup></span></p></li>
+<li><p>Em geral, associa-se o qualitativo à exploração detalhada de casos e significados, e o quantitativo ao uso de estatística e amostras maiores.<span class="citation"><sup><a href="#ref-wood2010">7</a></sup></span></p></li>
+<li><p>Tais associações ocultam múltiplas dimensões — por exemplo, análise estatística vs. não estatística e teste de hipóteses vs. indução — que não coincidem perfeitamente.<span class="citation"><sup><a href="#ref-wood2010">7</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-as-limitações-da-dicotomia-quantitativo-vs.-qualitativo" class="section level3 hasAnchor" number="2.2.2">
 <h3><span class="header-section-number">2.2.2</span> Quais são as limitações da dicotomia quantitativo vs. qualitativo?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-dicotomia-quantitativo-vs.-qualitativo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Ao considerar apenas duas categorias, ignoram-se abordagens úteis, como a indução estatística e testes de hipóteses não estatísticos.<span class="citation"><sup><a href="#ref-wood2010">5</a></sup></span></p></li>
-<li><p>A consequência é restringir artificialmente a variedade de métodos possíveis e criar mal-entendidos sobre o que cada termo implica.<span class="citation"><sup><a href="#ref-wood2010">5</a></sup></span></p></li>
+<li><p>Ao considerar apenas duas categorias, ignoram-se abordagens úteis, como a indução estatística e testes de hipóteses não estatísticos.<span class="citation"><sup><a href="#ref-wood2010">7</a></sup></span></p></li>
+<li><p>A consequência é restringir artificialmente a variedade de métodos possíveis e criar mal-entendidos sobre o que cada termo implica.<span class="citation"><sup><a href="#ref-wood2010">7</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3064,82 +3096,96 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-pesquisa-de-métodos-mistos" class="section level3 hasAnchor" number="2.3.1">
 <h3><span class="header-section-number">2.3.1</span> O que é pesquisa de métodos mistos?<a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Método misto é uma metodologia que integra de forma sistemática abordagens quantitativas e qualitativas em um único estudo, com o objetivo de responder a perguntas de pesquisa de maneira mais completa.<span class="citation"><sup><a href="#ref-lall2021">6</a>,<a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Essa integração é um processo intencional de “mistura” de dados e interpretações em etapas como coleta, análise e interpretação, criando uma compreensão mais robusta.<span class="citation"><sup><a href="#ref-lall2021">6</a>,<a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>A adoção de métodos mistos não deve decorrer de uma busca por completude ou sofisticação aparente, mas de coerência entre a pergunta de pesquisa, a posição epistemológica do pesquisador e as técnicas empregadas.<span class="citation"><sup><a href="#ref-sandelowski2000">8</a></sup></span></p></li>
+<li><p>A pesquisa de métodos mistos integra sistematicamente abordagens quantitativas e qualitativas em um único estudo ou em um programa de pesquisa composto por múltiplas etapas, com o objetivo de ampliar a compreensão do fenômeno investigado.<span class="citation"><sup><a href="#ref-Johnson2007">8</a>–<a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>A integração entre os componentes quantitativo e qualitativo pode ocorrer no delineamento do estudo, na coleta, na análise ou na interpretação dos dados.<span class="citation"><sup><a href="#ref-Fetters2013">11</a></sup></span></p></li>
+<li><p>A adoção de métodos mistos não deve decorrer de uma busca por completude ou sofisticação aparente, mas de coerência entre a pergunta de pesquisa, a posição epistemológica do pesquisador e as técnicas empregadas.<span class="citation"><sup><a href="#ref-sandelowski2000">12</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="métodos-mistos-significam-misturar-paradigmas-epistemológicos" class="section level3 hasAnchor" number="2.3.2">
 <h3><span class="header-section-number">2.3.2</span> Métodos mistos significam misturar paradigmas epistemológicos?<a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Combinações no nível paradigmático não constituem fusões reais de visões de mundo, pois paradigmas envolvem pressupostos ontológicos e epistemológicos distintos e, muitas vezes, incompatíveis.<span class="citation"><sup><a href="#ref-sandelowski2000">8</a></sup></span></p></li>
-<li><p>A combinação ocorre concretamente no nível técnico da pesquisa — isto é, na articulação de estratégias de amostragem, coleta e análise de dados — e não como fusão de ontologias ou epistemologias.<span class="citation"><sup><a href="#ref-sandelowski2000">8</a></sup></span></p></li>
-<li><p>Técnicas não são inerentemente vinculadas a paradigmas específicos; o que varia é a orientação do pesquisador e a forma como essas técnicas são empregadas e interpretadas.<span class="citation"><sup><a href="#ref-sandelowski2000">8</a></sup></span></p></li>
+<li><p>A pesquisa de métodos mistos não exige necessariamente a integração de paradigmas epistemológicos.<span class="citation"><sup><a href="#ref-sandelowski2000">12</a></sup></span></p></li>
+<li><p>A integração pode ocorrer no nível técnico, mediante a articulação de estratégias de amostragem, coleta e análise de dados.<span class="citation"><sup><a href="#ref-sandelowski2000">12</a></sup></span></p></li>
+<li><p>O pluralismo dialético admite a articulação de contribuições de diferentes paradigmas, reconhecendo suas divergências e explorando suas complementaridades.<span class="citation"><sup><a href="#ref-Johnson2012">13</a></sup></span></p></li>
+<li><p>Técnicas não são inerentemente vinculadas a paradigmas específicos; o que varia é a orientação do pesquisador e a forma como essas técnicas são empregadas e interpretadas.<span class="citation"><sup><a href="#ref-sandelowski2000">12</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quais-são-as-principais-dimensões-do-desenho-de-métodos-mistos" class="section level3 hasAnchor" number="2.3.3">
-<h3><span class="header-section-number">2.3.3</span> Quais são as principais dimensões do desenho de métodos mistos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="quais-são-as-principais-dimensões-do-delineamento-de-uma-pesquisa-de-métodos-mistos" class="section level3 hasAnchor" number="2.3.3">
+<h3><span class="header-section-number">2.3.3</span> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Propósito do estudo, orientação teórica, tempo (simultâneo ou sequencial), pontos de integração entre componentes, complexidade e se o desenho é planejado ou emergente.<span class="citation"><sup><a href="#ref-schoonenboom2017">9</a></sup></span></p></li>
-<li><p>Razões para combinar métodos: triangulação, complementaridade, desenvolvimento (um método orienta o outro), iniciação (explorar contradições) e expansão (ampliar o alcance da pesquisa).<span class="citation"><sup><a href="#ref-schoonenboom2017">9</a></sup></span></p></li>
+<li>As principais dimensões incluem o propósito do estudo, a orientação teórica, a temporalidade (simultânea ou sequencial), os pontos de integração entre os componentes, a complexidade e o caráter planejado ou emergente do delineamento.<span class="citation"><sup><a href="#ref-schoonenboom2017">14</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quais-são-os-delineamentos-centrais-em-pesquisa-de-métodos-mistos" class="section level3 hasAnchor" number="2.3.4">
-<h3><span class="header-section-number">2.3.4</span> Quais são os delineamentos centrais em pesquisa de métodos mistos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="por-que-combinar-métodos-quantitativos-e-qualitativos" class="section level3 hasAnchor" number="2.3.4">
+<h3><span class="header-section-number">2.3.4</span> Por que combinar métodos quantitativos e qualitativos?<a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Três delineamentos principais são descritos como centrais: convergente, sequencial explanatório e sequencial exploratório.<span class="citation"><sup><a href="#ref-lall2021">6</a></sup></span></p></li>
-<li><p>Convergente: coleta e análise de dados quantitativos e qualitativos em paralelo, com integração na interpretação.<span class="citation"><sup><a href="#ref-lall2021">6</a></sup></span></p></li>
-<li><p>Sequencial explanatório: inicia com dados quantitativos, seguidos por qualitativos para explicar ou expandir os achados.<span class="citation"><sup><a href="#ref-lall2021">6</a></sup></span></p></li>
-<li><p>Sequencial exploratório: inicia com dados qualitativos, seguidos por quantitativos que testam ou generalizam os resultados iniciais.<span class="citation"><sup><a href="#ref-lall2021">6</a></sup></span></p></li>
+<li><p>As principais razões para combinar métodos incluem triangulação, complementaridade, desenvolvimento, iniciação e expansão.<span class="citation"><sup><a href="#ref-schoonenboom2017">14</a>,<a href="#ref-Greene1989">15</a></sup></span></p></li>
+<li><p><strong>Triangulação</strong> busca verificar se os resultados obtidos por diferentes métodos convergem ao investigar o mesmo aspecto de um fenômeno.<span class="citation"><sup><a href="#ref-Greene1989">15</a></sup></span></p></li>
+<li><p><strong>Complementaridade</strong> utiliza os resultados de um método para esclarecer, ilustrar ou aprofundar os resultados de outro.<span class="citation"><sup><a href="#ref-Greene1989">15</a></sup></span></p></li>
+<li><p><strong>Desenvolvimento</strong> utiliza os resultados de um método para orientar a aplicação de outro, como na seleção dos participantes ou na elaboração de um instrumento de coleta de dados.<span class="citation"><sup><a href="#ref-Greene1989">15</a></sup></span></p></li>
+<li><p><strong>Iniciação</strong> explora contradições entre os resultados dos métodos para identificar novas perspectivas ou reformular a pergunta de pesquisa.<span class="citation"><sup><a href="#ref-Greene1989">15</a></sup></span></p></li>
+<li><p><strong>Expansão</strong> amplia o alcance da pesquisa ao empregar métodos diferentes para investigar aspectos distintos do fenômeno.<span class="citation"><sup><a href="#ref-Greene1989">15</a></sup></span></p></li>
+</ul>
+<p><br></p>
+</div>
+<div id="quais-são-os-delineamentos-centrais-em-pesquisa-de-métodos-mistos" class="section level3 hasAnchor" number="2.3.5">
+<h3><span class="header-section-number">2.3.5</span> Quais são os delineamentos centrais em pesquisa de métodos mistos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p>Os três principais delineamentos de pesquisa de métodos mistos são o convergente, o sequencial explanatório e o sequencial exploratório.<span class="citation"><sup><a href="#ref-lall2021">9</a>,<a href="#ref-Fetters2013">11</a></sup></span></p></li>
+<li><p><strong>Convergente</strong> envolve a coleta de dados quantitativos e qualitativos em períodos semelhantes, a análise dos componentes e a integração dos resultados para identificar convergências, complementaridades e divergências.<span class="citation"><sup><a href="#ref-lall2021">9</a>,<a href="#ref-Fetters2013">11</a></sup></span></p></li>
+<li><p><strong>Sequencial explanatório</strong> inicia-se com a coleta e a análise de dados quantitativos, cujos resultados orientam a etapa qualitativa subsequente, destinada a explicar ou aprofundar os achados iniciais.<span class="citation"><sup><a href="#ref-lall2021">9</a>,<a href="#ref-Fetters2013">11</a></sup></span></p></li>
+<li><p><strong>Sequencial exploratório</strong> inicia-se com a coleta e a análise de dados qualitativos, cujos resultados orientam a etapa quantitativa subsequente.<span class="citation"><sup><a href="#ref-lall2021">9</a>,<a href="#ref-Fetters2013">11</a></sup></span></p></li>
+<li><p>A etapa quantitativa pode testar hipóteses, desenvolver instrumentos de medida ou avaliar a possibilidade de generalização dos achados iniciais.<span class="citation"><sup><a href="#ref-Fetters2013">11</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 </div>
-<div id="pesquisa-multi-métodos" class="section level2 hasAnchor" number="2.4">
-<h2><span class="header-section-number">2.4</span> Pesquisa multi-métodos<a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="pesquisa-multimétodos" class="section level2 hasAnchor" number="2.4">
+<h2><span class="header-section-number">2.4</span> Pesquisa multimétodos<a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
-<div id="o-que-é-pesquisa-multi-métodos" class="section level3 hasAnchor" number="2.4.1">
-<h3><span class="header-section-number">2.4.1</span> O que é pesquisa multi-métodos?<a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="o-que-é-pesquisa-multimétodos" class="section level3 hasAnchor" number="2.4.1">
+<h3><span class="header-section-number">2.4.1</span> O que é pesquisa multimétodos?<a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Pesquisa multi-métodos é uma abordagem que utiliza múltiplos métodos de coleta e análise de dados para investigar um mesmo problema, podendo incluir métodos qualitativos, quantitativos ou ambos, sem integração formal entre eles.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Esses métodos são frequentemente conduzidos como subestudos paralelos ou complementares, cada um abordando um aspecto específico da questão de pesquisa.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Diferentemente da pesquisa de métodos mistos, os resultados são analisados e apresentados separadamente, sem produzir inferências integradas de nível superior.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
+<li><p>A pesquisa multimétodos utiliza dois ou mais métodos de coleta ou análise de dados para investigar um mesmo problema.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Os métodos podem ser qualitativos, quantitativos ou ambos, sem integração formal entre seus resultados.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Os métodos podem ser empregados em subestudos paralelos ou complementares, cada qual destinado a investigar um aspecto específico da questão de pesquisa.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Na pesquisa multimétodos, os resultados são analisados e apresentados separadamente, sem a produção de metainferências.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="qual-é-o-principal-objetivo-da-pesquisa-multi-métodos" class="section level3 hasAnchor" number="2.4.2">
-<h3><span class="header-section-number">2.4.2</span> Qual é o principal objetivo da pesquisa multi-métodos?<a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="qual-é-o-principal-objetivo-da-pesquisa-multimétodos" class="section level3 hasAnchor" number="2.4.2">
+<h3><span class="header-section-number">2.4.2</span> Qual é o principal objetivo da pesquisa multimétodos?<a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O objetivo principal é ampliar a compreensão do fenômeno por meio de diferentes perspectivas, frequentemente utilizando triangulação para verificar consistência entre resultados.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Essa abordagem permite aumentar a validade e a robustez dos achados, ao comparar evidências obtidas por diferentes métodos.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
+<li><p>O objetivo principal é ampliar a compreensão do fenômeno por meio de diferentes perspectivas, frequentemente utilizando triangulação para verificar consistência entre resultados.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>A comparação de evidências obtidas por diferentes métodos pode contribuir para avaliar a consistência e a robustez dos achados.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="qual-a-diferença-essencial-entre-métodos-mistos-e-multi-métodos" class="section level3 hasAnchor" number="2.4.3">
-<h3><span class="header-section-number">2.4.3</span> Qual a diferença essencial entre métodos mistos e multi-métodos?<a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="qual-a-diferença-essencial-entre-métodos-mistos-e-multimétodos" class="section level3 hasAnchor" number="2.4.3">
+<h3><span class="header-section-number">2.4.3</span> Qual a diferença essencial entre métodos mistos e multimétodos?<a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em métodos mistos, há integração intencional entre dados qualitativos e quantitativos, gerando conclusões que não seriam possíveis separadamente (meta-inferências).<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Em multi-métodos, os métodos são mantidos separados, e os resultados são combinados apenas de forma interpretativa ou comparativa, sem fusão analítica.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
+<li><p>Na pesquisa de métodos mistos, a integração intencional dos componentes qualitativo e quantitativo permite produzir metainferências.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Na pesquisa multimétodos, os resultados de cada método são analisados separadamente e podem ser comparados sem integração analítica formal.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quando-utilizar-pesquisa-multi-métodos" class="section level3 hasAnchor" number="2.4.4">
-<h3><span class="header-section-number">2.4.4</span> Quando utilizar pesquisa multi-métodos?<a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="quando-utilizar-pesquisa-multimétodos" class="section level3 hasAnchor" number="2.4.4">
+<h3><span class="header-section-number">2.4.4</span> Quando utilizar pesquisa multimétodos?<a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Quando a pergunta de pesquisa pode ser adequadamente respondida por diferentes métodos sem necessidade de integração profunda entre os dados.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Quando se deseja explorar diferentes dimensões de um fenômeno de forma independente.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Quando a integração entre métodos adicionaria complexidade desnecessária ao estudo.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
+<li><p>Quando diferentes métodos permitem responder à pergunta de pesquisa sem necessidade de integração analítica formal entre os resultados.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Quando se deseja explorar diferentes dimensões de um fenômeno de forma independente.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Quando a integração entre métodos adicionaria complexidade desnecessária ao estudo.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quais-são-as-limitações-da-pesquisa-multi-métodos" class="section level3 hasAnchor" number="2.4.5">
-<h3><span class="header-section-number">2.4.5</span> Quais são as limitações da pesquisa multi-métodos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="quais-são-as-limitações-da-pesquisa-multimétodos" class="section level3 hasAnchor" number="2.4.5">
+<h3><span class="header-section-number">2.4.5</span> Quais são as limitações da pesquisa multimétodos?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A ausência de integração impede a geração de inferências mais complexas e contextualizadas, como ocorre nos métodos mistos.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
-<li><p>Os resultados tendem a permanecer fragmentados, mesmo quando abordam o mesmo problema.<span class="citation"><sup><a href="#ref-sherbino2026">7</a></sup></span></p></li>
+<li><p>A ausência de integração analítica formal pode limitar a produção de inferências que articulem os resultados dos diferentes métodos.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
+<li><p>Os resultados tendem a permanecer fragmentados, mesmo quando abordam o mesmo problema.<span class="citation"><sup><a href="#ref-sherbino2026">10</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3150,29 +3196,43 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-são-pesquisas-exploratórias-e-confirmatórias" class="section level3 hasAnchor" number="2.5.1">
 <h3><span class="header-section-number">2.5.1</span> O que são pesquisas exploratórias e confirmatórias?<a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Exploratória: testes pós-hoc motivados pelos dados, voltados a descoberta de padrões, geração/refinamento de hipóteses e checagens de plausibilidade.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Pesquisas exploratórias podem revelar relações não antecipadas e orientar estudos futuros.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Confirmatória: teste planejado <em>a priori</em> de hipóteses com plano analítico predefinido (variáveis, modelos, critérios de exclusão, correções para múltiplos testes).<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Pesquisas confirmatórias favorecem controle de erro tipo I e interpretações diretas.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
+<li><p>A pesquisa exploratória busca identificar padrões, investigar relações e gerar ou refinar hipóteses a partir dos dados.<span class="citation"><sup><a href="#ref-behrens1997">16</a>,<a href="#ref-rubin2022">17</a></sup></span></p></li>
+<li><p>Pesquisas exploratórias podem revelar relações não antecipadas e orientar estudos futuros.<span class="citation"><sup><a href="#ref-rubin2022">17</a></sup></span></p></li>
+<li><p>A pesquisa confirmatória busca testar hipóteses formuladas previamente à análise dos dados.<span class="citation"><sup><a href="#ref-rubin2022">17</a></sup></span></p></li>
+<li><p>O plano analítico deve especificar previamente as variáveis, os modelos estatísticos, os critérios de exclusão e os procedimentos de controle da multiplicidade, quando aplicáveis.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-nosek2018">19</a></sup></span></p></li>
+<li><p>A especificação prévia das hipóteses e dos procedimentos analíticos pode contribuir para o controle da probabilidade de erro tipo I.<span class="citation"><sup><a href="#ref-rubin2022">17</a>,<a href="#ref-Gamble2017">18</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-a-dicotomia-é-limitada" class="section level3 hasAnchor" number="2.5.2">
 <h3><span class="header-section-number">2.5.2</span> Por que a dicotomia é limitada?<a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Na prática, há um <em>continuum</em> entre exploração e confirmação; muitos estudos combinam elementos de ambos em momentos distintos (p.ex., análises principais confirmatórias e análises secundárias exploratórias).<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Análises exploratórias não são inerentemente inferiores: quando bem justificadas e comparando explicações alternativas, podem aumentar a rigorosidade do teste e produzir inferências informativas.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>A distinção entre estudos confirmatórios e exploratórios destaca a importância de justificar o tamanho de efeito mínimo relevante e aplicar testes rigorosos dentro do falsificacionismo metodológico.<span class="citation"><sup><a href="#ref-spath2025">11</a></sup></span></p></li>
+<li><p>A exploração e a confirmação podem ser compreendidas como extremos de um contínuo metodológico.<span class="citation"><sup><a href="#ref-Lange2025">20</a></sup></span></p></li>
+<li><p>Um mesmo estudo pode incluir análises confirmatórias e exploratórias.<span class="citation"><sup><a href="#ref-nosek2018">19</a></sup></span></p></li>
+<li><p>Análises exploratórias não são necessariamente menos rigorosas que análises confirmatórias.<span class="citation"><sup><a href="#ref-rubin2022">17</a></sup></span></p></li>
+<li><p>A comparação sistemática de explicações alternativas pode aumentar o rigor dos testes exploratórios.<span class="citation"><sup><a href="#ref-rubin2022">17</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quais-são-as-melhores-práticas-de-transparência" class="section level3 hasAnchor" number="2.5.3">
-<h3><span class="header-section-number">2.5.3</span> Quais são as melhores práticas de transparência?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="como-aumentar-o-rigor-dos-testes-confirmatórios" class="section level3 hasAnchor" number="2.5.3">
+<h3><span class="header-section-number">2.5.3</span> Como aumentar o rigor dos testes confirmatórios?<a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Rotular claramente quais análises são confirmatórias e quais são exploratórias.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Pré-registrar hipóteses e plano confirmatório; documentar desvios e justificá-los.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Relatar análises de sensibilidade (modelos alternativos, decisões analíticas razoáveis) para avaliar robustez.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
-<li><p>Disponibilizar dados e código sempre que eticamente possível, distinguindo scripts confirmatórios de scripts exploratórios.<span class="citation"><sup><a href="#ref-rubin2022">10</a></sup></span></p></li>
+<li><p>O falsificacionismo metodológico propõe submeter as hipóteses a testes capazes de revelar possíveis erros em suas previsões.<span class="citation"><sup><a href="#ref-spath2025">21</a></sup></span></p></li>
+<li><p>O menor tamanho de efeito de interesse (<em>smallest effect size of interest</em>, SESOI) deve ser definido e justificado considerando o contexto da pesquisa.<span class="citation"><sup><a href="#ref-spath2025">21</a></sup></span></p></li>
+<li><p>A definição prévia do SESOI permite planejar o poder estatístico para detectar efeitos de magnitude relevante.<span class="citation"><sup><a href="#ref-spath2025">21</a></sup></span></p></li>
+<li><p>A especificação das probabilidades de erro tipo I e tipo II contribui para o planejamento de testes estatísticos rigorosos no contexto frequentista.<span class="citation"><sup><a href="#ref-spath2025">21</a></sup></span></p></li>
+</ul>
+<p><br></p>
+</div>
+<div id="quais-são-as-melhores-práticas-de-transparência" class="section level3 hasAnchor" number="2.5.4">
+<h3><span class="header-section-number">2.5.4</span> Quais são as melhores práticas de transparência?<a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p>Rotular claramente quais análises são confirmatórias e quais são exploratórias.<span class="citation"><sup><a href="#ref-rubin2022">17</a></sup></span></p></li>
+<li><p>Pré-registrar as hipóteses e o plano de análise confirmatória.<span class="citation"><sup><a href="#ref-nosek2018">19</a></sup></span></p></li>
+<li><p>Documentar e justificar eventuais desvios em relação ao plano pré-registrado.<span class="citation"><sup><a href="#ref-nosek2018">19</a></sup></span></p></li>
+<li><p>Realizar e relatar análises de sensibilidade para avaliar a robustez dos resultados diante de diferentes pressupostos, modelos estatísticos ou decisões analíticas plausíveis.<span class="citation"><sup><a href="#ref-Thabane2013">22</a></sup></span></p></li>
+<li><p>Disponibilizar os dados e os códigos de análise, respeitando as restrições éticas, legais e de confidencialidade.<span class="citation"><sup><a href="#ref-Pellen2023">23</a>,<a href="#ref-schultze2023">24</a></sup></span></p></li>
+<li><p>Identificar separadamente os scripts destinados às análises confirmatórias e exploratórias.<span class="citation"><sup><a href="#ref-Obels2020">25</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3183,7 +3243,8 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-pré-registro" class="section level3 hasAnchor" number="2.6.1">
 <h3><span class="header-section-number">2.6.1</span> O que é pré-registro?<a href="pensamento-metodologico.html#o-que-%C3%A9-pr%C3%A9-registro" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O pré-registro é um elemento central das práticas abertas que aumentam a severidade de testes estatísticos e reduzem a flexibilidade analítica oportunista.<span class="citation"><sup><a href="#ref-spath2025">11</a></sup></span></li>
+<li><p>O pré-registro consiste no registro prévio das hipóteses, do delineamento e do plano de análise de uma pesquisa.<span class="citation"><sup><a href="#ref-nosek2018">19</a></sup></span></p></li>
+<li><p>Essa prática favorece a transparência e permite distinguir análises planejadas de análises definidas após a observação dos dados.<span class="citation"><sup><a href="#ref-nosek2018">19</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3194,26 +3255,31 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-reprodutibilidade" class="section level3 hasAnchor" number="2.7.1">
 <h3><span class="header-section-number">2.7.1</span> O que é reprodutibilidade?<a href="pensamento-metodologico.html#o-que-%C3%A9-reprodutibilidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Reprodutibilidade é a habilidade de se obter resultados iguais ou similares quando uma análise ou teste estatístico é repetido.<span class="citation"><sup><a href="#ref-resnik2016">12</a>–<a href="#ref-mair2016">14</a></sup></span></li>
+<li>A reprodutibilidade computacional consiste na obtenção de resultados consistentes utilizando os mesmos dados, procedimentos computacionais, métodos, códigos e condições de análise.<span class="citation"><sup><a href="#ref-Krafczyk2021">26</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-reprodutibilidade-é-importante" class="section level3 hasAnchor" number="2.7.2">
 <h3><span class="header-section-number">2.7.2</span> Por que reprodutibilidade é importante?<a href="pensamento-metodologico.html#por-que-reprodutibilidade-%C3%A9-importante" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Analisar a reprodutibilidade pode fornecer evidências a respeito da objetividade e confiabilidade dos achados, em detrimento de terem sido obtidos devido a vieses ou ao acaso.<span class="citation"><sup><a href="#ref-resnik2016">12</a></sup></span></p></li>
-<li><p>A reprodutibilidade não é apenas uma questão metodológica, mas também ética, uma vez que pode envolver más práticas científicas como fabricação e/ou falsificação de dados.<span class="citation"><sup><a href="#ref-resnik2016">12</a></sup></span></p></li>
-<li><p>Reprodutibilidade pode ser considerada um padrão mínimo em pesquisa científica.<span class="citation"><sup><a href="#ref-hofner2015">13</a></sup></span></p></li>
+<li><p>A reprodutibilidade computacional permite verificar a consistência dos resultados obtidos mediante a repetição dos procedimentos analíticos.<span class="citation"><sup><a href="#ref-Krafczyk2021">26</a></sup></span></p></li>
+<li><p>A reprodução dos resultados não garante a validade das conclusões nem a ausência de erros ou vieses.<span class="citation"><sup><a href="#ref-Krafczyk2021">26</a>,<a href="#ref-smith2014">27</a></sup></span></p></li>
+<li><p>A reprodutibilidade possui implicações metodológicas e éticas relacionadas à integridade científica.<span class="citation"><sup><a href="#ref-resnik2016">28</a></sup></span></p></li>
+<li><p>A dificuldade de reproduzir resultados não constitui, isoladamente, evidência suficiente de fabricação ou falsificação de dados.<span class="citation"><sup><a href="#ref-resnik2016">28</a></sup></span></p></li>
+<li><p>A reprodutibilidade computacional pode ser considerada um requisito mínimo de transparência em pesquisas que envolvem análises computacionais.<span class="citation"><sup><a href="#ref-hofner2015">29</a>,<a href="#ref-Weber2019">30</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-contribuir-para-a-reprodutibilidade" class="section level3 hasAnchor" number="2.7.3">
 <h3><span class="header-section-number">2.7.3</span> Como contribuir para a reprodutibilidade?<a href="pensamento-metodologico.html#como-contribuir-para-a-reprodutibilidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Disponibilize publicamente os bancos de dados, respeitando as considerações éticas vigentes (ex.: autorização dos participantes e do Comitê de Ética em Pesquisa) e internacionalmente.<span class="citation"><sup><a href="#ref-mair2016">14</a></sup></span></p></li>
-<li><p>Produza manuscritos reproduzíveis que permitem a integração do banco de dados da(s) amostra(s), do(s) script(s) de análise estatística, dos pacotes ou bibliotecas utilizados, das fontes e referências bibliográficas citadas, e demais elementos textuais (tabelas, gráficos).<span class="citation"><sup><a href="#ref-hinsen2011">15</a></sup></span></p></li>
-<li><p>Adote delineamentos confirmatórios e justifique previamente hipóteses e tamanhos de efeito.<span class="citation"><sup><a href="#ref-spath2025">11</a></sup></span></p></li>
-<li><p>Um plano de análise estatística bem definido contribui para a transparência, a reprodutibilidade e a credibilidade da inferência científica, reduzindo a flexibilidade analítica pós-hoc.<span class="citation"><sup><a href="#ref-Gamble2017">16</a>,<a href="#ref-kahan2024">17</a></sup></span></p></li>
+<li><p>Disponibilizar os dados de pesquisa respeitando as exigências éticas, legais e de confidencialidade.<span class="citation"><sup><a href="#ref-Pellen2023">23</a></sup></span></p></li>
+<li><p>Adotar mecanismos de acesso controlado quando o compartilhamento for autorizado apenas sob condições específicas.<span class="citation"><sup><a href="#ref-Pellen2023">23</a></sup></span></p></li>
+<li><p>Produzir manuscritos reproduzíveis que integrem dados, códigos de análise, resultados e referências bibliográficas.<span class="citation"><sup><a href="#ref-hinsen2011">31</a>,<a href="#ref-holmes2021">32</a></sup></span></p></li>
+<li><p>Documentar os pacotes, as bibliotecas e suas respectivas versões.<span class="citation"><sup><a href="#ref-Krafczyk2021">26</a></sup></span></p></li>
+<li><p>Gerar tabelas e gráficos diretamente a partir dos códigos de análise.<span class="citation"><sup><a href="#ref-holmes2021">32</a></sup></span></p></li>
+<li><p>Documentar as decisões analíticas e suas justificativas, tanto em pesquisas exploratórias quanto confirmatórias.<span class="citation"><sup><a href="#ref-nosek2018">19</a>,<a href="#ref-Krafczyk2021">26</a></sup></span></p></li>
+<li><p>Elaborar um plano de análise estatística que especifique os procedimentos analíticos e os critérios de decisão.<span class="citation"><sup><a href="#ref-Gamble2017">18</a>,<a href="#ref-kahan2024">33</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3224,7 +3290,7 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-replicabilidade" class="section level3 hasAnchor" number="2.8.1">
 <h3><span class="header-section-number">2.8.1</span> O que é replicabilidade?<a href="pensamento-metodologico.html#o-que-%C3%A9-replicabilidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Replicabilidade é a habilidade de se obter conclusões iguais ou similares quando um experimento é repetido.<span class="citation"><sup><a href="#ref-hofner2015">13</a>,<a href="#ref-mair2016">14</a></sup></span></li>
+<li>A replicabilidade consiste na obtenção de resultados consistentes entre estudos independentes que investigam a mesma questão científica utilizando dados coletados independentemente.<span class="citation"><sup><a href="#ref-Krafczyk2021">26</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3235,66 +3301,86 @@ Figura 2.1: Mapa mental da relação entre o pensamento estatístico e o pensame
 <div id="o-que-é-generalização" class="section level3 hasAnchor" number="2.9.1">
 <h3><span class="header-section-number">2.9.1</span> O que é generalização?<a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Generalização refere-se à extrapolação das conclusões do estudo, observados na amostra, para a população.<span class="citation"><sup><a href="#ref-Banerjee2010">18</a></sup></span></li>
+<li>Uma forma de generalização consiste na extensão das conclusões obtidas em uma amostra para a população-alvo.<span class="citation"><sup><a href="#ref-Banerjee2010">34</a>,<a href="#ref-polit2010">35</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-generalização-estatística" class="section level3 hasAnchor" number="2.9.2">
 <h3><span class="header-section-number">2.9.2</span> O que é generalização estatística?<a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>É o modelo clássico em que inferências são feitas da amostra para a população-alvo, idealmente por meio de amostragem probabilística e inferência estatística.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Esse modelo raramente é plenamente atendido na prática, pois a maioria dos estudos utiliza amostras de conveniência e populações acessíveis.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>A validade de um teste de significância não depende necessariamente de uma amostra aleatória da população.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
-<li><p>A distribuição da estatística sob a hipótese nula pode vir do modelo dos dados ou do mecanismo de alocação aleatória. Isso não transforma, por si só, a amostra em representativa nem autoriza generalização para uma população mais ampla.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
+<li><p>É o modelo clássico em que inferências são feitas da amostra para a população-alvo, idealmente por meio de amostragem probabilística e inferência estatística.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>Esse modelo raramente é plenamente atendido na prática, pois a maioria dos estudos utiliza amostras de conveniência e populações acessíveis.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>A validade de um teste de significância não depende necessariamente de uma amostra aleatória da população.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></p></li>
+<li><p>A distribuição da estatística sob a hipótese nula pode vir do modelo dos dados ou do mecanismo de alocação aleatória. Isso não transforma, por si só, a amostra em representativa nem autoriza generalização para uma população mais ampla.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-generalização-analítica" class="section level3 hasAnchor" number="2.9.3">
 <h3><span class="header-section-number">2.9.3</span> O que é generalização analítica?<a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>É o processo de extrapolar achados empíricos para conceitos, categorias ou teorias mais amplas, por meio de abstração e interpretação rigorosa.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Esse modelo é especialmente relevante na pesquisa qualitativa, mas também ocorre em estudos quantitativos orientados por teoria.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
+<li><p>É o processo de extrapolar achados empíricos para conceitos, categorias ou teorias mais amplas, por meio de abstração e interpretação rigorosa.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>Esse modelo é especialmente relevante na pesquisa qualitativa, mas também ocorre em estudos quantitativos orientados por teoria.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="quais-são-os-mitos-mais-comuns-sobre-generalização" class="section level3 hasAnchor" number="2.9.4">
-<h3><span class="header-section-number">2.9.4</span> Quais são os mitos mais comuns sobre generalização?<a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="o-que-é-transferibilidade" class="section level3 hasAnchor" number="2.9.4">
+<h3><span class="header-section-number">2.9.4</span> O que é transferibilidade?<a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Mito 1: Estudos quantitativos sempre utilizam amostragem aleatória.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Mito 2: Pesquisa qualitativa não pode gerar generalizações.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Mito 3: Transferibilidade depende apenas do leitor.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Mito 4: Todo teste de significância exige que os participantes tenham sido selecionados aleatoriamente da população; essa exigência confunde amostragem aleatória com alocação aleatória.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
+<li><p>A transferibilidade consiste na possibilidade de aplicar os achados de um estudo a outros contextos que apresentem características semelhantes.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>A descrição detalhada dos participantes, do contexto e dos procedimentos de pesquisa permite avaliar a aplicabilidade dos achados a outras situações.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="generalizações-são-conclusões-definitivas" class="section level3 hasAnchor" number="2.9.5">
-<h3><span class="header-section-number">2.9.5</span> Generalizações são conclusões definitivas?<a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="quais-são-os-mitos-mais-comuns-sobre-generalização" class="section level3 hasAnchor" number="2.9.5">
+<h3><span class="header-section-number">2.9.5</span> Quais são os mitos mais comuns sobre generalização?<a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Generalizações devem ser entendidas como “hipóteses de trabalho”, sujeitas a novas verificações em diferentes contextos.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>A generalização existe em um <em>continuum</em>; a questão não é “se” podemos generalizar, mas “o quanto” podemos generalizar.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
+<li><strong>Mito 1 — Estudos quantitativos sempre utilizam amostragem aleatória.</strong><span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span>
+<ul>
+<li>Estudos quantitativos também podem utilizar amostras não probabilísticas, incluindo amostras de conveniência.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></li>
+</ul></li>
+<li><strong>Mito 2 — A pesquisa qualitativa não pode gerar generalizações.</strong><span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span>
+<ul>
+<li>Na generalização analítica, os achados de estudos qualitativos podem fundamentar conceitos ou proposições teóricas que vão além dos casos estudados.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></li>
+</ul></li>
+<li><strong>Mito 3 — A transferibilidade depende apenas do leitor.</strong><span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span>
+<ul>
+<li>O pesquisador descreve os participantes e o contexto do estudo para que o leitor possa avaliar se os achados se aplicam a outra situação.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></li>
+</ul></li>
+<li><strong>Mito 4 — Todo teste de significância exige uma amostra aleatória da população.</strong><span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span>
+<ul>
+<li>Em um experimento, a alocação aleatória dos participantes aos grupos pode fundamentar um teste de randomização mesmo quando a amostra é de conveniência.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></li>
+</ul></li>
+</ul>
+<p><br></p>
+</div>
+<div id="generalizações-são-conclusões-definitivas" class="section level3 hasAnchor" number="2.9.6">
+<h3><span class="header-section-number">2.9.6</span> Generalizações são conclusões definitivas?<a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><p>Generalizações devem ser entendidas como “hipóteses de trabalho”, sujeitas a novas verificações em diferentes contextos.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>A possibilidade de generalização varia em função das características da amostra, do delineamento e do contexto da pesquisa.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:generalizacao"></span>
-<img src="Ciencia-com-R_files/figure-html/generalizacao-1.png" alt="Representação esquemática da generalização de uma amostra para a população." width="672" />
+<img src="Ciencia-com-R_files/figure-html/generalizacao-1.png" alt="Representação esquemática dos processos de amostragem e generalização estatística entre a população e a amostra." width="672" />
 <p class="caption">
-Figura 2.2: Representação esquemática da generalização de uma amostra para a população.
+Figura 2.2: Representação esquemática dos processos de amostragem e generalização estatística entre a população e a amostra.
 </p>
 </div>
 <p><br></p>
 </div>
-<div id="como-a-replicação-contribui-para-a-generalização" class="section level3 hasAnchor" number="2.9.6">
-<h3><span class="header-section-number">2.9.6</span> Como a replicação contribui para a generalização?<a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="como-a-replicação-contribui-para-a-generalização" class="section level3 hasAnchor" number="2.9.7">
+<h3><span class="header-section-number">2.9.7</span> Como a replicação contribui para a generalização?<a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Replicações deliberadas — em diferentes contextos, populações e momentos — fortalecem a robustez das inferências.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>A replicação pode ocorrer tanto na amostragem (variação deliberada de casos) quanto na repetição de estudos independentes.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
+<li><p>Replicações deliberadas — em diferentes contextos, populações e momentos — fortalecem a robustez das inferências.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>A replicação pode ocorrer tanto na amostragem (variação deliberada de casos) quanto na repetição de estudos independentes.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
-<div id="como-revisões-sistemáticas-e-meta-análises-ampliam-a-generalização" class="section level3 hasAnchor" number="2.9.7">
-<h3><span class="header-section-number">2.9.7</span> Como revisões sistemáticas e meta-análises ampliam a generalização?<a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="como-revisões-sistemáticas-e-meta-análises-ampliam-a-generalização" class="section level3 hasAnchor" number="2.9.8">
+<h3><span class="header-section-number">2.9.8</span> Como revisões sistemáticas e meta-análises ampliam a generalização?<a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A integração de evidências de múltiplos estudos permite examinar padrões consistentes e limites das inferências, fortalecendo conclusões generalizáveis.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
-<li><p>Metassínteses qualitativas podem produzir abstrações conceituais mais robustas do que estudos isolados.<span class="citation"><sup><a href="#ref-polit2010">19</a></sup></span></p></li>
+<li><p>A integração de evidências de múltiplos estudos permite examinar padrões consistentes e limites das inferências, fortalecendo conclusões generalizáveis.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
+<li><p>Metassínteses qualitativas podem produzir abstrações conceituais mais robustas do que estudos isolados.<span class="citation"><sup><a href="#ref-polit2010">35</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <style>
@@ -3330,58 +3416,100 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-amatuzzi2006" class="csl-entry">
-<div class="csl-left-margin">3. </div><div class="csl-right-inline">Amatuzzi MLL, Barreto M do CC, Litvoc J, Leme LEG. Linguagem metodológica: parte 1. <em>Acta Ortopédica Brasileira</em>. 2006;14(1):53–56. doi:<a href="https://doi.org/10.1590/s1413-78522006000100012">10.1590/s1413-78522006000100012</a></div>
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Amatuzzi MLL, Barreto M do CC, Litvoc J, Leme LEG. Linguagem metodológica: parte 1. <em>Acta Ortopédica Brasileira</em>. 2006;14(1):53–56. doi:<a href="https://doi.org/10.1590/s1413-78522006000100012">10.1590/s1413-78522006000100012</a></div>
 </div>
 <div id="ref-amatuzzi2006a" class="csl-entry">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Amatuzzi MLL, Barreto M do CC, Litvoc J, Leme LEG. Linguagem metodológica: parte 2. <em>Acta Ortopédica Brasileira</em>. 2006;14(2):108–112. doi:<a href="https://doi.org/10.1590/s1413-78522006000200012">10.1590/s1413-78522006000200012</a></div>
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Amatuzzi MLL, Barreto M do CC, Litvoc J, Leme LEG. Linguagem metodológica: parte 2. <em>Acta Ortopédica Brasileira</em>. 2006;14(2):108–112. doi:<a href="https://doi.org/10.1590/s1413-78522006000200012">10.1590/s1413-78522006000200012</a></div>
 </div>
 <div id="ref-wood2010" class="csl-entry">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Wood M, Welch C. Are <span>‘</span>Qualitative<span>’</span> and <span>‘</span>Quantitative<span>’</span> Useful Terms for Describing Research? <em>Methodological Innovations Online</em>. 2010;5(1):56–71. doi:<a href="https://doi.org/10.4256/mio.2010.0010">10.4256/mio.2010.0010</a></div>
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Wood M, Welch C. Are <span>‘</span>Qualitative<span>’</span> and <span>‘</span>Quantitative<span>’</span> Useful Terms for Describing Research? <em>Methodological Innovations Online</em>. 2010;5(1):56–71. doi:<a href="https://doi.org/10.4256/mio.2010.0010">10.4256/mio.2010.0010</a></div>
+</div>
+<div id="ref-Johnson2007" class="csl-entry">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Johnson RB, Onwuegbuzie AJ, Turner LA. Toward a Definition of Mixed Methods Research. <em>Journal of Mixed Methods Research</em>. 2007;1(2):112–133. doi:<a href="https://doi.org/10.1177/1558689806298224">10.1177/1558689806298224</a></div>
 </div>
 <div id="ref-lall2021" class="csl-entry">
-<div class="csl-left-margin">6. </div><div class="csl-right-inline">Lall D. Mixed-Methods Research. <em>Indian Journal of Continuing Nursing Education</em>. 2021;22(2):143–147. doi:<a href="https://doi.org/10.4103/ijcn.ijcn_107_21">10.4103/ijcn.ijcn_107_21</a></div>
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Lall D. Mixed-Methods Research. <em>Indian Journal of Continuing Nursing Education</em>. 2021;22(2):143–147. doi:<a href="https://doi.org/10.4103/ijcn.ijcn_107_21">10.4103/ijcn.ijcn_107_21</a></div>
 </div>
 <div id="ref-sherbino2026" class="csl-entry">
-<div class="csl-left-margin">7. </div><div class="csl-right-inline">Sherbino J, Poth CN, Haines K. Research Note: Distinguishing mixed-methods from multi-methods research <span></span> why integration matters. <em>Journal of Physiotherapy</em>. 2026;72(2):153–155. doi:<a href="https://doi.org/10.1016/j.jphys.2026.02.001">10.1016/j.jphys.2026.02.001</a></div>
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Sherbino J, Poth CN, Haines K. Research Note: Distinguishing mixed-methods from multi-methods research <span></span> why integration matters. <em>Journal of Physiotherapy</em>. 2026;72(2):153–155. doi:<a href="https://doi.org/10.1016/j.jphys.2026.02.001">10.1016/j.jphys.2026.02.001</a></div>
+</div>
+<div id="ref-Fetters2013" class="csl-entry">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Fetters MD, Curry LA, Creswell JW. Achieving Integration in Mixed Methods Designs—Principles and Practices. <em>Health Services Research</em>. 2013;48(6 Pt 2):2134–2156. doi:<a href="https://doi.org/10.1111/1475-6773.12117">10.1111/1475-6773.12117</a></div>
 </div>
 <div id="ref-sandelowski2000" class="csl-entry">
-<div class="csl-left-margin">8. </div><div class="csl-right-inline">Sandelowski M. Combining Qualitative and Quantitative Sampling, Data Collection, and Analysis Techniques in Mixed-Method Studies. <em>Research in Nursing &amp; Health</em>. 2000;23(3):246–255. doi:<a href="https://doi.org/10.1002/1098-240x(200006)23:3%3C246::aid-nur9%3E3.0.co;2-h">10.1002/1098-240x(200006)23:3&lt;246::aid-nur9&gt;3.0.co;2-h</a></div>
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Sandelowski M. Combining Qualitative and Quantitative Sampling, Data Collection, and Analysis Techniques in Mixed-Method Studies. <em>Research in Nursing &amp; Health</em>. 2000;23(3):246–255. doi:<a href="https://doi.org/10.1002/1098-240x(200006)23:3%3C246::aid-nur9%3E3.0.co;2-h">10.1002/1098-240x(200006)23:3&lt;246::aid-nur9&gt;3.0.co;2-h</a></div>
+</div>
+<div id="ref-Johnson2012" class="csl-entry">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Johnson RB. Dialectical Pluralism and Mixed Research. <em>American Behavioral Scientist</em>. 2012;56(6):751–754. doi:<a href="https://doi.org/10.1177/0002764212442494">10.1177/0002764212442494</a></div>
 </div>
 <div id="ref-schoonenboom2017" class="csl-entry">
-<div class="csl-left-margin">9. </div><div class="csl-right-inline">Schoonenboom J, Johnson RB. How to Construct a Mixed Methods Research Design. <em>KZfSS Kölner Zeitschrift für Soziologie und Sozialpsychologie</em>. 2017;69(S2):107–131. doi:<a href="https://doi.org/10.1007/s11577-017-0454-1">10.1007/s11577-017-0454-1</a></div>
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Schoonenboom J, Johnson RB. How to Construct a Mixed Methods Research Design. <em>KZfSS Kölner Zeitschrift für Soziologie und Sozialpsychologie</em>. 2017;69(S2):107–131. doi:<a href="https://doi.org/10.1007/s11577-017-0454-1">10.1007/s11577-017-0454-1</a></div>
+</div>
+<div id="ref-Greene1989" class="csl-entry">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Greene JC, Caracelli VJ, Graham WF. Toward a Conceptual Framework for Mixed-Method Evaluation Designs. <em>Educational Evaluation and Policy Analysis</em>. 1989;11(3):255–274. doi:<a href="https://doi.org/10.3102/01623737011003255">10.3102/01623737011003255</a></div>
+</div>
+<div id="ref-behrens1997" class="csl-entry">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Behrens JT. Principles and procedures of exploratory data analysis. <em>Psychological Methods</em>. 1997;2(2):131–160. doi:<a href="https://doi.org/10.1037/1082-989x.2.2.131">10.1037/1082-989x.2.2.131</a></div>
 </div>
 <div id="ref-rubin2022" class="csl-entry">
-<div class="csl-left-margin">10. </div><div class="csl-right-inline">Rubin M, Donkin C. Exploratory hypothesis tests can be more compelling than confirmatory hypothesis tests. <em>Philosophical Psychology</em>. 2022;37(8):2019–2047. doi:<a href="https://doi.org/10.1080/09515089.2022.2113771">10.1080/09515089.2022.2113771</a></div>
-</div>
-<div id="ref-spath2025" class="csl-entry">
-<div class="csl-left-margin">11. </div><div class="csl-right-inline">Späth C. From best practices to severe testing: A methodological response to Büsch and Loffing (2024). <em>German Journal of Exercise and Sport Research</em>. outubro 2025. doi:<a href="https://doi.org/10.1007/s12662-025-01072-7">10.1007/s12662-025-01072-7</a></div>
-</div>
-<div id="ref-resnik2016" class="csl-entry">
-<div class="csl-left-margin">12. </div><div class="csl-right-inline">Resnik DB, Shamoo AE. Reproducibility and Research Integrity. <em>Accountability in Research</em>. 2016;24(2):116–123. doi:<a href="https://doi.org/10.1080/08989621.2016.1257387">10.1080/08989621.2016.1257387</a></div>
-</div>
-<div id="ref-hofner2015" class="csl-entry">
-<div class="csl-left-margin">13. </div><div class="csl-right-inline">Hofner B, Schmid M, Edler L. Reproducible research in statistics: A review and guidelines for the <span><em>Biometrical Journal</em></span>. <em>Biometrical Journal</em>. 2015;58(2):416–427. doi:<a href="https://doi.org/10.1002/bimj.201500156">10.1002/bimj.201500156</a></div>
-</div>
-<div id="ref-mair2016" class="csl-entry">
-<div class="csl-left-margin">14. </div><div class="csl-right-inline">Mair P. Thou Shalt Be Reproducible! A Technology Perspective. <em>Frontiers in Psychology</em>. 2016;7. doi:<a href="https://doi.org/10.3389/fpsyg.2016.01079">10.3389/fpsyg.2016.01079</a></div>
-</div>
-<div id="ref-hinsen2011" class="csl-entry">
-<div class="csl-left-margin">15. </div><div class="csl-right-inline">Hinsen K. A data and code model for reproducible research and executable papers. <em>Procedia Computer Science</em>. 2011;4:579–588. doi:<a href="https://doi.org/10.1016/j.procs.2011.04.061">10.1016/j.procs.2011.04.061</a></div>
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">Rubin M, Donkin C. Exploratory hypothesis tests can be more compelling than confirmatory hypothesis tests. <em>Philosophical Psychology</em>. 2022;37(8):2019–2047. doi:<a href="https://doi.org/10.1080/09515089.2022.2113771">10.1080/09515089.2022.2113771</a></div>
 </div>
 <div id="ref-Gamble2017" class="csl-entry">
-<div class="csl-left-margin">16. </div><div class="csl-right-inline">Gamble C, Krishan A, Stocken D, et al. Guidelines for the Content of Statistical Analysis Plans in Clinical Trials. <em>JAMA</em>. 2017;318(23):2337. doi:<a href="https://doi.org/10.1001/jama.2017.18556">10.1001/jama.2017.18556</a></div>
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Gamble C, Krishan A, Stocken D, et al. Guidelines for the Content of Statistical Analysis Plans in Clinical Trials. <em>JAMA</em>. 2017;318(23):2337. doi:<a href="https://doi.org/10.1001/jama.2017.18556">10.1001/jama.2017.18556</a></div>
+</div>
+<div id="ref-nosek2018" class="csl-entry">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. The preregistration revolution. <em>Proceedings of the National Academy of Sciences</em>. 2018;115(11):2600–2606. doi:<a href="https://doi.org/10.1073/pnas.1708274114">10.1073/pnas.1708274114</a></div>
+</div>
+<div id="ref-Lange2025" class="csl-entry">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">Lange FJD, Wilcke JC, Hoffmann S, Herrmann M, Boulesteix AL. On <span>“Confirmatory”</span> Methodological Research in Statistics and Related Fields. <em>Statistics in Medicine</em>. 2025;44(25–27):e70303. doi:<a href="https://doi.org/10.1002/sim.70303">10.1002/sim.70303</a></div>
+</div>
+<div id="ref-spath2025" class="csl-entry">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">Späth C. From best practices to severe testing: A methodological response to Büsch and Loffing (2024). <em>German Journal of Exercise and Sport Research</em>. outubro 2025. doi:<a href="https://doi.org/10.1007/s12662-025-01072-7">10.1007/s12662-025-01072-7</a></div>
+</div>
+<div id="ref-Thabane2013" class="csl-entry">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Thabane L, Mbuagbaw L, Zhang S, et al. A tutorial on sensitivity analyses in clinical trials: the what, why, when and how. <em>BMC Medical Research Methodology</em>. 2013;13:92. doi:<a href="https://doi.org/10.1186/1471-2288-13-92">10.1186/1471-2288-13-92</a></div>
+</div>
+<div id="ref-Pellen2023" class="csl-entry">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Pellen C, Le Louarn A, Spurrier-Bernard G, et al. Ten (not so) simple rules for clinical trial data-sharing. <em>PLoS Computational Biology</em>. 2023;19(3):e1010879. doi:<a href="https://doi.org/10.1371/journal.pcbi.1010879">10.1371/journal.pcbi.1010879</a></div>
+</div>
+<div id="ref-schultze2023" class="csl-entry">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Schultze A, Tazare J. The role of programming code sharing in improving the transparency of medical research. <em>BMJ</em>. outubro 2023:p2402. doi:<a href="https://doi.org/10.1136/bmj.p2402">10.1136/bmj.p2402</a></div>
+</div>
+<div id="ref-Obels2020" class="csl-entry">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">Obels P, Lakens D, Coles NA, Gottfried J, Green SA. Analysis of Open Data and Computational Reproducibility in Registered Reports in Psychology. <em>Advances in Methods and Practices in Psychological Science</em>. 2020;3(2):229–237. doi:<a href="https://doi.org/10.1177/2515245920918872">10.1177/2515245920918872</a></div>
+</div>
+<div id="ref-Krafczyk2021" class="csl-entry">
+<div class="csl-left-margin">26. </div><div class="csl-right-inline">Krafczyk MS, Shi A, Bhaskar A, Marinov D, Stodden V. Learning from reproducing computational results: introducing three principles and the <span>Reproduction Package</span>. <em>Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences</em>. 2021;379(2197):20200069. doi:<a href="https://doi.org/10.1098/rsta.2020.0069">10.1098/rsta.2020.0069</a></div>
+</div>
+<div id="ref-smith2014" class="csl-entry">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">Smith J, Noble H. Bias in research. <em>Evidence Based Nursing</em>. 2014;17(4):100–101. doi:<a href="https://doi.org/10.1136/eb-2014-101946">10.1136/eb-2014-101946</a></div>
+</div>
+<div id="ref-resnik2016" class="csl-entry">
+<div class="csl-left-margin">28. </div><div class="csl-right-inline">Resnik DB, Shamoo AE. Reproducibility and Research Integrity. <em>Accountability in Research</em>. 2016;24(2):116–123. doi:<a href="https://doi.org/10.1080/08989621.2016.1257387">10.1080/08989621.2016.1257387</a></div>
+</div>
+<div id="ref-hofner2015" class="csl-entry">
+<div class="csl-left-margin">29. </div><div class="csl-right-inline">Hofner B, Schmid M, Edler L. Reproducible research in statistics: A review and guidelines for the <span><em>Biometrical Journal</em></span>. <em>Biometrical Journal</em>. 2015;58(2):416–427. doi:<a href="https://doi.org/10.1002/bimj.201500156">10.1002/bimj.201500156</a></div>
+</div>
+<div id="ref-Weber2019" class="csl-entry">
+<div class="csl-left-margin">30. </div><div class="csl-right-inline">Weber LM, Saelens W, Cannoodt R, et al. Essential guidelines for computational method benchmarking. <em>Genome Biology</em>. 2019;20(1):125. doi:<a href="https://doi.org/10.1186/s13059-019-1738-8">10.1186/s13059-019-1738-8</a></div>
+</div>
+<div id="ref-hinsen2011" class="csl-entry">
+<div class="csl-left-margin">31. </div><div class="csl-right-inline">Hinsen K. A data and code model for reproducible research and executable papers. <em>Procedia Computer Science</em>. 2011;4:579–588. doi:<a href="https://doi.org/10.1016/j.procs.2011.04.061">10.1016/j.procs.2011.04.061</a></div>
+</div>
+<div id="ref-holmes2021" class="csl-entry">
+<div class="csl-left-margin">32. </div><div class="csl-right-inline">Holmes DT, Mobini M, McCudden CR. Reproducible manuscript preparation with RMarkdown application to JMSACL and other Elsevier Journals. <em>Journal of Mass Spectrometry and Advances in the Clinical Lab</em>. 2021;22:8–16. doi:<a href="https://doi.org/10.1016/j.jmsacl.2021.09.002">10.1016/j.jmsacl.2021.09.002</a></div>
 </div>
 <div id="ref-kahan2024" class="csl-entry">
-<div class="csl-left-margin">17. </div><div class="csl-right-inline">Kahan BC, Hindley J, Edwards M, Cro S, Morris TP. The estimands framework: a primer on the ICH E9(R1) addendum. <em>BMJ</em>. janeiro 2024:e076316. doi:<a href="https://doi.org/10.1136/bmj-2023-076316">10.1136/bmj-2023-076316</a></div>
+<div class="csl-left-margin">33. </div><div class="csl-right-inline">Kahan BC, Hindley J, Edwards M, Cro S, Morris TP. The estimands framework: a primer on the ICH E9(R1) addendum. <em>BMJ</em>. janeiro 2024:e076316. doi:<a href="https://doi.org/10.1136/bmj-2023-076316">10.1136/bmj-2023-076316</a></div>
 </div>
 <div id="ref-Banerjee2010" class="csl-entry">
-<div class="csl-left-margin">18. </div><div class="csl-right-inline">Banerjee A, Chaudhury S. Statistics without tears: Populations and samples. <em>Industrial Psychiatry Journal</em>. 2010;19(1):60. doi:<a href="https://doi.org/10.4103/0972-6748.77642">10.4103/0972-6748.77642</a></div>
+<div class="csl-left-margin">34. </div><div class="csl-right-inline">Banerjee A, Chaudhury S. Statistics without tears: Populations and samples. <em>Industrial Psychiatry Journal</em>. 2010;19(1):60–65. doi:<a href="https://doi.org/10.4103/0972-6748.77642">10.4103/0972-6748.77642</a></div>
 </div>
 <div id="ref-polit2010" class="csl-entry">
-<div class="csl-left-margin">19. </div><div class="csl-right-inline">Polit DF, Beck CT. Generalization in quantitative and qualitative research: Myths and strategies. <em>International Journal of Nursing Studies</em>. 2010;47(11):1451–1458. doi:<a href="https://doi.org/10.1016/j.ijnurstu.2010.06.004">10.1016/j.ijnurstu.2010.06.004</a></div>
+<div class="csl-left-margin">35. </div><div class="csl-right-inline">Polit DF, Beck CT. Generalization in quantitative and qualitative research: Myths and strategies. <em>International Journal of Nursing Studies</em>. 2010;47(11):1451–1458. doi:<a href="https://doi.org/10.1016/j.ijnurstu.2010.06.004">10.1016/j.ijnurstu.2010.06.004</a></div>
 </div>
 <div id="ref-BorgstedeEggert2026" class="csl-entry">
-<div class="csl-left-margin">20. </div><div class="csl-right-inline">Borgstede M, Eggert F. The Myth of the Random Sample: How to Make Sense of Statistical Significance Tests? <em>Psychological Test Adaptation and Development</em>. 2026;7:425–432. doi:<a href="https://doi.org/10.1027/2698-1866/a000154">10.1027/2698-1866/a000154</a></div>
+<div class="csl-left-margin">36. </div><div class="csl-right-inline">Borgstede M, Eggert F. The Myth of the Random Sample: How to Make Sense of Statistical Significance Tests? <em>Psychological Test Adaptation and Development</em>. 2026;7:425–432. doi:<a href="https://doi.org/10.1027/2698-1866/a000154">10.1027/2698-1866/a000154</a></div>
 </div>
 </div>
             </section>

@@ -24,81 +24,62 @@
 
 <br>
 
-```{r selecao-levantamento,echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), fig.fullwidth=TRUE, fig.cap="Da população-alvo à amostra obtida. Os ícones ilustram a composição dos grupos e não quantificam os erros."}
+```{r selecao-levantamento,echo=FALSE, warning=FALSE, message=FALSE, appendix=TRUE, fig.align='center', layout='Blank', ph=officer::ph_location_fullsize(), fig.fullwidth=TRUE, fig.cap="Representação esquemática das etapas de seleção da população-alvo à amostra obtida e dos erros de cobertura, amostragem e não resposta. Os ícones ilustram a composição dos grupos e não quantificam os erros.", fig.width=7, fig.height=2.77778}
 local({
   if (!exists("fonte_mm")) fonte_mm <- 10 / ggplot2::.pt
-
-  # Cada linha representa um grupo.
-  grupos <- data.frame(
-    etapa = c("População-alvo", "Cadastro amostral", "Amostra planejada", "Amostra obtida"),
-    x = c(0, 4.65, 8.85, 12.55),
-    raio = c(1.92, 1.56, 1.18, 0.88)
-  )
-
-  # Centraliza as fileiras de pessoas em cada círculo.
-  fileiras <- list(c(3, 5, 7, 7, 7, 5, 3), c(3, 5, 6, 5, 3), c(3, 4, 4, 3), c(2, 3, 2))
-  pessoas <- do.call(rbind, lapply(seq_along(fileiras), function(i) {
-    n <- fileiras[[i]]
-    data.frame(
-      etapa = i,
-      x = grupos$x[i] + 0.43 * (sequence(n) - rep((n + 1) / 2, n)),
-      y = 0.46 * rep(seq_along(n) - (length(n) + 1) / 2, n)
-    )
-  }))
-
-  # Desenha a silhueta de cada pessoa diretamente no gráfico, sem arquivo externo.
-  angulo <- seq(0, pi, length.out = 25)
-  bustos <- data.frame(
-    id = rep(seq_len(nrow(pessoas)), each = length(angulo) + 2),
-    dx = c(0.14, 0.14 * cos(angulo), -0.14),
-    dy = c(-0.135, -0.09 + 0.07 * sin(angulo), -0.135)
-  )
-  bustos$x <- pessoas$x[bustos$id] + bustos$dx
-  bustos$y <- pessoas$y[bustos$id] + bustos$dy
-
-  # O ponto médio de cada seta identifica a transição sujeita ao erro.
-  erros <- data.frame(
-    inicio = head(grupos$x + grupos$raio, -1) + 0.10,
-    fim = tail(grupos$x - grupos$raio, -1) - 0.10,
-    nome = c("Erro de cobertura", "Erro de amostragem", "Erro de não resposta")
-  )
-  erros$x <- (erros$inicio + erros$fim) / 2
-
-  # Liga pessoas nas fileiras externas de duas etapas consecutivas.
-  ligacoes <- do.call(rbind, lapply(1:3, function(i) {
-    origem <- subset(pessoas, etapa == i & y > 0.3)
-    destino <- subset(pessoas, etapa == i + 1 & y > 0.3)
-    data.frame(x = max(origem$x) + 0.16, y = min(origem$y),
-               xfim = min(destino$x) - 0.16, yfim = min(destino$y))
-  }))
-  setas <- function(lado) {
-    ggplot2::geom_curve(
-      data = ligacoes,
-      ggplot2::aes(x = x, y = lado * y, xend = xfim, yend = lado * yfim),
-      curvature = -0.14 * lado, colour = "grey50", linewidth = 0.45,
-      arrow = grid::arrow(length = grid::unit(1.7, "mm"), type = "closed")
+  set.seed(46)
+  n <- c(37,22,14,7)
+  centros <- c(0,9,17,24)
+  raios <- c(4,3.45,2.65,1.95)
+  grupos <- list()
+  y <- seq(3.52,-3.52,length.out=37)
+  x <- numeric(37)
+  for(i in seq_along(y)){
+    limite <- sqrt(3.65^2-y[i]^2)
+    for(j in 1:1000){
+      p <- runif(1,-limite,limite)
+      antes <- seq_len(i-1)
+      if(all((p-x[antes])^2+(y[i]-y[antes])^2>.68^2)) break
+    }
+    x[i] <- p
+  }
+  grupos[[1]] <- data.frame(x=x,y=y)
+  for(i in 2:4){
+    grupos[[i]] <- data.frame(x=centros[i]+rep(c(-.5,.5),length.out=n[i]),
+      y=seq(raios[i]-.47,.47-raios[i],length.out=n[i]))
+  }
+  set.seed(42)
+  trechos <- vector("list", 3)
+  for (i in 1:3) {
+    a <- grupos[[i]]
+    b <- grupos[[i+1]]
+    k <- sort(sample.int(n[i],n[i+1]))
+    grupos[[i]]$ativo <- seq_len(n[i]) %in% k
+    trechos[[i]] <- data.frame(x=a$x[k]+.26,y=a$y[k],xe=centros[i+1]-1,ye=b$y,ponta=b$x-.28)
+  }
+  linhas <- do.call(rbind, trechos)
+  grupos[[4]]$ativo <- TRUE
+  pop <- do.call(rbind,grupos)
+  pessoas <- function(dados, cor, tamanho) {
+    ggimage::geom_image(
+      data = dados, ggplot2::aes(x = x, y = y),
+      image = "./images/person.svg", colour = cor, size = tamanho
     )
   }
-
+  circulo <- function(cx,h,raio,cor){
+    ggforce::geom_circle(ggplot2::aes(x0=cx,y0=h,r=raio),fill=cor,colour="#404040",linewidth=.55)
+  }
   figura <- ggplot2::ggplot() +
-    ggforce::geom_circle(data = grupos, ggplot2::aes(x0 = x, y0 = 0, r = raio),
-                         linewidth = 0.7) +
-    setas(1) + setas(-1) +
-    ggplot2::geom_polygon(data = bustos, ggplot2::aes(x, y, group = id), fill = "black") +
-    ggforce::geom_circle(data = pessoas, ggplot2::aes(x0 = x, y0 = y + 0.073, r = 0.064),
-                         fill = "black", colour = NA) +
-    ggplot2::geom_text(data = grupos, ggplot2::aes(x, 2.35, label = etapa),
-                       fontface = "bold", size = fonte_mm) +
-    ggplot2::geom_segment(data = erros, ggplot2::aes(x = inicio, xend = fim, y = 0, yend = 0),
-                          arrow = grid::arrow(length = grid::unit(2.2, "mm"), type = "closed"),
-                          colour = "grey40", linewidth = 0.65) +
-    ggplot2::geom_segment(data = erros, ggplot2::aes(x = x, xend = x, y = -2.12, yend = -1.03),
-                          colour = "grey60", linewidth = 0.4) +
-    ggplot2::geom_text(data = erros, ggplot2::aes(x, -2.48, label = nome),
-                       fontface = "italic", colour = "grey25", size = fonte_mm) +
-    ggplot2::coord_fixed(xlim = c(-2.1, 14.1), ylim = c(-2.85, 2.75), expand = FALSE) +
-    ggplot2::theme_void()
-
+    lapply(1:4,function(i) circulo(centros[i],0,raios[i],if(i==1) "#F8F8F8" else "#EEEEEE"))+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(x,y,xend=xe,yend=ye),linewidth=.24,colour="#333333")+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(xe,ye,xend=ponta,yend=ye),linewidth=.24,
+                           arrow=grid::arrow(length=grid::unit(1.1,"mm"),type="closed"))+
+    ggplot2::geom_point(data=pop,ggplot2::aes(x,y),colour="#F8F8F8",size=3.2)+
+    pessoas(pop[!pop$ativo,],"#929292",.049)+pessoas(pop[pop$ativo,],"black",.049)+
+    ggplot2::annotate("text",x=centros,y=raios+.8,label=c("População-alvo","Cadastro amostral","Amostra planejada","Amostra obtida"),size=fonte_mm,fontface="bold")+
+    ggplot2::annotate("segment",x=c(4.78,13.4,20.9),xend=c(4.78,13.4,20.9),y=-4.3,yend=c(-3.55,-3.15,-2.4),colour="#777777",linewidth=.3)+
+    ggplot2::annotate("text",x=c(4.78,13.4,20.9),y=-4.95,label=c("Erro de cobertura","Erro de amostragem","Erro de não resposta"),size=fonte_mm,fontface="italic",colour="#404040")+
+    ggplot2::coord_fixed()+tema_livro(ggplot2::theme_void())
   print(figura)
 })
 ```

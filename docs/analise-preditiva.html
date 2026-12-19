@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,96 +3057,96 @@ div.csl-indent {
 <div id="o-que-são-modelos-preditivos-clínicos" class="section level3 hasAnchor" number="20.1.1">
 <h3><span class="header-section-number">20.1.1</span> O que são modelos preditivos clínicos?<a href="analise-preditiva.html#o-que-s%C3%A3o-modelos-preditivos-cl%C3%ADnicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Modelos preditivos clínicos combinam características do paciente, sinais, sintomas, exames ou outros preditores para estimar a probabilidade de um desfecho diagnóstico ou prognóstico.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
-<li><p>Modelos diagnósticos estimam a probabilidade de uma condição já estar presente no momento da avaliação, enquanto modelos prognósticos estimam a probabilidade de um evento ocorrer no futuro, dentro de um horizonte de tempo definido.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
+<li><p>Modelos preditivos clínicos combinam características do paciente, sinais, sintomas, exames ou outros preditores para estimar a probabilidade de um desfecho diagnóstico ou prognóstico.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
+<li><p>Modelos diagnósticos estimam a probabilidade de uma condição já estar presente no momento da avaliação, enquanto modelos prognósticos estimam a probabilidade de um evento ocorrer no futuro, dentro de um horizonte de tempo definido.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-a-diferença-entre-predição-diagnóstica-e-prognóstica" class="section level3 hasAnchor" number="20.1.2">
 <h3><span class="header-section-number">20.1.2</span> Qual é a diferença entre predição diagnóstica e prognóstica?<a href="analise-preditiva.html#qual-%C3%A9-a-diferen%C3%A7a-entre-predi%C3%A7%C3%A3o-diagn%C3%B3stica-e-progn%C3%B3stica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Na predição diagnóstica, o desfecho de interesse corresponde ao estado atual do paciente, como a presença ou ausência de uma doença no momento da avaliação.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
-<li><p>Na predição prognóstica, o desfecho ainda não ocorreu: o modelo estima o risco de um evento futuro, como morte, recaída, internação, complicação ou resposta terapêutica em determinado período.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
-<li><p>Em modelos prognósticos, é fundamental definir claramente o horizonte de predição, pois prever risco em 30 dias, 1 ano ou 5 anos pode gerar interpretações clínicas muito diferentes.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
+<li><p>Na predição diagnóstica, o desfecho de interesse corresponde ao estado atual do paciente, como a presença ou ausência de uma doença no momento da avaliação.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
+<li><p>Na predição prognóstica, o desfecho ainda não ocorreu: o modelo estima o risco de um evento futuro, como morte, recaída, internação, complicação ou resposta terapêutica em determinado período.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
+<li><p>Em modelos prognósticos, é fundamental definir claramente o horizonte de predição, pois prever risco em 30 dias, 1 ano ou 5 anos pode gerar interpretações clínicas muito diferentes.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-avaliar-o-desempenho-de-um-modelo-preditivo" class="section level3 hasAnchor" number="20.1.3">
 <h3><span class="header-section-number">20.1.3</span> Como avaliar o desempenho de um modelo preditivo?<a href="analise-preditiva.html#como-avaliar-o-desempenho-de-um-modelo-preditivo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O desempenho de um modelo preditivo costuma ser avaliado principalmente por discriminação e calibração.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a>,<a href="#ref-vancalster2026">254</a></sup></span></p></li>
-<li><p>Discriminação: Capacidade do modelo de diferenciar indivíduos que terão o evento daqueles que não terão, geralmente medida pelo índice C ou pela AUC.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a>,<a href="#ref-vancalster2026">254</a></sup></span></p></li>
-<li><p>Calibração: Concordância entre os riscos preditos pelo modelo e as proporções observadas de eventos.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a>,<a href="#ref-vancalster2026">254</a></sup></span></p></li>
-<li><p>A calibração é especialmente importante quando o modelo será usado para definir limiares de decisão clínica, como indicar ou não uma intervenção, exame ou tratamento.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
-<li><p>Para uma avaliação mais completa, além da discriminação e da calibração, convém apresentar a distribuição dos riscos previstos em cada categoria do desfecho e uma medida de utilidade clínica, como o benefício líquido em uma curva de decisão.<span class="citation"><sup><a href="#ref-vancalster2025">255</a>,<a href="#ref-assel2025">256</a></sup></span></p></li>
-<li><p>Medidas de classificação como acurácia, índice de Youden e F1 dependem de um ponto de corte e podem confundir desempenho estatístico com consequências clínicas; o F-score pode inclusive ordenar testes de modo inconsistente com o benefício líquido. Essas medidas não devem substituir a avaliação separada da discriminação, da calibração e da utilidade clínica.<span class="citation"><sup><a href="#ref-vancalster2025">255</a>,<a href="#ref-assel2025">256</a></sup></span></p></li>
+<li><p>O desempenho de um modelo preditivo costuma ser avaliado principalmente por discriminação e calibração.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a>,<a href="#ref-vancalster2026">266</a></sup></span></p></li>
+<li><p>Discriminação: Capacidade do modelo de diferenciar indivíduos que terão o evento daqueles que não terão, geralmente medida pelo índice C ou pela AUC.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a>,<a href="#ref-vancalster2026">266</a></sup></span></p></li>
+<li><p>Calibração: Concordância entre os riscos preditos pelo modelo e as proporções observadas de eventos.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a>,<a href="#ref-vancalster2026">266</a></sup></span></p></li>
+<li><p>A calibração é especialmente importante quando o modelo será usado para definir limiares de decisão clínica, como indicar ou não uma intervenção, exame ou tratamento.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
+<li><p>Para uma avaliação mais completa, além da discriminação e da calibração, convém apresentar a distribuição dos riscos previstos em cada categoria do desfecho e uma medida de utilidade clínica, como o benefício líquido em uma curva de decisão.<span class="citation"><sup><a href="#ref-vancalster2025">267</a>,<a href="#ref-assel2025">268</a></sup></span></p></li>
+<li><p>Medidas de classificação como acurácia, índice de Youden e F1 dependem de um ponto de corte e podem confundir desempenho estatístico com consequências clínicas; o F-score pode inclusive ordenar testes de modo inconsistente com o benefício líquido. Essas medidas não devem substituir a avaliação separada da discriminação, da calibração e da utilidade clínica.<span class="citation"><sup><a href="#ref-vancalster2025">267</a>,<a href="#ref-assel2025">268</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-é-validação-de-um-modelo-preditivo" class="section level3 hasAnchor" number="20.1.4">
 <h3><span class="header-section-number">20.1.4</span> O que é validação de um modelo preditivo?<a href="analise-preditiva.html#o-que-%C3%A9-valida%C3%A7%C3%A3o-de-um-modelo-preditivo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Validação interna avalia se o modelo mantém desempenho adequado dentro da mesma população usada em seu desenvolvimento, geralmente por bootstrap, validação cruzada ou divisão treino-teste.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Validação externa avalia o desempenho do modelo em novos pacientes, coletados em outro período, outro centro, outra região ou outro sistema de saúde.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>A validação interna está mais relacionada ao risco de sobreajuste, enquanto a validação externa está relacionada à transportabilidade do modelo para novos contextos clínicos.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Dividir aleatoriamente uma amostra em conjuntos de treino e teste pode produzir uma avaliação otimista, pois os dois grupos tendem a compartilhar características do mesmo contexto. Quando há poucos dados, reamostragem por <em>bootstrap</em> ou validação cruzada permite aproveitar melhor a amostra, mas continua sendo validação interna.<span class="citation"><sup><a href="#ref-Altman2009">258</a></sup></span></p></li>
-<li><p>Validação temporal usa pacientes atendidos posteriormente no mesmo serviço e fornece uma avaliação independente no tempo; validação externa em outro centro ou sistema é necessária para examinar a generalização para outros contextos.<span class="citation"><sup><a href="#ref-Altman2009">258</a></sup></span></p></li>
+<li><p>Validação interna avalia se o modelo mantém desempenho adequado dentro da mesma população usada em seu desenvolvimento, geralmente por bootstrap, validação cruzada ou divisão treino-teste.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Validação externa avalia o desempenho do modelo em novos pacientes, coletados em outro período, outro centro, outra região ou outro sistema de saúde.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>A validação interna está mais relacionada ao risco de sobreajuste, enquanto a validação externa está relacionada à transportabilidade do modelo para novos contextos clínicos.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Dividir aleatoriamente uma amostra em conjuntos de treino e teste pode produzir uma avaliação otimista, pois os dois grupos tendem a compartilhar características do mesmo contexto. Quando há poucos dados, reamostragem por <em>bootstrap</em> ou validação cruzada permite aproveitar melhor a amostra, mas continua sendo validação interna.<span class="citation"><sup><a href="#ref-Altman2009">270</a></sup></span></p></li>
+<li><p>Validação temporal usa pacientes atendidos posteriormente no mesmo serviço e fornece uma avaliação independente no tempo; validação externa em outro centro ou sistema é necessária para examinar a generalização para outros contextos.<span class="citation"><sup><a href="#ref-Altman2009">270</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-significa-a-instabilidade-de-um-modelo-preditivo" class="section level3 hasAnchor" number="20.1.5">
 <h3><span class="header-section-number">20.1.5</span> O que significa a instabilidade de um modelo preditivo?<a href="analise-preditiva.html#o-que-significa-a-instabilidade-de-um-modelo-preditivo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um modelo pode variar bastante quando o processo de desenvolvimento é repetido em amostras semelhantes. Essa instabilidade pode afetar desde os preditores selecionados e os coeficientes até os riscos estimados para cada pessoa.<span class="citation"><sup><a href="#ref-RileyCollins2023">259</a></sup></span></p></li>
-<li><p>Para examiná-la, pode-se repetir todo o processo de desenvolvimento em amostras <em>bootstrap</em> e comparar as previsões de cada modelo com as do modelo original.<span class="citation"><sup><a href="#ref-RileyCollins2023">259</a></sup></span></p></li>
-<li><p>Gráficos de instabilidade das previsões, erro absoluto médio e variação da calibração, da classificação e das curvas de decisão ajudam a mostrar se as conclusões dependem demais da amostra inicial.<span class="citation"><sup><a href="#ref-RileyCollins2023">259</a></sup></span></p></li>
+<li><p>Um modelo pode variar bastante quando o processo de desenvolvimento é repetido em amostras semelhantes. Essa instabilidade pode afetar desde os preditores selecionados e os coeficientes até os riscos estimados para cada pessoa.<span class="citation"><sup><a href="#ref-RileyCollins2023">271</a></sup></span></p></li>
+<li><p>Para examiná-la, pode-se repetir todo o processo de desenvolvimento em amostras <em>bootstrap</em> e comparar as previsões de cada modelo com as do modelo original.<span class="citation"><sup><a href="#ref-RileyCollins2023">271</a></sup></span></p></li>
+<li><p>Gráficos de instabilidade das previsões, erro absoluto médio e variação da calibração, da classificação e das curvas de decisão ajudam a mostrar se as conclusões dependem demais da amostra inicial.<span class="citation"><sup><a href="#ref-RileyCollins2023">271</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="um-modelo-pode-ser-considerado-definitivamente-validado" class="section level3 hasAnchor" number="20.1.6">
 <h3><span class="header-section-number">20.1.6</span> Um modelo pode ser considerado definitivamente validado?<a href="analise-preditiva.html#um-modelo-pode-ser-considerado-definitivamente-validado" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Não existe um modelo preditivo validado de forma definitiva, pois populações, práticas clínicas, medidas, equipamentos e padrões de cuidado variam entre locais e ao longo do tempo.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Uma única validação externa representa apenas um retrato do desempenho do modelo em determinado cenário, com determinada população, em determinado momento.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>É mais adequado dizer que um modelo apresentou bom desempenho em uma validação específica do que afirmar que ele está universalmente validado.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
+<li><p>Não existe um modelo preditivo validado de forma definitiva, pois populações, práticas clínicas, medidas, equipamentos e padrões de cuidado variam entre locais e ao longo do tempo.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Uma única validação externa representa apenas um retrato do desempenho do modelo em determinado cenário, com determinada população, em determinado momento.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>É mais adequado dizer que um modelo apresentou bom desempenho em uma validação específica do que afirmar que ele está universalmente validado.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-a-transportabilidade-é-um-problema" class="section level3 hasAnchor" number="20.1.7">
 <h3><span class="header-section-number">20.1.7</span> Por que a transportabilidade é um problema?<a href="analise-preditiva.html#por-que-a-transportabilidade-%C3%A9-um-problema" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A transportabilidade de um modelo pode ser afetada por diferenças entre populações, como idade, gravidade da doença, prevalência do desfecho, critérios de inclusão e contexto assistencial.<span class="citation"><sup><a href="#ref-vancalster2026">254</a>,<a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Também pode ser afetada por diferenças na forma de medir preditores e desfechos, como exames laboratoriais, métodos de imagem, julgamento clínico, protocolos locais e disponibilidade de recursos.<span class="citation"><sup><a href="#ref-vancalster2026">254</a>,<a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Mesmo quando a discriminação permanece aparentemente estável, a calibração pode se deteriorar com o tempo, fenômeno conhecido como <em>drift</em> de calibração.<span class="citation"><sup><a href="#ref-vancalster2026">254</a>,<a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>O bom desempenho dentro da amostra de desenvolvimento ou em uma divisão aleatória da mesma amostra não garante generalização.<span class="citation"><sup><a href="#ref-Chekroud2024">260</a></sup></span></p></li>
+<li><p>A transportabilidade de um modelo pode ser afetada por diferenças entre populações, como idade, gravidade da doença, prevalência do desfecho, critérios de inclusão e contexto assistencial.<span class="citation"><sup><a href="#ref-vancalster2026">266</a>,<a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Também pode ser afetada por diferenças na forma de medir preditores e desfechos, como exames laboratoriais, métodos de imagem, julgamento clínico, protocolos locais e disponibilidade de recursos.<span class="citation"><sup><a href="#ref-vancalster2026">266</a>,<a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Mesmo quando a discriminação permanece aparentemente estável, a calibração pode se deteriorar com o tempo, fenômeno conhecido como <em>drift</em> de calibração.<span class="citation"><sup><a href="#ref-vancalster2026">266</a>,<a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>O bom desempenho dentro da amostra de desenvolvimento ou em uma divisão aleatória da mesma amostra não garante generalização.<span class="citation"><sup><a href="#ref-Chekroud2024">272</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-principais-riscos-metodológicos-em-modelos-preditivos" class="section level3 hasAnchor" number="20.1.8">
 <h3><span class="header-section-number">20.1.8</span> Quais são os principais riscos metodológicos em modelos preditivos?<a href="analise-preditiva.html#quais-s%C3%A3o-os-principais-riscos-metodol%C3%B3gicos-em-modelos-preditivos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Entre os problemas comuns estão amostras pequenas, dados não representativos, ausência de validação externa, relato incompleto, seleção excessivamente orientada pelos dados, dicotomização de variáveis contínuas e tratamento inadequado de dados ausentes.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
-<li><p>Em estudos diagnósticos e prognósticos com aprendizado de máquina, relate de modo reprodutível a origem dos dados, o pré-processamento, o treinamento, a avaliação e a explicabilidade do modelo.<span class="citation"><sup><a href="#ref-Klement2023">261</a></sup></span></p></li>
-<li><p>O desenvolvimento de novos modelos deve ser evitado quando já existem modelos relevantes para o mesmo desfecho e população, pois muitas vezes é mais útil validar, atualizar, ampliar ou estudar o impacto de modelos existentes.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a></sup></span></p></li>
+<li><p>Entre os problemas comuns estão amostras pequenas, dados não representativos, ausência de validação externa, relato incompleto, seleção excessivamente orientada pelos dados, dicotomização de variáveis contínuas e tratamento inadequado de dados ausentes.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
+<li><p>Em estudos diagnósticos e prognósticos com aprendizado de máquina, relate de modo reprodutível a origem dos dados, o pré-processamento, o treinamento, a avaliação e a explicabilidade do modelo.<span class="citation"><sup><a href="#ref-Klement2023">273</a></sup></span></p></li>
+<li><p>O desenvolvimento de novos modelos deve ser evitado quando já existem modelos relevantes para o mesmo desfecho e população, pois muitas vezes é mais útil validar, atualizar, ampliar ou estudar o impacto de modelos existentes.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-melhorar-o-uso-de-modelos-preditivos" class="section level3 hasAnchor" number="20.1.9">
 <h3><span class="header-section-number">20.1.9</span> Como melhorar o uso de modelos preditivos?<a href="analise-preditiva.html#como-melhorar-o-uso-de-modelos-preditivos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Estudos multicêntricos ajudam a avaliar a heterogeneidade de desempenho entre locais, populações e sistemas de saúde.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Modelos promissores devem ser submetidos a validações externas repetidas, bem relatadas e em diferentes contextos clínicos.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Antes da implementação local, recomenda-se validação no próprio serviço, com atenção especial à calibração.<span class="citation"><sup><a href="#ref-vancalster2023">257</a></sup></span></p></li>
-<li><p>Após a implementação, o desempenho deve ser monitorado ao longo do tempo, com possibilidade de recalibração ou atualização quando o modelo deixar de refletir a realidade clínica atual.<span class="citation"><sup><a href="#ref-vancalster2026">254</a>,<a href="#ref-vancalster2023">257</a></sup></span></p></li>
+<li><p>Estudos multicêntricos ajudam a avaliar a heterogeneidade de desempenho entre locais, populações e sistemas de saúde.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Modelos promissores devem ser submetidos a validações externas repetidas, bem relatadas e em diferentes contextos clínicos.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Antes da implementação local, recomenda-se validação no próprio serviço, com atenção especial à calibração.<span class="citation"><sup><a href="#ref-vancalster2023">269</a></sup></span></p></li>
+<li><p>Após a implementação, o desempenho deve ser monitorado ao longo do tempo, com possibilidade de recalibração ou atualização quando o modelo deixar de refletir a realidade clínica atual.<span class="citation"><sup><a href="#ref-vancalster2026">266</a>,<a href="#ref-vancalster2023">269</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-árvores-de-decisão-são-usadas-para-predição" class="section level3 hasAnchor" number="20.1.10">
 <h3><span class="header-section-number">20.1.10</span> Como árvores de decisão são usadas para predição?<a href="analise-preditiva.html#como-%C3%A1rvores-de-decis%C3%A3o-s%C3%A3o-usadas-para-predi%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Utilizam padrões históricos para prever resultados futuros em novos registros.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
-<li><p>Identificam combinações de fatores que elevam ou reduzem o risco de um evento clínico.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
-<li><p>Podem ser aplicadas em diagnósticos médicos para prever subtipos de condições ou diferentes respostas terapêuticas.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
+<li><p>Utilizam padrões históricos para prever resultados futuros em novos registros.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
+<li><p>Identificam combinações de fatores que elevam ou reduzem o risco de um evento clínico.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
+<li><p>Podem ser aplicadas em diagnósticos médicos para prever subtipos de condições ou diferentes respostas terapêuticas.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3125,29 +3157,29 @@ div.csl-indent {
 <div id="quais-são-as-implicações-do-uso-de-árvores-de-decisão-em-predição" class="section level3 hasAnchor" number="20.2.1">
 <h3><span class="header-section-number">20.2.1</span> Quais são as implicações do uso de árvores de decisão em predição?<a href="analise-preditiva.html#quais-s%C3%A3o-as-implica%C3%A7%C3%B5es-do-uso-de-%C3%A1rvores-de-decis%C3%A3o-em-predi%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Tornam os resultados mais compreensíveis para clínicos e pesquisadores, com regras “se-então” claras.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
-<li><p>Auxiliam na formulação de hipóteses clínicas e direcionamento de futuras pesquisas.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
-<li><p>Podem ser estendidas para predição de sobrevivência, subgrupos de tratamento e análise de custo-benefício.<span class="citation"><sup><a href="#ref-Song2015">262</a></sup></span></p></li>
+<li><p>Tornam os resultados mais compreensíveis para clínicos e pesquisadores, com regras “se-então” claras.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
+<li><p>Auxiliam na formulação de hipóteses clínicas e direcionamento de futuras pesquisas.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
+<li><p>Podem ser estendidas para predição de sobrevivência, subgrupos de tratamento e análise de custo-benefício.<span class="citation"><sup><a href="#ref-Song2015">274</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-o-desempenho-estatístico-não-basta" class="section level3 hasAnchor" number="20.2.2">
 <h3><span class="header-section-number">20.2.2</span> Por que o desempenho estatístico não basta?<a href="analise-preditiva.html#por-que-o-desempenho-estat%C3%ADstico-n%C3%A3o-basta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um modelo pode apresentar boa discriminação e calibração, mas ainda assim não melhorar decisões clínicas se suas predições não forem usadas de modo adequado.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a>,<a href="#ref-vancalster2026">254</a></sup></span></p></li>
-<li><p>Por isso, além de avaliar desempenho estatístico, é necessário avaliar a utilidade clínica do modelo, isto é, se ele ajuda a escolher melhor entre intervir, investigar, acompanhar ou não tratar.<span class="citation"><sup><a href="#ref-vansmeden2021">253</a>,<a href="#ref-vancalster2026">254</a></sup></span></p></li>
-<li><p>A análise de curva de decisão contribui justamente para essa etapa, pois compara o benefício líquido do modelo com estratégias simples, como “tratar todos” ou “tratar ninguém”.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
+<li><p>Um modelo pode apresentar boa discriminação e calibração, mas ainda assim não melhorar decisões clínicas se suas predições não forem usadas de modo adequado.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a>,<a href="#ref-vancalster2026">266</a></sup></span></p></li>
+<li><p>Por isso, além de avaliar desempenho estatístico, é necessário avaliar a utilidade clínica do modelo, isto é, se ele ajuda a escolher melhor entre intervir, investigar, acompanhar ou não tratar.<span class="citation"><sup><a href="#ref-vansmeden2021">265</a>,<a href="#ref-vancalster2026">266</a></sup></span></p></li>
+<li><p>A análise de curva de decisão contribui justamente para essa etapa, pois compara o benefício líquido do modelo com estratégias simples, como “tratar todos” ou “tratar ninguém”.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-escolher-o-limiar-de-risco-para-uma-decisão-clínica" class="section level3 hasAnchor" number="20.2.3">
 <h3><span class="header-section-number">20.2.3</span> Como escolher o limiar de risco para uma decisão clínica?<a href="analise-preditiva.html#como-escolher-o-limiar-de-risco-para-uma-decis%C3%A3o-cl%C3%ADnica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Não há, em geral, um limiar universalmente ótimo.<span class="citation"><sup><a href="#ref-Wynants2019">264</a></sup></span></p></li>
-<li><p>O limiar deve refletir o contexto clínico e as consequências de falsos positivos e falsos negativos; escolher o ponto que maximiza acurácia ou outro critério puramente estatístico incorpora pressupostos sobre esses custos que podem não fazer sentido para pacientes e profissionais.<span class="citation"><sup><a href="#ref-Wynants2019">264</a></sup></span></p></li>
-<li><p>Quando há espaço para aconselhamento e decisão compartilhada, comunicar o risco individual como uma probabilidade contínua pode ser mais informativo do que reduzi-lo às categorias “baixo” e “alto”.<span class="citation"><sup><a href="#ref-Wynants2019">264</a></sup></span></p></li>
-<li><p>Se a decisão exige uma classificação, é preferível mostrar resultados em vários limiares clinicamente plausíveis.<span class="citation"><sup><a href="#ref-Wynants2019">264</a></sup></span></p></li>
-<li><p>Limiar “ótimo” estimado em amostras pequenas ou moderadas pode ser instável. A escolha precisa ser justificada pela decisão que será tomada, e não apenas pelos dados disponíveis.<span class="citation"><sup><a href="#ref-Wynants2019">264</a></sup></span></p></li>
+<li><p>Não há, em geral, um limiar universalmente ótimo.<span class="citation"><sup><a href="#ref-Wynants2019">276</a></sup></span></p></li>
+<li><p>O limiar deve refletir o contexto clínico e as consequências de falsos positivos e falsos negativos; escolher o ponto que maximiza acurácia ou outro critério puramente estatístico incorpora pressupostos sobre esses custos que podem não fazer sentido para pacientes e profissionais.<span class="citation"><sup><a href="#ref-Wynants2019">276</a></sup></span></p></li>
+<li><p>Quando há espaço para aconselhamento e decisão compartilhada, comunicar o risco individual como uma probabilidade contínua pode ser mais informativo do que reduzi-lo às categorias “baixo” e “alto”.<span class="citation"><sup><a href="#ref-Wynants2019">276</a></sup></span></p></li>
+<li><p>Se a decisão exige uma classificação, é preferível mostrar resultados em vários limiares clinicamente plausíveis.<span class="citation"><sup><a href="#ref-Wynants2019">276</a></sup></span></p></li>
+<li><p>Limiar “ótimo” estimado em amostras pequenas ou moderadas pode ser instável. A escolha precisa ser justificada pela decisão que será tomada, e não apenas pelos dados disponíveis.<span class="citation"><sup><a href="#ref-Wynants2019">276</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3158,66 +3190,66 @@ div.csl-indent {
 <div id="o-que-é-a-análise-de-curva-de-decisão" class="section level3 hasAnchor" number="20.3.1">
 <h3><span class="header-section-number">20.3.1</span> O que é a análise de curva de decisão?<a href="analise-preditiva.html#o-que-%C3%A9-a-an%C3%A1lise-de-curva-de-decis%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Análise de curva de decisão é um método para avaliar a utilidade clínica de modelos preditivos em comparação às estratégias padrão “tratar todos” ou “tratar ninguém”.<span class="citation"><sup><a href="#ref-hozo2023">265</a></sup></span></li>
+<li>Análise de curva de decisão é um método para avaliar a utilidade clínica de modelos preditivos em comparação às estratégias padrão “tratar todos” ou “tratar ninguém”.<span class="citation"><sup><a href="#ref-hozo2023">277</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-significam-os-eixos-da-curva-de-decisão" class="section level3 hasAnchor" number="20.3.2">
 <h3><span class="header-section-number">20.3.2</span> O que significam os eixos da curva de decisão?<a href="analise-preditiva.html#o-que-significam-os-eixos-da-curva-de-decis%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O eixo vertical mostra o benefício líquido, ganho obtido ao usar o modelo em relação às estratégias de referência. O eixo horizontal mostra a preferência, que corresponde ao limiar de decisão: a probabilidade mínima de evento a partir da qual se recomenda intervir.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>O limiar reflete o equilíbrio entre o risco de perder casos da doença e o risco de intervenções desnecessárias.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
+<li><p>O eixo vertical mostra o benefício líquido, ganho obtido ao usar o modelo em relação às estratégias de referência. O eixo horizontal mostra a preferência, que corresponde ao limiar de decisão: a probabilidade mínima de evento a partir da qual se recomenda intervir.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>O limiar reflete o equilíbrio entre o risco de perder casos da doença e o risco de intervenções desnecessárias.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-interpretar-o-benefício-líquido" class="section level3 hasAnchor" number="20.3.3">
 <h3><span class="header-section-number">20.3.3</span> Como interpretar o benefício líquido?<a href="analise-preditiva.html#como-interpretar-o-benef%C3%ADcio-l%C3%ADquido" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O benefício líquido é o número de verdadeiros positivos obtidos ajustado pelo “custo” dos falsos positivos, expresso na mesma unidade dos verdadeiros positivos.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>Quando a estratégia padrão é “tratar todos”, o benefício líquido também pode ser expresso como intervenções desnecessárias evitadas, facilitando a interpretação clínica.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
+<li><p>O benefício líquido é o número de verdadeiros positivos obtidos ajustado pelo “custo” dos falsos positivos, expresso na mesma unidade dos verdadeiros positivos.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>Quando a estratégia padrão é “tratar todos”, o benefício líquido também pode ser expresso como intervenções desnecessárias evitadas, facilitando a interpretação clínica.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-é-importante-comparar-sempre-com-tratar-todos-e-tratar-nenhum" class="section level3 hasAnchor" number="20.3.4">
 <h3><span class="header-section-number">20.3.4</span> Por que é importante comparar sempre com “tratar todos” e “tratar nenhum”?<a href="analise-preditiva.html#por-que-%C3%A9-importante-comparar-sempre-com-tratar-todos-e-tratar-nenhum" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Porque essas duas estratégias são frequentemente plausíveis em contextos reais: tratar todos os pacientes de risco ou tratar nenhum.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>Um modelo ou teste só é considerado útil se apresentar maior benefício líquido do que ambas as estratégias, garantindo que realmente agrega valor clínico.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>Essa comparação evita que um modelo com bom AUC mas má calibração seja usado, já que pode apresentar <em>net benefit</em> inferior às estratégias padrão.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
+<li><p>Porque essas duas estratégias são frequentemente plausíveis em contextos reais: tratar todos os pacientes de risco ou tratar nenhum.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>Um modelo ou teste só é considerado útil se apresentar maior benefício líquido do que ambas as estratégias, garantindo que realmente agrega valor clínico.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>Essa comparação evita que um modelo com bom AUC mas má calibração seja usado, já que pode apresentar <em>net benefit</em> inferior às estratégias padrão.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quais-são-os-limites-e-usos-da-análise-de-curva-de-decisão" class="section level3 hasAnchor" number="20.3.5">
 <h3><span class="header-section-number">20.3.5</span> Quais são os limites e usos da análise de curva de decisão?<a href="analise-preditiva.html#quais-s%C3%A3o-os-limites-e-usos-da-an%C3%A1lise-de-curva-de-decis%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A análise de curva de decisão não substitui uma análise de decisão completa ou uma avaliação de custo-efetividade, mas é mais simples e prática, exigindo apenas a definição de um intervalo de limiares de decisão razoáveis.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>Em situações claras (modelo com nenhum benefício ou benefício amplo), pode dispensar análises complexas.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>Em casos ambíguos, serve como primeiro passo antes de análises mais detalhadas.<span class="citation"><sup><a href="#ref-vickers2019">263</a></sup></span></p></li>
-<li><p>A curva deve ser interpretada na faixa de limiares plausível para a decisão clínica.<span class="citation"><sup><a href="#ref-vancalster2025">255</a>,<a href="#ref-Wynants2019">264</a></sup></span></p></li>
-<li><p>A curva compara benefícios e danos relativos das estratégias ao longo desses limiares, mas não determina por si só qual limiar uma equipe ou paciente deve adotar.<span class="citation"><sup><a href="#ref-vancalster2025">255</a>,<a href="#ref-Wynants2019">264</a></sup></span></p></li>
+<li><p>A análise de curva de decisão não substitui uma análise de decisão completa ou uma avaliação de custo-efetividade, mas é mais simples e prática, exigindo apenas a definição de um intervalo de limiares de decisão razoáveis.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>Em situações claras (modelo com nenhum benefício ou benefício amplo), pode dispensar análises complexas.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>Em casos ambíguos, serve como primeiro passo antes de análises mais detalhadas.<span class="citation"><sup><a href="#ref-vickers2019">275</a></sup></span></p></li>
+<li><p>A curva deve ser interpretada na faixa de limiares plausível para a decisão clínica.<span class="citation"><sup><a href="#ref-vancalster2025">267</a>,<a href="#ref-Wynants2019">276</a></sup></span></p></li>
+<li><p>A curva compara benefícios e danos relativos das estratégias ao longo desses limiares, mas não determina por si só qual limiar uma equipe ou paciente deve adotar.<span class="citation"><sup><a href="#ref-vancalster2025">267</a>,<a href="#ref-Wynants2019">276</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-análise-de-curva-de-decisão-pode-ser-conduzida-sem-dados-individuais-de-pacientes" class="section level3 hasAnchor" number="20.3.6">
 <h3><span class="header-section-number">20.3.6</span> A análise de curva de decisão pode ser conduzida sem dados individuais de pacientes?<a href="analise-preditiva.html#a-an%C3%A1lise-de-curva-de-decis%C3%A3o-pode-ser-conduzida-sem-dados-individuais-de-pacientes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Em modelos bem calibrados e com tamanho amostral adequado, a análise de curva de decisão pode ser realizada utilizando apenas estimativas sumárias (média e desvio-padrão).<span class="citation"><sup><a href="#ref-hozo2023">265</a></sup></span></li>
+<li>Em modelos bem calibrados e com tamanho amostral adequado, a análise de curva de decisão pode ser realizada utilizando apenas estimativas sumárias (média e desvio-padrão).<span class="citation"><sup><a href="#ref-hozo2023">277</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-funciona-o-cálculo-do-benefício-líquido" class="section level3 hasAnchor" number="20.3.7">
 <h3><span class="header-section-number">20.3.7</span> Como funciona o cálculo do benefício líquido?<a href="analise-preditiva.html#como-funciona-o-c%C3%A1lculo-do-benef%C3%ADcio-l%C3%ADquido" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O benefício líquido é estimado contrastando verdadeiros positivos e falsos positivos em diferentes limiares de decisão.<span class="citation"><sup><a href="#ref-hozo2023">265</a></sup></span></li>
+<li>O benefício líquido é estimado contrastando verdadeiros positivos e falsos positivos em diferentes limiares de decisão.<span class="citation"><sup><a href="#ref-hozo2023">277</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-verificar-antes-de-confiar-em-um-modelo-de-aprendizado-de-máquina" class="section level3 hasAnchor" number="20.3.8">
 <h3><span class="header-section-number">20.3.8</span> O que verificar antes de confiar em um modelo de aprendizado de máquina?<a href="analise-preditiva.html#o-que-verificar-antes-de-confiar-em-um-modelo-de-aprendizado-de-m%C3%A1quina" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Verifique se a equação ou o software do modelo está acessível para avaliação e uso; se os preditores realmente utilizados estão descritos; e se explicações do modelo não são apresentadas como evidência de causalidade.<span class="citation"><sup><a href="#ref-Carriero2026">266</a></sup></span></p></li>
-<li><p>Confira se técnicas para corrigir o desequilíbrio entre categorias foram usadas e se alteraram as previsões ou as métricas, especialmente a calibração. Também avalie se o método de validação fornece estimativas suficientemente precisas e se corresponde ao contexto em que o modelo será aplicado.<span class="citation"><sup><a href="#ref-Carriero2026">266</a></sup></span></p></li>
-<li><p>Por fim, considere qual decisão o modelo pretende apoiar e se há uma via realista para que ele produza benefício para pacientes e profissionais. Um modelo tecnicamente sofisticado, mas indisponível, mal validado ou sem utilidade clínica, dificilmente será implementável.<span class="citation"><sup><a href="#ref-Carriero2026">266</a></sup></span></p></li>
+<li><p>Verifique se a equação ou o software do modelo está acessível para avaliação e uso; se os preditores realmente utilizados estão descritos; e se explicações do modelo não são apresentadas como evidência de causalidade.<span class="citation"><sup><a href="#ref-Carriero2026">278</a></sup></span></p></li>
+<li><p>Confira se técnicas para corrigir o desequilíbrio entre categorias foram usadas e se alteraram as previsões ou as métricas, especialmente a calibração. Também avalie se o método de validação fornece estimativas suficientemente precisas e se corresponde ao contexto em que o modelo será aplicado.<span class="citation"><sup><a href="#ref-Carriero2026">278</a></sup></span></p></li>
+<li><p>Por fim, considere qual decisão o modelo pretende apoiar e se há uma via realista para que ele produza benefício para pacientes e profissionais. Um modelo tecnicamente sofisticado, mas indisponível, mal validado ou sem utilidade clínica, dificilmente será implementável.<span class="citation"><sup><a href="#ref-Carriero2026">278</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3226,11 +3258,11 @@ div.csl-indent {
 <h2><span class="header-section-number">20.4</span> Pacotes<a href="analise-preditiva.html#pacotes-14" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>ggeffects</em><span class="citation"><sup><a href="#ref-ggeffects">267</a></sup></span> fornece a função <code>predict_response</code> para calcular valores preditos marginais ou ajustados das variáveis de desfecho.</p>
+<p>O pacote <em>ggeffects</em><span class="citation"><sup><a href="#ref-ggeffects">279</a></sup></span> fornece a função <code>predict_response</code> para calcular valores preditos marginais ou ajustados das variáveis de desfecho.</p>
 </div>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>ggeffects</em><span class="citation"><sup><a href="#ref-ggeffects">267</a></sup></span> fornece a função <code>test_response</code> para testar valores preditos marginais ou ajustados das variáveis de desfecho.</p>
+<p>O pacote <em>ggeffects</em><span class="citation"><sup><a href="#ref-ggeffects">279</a></sup></span> fornece a função <code>test_response</code> para testar valores preditos marginais ou ajustados das variáveis de desfecho.</p>
 </div>
 <p><br></p>
 <style>
@@ -3265,49 +3297,49 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-vansmeden2021" class="csl-entry">
-<div class="csl-left-margin">253. </div><div class="csl-right-inline">Smeden M van, Reitsma JB, Riley RD, Collins GS, Moons KG. Clinical prediction models: diagnosis versus prognosis. <em>Journal of Clinical Epidemiology</em>. 2021;132:142–145. doi:<a href="https://doi.org/10.1016/j.jclinepi.2021.01.009">10.1016/j.jclinepi.2021.01.009</a></div>
+<div class="csl-left-margin">265. </div><div class="csl-right-inline">Smeden M van, Reitsma JB, Riley RD, Collins GS, Moons KG. Clinical prediction models: diagnosis versus prognosis. <em>Journal of Clinical Epidemiology</em>. 2021;132:142–145. doi:<a href="https://doi.org/10.1016/j.jclinepi.2021.01.009">10.1016/j.jclinepi.2021.01.009</a></div>
 </div>
 <div id="ref-vancalster2026" class="csl-entry">
-<div class="csl-left-margin">254. </div><div class="csl-right-inline">Van Calster B, Smeden M van, Amsterdam W van, Coemans M, Wynants L, Steyerberg EW. The Enemies of Reliable and Useful Clinical Prediction Models: A Review of Statistical and Scientific Challenges. <em>Annual Review of Statistics and Its Application</em>. 2026;13(1):465–492. doi:<a href="https://doi.org/10.1146/annurev-statistics-042324-123749">10.1146/annurev-statistics-042324-123749</a></div>
+<div class="csl-left-margin">266. </div><div class="csl-right-inline">Van Calster B, Smeden M van, Amsterdam W van, Coemans M, Wynants L, Steyerberg EW. The Enemies of Reliable and Useful Clinical Prediction Models: A Review of Statistical and Scientific Challenges. <em>Annual Review of Statistics and Its Application</em>. 2026;13(1):465–492. doi:<a href="https://doi.org/10.1146/annurev-statistics-042324-123749">10.1146/annurev-statistics-042324-123749</a></div>
 </div>
 <div id="ref-vancalster2025" class="csl-entry">
-<div class="csl-left-margin">255. </div><div class="csl-right-inline">Van Calster B, Collins GS, Vickers AJ, et al. Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance. <em>The Lancet Digital Health</em>. 2025;7(12):100916. doi:<a href="https://doi.org/10.1016/j.landig.2025.100916">10.1016/j.landig.2025.100916</a></div>
+<div class="csl-left-margin">267. </div><div class="csl-right-inline">Van Calster B, Collins GS, Vickers AJ, et al. Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance. <em>The Lancet Digital Health</em>. 2025;7(12):100916. doi:<a href="https://doi.org/10.1016/j.landig.2025.100916">10.1016/j.landig.2025.100916</a></div>
 </div>
 <div id="ref-assel2025" class="csl-entry">
-<div class="csl-left-margin">256. </div><div class="csl-right-inline">Assel M, Vickers A. The F score ranks diagnostic tests and prediction models inconsistently with their clinical utility. <em>Diagnostic and Prognostic Research</em>. 2025;9(1). doi:<a href="https://doi.org/10.1186/s41512-025-00214-7">10.1186/s41512-025-00214-7</a></div>
+<div class="csl-left-margin">268. </div><div class="csl-right-inline">Assel M, Vickers A. The F score ranks diagnostic tests and prediction models inconsistently with their clinical utility. <em>Diagnostic and Prognostic Research</em>. 2025;9(1). doi:<a href="https://doi.org/10.1186/s41512-025-00214-7">10.1186/s41512-025-00214-7</a></div>
 </div>
 <div id="ref-vancalster2023" class="csl-entry">
-<div class="csl-left-margin">257. </div><div class="csl-right-inline">Van Calster B, Steyerberg EW, Wynants L, Smeden M van. There is no such thing as a validated prediction model. <em>BMC Medicine</em>. 2023;21(1). doi:<a href="https://doi.org/10.1186/s12916-023-02779-w">10.1186/s12916-023-02779-w</a></div>
+<div class="csl-left-margin">269. </div><div class="csl-right-inline">Van Calster B, Steyerberg EW, Wynants L, Smeden M van. There is no such thing as a validated prediction model. <em>BMC Medicine</em>. 2023;21(1). doi:<a href="https://doi.org/10.1186/s12916-023-02779-w">10.1186/s12916-023-02779-w</a></div>
 </div>
 <div id="ref-Altman2009" class="csl-entry">
-<div class="csl-left-margin">258. </div><div class="csl-right-inline">Altman DG, Vergouwe Y, Royston P, Moons KGM. Prognosis and prognostic research: validating a prognostic model. <em>BMJ</em>. 2009;338:b605. doi:<a href="https://doi.org/10.1136/bmj.b605">10.1136/bmj.b605</a></div>
+<div class="csl-left-margin">270. </div><div class="csl-right-inline">Altman DG, Vergouwe Y, Royston P, Moons KGM. Prognosis and prognostic research: validating a prognostic model. <em>BMJ</em>. 2009;338:b605. doi:<a href="https://doi.org/10.1136/bmj.b605">10.1136/bmj.b605</a></div>
 </div>
 <div id="ref-RileyCollins2023" class="csl-entry">
-<div class="csl-left-margin">259. </div><div class="csl-right-inline">Riley RD, Collins GS. Stability of clinical prediction models developed using statistical or machine learning methods. <em>Biometrical Journal</em>. 2023;65(8):2200302. doi:<a href="https://doi.org/10.1002/bimj.202200302">10.1002/bimj.202200302</a></div>
+<div class="csl-left-margin">271. </div><div class="csl-right-inline">Riley RD, Collins GS. Stability of clinical prediction models developed using statistical or machine learning methods. <em>Biometrical Journal</em>. 2023;65(8):2200302. doi:<a href="https://doi.org/10.1002/bimj.202200302">10.1002/bimj.202200302</a></div>
 </div>
 <div id="ref-Chekroud2024" class="csl-entry">
-<div class="csl-left-margin">260. </div><div class="csl-right-inline">Chekroud AM, Hawrilenko M, Loho H, et al. Illusory generalizability of clinical prediction models. <em>Science</em>. 2024;383(6679):164–167. doi:<a href="https://doi.org/10.1126/science.adg8538">10.1126/science.adg8538</a></div>
+<div class="csl-left-margin">272. </div><div class="csl-right-inline">Chekroud AM, Hawrilenko M, Loho H, et al. Illusory generalizability of clinical prediction models. <em>Science</em>. 2024;383(6679):164–167. doi:<a href="https://doi.org/10.1126/science.adg8538">10.1126/science.adg8538</a></div>
 </div>
 <div id="ref-Klement2023" class="csl-entry">
-<div class="csl-left-margin">261. </div><div class="csl-right-inline">Klement W, El Emam K. Consolidated Reporting Guidelines for Prognostic and Diagnostic Machine Learning Modeling Studies: Development and Validation. <em>Journal of Medical Internet Research</em>. 2023;25:e48763. doi:<a href="https://doi.org/10.2196/48763">10.2196/48763</a></div>
+<div class="csl-left-margin">273. </div><div class="csl-right-inline">Klement W, El Emam K. Consolidated Reporting Guidelines for Prognostic and Diagnostic Machine Learning Modeling Studies: Development and Validation. <em>Journal of Medical Internet Research</em>. 2023;25:e48763. doi:<a href="https://doi.org/10.2196/48763">10.2196/48763</a></div>
 </div>
 <div id="ref-Song2015" class="csl-entry">
-<div class="csl-left-margin">262. </div><div class="csl-right-inline">Song YY, Lu Y. Decision tree methods: applications for classification and prediction. <em>Shanghai archives of psychiatry</em>. 2015;27(2):130–135. doi:<a href="https://doi.org/10.11919/j.issn.1002-0829.215044">10.11919/j.issn.1002-0829.215044</a></div>
+<div class="csl-left-margin">274. </div><div class="csl-right-inline">Song YY, Lu Y. Decision tree methods: applications for classification and prediction. <em>Shanghai archives of psychiatry</em>. 2015;27(2):130–135. doi:<a href="https://doi.org/10.11919/j.issn.1002-0829.215044">10.11919/j.issn.1002-0829.215044</a></div>
 </div>
 <div id="ref-vickers2019" class="csl-entry">
-<div class="csl-left-margin">263. </div><div class="csl-right-inline">Vickers AJ, Calster B van, Steyerberg EW. A simple, step-by-step guide to interpreting decision curve analysis. <em>Diagnostic and Prognostic Research</em>. 2019;3(1). doi:<a href="https://doi.org/10.1186/s41512-019-0064-7">10.1186/s41512-019-0064-7</a></div>
+<div class="csl-left-margin">275. </div><div class="csl-right-inline">Vickers AJ, Calster B van, Steyerberg EW. A simple, step-by-step guide to interpreting decision curve analysis. <em>Diagnostic and Prognostic Research</em>. 2019;3(1). doi:<a href="https://doi.org/10.1186/s41512-019-0064-7">10.1186/s41512-019-0064-7</a></div>
 </div>
 <div id="ref-Wynants2019" class="csl-entry">
-<div class="csl-left-margin">264. </div><div class="csl-right-inline">Wynants L, Smeden M van, McLernon DJ, Timmerman D, Steyerberg EW, Van Calster B. Three myths about risk thresholds for prediction models. <em>BMC Medicine</em>. 2019;17:192. doi:<a href="https://doi.org/10.1186/s12916-019-1425-3">10.1186/s12916-019-1425-3</a></div>
+<div class="csl-left-margin">276. </div><div class="csl-right-inline">Wynants L, Smeden M van, McLernon DJ, Timmerman D, Steyerberg EW, Van Calster B. Three myths about risk thresholds for prediction models. <em>BMC Medicine</em>. 2019;17:192. doi:<a href="https://doi.org/10.1186/s12916-019-1425-3">10.1186/s12916-019-1425-3</a></div>
 </div>
 <div id="ref-hozo2023" class="csl-entry">
-<div class="csl-left-margin">265. </div><div class="csl-right-inline">Hozo I, Guyatt G, Djulbegovic B. Decision curve analysis based on summary data. <em>Journal of Evaluation in Clinical Practice</em>. 2023;30(2):281–289. doi:<a href="https://doi.org/10.1111/jep.13945">10.1111/jep.13945</a></div>
+<div class="csl-left-margin">277. </div><div class="csl-right-inline">Hozo I, Guyatt G, Djulbegovic B. Decision curve analysis based on summary data. <em>Journal of Evaluation in Clinical Practice</em>. 2023;30(2):281–289. doi:<a href="https://doi.org/10.1111/jep.13945">10.1111/jep.13945</a></div>
 </div>
 <div id="ref-Carriero2026" class="csl-entry">
-<div class="csl-left-margin">266. </div><div class="csl-right-inline">Carriero A, Hond AAH de, Moons KGM, Smeden M van. Preliminary appraisal of machine learning based prediction models. <em>Journal of Clinical Epidemiology</em>. 2026;194:112256. doi:<a href="https://doi.org/10.1016/j.jclinepi.2026.112256">10.1016/j.jclinepi.2026.112256</a></div>
+<div class="csl-left-margin">278. </div><div class="csl-right-inline">Carriero A, Hond AAH de, Moons KGM, Smeden M van. Preliminary appraisal of machine learning based prediction models. <em>Journal of Clinical Epidemiology</em>. 2026;194:112256. doi:<a href="https://doi.org/10.1016/j.jclinepi.2026.112256">10.1016/j.jclinepi.2026.112256</a></div>
 </div>
 <div id="ref-ggeffects" class="csl-entry">
-<div class="csl-left-margin">267. </div><div class="csl-right-inline">Lüdecke D. ggeffects: Tidy Data Frames of Marginal Effects from Regression Models. <em>Journal of Open Source Software</em>. 2018;3:772. doi:<a href="https://doi.org/10.21105/joss.00772">10.21105/joss.00772</a></div>
+<div class="csl-left-margin">279. </div><div class="csl-right-inline">Lüdecke D. ggeffects: Tidy Data Frames of Marginal Effects from Regression Models. <em>Journal of Open Source Software</em>. 2018;3:772. doi:<a href="https://doi.org/10.21105/joss.00772">10.21105/joss.00772</a></div>
 </div>
 </div>
             </section>

@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,28 +3057,28 @@ div.csl-indent {
 <div id="por-que-a-dicotomização-não-é-recomendada" class="section level3 hasAnchor" number="80.1.1">
 <h3><span class="header-section-number">80.1.1</span> Por que a dicotomização não é recomendada?<a href="praticas-zumbis.html#por-que-a-dicotomiza%C3%A7%C3%A3o-n%C3%A3o-%C3%A9-recomendada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A facilidade de apresentar os resultados em dois grupos não justifica descartar diferenças individuais relevantes para a pergunta de pesquisa.<span class="citation"><sup><a href="#ref-MacCallum2002">100</a>,<a href="#ref-Iacobucci2015">108</a></sup></span></p></li>
-<li><p>Antes de criar dois grupos, verifique se há justificativa para o ponto de corte.<span class="citation"><sup><a href="#ref-Altman2006">101</a>–<a href="#ref-Collins2016">103</a></sup></span></p></li>
-<li><p>Dicotomização causa perda de informação e consequentemente perda de poder estatístico para detectar efeitos.<span class="citation"><sup><a href="#ref-MacCallum2002">100</a>,<a href="#ref-Altman2006">101</a></sup></span></p></li>
-<li><p>Dicotomização também classifica indivíduos com valores próximos na variável contínua como indivíduos em pontos opostos e extremos, artificialmente sugerindo que são muito diferentes.<span class="citation"><sup><a href="#ref-Altman2006">101</a></sup></span></p></li>
-<li><p>Dicotomização pode diminuir a variabilidade das variáveis.<span class="citation"><sup><a href="#ref-Altman2006">101</a></sup></span></p></li>
-<li><p>Dicotomização pode ocultar não-linearidades presentes na variável contínua.<span class="citation"><sup><a href="#ref-MacCallum2002">100</a>,<a href="#ref-Altman2006">101</a></sup></span></p></li>
-<li><p>A média ou a mediana, embora amplamente utilizadas, não são bons parâmetros para dicotomizar variáveis.<span class="citation"><sup><a href="#ref-Fedorov2009">97</a>,<a href="#ref-Altman2006">101</a></sup></span></p></li>
-<li><p>Caso exista um ponto de corte ou limiar verdadeiro que discrimine dois grupos independentes, identificar tal ponto de corte ainda é um desafio.<span class="citation"><sup><a href="#ref-Prince2017">104</a></sup></span></p></li>
+<li><p>A facilidade de apresentar os resultados em dois grupos não justifica descartar diferenças individuais relevantes para a pergunta de pesquisa.<span class="citation"><sup><a href="#ref-MacCallum2002">115</a>,<a href="#ref-Iacobucci2015">123</a></sup></span></p></li>
+<li><p>Antes de criar dois grupos, verifique se há justificativa para o ponto de corte.<span class="citation"><sup><a href="#ref-Altman2006">116</a>–<a href="#ref-Collins2016">118</a></sup></span></p></li>
+<li><p>Dicotomização causa perda de informação e consequentemente perda de poder estatístico para detectar efeitos.<span class="citation"><sup><a href="#ref-MacCallum2002">115</a>,<a href="#ref-Altman2006">116</a></sup></span></p></li>
+<li><p>Dicotomização também classifica indivíduos com valores próximos na variável contínua como indivíduos em pontos opostos e extremos, artificialmente sugerindo que são muito diferentes.<span class="citation"><sup><a href="#ref-Altman2006">116</a></sup></span></p></li>
+<li><p>Dicotomização pode diminuir a variabilidade das variáveis.<span class="citation"><sup><a href="#ref-Altman2006">116</a></sup></span></p></li>
+<li><p>Dicotomização pode ocultar não-linearidades presentes na variável contínua.<span class="citation"><sup><a href="#ref-MacCallum2002">115</a>,<a href="#ref-Altman2006">116</a></sup></span></p></li>
+<li><p>A média ou a mediana, embora amplamente utilizadas, não são bons parâmetros para dicotomizar variáveis.<span class="citation"><sup><a href="#ref-Fedorov2009">112</a>,<a href="#ref-Altman2006">116</a></sup></span></p></li>
+<li><p>Caso exista um ponto de corte ou limiar verdadeiro que discrimine dois grupos independentes, identificar tal ponto de corte ainda é um desafio.<span class="citation"><sup><a href="#ref-Prince2017">119</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="usar-anova-em-vez-de-regressão-evita-os-problemas-da-divisão-pela-mediana" class="section level3 hasAnchor" number="80.1.2">
 <h3><span class="header-section-number">80.1.2</span> Usar ANOVA em vez de regressão evita os problemas da divisão pela mediana?<a href="praticas-zumbis.html#usar-anova-em-vez-de-regress%C3%A3o-evita-os-problemas-da-divis%C3%A3o-pela-mediana" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nos experimentos simulados, a ausência de efeitos espúrios nos demais termos decorreu da falta de correlação entre os fatores, sem vantagem da ANOVA sobre a regressão.<span class="citation"><sup><a href="#ref-Iacobucci2015">108</a></sup></span></li>
+<li>Nos experimentos simulados, a ausência de efeitos espúrios nos demais termos decorreu da falta de correlação entre os fatores, sem vantagem da ANOVA sobre a regressão.<span class="citation"><sup><a href="#ref-Iacobucci2015">123</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="escolher-o-ponto-de-corte-mais-eficiente-elimina-a-perda-de-precisão" class="section level3 hasAnchor" number="80.1.3">
 <h3><span class="header-section-number">80.1.3</span> Escolher o ponto de corte mais eficiente elimina a perda de precisão?<a href="praticas-zumbis.html#escolher-o-ponto-de-corte-mais-eficiente-elimina-a-perda-de-precis%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Mesmo o melhor corte descarta parte da informação prognóstica quando a covariável contínua tem relação linear com o desfecho.<span class="citation"><sup><a href="#ref-Herschtal2023">115</a></sup></span></li>
+<li>Mesmo o melhor corte descarta parte da informação prognóstica quando a covariável contínua tem relação linear com o desfecho.<span class="citation"><sup><a href="#ref-Herschtal2023">130</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3057,21 +3089,21 @@ div.csl-indent {
 <div id="o-que-se-perde-ao-classificar-os-participantes-como-respondedores-ou-não-respondedores" class="section level3 hasAnchor" number="80.2.1">
 <h3><span class="header-section-number">80.2.1</span> O que se perde ao classificar os participantes como respondedores ou não respondedores?<a href="praticas-zumbis.html#o-que-se-perde-ao-classificar-os-participantes-como-respondedores-ou-n%C3%A3o-respondedores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A classificação descarta as diferenças na magnitude da resposta entre participantes do mesmo lado do ponto de corte.<span class="citation"><sup><a href="#ref-vanZwet2026">114</a></sup></span></li>
+<li>A classificação descarta as diferenças na magnitude da resposta entre participantes do mesmo lado do ponto de corte.<span class="citation"><sup><a href="#ref-vanZwet2026">129</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="um-limiar-clinicamente-relevante-exige-uma-análise-binária" class="section level3 hasAnchor" number="80.2.2">
 <h3><span class="header-section-number">80.2.2</span> Um limiar clinicamente relevante exige uma análise binária?<a href="praticas-zumbis.html#um-limiar-clinicamente-relevante-exige-uma-an%C3%A1lise-bin%C3%A1ria" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>É possível analisar o desfecho na escala contínua e usar o modelo ajustado para estimar a probabilidade de atingir o limiar em cada grupo.<span class="citation"><sup><a href="#ref-vanZwet2026">114</a></sup></span></li>
+<li>É possível analisar o desfecho na escala contínua e usar o modelo ajustado para estimar a probabilidade de atingir o limiar em cada grupo.<span class="citation"><sup><a href="#ref-vanZwet2026">129</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-a-dicotomização-desnecessária-é-também-uma-questão-ética" class="section level3 hasAnchor" number="80.2.3">
 <h3><span class="header-section-number">80.2.3</span> Por que a dicotomização desnecessária é também uma questão ética?<a href="praticas-zumbis.html#por-que-a-dicotomiza%C3%A7%C3%A3o-desnecess%C3%A1ria-%C3%A9-tamb%C3%A9m-uma-quest%C3%A3o-%C3%A9tica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A perda de informação pode exigir que mais participantes se exponham aos riscos e encargos do ensaio para alcançar o mesmo poder estatístico.<span class="citation"><sup><a href="#ref-vanZwet2026">114</a></sup></span></li>
+<li>A perda de informação pode exigir que mais participantes se exponham aos riscos e encargos do ensaio para alcançar o mesmo poder estatístico.<span class="citation"><sup><a href="#ref-vanZwet2026">129</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3082,21 +3114,21 @@ div.csl-indent {
 <div id="numerar-as-respostas-de-1-a-5-torna-um-item-tipo-likert-uma-medida-intervalar" class="section level3 hasAnchor" number="80.3.1">
 <h3><span class="header-section-number">80.3.1</span> Numerar as respostas de 1 a 5 torna um item tipo Likert uma medida intervalar?<a href="praticas-zumbis.html#numerar-as-respostas-de-1-a-5-torna-um-item-tipo-likert-uma-medida-intervalar" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Os números indicam a ordem das respostas, mas não garantem que cada avanço de uma categoria represente a mesma mudança na opinião do participante.<span class="citation"><sup><a href="#ref-BishopHerron2015">93</a></sup></span></li>
+<li>Os números indicam a ordem das respostas, mas não garantem que cada avanço de uma categoria represente a mesma mudança na opinião do participante.<span class="citation"><sup><a href="#ref-BishopHerron2015">108</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="uma-média-de-3-em-um-item-de-1-a-5-indica-que-o-grupo-respondeu-de-forma-neutra" class="section level3 hasAnchor" number="80.3.2">
 <h3><span class="header-section-number">80.3.2</span> Uma média de 3 em um item de 1 a 5 indica que o grupo respondeu de forma neutra?<a href="praticas-zumbis.html#uma-m%C3%A9dia-de-3-em-um-item-de-1-a-5-indica-que-o-grupo-respondeu-de-forma-neutra" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Se metade do grupo escolher 1 e a outra metade escolher 5, a média será 3 mesmo que ninguém tenha escolhido a opção neutra.<span class="citation"><sup><a href="#ref-BishopHerron2015">93</a></sup></span></li>
+<li>Se metade do grupo escolher 1 e a outra metade escolher 5, a média será 3 mesmo que ninguém tenha escolhido a opção neutra.<span class="citation"><sup><a href="#ref-BishopHerron2015">108</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-robustez-de-um-teste-estatístico-garante-que-a-escala-seja-intervalar" class="section level3 hasAnchor" number="80.3.3">
 <h3><span class="header-section-number">80.3.3</span> A robustez de um teste estatístico garante que a escala seja intervalar?<a href="praticas-zumbis.html#a-robustez-de-um-teste-estat%C3%ADstico-garante-que-a-escala-seja-intervalar" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A robustez do teste a certos desvios dos pressupostos não demonstra que as distâncias entre as categorias sejam iguais.<span class="citation"><sup><a href="#ref-BishopHerron2015">93</a>,<a href="#ref-norman2010a">120</a></sup></span></li>
+<li>A robustez do teste a certos desvios dos pressupostos não demonstra que as distâncias entre as categorias sejam iguais.<span class="citation"><sup><a href="#ref-BishopHerron2015">108</a>,<a href="#ref-norman2010a">135</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3107,14 +3139,14 @@ div.csl-indent {
 <div id="uma-correlação-alta-indica-que-dois-métodos-são-intercambiáveis" class="section level3 hasAnchor" number="80.4.1">
 <h3><span class="header-section-number">80.4.1</span> Uma correlação alta indica que dois métodos são intercambiáveis?<a href="praticas-zumbis.html#uma-correla%C3%A7%C3%A3o-alta-indica-que-dois-m%C3%A9todos-s%C3%A3o-intercambi%C3%A1veis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>No exemplo de Bland e Altman, somar duas unidades a todas as medidas de um método alterou a concordância, mas manteve a correlação em 0,86.<span class="citation"><sup><a href="#ref-BlandAltman2003">131</a></sup></span></li>
+<li>No exemplo de Bland e Altman, somar duas unidades a todas as medidas de um método alterou a concordância, mas manteve a correlação em 0,86.<span class="citation"><sup><a href="#ref-BlandAltman2003">146</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-evitar-o-gráfico-da-diferença-contra-apenas-uma-das-medidas" class="section level3 hasAnchor" number="80.4.2">
 <h3><span class="header-section-number">80.4.2</span> Por que evitar o gráfico da diferença contra apenas uma das medidas?<a href="praticas-zumbis.html#por-que-evitar-o-gr%C3%A1fico-da-diferen%C3%A7a-contra-apenas-uma-das-medidas" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Quando ambos os métodos têm erro de medida, usar a mesma medida nos dois eixos pode criar uma tendência aparente mesmo sem viés proporcional.<span class="citation"><sup><a href="#ref-BlandAltman2003">131</a></sup></span></li>
+<li>Quando ambos os métodos têm erro de medida, usar a mesma medida nos dois eixos pode criar uma tendência aparente mesmo sem viés proporcional.<span class="citation"><sup><a href="#ref-BlandAltman2003">146</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3125,14 +3157,14 @@ div.csl-indent {
 <div id="o-desvio-padrão-das-medidas-de-pessoas-diferentes-indica-a-imprecisão-do-instrumento" class="section level3 hasAnchor" number="80.5.1">
 <h3><span class="header-section-number">80.5.1</span> O desvio-padrão das medidas de pessoas diferentes indica a imprecisão do instrumento?<a href="praticas-zumbis.html#o-desvio-padr%C3%A3o-das-medidas-de-pessoas-diferentes-indica-a-imprecis%C3%A3o-do-instrumento" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A dispersão observada reúne diferenças reais entre as pessoas e erros de medição, por isso ela não permite isolar a imprecisão do instrumento.<span class="citation"><sup><a href="#ref-Grubbs1973">132</a></sup></span></li>
+<li>A dispersão observada reúne diferenças reais entre as pessoas e erros de medição, por isso ela não permite isolar a imprecisão do instrumento.<span class="citation"><sup><a href="#ref-Grubbs1973">147</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-uma-amostra-heterogênea-pode-dificultar-a-comparação-da-precisão-de-dois-instrumentos" class="section level3 hasAnchor" number="80.5.2">
 <h3><span class="header-section-number">80.5.2</span> Por que uma amostra heterogênea pode dificultar a comparação da precisão de dois instrumentos?<a href="praticas-zumbis.html#por-que-uma-amostra-heterog%C3%AAnea-pode-dificultar-a-compara%C3%A7%C3%A3o-da-precis%C3%A3o-de-dois-instrumentos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A grande variabilidade dos valores verdadeiros pode mascarar diferenças entre as variâncias dos erros dos instrumentos.<span class="citation"><sup><a href="#ref-Grubbs1973">132</a></sup></span></li>
+<li>A grande variabilidade dos valores verdadeiros pode mascarar diferenças entre as variâncias dos erros dos instrumentos.<span class="citation"><sup><a href="#ref-Grubbs1973">147</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3143,28 +3175,28 @@ div.csl-indent {
 <div id="a-correlação-bivariada-pode-orientar-a-seleção-de-variáveis" class="section level3 hasAnchor" number="80.6.1">
 <h3><span class="header-section-number">80.6.1</span> A correlação bivariada pode orientar a seleção de variáveis?<a href="praticas-zumbis.html#a-correla%C3%A7%C3%A3o-bivariada-pode-orientar-a-sele%C3%A7%C3%A3o-de-vari%C3%A1veis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Seleção bivariada de variáveis consiste na aplicação de testes de correlação em pares de variáveis candidatas e variável de desfecho afim de selecionar quais serão incluídas no modelo multivariável.<span class="citation"><sup><a href="#ref-Sun1996">301</a>,<a href="#ref-heinze2016">302</a>,<a href="#ref-Dales1978">676</a></sup></span></p></li>
-<li><p>Seleção bivariada de variáveis é um dos erros mais comuns na literatura.<span class="citation"><sup><a href="#ref-Sun1996">301</a>,<a href="#ref-heinze2016">302</a>,<a href="#ref-Dales1978">676</a></sup></span></p></li>
-<li><p>A seleção bivariada de variáveis torna o modelo mais suscetível a otimismo no ajuste se as variáveis de confundimento não são adequadamente controladas.<span class="citation"><sup><a href="#ref-Sun1996">301</a>,<a href="#ref-Dales1978">676</a></sup></span></p></li>
+<li><p>Seleção bivariada de variáveis consiste na aplicação de testes de correlação em pares de variáveis candidatas e variável de desfecho afim de selecionar quais serão incluídas no modelo multivariável.<span class="citation"><sup><a href="#ref-Sun1996">313</a>,<a href="#ref-heinze2016">314</a>,<a href="#ref-Dales1978">688</a></sup></span></p></li>
+<li><p>Seleção bivariada de variáveis é um dos erros mais comuns na literatura.<span class="citation"><sup><a href="#ref-Sun1996">313</a>,<a href="#ref-heinze2016">314</a>,<a href="#ref-Dales1978">688</a></sup></span></p></li>
+<li><p>A seleção bivariada de variáveis torna o modelo mais suscetível a otimismo no ajuste se as variáveis de confundimento não são adequadamente controladas.<span class="citation"><sup><a href="#ref-Sun1996">313</a>,<a href="#ref-Dales1978">688</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="variáveis-sem-significância-estatística-devem-ser-excluídas-do-modelo-final" class="section level3 hasAnchor" number="80.6.2">
 <h3><span class="header-section-number">80.6.2</span> Variáveis sem significância estatística devem ser excluídas do modelo final?<a href="praticas-zumbis.html#vari%C3%A1veis-sem-signific%C3%A2ncia-estat%C3%ADstica-devem-ser-exclu%C3%ADdas-do-modelo-final" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Eliminar uma variável de um modelo significa anular o seu coeficiente de regressão (<span class="math inline">\(\beta = 0\)</span>), mesmo que o valor estimado pelos dados seja outro.<span class="citation"><sup><a href="#ref-heinze2016">302</a></sup></span></p></li>
-<li><p>Desta forma, os resultados se afastam de uma solução de máxima verossimilhança (que tem fundamento teórico) e o modelo resultante é intencionalmente subótimo.<span class="citation"><sup><a href="#ref-heinze2016">302</a></sup></span></p></li>
-<li><p>Os coeficientes de regressão geralmente dependem do conjunto de variáveis do modelo e, portanto, podem mudam de valor (“mudança na estimativa” positiva ou negativa) se uma (ou mais) variável(is) for(em) eliminada(s) do modelo.<span class="citation"><sup><a href="#ref-heinze2016">302</a></sup></span></p></li>
+<li><p>Eliminar uma variável de um modelo significa anular o seu coeficiente de regressão (<span class="math inline">\(\beta = 0\)</span>), mesmo que o valor estimado pelos dados seja outro.<span class="citation"><sup><a href="#ref-heinze2016">314</a></sup></span></p></li>
+<li><p>Desta forma, os resultados se afastam de uma solução de máxima verossimilhança (que tem fundamento teórico) e o modelo resultante é intencionalmente subótimo.<span class="citation"><sup><a href="#ref-heinze2016">314</a></sup></span></p></li>
+<li><p>Os coeficientes de regressão geralmente dependem do conjunto de variáveis do modelo e, portanto, podem mudam de valor (“mudança na estimativa” positiva ou negativa) se uma (ou mais) variável(is) for(em) eliminada(s) do modelo.<span class="citation"><sup><a href="#ref-heinze2016">314</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-métodos-de-regressão-gradual-não-são-recomendados-para-seleção-de-variáveis" class="section level3 hasAnchor" number="80.6.3">
 <h3><span class="header-section-number">80.6.3</span> Por que métodos de regressão gradual não são recomendados para seleção de variáveis?<a href="praticas-zumbis.html#por-que-m%C3%A9todos-de-regress%C3%A3o-gradual-n%C3%A3o-s%C3%A3o-recomendados-para-sele%C3%A7%C3%A3o-de-vari%C3%A1veis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Métodos diferentes de regressão gradual podem produzir diferentes seleções de variáveis de um mesmo banco de dados.<span class="citation"><sup><a href="#ref-Healy1995">299</a></sup></span></p></li>
-<li><p>Nenhum método de regressão gradual garante a seleção ótima de variáveis de um banco de dados.<span class="citation"><sup><a href="#ref-Healy1995">299</a></sup></span></p></li>
-<li><p>As regras de término da regressão baseadas em P-valor tendem a ser arbitrárias.<span class="citation"><sup><a href="#ref-Healy1995">299</a></sup></span></p></li>
-<li><p>Quando há muitas variáveis candidatas, excluir as que apresentam estatísticas <em>t</em> pequenas e reestimar o modelo nos mesmos dados pode manter o <span class="math inline">\(R^2\)</span> alto e tornar o teste F global aparentemente muito significativo, mesmo sem relação real entre preditores e desfecho.<span class="citation"><sup><a href="#ref-freedman1983">304</a></sup></span></p></li>
+<li><p>Métodos diferentes de regressão gradual podem produzir diferentes seleções de variáveis de um mesmo banco de dados.<span class="citation"><sup><a href="#ref-Healy1995">311</a></sup></span></p></li>
+<li><p>Nenhum método de regressão gradual garante a seleção ótima de variáveis de um banco de dados.<span class="citation"><sup><a href="#ref-Healy1995">311</a></sup></span></p></li>
+<li><p>As regras de término da regressão baseadas em P-valor tendem a ser arbitrárias.<span class="citation"><sup><a href="#ref-Healy1995">311</a></sup></span></p></li>
+<li><p>Quando há muitas variáveis candidatas, excluir as que apresentam estatísticas <em>t</em> pequenas e reestimar o modelo nos mesmos dados pode manter o <span class="math inline">\(R^2\)</span> alto e tornar o teste F global aparentemente muito significativo, mesmo sem relação real entre preditores e desfecho.<span class="citation"><sup><a href="#ref-freedman1983">316</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3175,28 +3207,28 @@ div.csl-indent {
 <div id="um-p-valor-acima-de-005-justifica-excluir-um-possível-confundidor" class="section level3 hasAnchor" number="80.7.1">
 <h3><span class="header-section-number">80.7.1</span> Um P-valor acima de 0,05 justifica excluir um possível confundidor?<a href="praticas-zumbis.html#um-p-valor-acima-de-005-justifica-excluir-um-poss%C3%ADvel-confundidor" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois um teste com baixo poder pode deixar de detectar uma associação relevante para o controle do confundimento.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">305</a></sup></span></li>
+<li>Não, pois um teste com baixo poder pode deixar de detectar uma associação relevante para o controle do confundimento.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">317</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-pode-acontecer-quando-o-ajuste-depende-de-um-teste-preliminar" class="section level3 hasAnchor" number="80.7.2">
 <h3><span class="header-section-number">80.7.2</span> O que pode acontecer quando o ajuste depende de um teste preliminar?<a href="praticas-zumbis.html#o-que-pode-acontecer-quando-o-ajuste-depende-de-um-teste-preliminar" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nas simulações com confundimento, os testes preliminares favoreceram a análise bruta com frequência excessiva, o que aumentou o viés na estimativa do efeito da exposição.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">305</a></sup></span></li>
+<li>Nas simulações com confundimento, os testes preliminares favoreceram a análise bruta com frequência excessiva, o que aumentou o viés na estimativa do efeito da exposição.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">317</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-critério-teve-melhor-desempenho-quando-havia-dúvida-sobre-o-ajuste" class="section level3 hasAnchor" number="80.7.3">
 <h3><span class="header-section-number">80.7.3</span> Qual critério teve melhor desempenho quando havia dúvida sobre o ajuste?<a href="praticas-zumbis.html#qual-crit%C3%A9rio-teve-melhor-desempenho-quando-havia-d%C3%BAvida-sobre-o-ajuste" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nos estudos caso-controle simulados, avaliar quanto o ajuste alterava a estimativa do efeito da exposição tendeu a produzir melhores resultados do que selecionar covariáveis pela significância estatística.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">305</a></sup></span></li>
+<li>Nos estudos caso-controle simulados, avaliar quanto o ajuste alterava a estimativa do efeito da exposição tendeu a produzir melhores resultados do que selecionar covariáveis pela significância estatística.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">317</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="basta-trocar-o-nível-de-significância-de-005-por-020" class="section level3 hasAnchor" number="80.7.4">
 <h3><span class="header-section-number">80.7.4</span> Basta trocar o nível de significância de 0,05 por 0,20?<a href="praticas-zumbis.html#basta-trocar-o-n%C3%ADvel-de-signific%C3%A2ncia-de-005-por-020" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O desempenho de alguns testes preliminares melhorou com níveis de 0,20 ou mais, mas os autores avaliaram apenas uma exposição binária e um possível confundidor por vez.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">305</a></sup></span></li>
+<li>O desempenho de alguns testes preliminares melhorou com níveis de 0,20 ou mais, mas os autores avaliaram apenas uma exposição binária e um possível confundidor por vez.<span class="citation"><sup><a href="#ref-MickeyGreenland1989">317</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3207,9 +3239,9 @@ div.csl-indent {
 <div id="o-que-é-a-falácia-da-tabela-2" class="section level3 hasAnchor" number="80.8.1">
 <h3><span class="header-section-number">80.8.1</span> O que é a falácia da ‘Tabela 2’?<a href="praticas-zumbis.html#o-que-%C3%A9-a-fal%C3%A1cia-da-tabela-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A Tabela 2 pode induzir ao erro de interpretação pelas estimativas de efeitos para covariáveis do modelo também serem utilizados para controlar a confusão da exposição.<span class="citation"><sup><a href="#ref-bandoli2018">283</a>,<a href="#ref-Westreich2013">455</a></sup></span></p></li>
-<li><p>Ao apresentar estimativas de efeito ajustadas para covariáveis juntamente com a estimativa de efeito ajustada para a exposição primária, a Tabela 2 sugere implicitamente que todas estas estimativas podem ser interpretadas de forma semelhante, se não de forma idêntica, como estimativa do efeito total.<span class="citation"><sup><a href="#ref-bandoli2018">283</a>,<a href="#ref-Westreich2013">455</a></sup></span></p></li>
-<li><p>A falácia da Tabela 2 pode ser evitada limitando-se a tabela a estimativas das medidas primárias do efeito de exposição nos diferentes modelos, com as covariáveis secundárias de “ajuste” relatadas em uma nota de rodapé, juntamente com a forma como foram categorizadas ou modeladas.<span class="citation"><sup><a href="#ref-Westreich2013">455</a></sup></span></p></li>
+<li><p>A Tabela 2 pode induzir ao erro de interpretação pelas estimativas de efeitos para covariáveis do modelo também serem utilizados para controlar a confusão da exposição.<span class="citation"><sup><a href="#ref-bandoli2018">295</a>,<a href="#ref-Westreich2013">467</a></sup></span></p></li>
+<li><p>Ao apresentar estimativas de efeito ajustadas para covariáveis juntamente com a estimativa de efeito ajustada para a exposição primária, a Tabela 2 sugere implicitamente que todas estas estimativas podem ser interpretadas de forma semelhante, se não de forma idêntica, como estimativa do efeito total.<span class="citation"><sup><a href="#ref-bandoli2018">295</a>,<a href="#ref-Westreich2013">467</a></sup></span></p></li>
+<li><p>A falácia da Tabela 2 pode ser evitada limitando-se a tabela a estimativas das medidas primárias do efeito de exposição nos diferentes modelos, com as covariáveis secundárias de “ajuste” relatadas em uma nota de rodapé, juntamente com a forma como foram categorizadas ou modeladas.<span class="citation"><sup><a href="#ref-Westreich2013">467</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div id="mlvuytmmcw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -3735,35 +3767,35 @@ div.csl-indent {
 <div id="uma-mudança-estatisticamente-significativa-em-apenas-um-dos-grupos-indica-que-um-tratamento-é-superior-ao-outro" class="section level3 hasAnchor" number="80.9.1">
 <h3><span class="header-section-number">80.9.1</span> Uma mudança estatisticamente significativa em apenas um dos grupos indica que um tratamento é superior ao outro?<a href="praticas-zumbis.html#uma-mudan%C3%A7a-estatisticamente-significativa-em-apenas-um-dos-grupos-indica-que-um-tratamento-%C3%A9-superior-ao-outro" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois cada teste intragrupo avalia se houve mudança em relação à linha de base, sem testar se a mudança foi maior em um grupo do que no outro.<span class="citation"><sup><a href="#ref-bland2011">414</a></sup></span></li>
+<li>Não, pois cada teste intragrupo avalia se houve mudança em relação à linha de base, sem testar se a mudança foi maior em um grupo do que no outro.<span class="citation"><sup><a href="#ref-bland2011">426</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="com-que-frequência-apenas-um-grupo-pode-apresentar-uma-mudança-estatisticamente-significativa-quando-os-tratamentos-têm-o-mesmo-efeito" class="section level3 hasAnchor" number="80.9.2">
 <h3><span class="header-section-number">80.9.2</span> Com que frequência apenas um grupo pode apresentar uma mudança estatisticamente significativa quando os tratamentos têm o mesmo efeito?<a href="praticas-zumbis.html#com-que-frequ%C3%AAncia-apenas-um-grupo-pode-apresentar-uma-mudan%C3%A7a-estatisticamente-significativa-quando-os-tratamentos-t%C3%AAm-o-mesmo-efeito" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Nas 1.000 simulações de Bland e Altman com 30 participantes por grupo, isso ocorreu em 38% dos ensaios, enquanto a comparação direta entre os grupos indicou diferença estatisticamente significativa em 4,7% dos ensaios.<span class="citation"><sup><a href="#ref-bland2011">414</a></sup></span></li>
+<li>Nas 1.000 simulações de Bland e Altman com 30 participantes por grupo, isso ocorreu em 38% dos ensaios, enquanto a comparação direta entre os grupos indicou diferença estatisticamente significativa em 4,7% dos ensaios.<span class="citation"><sup><a href="#ref-bland2011">426</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-uma-melhora-após-a-intervenção-não-basta-para-demonstrar-o-efeito-do-tratamento" class="section level3 hasAnchor" number="80.9.3">
 <h3><span class="header-section-number">80.9.3</span> Por que uma melhora após a intervenção não basta para demonstrar o efeito do tratamento?<a href="praticas-zumbis.html#por-que-uma-melhora-ap%C3%B3s-a-interven%C3%A7%C3%A3o-n%C3%A3o-basta-para-demonstrar-o-efeito-do-tratamento" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A evolução natural do quadro e a regressão à média podem explicar a melhora observada mesmo sem efeito do tratamento.<span class="citation"><sup><a href="#ref-bland2011trials">415</a></sup></span></li>
+<li>A evolução natural do quadro e a regressão à média podem explicar a melhora observada mesmo sem efeito do tratamento.<span class="citation"><sup><a href="#ref-bland2011trials">427</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-o-risco-de-falso-positivo-ao-comparar-a-significância-estatística-das-mudanças-intragrupo" class="section level3 hasAnchor" number="80.9.4">
 <h3><span class="header-section-number">80.9.4</span> Qual é o risco de falso positivo ao comparar a significância estatística das mudanças intragrupo?<a href="praticas-zumbis.html#qual-%C3%A9-o-risco-de-falso-positivo-ao-comparar-a-signific%C3%A2ncia-estat%C3%ADstica-das-mudan%C3%A7as-intragrupo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Se os testes intragrupo forem independentes e cada um tiver 50% de poder para detectar a mesma mudança, o risco de falso positivo será de 50% com dois grupos e de 75% com três.<span class="citation"><sup><a href="#ref-bland2011trials">415</a></sup></span></li>
+<li>Se os testes intragrupo forem independentes e cada um tiver 50% de poder para detectar a mesma mudança, o risco de falso positivo será de 50% com dois grupos e de 75% com três.<span class="citation"><sup><a href="#ref-bland2011trials">427</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-comparar-os-tratamentos-quando-o-desfecho-contínuo-é-medido-antes-e-após-a-intervenção" class="section level3 hasAnchor" number="80.9.5">
 <h3><span class="header-section-number">80.9.5</span> Como comparar os tratamentos quando o desfecho contínuo é medido antes e após a intervenção?<a href="praticas-zumbis.html#como-comparar-os-tratamentos-quando-o-desfecho-cont%C3%ADnuo-%C3%A9-medido-antes-e-ap%C3%B3s-a-interven%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Use a análise de covariância (ANCOVA) para comparar as médias finais dos grupos com ajuste pelo valor do desfecho na linha de base.<span class="citation"><sup><a href="#ref-bland2011">414</a></sup></span></li>
+<li>Use a análise de covariância (ANCOVA) para comparar as médias finais dos grupos com ajuste pelo valor do desfecho na linha de base.<span class="citation"><sup><a href="#ref-bland2011">426</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3774,20 +3806,20 @@ div.csl-indent {
 <div id="por-que-evitar-testes-de-significância-entre-grupos-na-linha-de-base" class="section level3 hasAnchor" number="80.10.1">
 <h3><span class="header-section-number">80.10.1</span> Por que evitar testes de significância entre grupos na linha de base?<a href="praticas-zumbis.html#por-que-evitar-testes-de-signific%C3%A2ncia-entre-grupos-na-linha-de-base" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Se a aleatorização foi conduzida adequadamente, a hipótese nula de que ambos os grupos provêm da mesma população é, por definição, verdadeira.<span class="citation"><sup><a href="#ref-lavori1983">677</a>–<a href="#ref-altman1990">679</a></sup></span></p></li>
-<li><p>Espera-se que cerca de 5% das comparações apresentem significância estatística ao nível de 5%, apenas por acaso.<span class="citation"><sup><a href="#ref-lavori1983">677</a>–<a href="#ref-altman1990">679</a></sup></span></p></li>
-<li><p>Testes de hipóteses não são uma forma válida de avaliar a similaridade entre grupos.<span class="citation"><sup><a href="#ref-lavori1983">677</a>–<a href="#ref-altman1990">679</a></sup></span></p></li>
-<li><p>Essa avaliação deve considerar a importância prognóstica das variáveis e a magnitude dos desequilíbrios observados.<span class="citation"><sup><a href="#ref-lavori1983">677</a>–<a href="#ref-altman1990">679</a></sup></span></p></li>
-<li><p>Quando a aleatorização é bem-sucedida, a hipótese nula de ausência de diferenças entre os grupos na linha de base é verdadeira.<span class="citation"><sup><a href="#ref-roberts1999">551</a></sup></span></p></li>
-<li><p>Os testes de significância avaliam se as diferenças observadas podem ser atribuídas ao acaso.<span class="citation"><sup><a href="#ref-gruijters2020">680</a></sup></span></p></li>
-<li><p>Em um ensaio clínico aleatorizado, sabe-se pelo próprio delineamento que as diferenças na linha de base são decorrentes do acaso.<span class="citation"><sup><a href="#ref-gruijters2020">680</a></sup></span></p></li>
+<li><p>Se a aleatorização foi conduzida adequadamente, a hipótese nula de que ambos os grupos provêm da mesma população é, por definição, verdadeira.<span class="citation"><sup><a href="#ref-lavori1983">689</a>–<a href="#ref-altman1990">691</a></sup></span></p></li>
+<li><p>Espera-se que cerca de 5% das comparações apresentem significância estatística ao nível de 5%, apenas por acaso.<span class="citation"><sup><a href="#ref-lavori1983">689</a>–<a href="#ref-altman1990">691</a></sup></span></p></li>
+<li><p>Testes de hipóteses não são uma forma válida de avaliar a similaridade entre grupos.<span class="citation"><sup><a href="#ref-lavori1983">689</a>–<a href="#ref-altman1990">691</a></sup></span></p></li>
+<li><p>Essa avaliação deve considerar a importância prognóstica das variáveis e a magnitude dos desequilíbrios observados.<span class="citation"><sup><a href="#ref-lavori1983">689</a>–<a href="#ref-altman1990">691</a></sup></span></p></li>
+<li><p>Quando a aleatorização é bem-sucedida, a hipótese nula de ausência de diferenças entre os grupos na linha de base é verdadeira.<span class="citation"><sup><a href="#ref-roberts1999">567</a></sup></span></p></li>
+<li><p>Os testes de significância avaliam se as diferenças observadas podem ser atribuídas ao acaso.<span class="citation"><sup><a href="#ref-gruijters2020">692</a></sup></span></p></li>
+<li><p>Em um ensaio clínico aleatorizado, sabe-se pelo próprio delineamento que as diferenças na linha de base são decorrentes do acaso.<span class="citation"><sup><a href="#ref-gruijters2020">692</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="um-histograma-não-uniforme-dos-p-valores-da-linha-de-base-indica-falha-na-aleatorização" class="section level3 hasAnchor" number="80.10.2">
 <h3><span class="header-section-number">80.10.2</span> Um histograma não uniforme dos P-valores da linha de base indica falha na aleatorização?<a href="praticas-zumbis.html#um-histograma-n%C3%A3o-uniforme-dos-p-valores-da-linha-de-base-indica-falha-na-aleatoriza%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois a correlação entre as variáveis basais e o número limitado de P-valores possíveis em testes discretos podem produzir histogramas irregulares mesmo com aleatorização adequada.<span class="citation"><sup><a href="#ref-Bland2013">405</a></sup></span></li>
+<li>Não, pois a correlação entre as variáveis basais e o número limitado de P-valores possíveis em testes discretos podem produzir histogramas irregulares mesmo com aleatorização adequada.<span class="citation"><sup><a href="#ref-Bland2013">417</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3798,28 +3830,28 @@ div.csl-indent {
 <div id="o-que-é-a-falácia-da-tabela-1" class="section level3 hasAnchor" number="80.11.1">
 <h3><span class="header-section-number">80.11.1</span> O que é a falácia da Tabela 1?<a href="praticas-zumbis.html#o-que-%C3%A9-a-fal%C3%A1cia-da-tabela-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>É usar os P-valores das comparações basais para concluir que os grupos de um ensaio aleatorizado estão equilibrados ou desequilibrados.<span class="citation"><sup><a href="#ref-Sherry2023">457</a>,<a href="#ref-pijls2022">681</a></sup></span></li>
+<li>É usar os P-valores das comparações basais para concluir que os grupos de um ensaio aleatorizado estão equilibrados ou desequilibrados.<span class="citation"><sup><a href="#ref-Sherry2023">469</a>,<a href="#ref-pijls2022">693</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="com-que-frequência-essa-prática-ocorreu-nos-ensaios-oncológicos-de-fase-iii" class="section level3 hasAnchor" number="80.11.2">
 <h3><span class="header-section-number">80.11.2</span> Com que frequência essa prática ocorreu nos ensaios oncológicos de fase III?<a href="praticas-zumbis.html#com-que-frequ%C3%AAncia-essa-pr%C3%A1tica-ocorreu-nos-ensaios-oncol%C3%B3gicos-de-fase-iii" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Dos 765 ensaios aleatorizados analisados por Sherry e colaboradores, 188 (25%) relataram testes de significância para diferenças na linha de base.<span class="citation"><sup><a href="#ref-Sherry2023">457</a></sup></span></li>
+<li>Dos 765 ensaios aleatorizados analisados por Sherry e colaboradores, 188 (25%) relataram testes de significância para diferenças na linha de base.<span class="citation"><sup><a href="#ref-Sherry2023">469</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-ocorreu-à-medida-que-aumentou-o-número-de-testes-por-ensaio" class="section level3 hasAnchor" number="80.11.3">
 <h3><span class="header-section-number">80.11.3</span> O que ocorreu à medida que aumentou o número de testes por ensaio?<a href="praticas-zumbis.html#o-que-ocorreu-%C3%A0-medida-que-aumentou-o-n%C3%BAmero-de-testes-por-ensaio" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Ensaios com mais testes apresentaram maior chance de relatar pelo menos uma diferença basal estatisticamente significativa.<span class="citation"><sup><a href="#ref-Sherry2023">457</a></sup></span></li>
+<li>Ensaios com mais testes apresentaram maior chance de relatar pelo menos uma diferença basal estatisticamente significativa.<span class="citation"><sup><a href="#ref-Sherry2023">469</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-correção-de-bonferroni-resolve-a-falácia-da-tabela-1" class="section level3 hasAnchor" number="80.11.4">
 <h3><span class="header-section-number">80.11.4</span> A correção de Bonferroni resolve a falácia da Tabela 1?<a href="praticas-zumbis.html#a-corre%C3%A7%C3%A3o-de-bonferroni-resolve-a-fal%C3%A1cia-da-tabela-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A correção reduz o risco de falsos positivos, mas não indica se um desequilíbrio basal tem importância clínica.<span class="citation"><sup><a href="#ref-Sherry2023">457</a></sup></span></li>
+<li>A correção reduz o risco de falsos positivos, mas não indica se um desequilíbrio basal tem importância clínica.<span class="citation"><sup><a href="#ref-Sherry2023">469</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3829,7 +3861,7 @@ div.csl-indent {
 <div id="por-que-não-se-deve-comparar-mudanças-em-relação-à-linha-de-base" class="section level3 hasAnchor" number="80.12.1">
 <h3><span class="header-section-number">80.12.1</span> Por que não se deve comparar mudanças em relação à linha de base?<a href="praticas-zumbis.html#por-que-n%C3%A3o-se-deve-comparar-mudan%C3%A7as-em-rela%C3%A7%C3%A3o-%C3%A0-linha-de-base" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Mudança percentual da linha de base é a opção menos eficiente em termos de poder estatístico.<span class="citation"><sup><a href="#ref-vickers2001b">552</a></sup></span></li>
+<li>Mudança percentual da linha de base é a opção menos eficiente em termos de poder estatístico.<span class="citation"><sup><a href="#ref-vickers2001b">568</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3840,77 +3872,77 @@ div.csl-indent {
 <div id="devemos-testar-a-normalidade-para-decidir-se-aplicamos-o-teste-t-a-duas-amostras-independentes" class="section level3 hasAnchor" number="80.13.1">
 <h3><span class="header-section-number">80.13.1</span> Devemos testar a normalidade para decidir se aplicamos o teste <em>t</em> a duas amostras independentes?<a href="praticas-zumbis.html#devemos-testar-a-normalidade-para-decidir-se-aplicamos-o-teste-t-a-duas-amostras-independentes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois escolher o teste com os mesmos dados usados para comparar os grupos pode alterar as probabilidades de erros dos tipos I e II.<span class="citation"><sup><a href="#ref-Rasch2011">400</a></sup></span></li>
+<li>Não, pois escolher o teste com os mesmos dados usados para comparar os grupos pode alterar as probabilidades de erros dos tipos I e II.<span class="citation"><sup><a href="#ref-Rasch2011">412</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="dispensar-o-pré-teste-de-normalidade-significa-ignorar-os-pressupostos-da-análise" class="section level3 hasAnchor" number="80.13.2">
 <h3><span class="header-section-number">80.13.2</span> Dispensar o pré-teste de normalidade significa ignorar os pressupostos da análise?<a href="praticas-zumbis.html#dispensar-o-pr%C3%A9-teste-de-normalidade-significa-ignorar-os-pressupostos-da-an%C3%A1lise" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Verifique os pressupostos com gráficos e medidas da magnitude dos desvios, usando testes formais quando acrescentarem informação ao diagnóstico.<span class="citation"><sup><a href="#ref-Shatz2024">401</a></sup></span></li>
+<li>Verifique os pressupostos com gráficos e medidas da magnitude dos desvios, usando testes formais quando acrescentarem informação ao diagnóstico.<span class="citation"><sup><a href="#ref-Shatz2024">413</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="p-valores-de-0049-e-0051-no-teste-de-shapirowilk-justificam-escolher-testes-diferentes" class="section level3 hasAnchor" number="80.13.3">
 <h3><span class="header-section-number">80.13.3</span> P-valores de 0,049 e 0,051 no teste de Shapiro–Wilk justificam escolher testes diferentes?<a href="praticas-zumbis.html#p-valores-de-0049-e-0051-no-teste-de-shapirowilk-justificam-escolher-testes-diferentes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A pequena diferença entre esses P-valores não demonstra que os desvios da normalidade tenham consequências distintas para a análise.<span class="citation"><sup><a href="#ref-Shatz2024">401</a></sup></span></li>
+<li>A pequena diferença entre esses P-valores não demonstra que os desvios da normalidade tenham consequências distintas para a análise.<span class="citation"><sup><a href="#ref-Shatz2024">413</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-decidir-se-um-desvio-da-normalidade-exige-mudar-a-análise" class="section level3 hasAnchor" number="80.13.4">
 <h3><span class="header-section-number">80.13.4</span> Como decidir se um desvio da normalidade exige mudar a análise?<a href="praticas-zumbis.html#como-decidir-se-um-desvio-da-normalidade-exige-mudar-a-an%C3%A1lise" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Considere a natureza e a magnitude do desvio, o tamanho da amostra e a robustez do método para a inferência pretendida.<span class="citation"><sup><a href="#ref-Shatz2024">401</a></sup></span></li>
+<li>Considere a natureza e a magnitude do desvio, o tamanho da amostra e a robustez do método para a inferência pretendida.<span class="citation"><sup><a href="#ref-Shatz2024">413</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-rasch-e-colaboradores-simularam-essa-escolha" class="section level3 hasAnchor" number="80.13.5">
 <h3><span class="header-section-number">80.13.5</span> Como Rasch e colaboradores simularam essa escolha?<a href="praticas-zumbis.html#como-rasch-e-colaboradores-simularam-essa-escolha" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Se Kolmogorov–Smirnov rejeitava a normalidade em algum grupo, os autores aplicavam Mann–Whitney e, caso contrário, usavam Levene para escolher entre Student e Welch.<span class="citation"><sup><a href="#ref-Rasch2011">400</a></sup></span></li>
+<li>Se Kolmogorov–Smirnov rejeitava a normalidade em algum grupo, os autores aplicavam Mann–Whitney e, caso contrário, usavam Levene para escolher entre Student e Welch.<span class="citation"><sup><a href="#ref-Rasch2011">412</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="com-30-observações-por-grupo-populações-normais-de-mesma-média-e-desvios-padrão-na-razão-de-2-para-1-qual-foi-a-taxa-de-falsos-positivos" class="section level3 hasAnchor" number="80.13.6">
 <h3><span class="header-section-number">80.13.6</span> Com 30 observações por grupo, populações normais de mesma média e desvios-padrão na razão de 2 para 1, qual foi a taxa de falsos positivos?<a href="praticas-zumbis.html#com-30-observa%C3%A7%C3%B5es-por-grupo-popula%C3%A7%C3%B5es-normais-de-mesma-m%C3%A9dia-e-desvios-padr%C3%A3o-na-raz%C3%A3o-de-2-para-1-qual-foi-a-taxa-de-falsos-positivos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Ao nível de 5%, o teste <em>t</em> de Student produziu 7,37% de falsos positivos nas amostras selecionadas pelos pré-testes e 5,15% no conjunto de todas as amostras.<span class="citation"><sup><a href="#ref-Rasch2011">400</a></sup></span></li>
+<li>Ao nível de 5%, o teste <em>t</em> de Student produziu 7,37% de falsos positivos nas amostras selecionadas pelos pré-testes e 5,15% no conjunto de todas as amostras.<span class="citation"><sup><a href="#ref-Rasch2011">412</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-rochon-e-colaboradores-usaram-o-teste-de-shapirowilk-para-escolher-entre-dois-testes" class="section level3 hasAnchor" number="80.13.7">
 <h3><span class="header-section-number">80.13.7</span> Como Rochon e colaboradores usaram o teste de Shapiro–Wilk para escolher entre dois testes?<a href="praticas-zumbis.html#como-rochon-e-colaboradores-usaram-o-teste-de-shapirowilk-para-escolher-entre-dois-testes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Na primeira estratégia, aplicaram o teste <em>t</em> de Student quando o pré-teste não rejeitou a normalidade em nenhum dos grupos e o de Mann–Whitney nos demais casos.<span class="citation"><sup><a href="#ref-rochon2012">399</a></sup></span></li>
+<li>Na primeira estratégia, aplicaram o teste <em>t</em> de Student quando o pré-teste não rejeitou a normalidade em nenhum dos grupos e o de Mann–Whitney nos demais casos.<span class="citation"><sup><a href="#ref-rochon2012">411</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-ocorreu-quando-os-dois-grupos-vieram-da-mesma-distribuição-exponencial-e-tinham-30-observações-cada" class="section level3 hasAnchor" number="80.13.8">
 <h3><span class="header-section-number">80.13.8</span> O que ocorreu quando os dois grupos vieram da mesma distribuição exponencial e tinham 30 observações cada?<a href="praticas-zumbis.html#o-que-ocorreu-quando-os-dois-grupos-vieram-da-mesma-distribui%C3%A7%C3%A3o-exponencial-e-tinham-30-observa%C3%A7%C3%B5es-cada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Com ambos os testes a 5%, o teste <em>t</em> produziu 15,3% de falsos positivos nas amostras selecionadas por Shapiro–Wilk e 4,7% quando aplicado sem pré-teste.<span class="citation"><sup><a href="#ref-rochon2012">399</a></sup></span></li>
+<li>Com ambos os testes a 5%, o teste <em>t</em> produziu 15,3% de falsos positivos nas amostras selecionadas por Shapiro–Wilk e 4,7% quando aplicado sem pré-teste.<span class="citation"><sup><a href="#ref-rochon2012">411</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-taxa-de-153-vale-para-o-procedimento-completo" class="section level3 hasAnchor" number="80.13.9">
 <h3><span class="header-section-number">80.13.9</span> A taxa de 15,3% vale para o procedimento completo?<a href="praticas-zumbis.html#a-taxa-de-153-vale-para-o-procedimento-completo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois a taxa global de falsos positivos nesse cenário foi de 4,8% ao incluir também as amostras encaminhadas ao teste de Mann–Whitney.<span class="citation"><sup><a href="#ref-rochon2012">399</a></sup></span></li>
+<li>Não, pois a taxa global de falsos positivos nesse cenário foi de 4,8% ao incluir também as amostras encaminhadas ao teste de Mann–Whitney.<span class="citation"><sup><a href="#ref-rochon2012">411</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-evitar-a-seleção-automática-se-a-taxa-global-ficou-próxima-de-5" class="section level3 hasAnchor" number="80.13.10">
 <h3><span class="header-section-number">80.13.10</span> Por que evitar a seleção automática se a taxa global ficou próxima de 5%?<a href="praticas-zumbis.html#por-que-evitar-a-sele%C3%A7%C3%A3o-autom%C3%A1tica-se-a-taxa-global-ficou-pr%C3%B3xima-de-5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>O pré-teste pode deixar de detectar desvios em amostras pequenas e rejeitar a normalidade em amostras grandes nas quais o teste <em>t</em> ainda funciona bem.<span class="citation"><sup><a href="#ref-rochon2012">399</a></sup></span></li>
+<li>O pré-teste pode deixar de detectar desvios em amostras pequenas e rejeitar a normalidade em amostras grandes nas quais o teste <em>t</em> ainda funciona bem.<span class="citation"><sup><a href="#ref-rochon2012">411</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="é-preciso-testar-a-igualdade-das-variâncias-antes-de-usar-o-teste-t-de-welch" class="section level3 hasAnchor" number="80.13.11">
 <h3><span class="header-section-number">80.13.11</span> É preciso testar a igualdade das variâncias antes de usar o teste <em>t</em> de Welch?<a href="praticas-zumbis.html#%C3%A9-preciso-testar-a-igualdade-das-vari%C3%A2ncias-antes-de-usar-o-teste-t-de-welch" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Para comparar as médias de dois grupos independentes, Rasch e colaboradores recomendam aplicar diretamente o teste <em>t</em> de Welch.<span class="citation"><sup><a href="#ref-Rasch2011">400</a></sup></span></li>
+<li>Para comparar as médias de dois grupos independentes, Rasch e colaboradores recomendam aplicar diretamente o teste <em>t</em> de Welch.<span class="citation"><sup><a href="#ref-Rasch2011">412</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3921,31 +3953,31 @@ div.csl-indent {
 <div id="por-que-evitar-essa-prática-em-estudos-epidemiológicos" class="section level3 hasAnchor" number="80.14.1">
 <h3><span class="header-section-number">80.14.1</span> Por que evitar essa prática em estudos epidemiológicos?<a href="praticas-zumbis.html#por-que-evitar-essa-pr%C3%A1tica-em-estudos-epidemiol%C3%B3gicos" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Greenland e colaboradores recomendam evitar o uso de coeficientes de regressão padronizados, correlações e coeficientes de trajetória (<em>path coefficients</em>) como medidas de efeito biológico ou de impacto em saúde pública.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
-<li><p>Essas medidas dependem da distribuição da exposição na população. Assim, a frequência da exposição pode alterar a correlação com o desfecho mesmo quando os riscos entre expostos e entre não expostos permanecem os mesmos.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
+<li><p>Greenland e colaboradores recomendam evitar o uso de coeficientes de regressão padronizados, correlações e coeficientes de trajetória (<em>path coefficients</em>) como medidas de efeito biológico ou de impacto em saúde pública.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
+<li><p>Essas medidas dependem da distribuição da exposição na população. Assim, a frequência da exposição pode alterar a correlação com o desfecho mesmo quando os riscos entre expostos e entre não expostos permanecem os mesmos.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="uma-correlação-maior-indica-maior-efeito-da-exposição-sobre-o-risco" class="section level3 hasAnchor" number="80.14.2">
 <h3><span class="header-section-number">80.14.2</span> Uma correlação maior indica maior efeito da exposição sobre o risco?<a href="praticas-zumbis.html#uma-correla%C3%A7%C3%A3o-maior-indica-maior-efeito-da-exposi%C3%A7%C3%A3o-sobre-o-risco" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em dois estudos hipotéticos, o risco do desfecho foi de 20% entre os expostos e de 10% entre os não expostos. Em ambos, a diferença de riscos foi de 10 pontos percentuais e a razão de riscos foi igual a 2.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
-<li><p>A prevalência da exposição foi de 10% na primeira população e de 50% na segunda. A correlação entre exposição e desfecho foi de 0,10 e 0,14, respectivamente.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
+<li><p>Em dois estudos hipotéticos, o risco do desfecho foi de 20% entre os expostos e de 10% entre os não expostos. Em ambos, a diferença de riscos foi de 10 pontos percentuais e a razão de riscos foi igual a 2.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
+<li><p>A prevalência da exposição foi de 10% na primeira população e de 50% na segunda. A correlação entre exposição e desfecho foi de 0,10 e 0,14, respectivamente.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-correlação-permite-estimar-a-proporção-de-casos-atribuíveis-à-exposição" class="section level3 hasAnchor" number="80.14.3">
 <h3><span class="header-section-number">80.14.3</span> A correlação permite estimar a proporção de casos atribuíveis à exposição?<a href="praticas-zumbis.html#a-correla%C3%A7%C3%A3o-permite-estimar-a-propor%C3%A7%C3%A3o-de-casos-atribu%C3%ADveis-%C3%A0-exposi%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>No mesmo exemplo, a fração atribuível populacional foi de aproximadamente 9% na primeira população e de 33% na segunda. A mudança na correlação de 0,10 para 0,14 não expressa essa diferença de impacto populacional.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></li>
+<li>No mesmo exemplo, a fração atribuível populacional foi de aproximadamente 9% na primeira população e de 33% na segunda. A mudança na correlação de 0,10 para 0,14 não expressa essa diferença de impacto populacional.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-escolher-a-medida-de-efeito" class="section level3 hasAnchor" number="80.14.4">
 <h3><span class="header-section-number">80.14.4</span> Como escolher a medida de efeito?<a href="praticas-zumbis.html#como-escolher-a-medida-de-efeito" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Para comparar riscos dentro de um estudo ou entre estudos, defina os níveis de exposição de interesse e estime a diferença ou a razão de riscos em relação ao mesmo nível de referência.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
-<li><p>Para estimar a proporção de casos que seriam evitados se a exposição fosse eliminada, utilize a fração atribuível populacional, desde que os dados e os pressupostos da análise permitam uma interpretação causal.<span class="citation"><sup><a href="#ref-greenland1986">298</a></sup></span></p></li>
+<li><p>Para comparar riscos dentro de um estudo ou entre estudos, defina os níveis de exposição de interesse e estime a diferença ou a razão de riscos em relação ao mesmo nível de referência.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
+<li><p>Para estimar a proporção de casos que seriam evitados se a exposição fosse eliminada, utilize a fração atribuível populacional, desde que os dados e os pressupostos da análise permitam uma interpretação causal.<span class="citation"><sup><a href="#ref-greenland1986">310</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3956,21 +3988,21 @@ div.csl-indent {
 <div id="um-efeito-indireto-estatisticamente-significativo-indica-mediação-clinicamente-importante" class="section level3 hasAnchor" number="80.15.1">
 <h3><span class="header-section-number">80.15.1</span> Um efeito indireto estatisticamente significativo indica mediação clinicamente importante?<a href="praticas-zumbis.html#um-efeito-indireto-estatisticamente-significativo-indica-media%C3%A7%C3%A3o-clinicamente-importante" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Mesmo um efeito indireto pequeno pode apresentar um P-valor baixo quando seu erro-padrão é pequeno em relação à estimativa.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>Mesmo um efeito indireto pequeno pode apresentar um P-valor baixo quando seu erro-padrão é pequeno em relação à estimativa.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quando-o-erro-padrão-do-efeito-indireto-ficou-mais-distante-dos-erros-padrão-dos-efeitos-direto-e-total" class="section level3 hasAnchor" number="80.15.2">
 <h3><span class="header-section-number">80.15.2</span> Quando o erro-padrão do efeito indireto ficou mais distante dos erros-padrão dos efeitos direto e total?<a href="praticas-zumbis.html#quando-o-erro-padr%C3%A3o-do-efeito-indireto-ficou-mais-distante-dos-erros-padr%C3%A3o-dos-efeitos-direto-e-total" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>A diferença é maior quando a exposição e o mediador se associam tão fortemente quanto o mediador e o desfecho.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>A diferença é maior quando a exposição e o mediador se associam tão fortemente quanto o mediador e o desfecho.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-twisk-recomenda-avaliar-a-importância-da-mediação" class="section level3 hasAnchor" number="80.15.3">
 <h3><span class="header-section-number">80.15.3</span> Como Twisk recomenda avaliar a importância da mediação?<a href="praticas-zumbis.html#como-twisk-recomenda-avaliar-a-import%C3%A2ncia-da-media%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Twisk recomenda dispensar o teste de significância do efeito indireto e avaliar se a magnitude estimada tem relevância clínica.<span class="citation"><sup><a href="#ref-Twisk2024">296</a></sup></span></li>
+<li>Twisk recomenda dispensar o teste de significância do efeito indireto e avaliar se a magnitude estimada tem relevância clínica.<span class="citation"><sup><a href="#ref-Twisk2024">308</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
@@ -3981,8 +4013,8 @@ div.csl-indent {
 <div id="por-que-a-análise-de-poder-do-teste-post-hoc-é-inadequada" class="section level3 hasAnchor" number="80.16.1">
 <h3><span class="header-section-number">80.16.1</span> Por que a análise de poder do teste <em>post hoc</em> é inadequada?<a href="praticas-zumbis.html#por-que-a-an%C3%A1lise-de-poder-do-teste-post-hoc-%C3%A9-inadequada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Calcular poder após o teste não muda a interpretação.<span class="citation"><sup><a href="#ref-hoenig2001">515</a></sup></span></p></li>
-<li><p>A análise do poder é teoricamente incorreta, uma vez que a probabilidade calculada <span class="math inline">\(1-\beta\)</span> expressa a probabilidade de um evento futuro, o que não é mais relevante quando o evento de interesse já ocorreu.<span class="citation"><sup><a href="#ref-Cummings2003">220</a>,<a href="#ref-heckman2022">514</a></sup></span></p></li>
+<li><p>Calcular poder após o teste não muda a interpretação.<span class="citation"><sup><a href="#ref-hoenig2001">531</a></sup></span></p></li>
+<li><p>A análise do poder é teoricamente incorreta, uma vez que a probabilidade calculada <span class="math inline">\(1-\beta\)</span> expressa a probabilidade de um evento futuro, o que não é mais relevante quando o evento de interesse já ocorreu.<span class="citation"><sup><a href="#ref-Cummings2003">233</a>,<a href="#ref-heckman2022">530</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3993,9 +4025,9 @@ div.csl-indent {
 <div id="ausência-de-evidência-ou-evidência-de-ausência" class="section level3 hasAnchor" number="80.17.1">
 <h3><span class="header-section-number">80.17.1</span> Ausência de evidência ou evidência de ausência?<a href="praticas-zumbis.html#aus%C3%AAncia-de-evid%C3%AAncia-ou-evid%C3%AAncia-de-aus%C3%AAncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em estudos (geralmente com amostras pequenas), resultados estatisticamente não significativos (com P-valores iguais ou maiores do limiar pré-estabelecido, <span class="math inline">\(P \geq \alpha\)</span>) não devem ser interpretados como evidência de inexistência do efeito.<span class="citation"><sup><a href="#ref-altman1995">389</a></sup></span></p></li>
-<li><p>Geralmente é razoável aceitar uma nova conclusão apenas quando há dados a seu favor (‘resultados positivos’).<span class="citation"><sup><a href="#ref-altman1995">389</a></sup></span></p></li>
-<li><p>Também é razoável questionar se apenas a ausência de dados a seu favor (“resultados negativos”) justifica suficientemente a rejeição de tal conclusão.<span class="citation"><sup><a href="#ref-altman1995">389</a></sup></span></p></li>
+<li><p>Em estudos (geralmente com amostras pequenas), resultados estatisticamente não significativos (com P-valores iguais ou maiores do limiar pré-estabelecido, <span class="math inline">\(P \geq \alpha\)</span>) não devem ser interpretados como evidência de inexistência do efeito.<span class="citation"><sup><a href="#ref-altman1995">401</a></sup></span></p></li>
+<li><p>Geralmente é razoável aceitar uma nova conclusão apenas quando há dados a seu favor (‘resultados positivos’).<span class="citation"><sup><a href="#ref-altman1995">401</a></sup></span></p></li>
+<li><p>Também é razoável questionar se apenas a ausência de dados a seu favor (“resultados negativos”) justifica suficientemente a rejeição de tal conclusão.<span class="citation"><sup><a href="#ref-altman1995">401</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -4006,9 +4038,9 @@ div.csl-indent {
 <div id="testes-de-significância-exigem-amostras-aleatórias-da-população" class="section level3 hasAnchor" number="80.18.1">
 <h3><span class="header-section-number">80.18.1</span> Testes de significância exigem amostras aleatórias da população?<a href="praticas-zumbis.html#testes-de-signific%C3%A2ncia-exigem-amostras-aleat%C3%B3rias-da-popula%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Um teste requer uma distribuição da estatística sob a hipótese nula que seja justificável para o processo que gerou os dados; em experimentos aleatorizados, ela pode ser construída a partir do mecanismo de alocação, sob a hipótese de permutabilidade apropriada.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
-<li><p>A amostragem aleatória e a alocação aleatória respondem a perguntas distintas: a alocação pode sustentar inferência causal dentro do ensaio, enquanto a seleção dos participantes e o contexto delimitam a generalização dos resultados.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
-<li><p>Uma amostra de conveniência não torna automaticamente inválido o P-valor de um experimento aleatorizado, mas tampouco justifica extrapolar o efeito para uma população não representada.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">20</a></sup></span></p></li>
+<li><p>Um teste requer uma distribuição da estatística sob a hipótese nula que seja justificável para o processo que gerou os dados; em experimentos aleatorizados, ela pode ser construída a partir do mecanismo de alocação, sob a hipótese de permutabilidade apropriada.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></p></li>
+<li><p>A amostragem aleatória e a alocação aleatória respondem a perguntas distintas: a alocação pode sustentar inferência causal dentro do ensaio, enquanto a seleção dos participantes e o contexto delimitam a generalização dos resultados.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></p></li>
+<li><p>Uma amostra de conveniência não torna automaticamente inválido o P-valor de um experimento aleatorizado, mas tampouco justifica extrapolar o efeito para uma população não representada.<span class="citation"><sup><a href="#ref-BorgstedeEggert2026">36</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -4019,70 +4051,70 @@ div.csl-indent {
 <div id="com-que-frequência-os-pesquisadores-recorreram-ao-teste-de-harman" class="section level3 hasAnchor" number="80.19.1">
 <h3><span class="header-section-number">80.19.1</span> Com que frequência os pesquisadores recorreram ao teste de Harman?<a href="praticas-zumbis.html#com-que-frequ%C3%AAncia-os-pesquisadores-recorreram-ao-teste-de-harman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Na revisão de três periódicos de turismo, 60 dos 86 estudos que abordaram o viés de método comum (69,8%) usaram o teste de Harman.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>Na revisão de três periódicos de turismo, 60 dos 86 estudos que abordaram o viés de método comum (69,8%) usaram o teste de Harman.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-o-teste-de-harman-pode-indicar-viés-quando-ele-não-existe" class="section level3 hasAnchor" number="80.19.2">
 <h3><span class="header-section-number">80.19.2</span> Por que o teste de Harman pode indicar viés quando ele não existe?<a href="praticas-zumbis.html#por-que-o-teste-de-harman-pode-indicar-vi%C3%A9s-quando-ele-n%C3%A3o-existe" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Quando os construtos são fortemente correlacionados, o primeiro fator pode refletir essa associação real e levar o pesquisador a atribuí-la ao método de mensuração.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>Quando os construtos são fortemente correlacionados, o primeiro fator pode refletir essa associação real e levar o pesquisador a atribuí-la ao método de mensuração.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-teste-de-harman-corrige-o-viés-de-método-comum" class="section level3 hasAnchor" number="80.19.3">
 <h3><span class="header-section-number">80.19.3</span> O teste de Harman corrige o viés de método comum?<a href="praticas-zumbis.html#o-teste-de-harman-corrige-o-vi%C3%A9s-de-m%C3%A9todo-comum" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois o teste não separa a parcela da associação entre os construtos atribuível ao método de mensuração.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>Não, pois o teste não separa a parcela da associação entre os construtos atribuível ao método de mensuração.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="vale-a-pena-repetir-o-teste-de-fator-único-com-análises-fatoriais-exploratória-e-confirmatória" class="section level3 hasAnchor" number="80.19.4">
 <h3><span class="header-section-number">80.19.4</span> Vale a pena repetir o teste de fator único com análises fatoriais exploratória e confirmatória?<a href="praticas-zumbis.html#vale-a-pena-repetir-o-teste-de-fator-%C3%BAnico-com-an%C3%A1lises-fatoriais-explorat%C3%B3ria-e-confirmat%C3%B3ria" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Aplicar as duas versões é redundante, pois nenhuma delas ajusta as estimativas pelo efeito do método.<span class="citation"><sup><a href="#ref-Kock2021">129</a></sup></span></li>
+<li>Aplicar as duas versões é redundante, pois nenhuma delas ajusta as estimativas pelo efeito do método.<span class="citation"><sup><a href="#ref-Kock2021">144</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="podemos-descartar-o-viés-de-método-comum-se-o-primeiro-fator-explicar-menos-de-50-da-variância" class="section level3 hasAnchor" number="80.19.5">
 <h3><span class="header-section-number">80.19.5</span> Podemos descartar o viés de método comum se o primeiro fator explicar menos de 50% da variância?<a href="praticas-zumbis.html#podemos-descartar-o-vi%C3%A9s-de-m%C3%A9todo-comum-se-o-primeiro-fator-explicar-menos-de-50-da-vari%C3%A2ncia" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois nas simulações o teste de Harman teve menor poder de detecção justamente quando o método de mensuração mais distorceu as correlações estimadas.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">682</a></sup></span></li>
+<li>Não, pois nas simulações o teste de Harman teve menor poder de detecção justamente quando o método de mensuração mais distorceu as correlações estimadas.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">694</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-o-limite-de-50-da-variância-é-arbitrário" class="section level3 hasAnchor" number="80.19.6">
 <h3><span class="header-section-number">80.19.6</span> Por que o limite de 50% da variância é arbitrário?<a href="praticas-zumbis.html#por-que-o-limite-de-50-da-vari%C3%A2ncia-%C3%A9-arbitr%C3%A1rio" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Várias fontes de viés podem atuar ao mesmo tempo sem que um único fator explique a maior parte da variância dos itens.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>Várias fontes de viés podem atuar ao mesmo tempo sem que um único fator explique a maior parte da variância dos itens.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="se-o-modelo-teórico-se-ajusta-melhor-que-o-modelo-de-fator-único-podemos-descartar-o-viés-de-método-comum" class="section level3 hasAnchor" number="80.19.7">
 <h3><span class="header-section-number">80.19.7</span> Se o modelo teórico se ajusta melhor que o modelo de fator único, podemos descartar o viés de método comum?<a href="praticas-zumbis.html#se-o-modelo-te%C3%B3rico-se-ajusta-melhor-que-o-modelo-de-fator-%C3%BAnico-podemos-descartar-o-vi%C3%A9s-de-m%C3%A9todo-comum" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Não, pois a comparação mostra apenas qual dos dois modelos se ajusta melhor aos dados.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>Não, pois a comparação mostra apenas qual dos dois modelos se ajusta melhor aos dados.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quanto-o-método-de-mensuração-pode-distorcer-uma-correlação-sem-que-o-teste-detecte-o-viés" class="section level3 hasAnchor" number="80.19.8">
 <h3><span class="header-section-number">80.19.8</span> Quanto o método de mensuração pode distorcer uma correlação sem que o teste detecte o viés?<a href="praticas-zumbis.html#quanto-o-m%C3%A9todo-de-mensura%C3%A7%C3%A3o-pode-distorcer-uma-correla%C3%A7%C3%A3o-sem-que-o-teste-detecte-o-vi%C3%A9s" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Em um dos cenários simulados, o método comum explicou apenas 9% da variância dos indicadores, mas a correlação estimada entre os construtos superou o valor verdadeiro em 36%, em média.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">682</a></sup></span></li>
+<li>Em um dos cenários simulados, o método comum explicou apenas 9% da variância dos indicadores, mas a correlação estimada entre os construtos superou o valor verdadeiro em 36%, em média.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">694</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="vale-a-pena-manter-o-teste-de-harman-como-triagem" class="section level3 hasAnchor" number="80.19.9">
 <h3><span class="header-section-number">80.19.9</span> Vale a pena manter o teste de Harman como triagem?<a href="praticas-zumbis.html#vale-a-pena-manter-o-teste-de-harman-como-triagem" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Recomenda-se abandonar o teste porque ele pode produzir falsos positivos e falsos negativos e não controla o viés de método comum.<span class="citation"><sup><a href="#ref-Podsakoff2024">130</a></sup></span></li>
+<li>Recomenda-se abandonar o teste porque ele pode produzir falsos positivos e falsos negativos e não controla o viés de método comum.<span class="citation"><sup><a href="#ref-Podsakoff2024">145</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="o-que-fazer-em-vez-de-aplicar-o-teste-de-harman" class="section level3 hasAnchor" number="80.19.10">
 <h3><span class="header-section-number">80.19.10</span> O que fazer em vez de aplicar o teste de Harman?<a href="praticas-zumbis.html#o-que-fazer-em-vez-de-aplicar-o-teste-de-harman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Estime quanto da variância dos indicadores se deve ao método de mensuração e avalie como esse efeito altera a interpretação dos resultados.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">682</a></sup></span></li>
+<li>Estime quanto da variância dos indicadores se deve ao método de mensuração e avalie como esse efeito altera a interpretação dos resultados.<span class="citation"><sup><a href="#ref-AguirreUrretaHu2019">694</a></sup></span></li>
 </ul>
 <p><br></p>
 <style>
@@ -4118,133 +4150,133 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-BorgstedeEggert2026" class="csl-entry">
-<div class="csl-left-margin">20. </div><div class="csl-right-inline">Borgstede M, Eggert F. The Myth of the Random Sample: How to Make Sense of Statistical Significance Tests? <em>Psychological Test Adaptation and Development</em>. 2026;7:425–432. doi:<a href="https://doi.org/10.1027/2698-1866/a000154">10.1027/2698-1866/a000154</a></div>
+<div class="csl-left-margin">36. </div><div class="csl-right-inline">Borgstede M, Eggert F. The Myth of the Random Sample: How to Make Sense of Statistical Significance Tests? <em>Psychological Test Adaptation and Development</em>. 2026;7:425–432. doi:<a href="https://doi.org/10.1027/2698-1866/a000154">10.1027/2698-1866/a000154</a></div>
 </div>
 <div id="ref-BishopHerron2015" class="csl-entry">
-<div class="csl-left-margin">93. </div><div class="csl-right-inline">Bishop PA, Herron RL. Use and Misuse of the <span>Likert</span> Item Responses and Other Ordinal Measures. <em>International Journal of Exercise Science</em>. 2015;8(3):297–302. doi:<a href="https://doi.org/10.70252/LANZ1453">10.70252/LANZ1453</a></div>
+<div class="csl-left-margin">108. </div><div class="csl-right-inline">Bishop PA, Herron RL. Use and Misuse of the <span>Likert</span> Item Responses and Other Ordinal Measures. <em>International Journal of Exercise Science</em>. 2015;8(3):297–302. doi:<a href="https://doi.org/10.70252/LANZ1453">10.70252/LANZ1453</a></div>
 </div>
 <div id="ref-Fedorov2009" class="csl-entry">
-<div class="csl-left-margin">97. </div><div class="csl-right-inline">Fedorov V, Mannino F, Zhang R. Consequences of dichotomization. <em>Pharmaceutical Statistics</em>. 2009;8(1):50–61. doi:<a href="https://doi.org/10.1002/pst.331">10.1002/pst.331</a></div>
+<div class="csl-left-margin">112. </div><div class="csl-right-inline">Fedorov V, Mannino F, Zhang R. Consequences of dichotomization. <em>Pharmaceutical Statistics</em>. 2009;8(1):50–61. doi:<a href="https://doi.org/10.1002/pst.331">10.1002/pst.331</a></div>
 </div>
 <div id="ref-MacCallum2002" class="csl-entry">
-<div class="csl-left-margin">100. </div><div class="csl-right-inline">MacCallum RC, Zhang S, Preacher KJ, Rucker DD. On the practice of dichotomization of quantitative variables. <em>Psychological Methods</em>. 2002;7(1):19–40. doi:<a href="https://doi.org/10.1037/1082-989x.7.1.19">10.1037/1082-989x.7.1.19</a></div>
+<div class="csl-left-margin">115. </div><div class="csl-right-inline">MacCallum RC, Zhang S, Preacher KJ, Rucker DD. On the practice of dichotomization of quantitative variables. <em>Psychological Methods</em>. 2002;7(1):19–40. doi:<a href="https://doi.org/10.1037/1082-989x.7.1.19">10.1037/1082-989x.7.1.19</a></div>
 </div>
 <div id="ref-Altman2006" class="csl-entry">
-<div class="csl-left-margin">101. </div><div class="csl-right-inline">Altman DG, Royston P. The cost of dichotomising continuous variables. <em>BMJ</em>. 2006;332(7549):1080.1. doi:<a href="https://doi.org/10.1136/bmj.332.7549.1080">10.1136/bmj.332.7549.1080</a></div>
+<div class="csl-left-margin">116. </div><div class="csl-right-inline">Altman DG, Royston P. The cost of dichotomising continuous variables. <em>BMJ</em>. 2006;332(7549):1080.1. doi:<a href="https://doi.org/10.1136/bmj.332.7549.1080">10.1136/bmj.332.7549.1080</a></div>
 </div>
 <div id="ref-Collins2016" class="csl-entry">
-<div class="csl-left-margin">103. </div><div class="csl-right-inline">Collins GS, Ogundimu EO, Cook JA, Manach YL, Altman DG. Quantifying the impact of different approaches for handling continuous predictors on the performance of a prognostic model. <em>Statistics in Medicine</em>. 2016;35(23):4124–4135. doi:<a href="https://doi.org/10.1002/sim.6986">10.1002/sim.6986</a></div>
+<div class="csl-left-margin">118. </div><div class="csl-right-inline">Collins GS, Ogundimu EO, Cook JA, Manach YL, Altman DG. Quantifying the impact of different approaches for handling continuous predictors on the performance of a prognostic model. <em>Statistics in Medicine</em>. 2016;35(23):4124–4135. doi:<a href="https://doi.org/10.1002/sim.6986">10.1002/sim.6986</a></div>
 </div>
 <div id="ref-Prince2017" class="csl-entry">
-<div class="csl-left-margin">104. </div><div class="csl-right-inline">Nelson SLP, Ramakrishnan V, Nietert PJ, Kamen DL, Ramos PS, Wolf BJ. An evaluation of common methods for dichotomization of continuous variables to discriminate disease status. <em>Communications in Statistics – Theory and Methods</em>. 2017;46(21):10823–10834. doi:<a href="https://doi.org/10.1080/03610926.2016.1248783">10.1080/03610926.2016.1248783</a></div>
+<div class="csl-left-margin">119. </div><div class="csl-right-inline">Nelson SLP, Ramakrishnan V, Nietert PJ, Kamen DL, Ramos PS, Wolf BJ. An evaluation of common methods for dichotomization of continuous variables to discriminate disease status. <em>Communications in Statistics – Theory and Methods</em>. 2017;46(21):10823–10834. doi:<a href="https://doi.org/10.1080/03610926.2016.1248783">10.1080/03610926.2016.1248783</a></div>
 </div>
 <div id="ref-Iacobucci2015" class="csl-entry">
-<div class="csl-left-margin">108. </div><div class="csl-right-inline">Iacobucci D, Posavac SS, Kardes FR, Schneider MJ, Popovich DL. Toward a More Nuanced Understanding of the Statistical Properties of a Median Split. <em>Journal of Consumer Psychology</em>. 2015;25(4):652–665. doi:<a href="https://doi.org/10.1016/j.jcps.2014.12.002">10.1016/j.jcps.2014.12.002</a></div>
+<div class="csl-left-margin">123. </div><div class="csl-right-inline">Iacobucci D, Posavac SS, Kardes FR, Schneider MJ, Popovich DL. Toward a More Nuanced Understanding of the Statistical Properties of a Median Split. <em>Journal of Consumer Psychology</em>. 2015;25(4):652–665. doi:<a href="https://doi.org/10.1016/j.jcps.2014.12.002">10.1016/j.jcps.2014.12.002</a></div>
 </div>
 <div id="ref-vanZwet2026" class="csl-entry">
-<div class="csl-left-margin">114. </div><div class="csl-right-inline">Zwet EW van, Harrell FE Jr., Senn SJ. An Empirical Assessment of the Cost of Dichotomization of the Outcome of Clinical Trials. <em>Statistics in Medicine</em>. 2026;45(3–5):e70402. doi:<a href="https://doi.org/10.1002/sim.70402">10.1002/sim.70402</a></div>
+<div class="csl-left-margin">129. </div><div class="csl-right-inline">Zwet EW van, Harrell FE Jr., Senn SJ. An Empirical Assessment of the Cost of Dichotomization of the Outcome of Clinical Trials. <em>Statistics in Medicine</em>. 2026;45(3–5):e70402. doi:<a href="https://doi.org/10.1002/sim.70402">10.1002/sim.70402</a></div>
 </div>
 <div id="ref-Herschtal2023" class="csl-entry">
-<div class="csl-left-margin">115. </div><div class="csl-right-inline">Herschtal A. The effect of dichotomization of skewed adjustment covariates in the analysis of clinical trials. <em>BMC Medical Research Methodology</em>. 2023;23:60. doi:<a href="https://doi.org/10.1186/s12874-023-01878-9">10.1186/s12874-023-01878-9</a></div>
+<div class="csl-left-margin">130. </div><div class="csl-right-inline">Herschtal A. The effect of dichotomization of skewed adjustment covariates in the analysis of clinical trials. <em>BMC Medical Research Methodology</em>. 2023;23:60. doi:<a href="https://doi.org/10.1186/s12874-023-01878-9">10.1186/s12874-023-01878-9</a></div>
 </div>
 <div id="ref-norman2010a" class="csl-entry">
-<div class="csl-left-margin">120. </div><div class="csl-right-inline">Norman G. Likert scales, levels of measurement and the <span>“</span>laws<span>”</span> of statistics. <em>Advances in Health Sciences Education</em>. 2010;15(5):625–632. doi:<a href="https://doi.org/10.1007/s10459-010-9222-y">10.1007/s10459-010-9222-y</a></div>
+<div class="csl-left-margin">135. </div><div class="csl-right-inline">Norman G. Likert scales, levels of measurement and the <span>“</span>laws<span>”</span> of statistics. <em>Advances in Health Sciences Education</em>. 2010;15(5):625–632. doi:<a href="https://doi.org/10.1007/s10459-010-9222-y">10.1007/s10459-010-9222-y</a></div>
 </div>
 <div id="ref-Kock2021" class="csl-entry">
-<div class="csl-left-margin">129. </div><div class="csl-right-inline">Kock F, Berbekova A, Assaf AG. Understanding and managing the threat of common method bias: Detection, prevention and control. <em>Tourism Management</em>. 2021;86:104330. doi:<a href="https://doi.org/10.1016/j.tourman.2021.104330">10.1016/j.tourman.2021.104330</a></div>
+<div class="csl-left-margin">144. </div><div class="csl-right-inline">Kock F, Berbekova A, Assaf AG. Understanding and managing the threat of common method bias: Detection, prevention and control. <em>Tourism Management</em>. 2021;86:104330. doi:<a href="https://doi.org/10.1016/j.tourman.2021.104330">10.1016/j.tourman.2021.104330</a></div>
 </div>
 <div id="ref-Podsakoff2024" class="csl-entry">
-<div class="csl-left-margin">130. </div><div class="csl-right-inline">Podsakoff PM, Podsakoff NP, Williams LJ, Huang C, Yang J. Common Method Bias: It’s Bad, It’s Complex, It’s Widespread, and It’s Not Easy to Fix. <em>Annual Review of Organizational Psychology and Organizational Behavior</em>. 2024;11:17–61. doi:<a href="https://doi.org/10.1146/annurev-orgpsych-110721-040030">10.1146/annurev-orgpsych-110721-040030</a></div>
+<div class="csl-left-margin">145. </div><div class="csl-right-inline">Podsakoff PM, Podsakoff NP, Williams LJ, Huang C, Yang J. Common Method Bias: It’s Bad, It’s Complex, It’s Widespread, and It’s Not Easy to Fix. <em>Annual Review of Organizational Psychology and Organizational Behavior</em>. 2024;11:17–61. doi:<a href="https://doi.org/10.1146/annurev-orgpsych-110721-040030">10.1146/annurev-orgpsych-110721-040030</a></div>
 </div>
 <div id="ref-BlandAltman2003" class="csl-entry">
-<div class="csl-left-margin">131. </div><div class="csl-right-inline">Bland JM, Altman DG. Applying the right statistics: analyses of measurement studies. <em>Ultrasound in Obstetrics &amp; Gynecology</em>. 2003;22(1):85–93. doi:<a href="https://doi.org/10.1002/uog.122">10.1002/uog.122</a></div>
+<div class="csl-left-margin">146. </div><div class="csl-right-inline">Bland JM, Altman DG. Applying the right statistics: analyses of measurement studies. <em>Ultrasound in Obstetrics &amp; Gynecology</em>. 2003;22(1):85–93. doi:<a href="https://doi.org/10.1002/uog.122">10.1002/uog.122</a></div>
 </div>
 <div id="ref-Grubbs1973" class="csl-entry">
-<div class="csl-left-margin">132. </div><div class="csl-right-inline">Grubbs FE. Errors of Measurement, Precision, Accuracy and the Statistical Comparison of Measuring Instruments. <em>Technometrics</em>. 1973;15(1):53–66. doi:<a href="https://doi.org/10.1080/00401706.1973.10489010">10.1080/00401706.1973.10489010</a></div>
+<div class="csl-left-margin">147. </div><div class="csl-right-inline">Grubbs FE. Errors of Measurement, Precision, Accuracy and the Statistical Comparison of Measuring Instruments. <em>Technometrics</em>. 1973;15(1):53–66. doi:<a href="https://doi.org/10.1080/00401706.1973.10489010">10.1080/00401706.1973.10489010</a></div>
 </div>
 <div id="ref-Cummings2003" class="csl-entry">
-<div class="csl-left-margin">220. </div><div class="csl-right-inline">Cummings P, Rivara FP. Reporting Statistical Information in Medical Journal Articles. <em>Archives of Pediatrics &amp; Adolescent Medicine</em>. 2003;157(4):321. doi:<a href="https://doi.org/10.1001/archpedi.157.4.321">10.1001/archpedi.157.4.321</a></div>
+<div class="csl-left-margin">233. </div><div class="csl-right-inline">Cummings P, Rivara FP. Reporting Statistical Information in Medical Journal Articles. <em>Archives of Pediatrics &amp; Adolescent Medicine</em>. 2003;157(4):321. doi:<a href="https://doi.org/10.1001/archpedi.157.4.321">10.1001/archpedi.157.4.321</a></div>
 </div>
 <div id="ref-bandoli2018" class="csl-entry">
-<div class="csl-left-margin">283. </div><div class="csl-right-inline">Bandoli G, Palmsten K, Chambers CD, Jelliffe-Pawlowski LL, Baer RJ, Thompson CA. Revisiting the Table 2 fallacy: A motivating example examining preeclampsia and preterm birth. <em>Paediatric and Perinatal Epidemiology</em>. 2018;32(4):390–397. doi:<a href="https://doi.org/10.1111/ppe.12474">10.1111/ppe.12474</a></div>
+<div class="csl-left-margin">295. </div><div class="csl-right-inline">Bandoli G, Palmsten K, Chambers CD, Jelliffe-Pawlowski LL, Baer RJ, Thompson CA. Revisiting the Table 2 fallacy: A motivating example examining preeclampsia and preterm birth. <em>Paediatric and Perinatal Epidemiology</em>. 2018;32(4):390–397. doi:<a href="https://doi.org/10.1111/ppe.12474">10.1111/ppe.12474</a></div>
 </div>
 <div id="ref-Twisk2024" class="csl-entry">
-<div class="csl-left-margin">296. </div><div class="csl-right-inline">Twisk JWR. Indirect effects in mediation analyses should not be tested for statistical significance. <em>Journal of Clinical Epidemiology</em>. 2024;171:111393. doi:<a href="https://doi.org/10.1016/j.jclinepi.2024.111393">10.1016/j.jclinepi.2024.111393</a></div>
+<div class="csl-left-margin">308. </div><div class="csl-right-inline">Twisk JWR. Indirect effects in mediation analyses should not be tested for statistical significance. <em>Journal of Clinical Epidemiology</em>. 2024;171:111393. doi:<a href="https://doi.org/10.1016/j.jclinepi.2024.111393">10.1016/j.jclinepi.2024.111393</a></div>
 </div>
 <div id="ref-greenland1986" class="csl-entry">
-<div class="csl-left-margin">298. </div><div class="csl-right-inline">GREENLAND S, SCHLESSELMAN JJ, CRIQUI MH. THE FALLACY OF EMPLOYING STANDARDIZED REGRESSION COEFFICIENTS AND CORRELATIONS AS MEASURES OF EFFECT. <em>American Journal of Epidemiology</em>. 1986;123(2):203–208. doi:<a href="https://doi.org/10.1093/oxfordjournals.aje.a114229">10.1093/oxfordjournals.aje.a114229</a></div>
+<div class="csl-left-margin">310. </div><div class="csl-right-inline">GREENLAND S, SCHLESSELMAN JJ, CRIQUI MH. THE FALLACY OF EMPLOYING STANDARDIZED REGRESSION COEFFICIENTS AND CORRELATIONS AS MEASURES OF EFFECT. <em>American Journal of Epidemiology</em>. 1986;123(2):203–208. doi:<a href="https://doi.org/10.1093/oxfordjournals.aje.a114229">10.1093/oxfordjournals.aje.a114229</a></div>
 </div>
 <div id="ref-Healy1995" class="csl-entry">
-<div class="csl-left-margin">299. </div><div class="csl-right-inline">Healy MJ. Statistics from the inside. 16. Multiple regression (2). <em>Archives of Disease in Childhood</em>. 1995;73(3):270–274. doi:<a href="https://doi.org/10.1136/adc.73.3.270">10.1136/adc.73.3.270</a></div>
+<div class="csl-left-margin">311. </div><div class="csl-right-inline">Healy MJ. Statistics from the inside. 16. Multiple regression (2). <em>Archives of Disease in Childhood</em>. 1995;73(3):270–274. doi:<a href="https://doi.org/10.1136/adc.73.3.270">10.1136/adc.73.3.270</a></div>
 </div>
 <div id="ref-Sun1996" class="csl-entry">
-<div class="csl-left-margin">301. </div><div class="csl-right-inline">Sun GW, Shook TL, Kay GL. Inappropriate use of bivariable analysis to screen risk factors for use in multivariable analysis. <em>Journal of Clinical Epidemiology</em>. 1996;49(8):907–916. doi:<a href="https://doi.org/10.1016/0895-4356(96)00025-x">10.1016/0895-4356(96)00025-x</a></div>
+<div class="csl-left-margin">313. </div><div class="csl-right-inline">Sun GW, Shook TL, Kay GL. Inappropriate use of bivariable analysis to screen risk factors for use in multivariable analysis. <em>Journal of Clinical Epidemiology</em>. 1996;49(8):907–916. doi:<a href="https://doi.org/10.1016/0895-4356(96)00025-x">10.1016/0895-4356(96)00025-x</a></div>
 </div>
 <div id="ref-heinze2016" class="csl-entry">
-<div class="csl-left-margin">302. </div><div class="csl-right-inline">Heinze G, Dunkler D. Five myths about variable selection. <em>Transplant International</em>. 2016;30(1):6–10. doi:<a href="https://doi.org/10.1111/tri.12895">10.1111/tri.12895</a></div>
+<div class="csl-left-margin">314. </div><div class="csl-right-inline">Heinze G, Dunkler D. Five myths about variable selection. <em>Transplant International</em>. 2016;30(1):6–10. doi:<a href="https://doi.org/10.1111/tri.12895">10.1111/tri.12895</a></div>
 </div>
 <div id="ref-freedman1983" class="csl-entry">
-<div class="csl-left-margin">304. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
+<div class="csl-left-margin">316. </div><div class="csl-right-inline">Freedman DA. A Note on Screening Regression Equations. <em>The American Statistician</em>. 1983;37(2):152–155. doi:<a href="https://doi.org/10.1080/00031305.1983.10482729">10.1080/00031305.1983.10482729</a></div>
 </div>
 <div id="ref-MickeyGreenland1989" class="csl-entry">
-<div class="csl-left-margin">305. </div><div class="csl-right-inline">Mickey RM, Greenland S. The impact of confounder selection criteria on effect estimation. <em>American Journal of Epidemiology</em>. 1989;129(1):125–137. doi:<a href="https://doi.org/10.1093/oxfordjournals.aje.a115101">10.1093/oxfordjournals.aje.a115101</a></div>
+<div class="csl-left-margin">317. </div><div class="csl-right-inline">Mickey RM, Greenland S. The impact of confounder selection criteria on effect estimation. <em>American Journal of Epidemiology</em>. 1989;129(1):125–137. doi:<a href="https://doi.org/10.1093/oxfordjournals.aje.a115101">10.1093/oxfordjournals.aje.a115101</a></div>
 </div>
 <div id="ref-altman1995" class="csl-entry">
-<div class="csl-left-margin">389. </div><div class="csl-right-inline">Altman DG, Bland JM. Statistics notes: Absence of evidence is not evidence of absence. <em>BMJ</em>. 1995;311(7003):485–485. doi:<a href="https://doi.org/10.1136/bmj.311.7003.485">10.1136/bmj.311.7003.485</a></div>
+<div class="csl-left-margin">401. </div><div class="csl-right-inline">Altman DG, Bland JM. Statistics notes: Absence of evidence is not evidence of absence. <em>BMJ</em>. 1995;311(7003):485–485. doi:<a href="https://doi.org/10.1136/bmj.311.7003.485">10.1136/bmj.311.7003.485</a></div>
 </div>
 <div id="ref-rochon2012" class="csl-entry">
-<div class="csl-left-margin">399. </div><div class="csl-right-inline">Rochon J, Gondan M, Kieser M. To test or not to test: Preliminary assessment of normality when comparing two independent samples. <em>BMC Medical Research Methodology</em>. 2012;12(1):81. doi:<a href="https://doi.org/10.1186/1471-2288-12-81">10.1186/1471-2288-12-81</a></div>
+<div class="csl-left-margin">411. </div><div class="csl-right-inline">Rochon J, Gondan M, Kieser M. To test or not to test: Preliminary assessment of normality when comparing two independent samples. <em>BMC Medical Research Methodology</em>. 2012;12(1):81. doi:<a href="https://doi.org/10.1186/1471-2288-12-81">10.1186/1471-2288-12-81</a></div>
 </div>
 <div id="ref-Rasch2011" class="csl-entry">
-<div class="csl-left-margin">400. </div><div class="csl-right-inline">Rasch D, Kubinger KD, Moder K. The two-sample <span>t</span> test: pre-testing its assumptions does not pay off. <em>Statistical Papers</em>. 2011;52:219–231. doi:<a href="https://doi.org/10.1007/s00362-009-0224-x">10.1007/s00362-009-0224-x</a></div>
+<div class="csl-left-margin">412. </div><div class="csl-right-inline">Rasch D, Kubinger KD, Moder K. The two-sample <span>t</span> test: pre-testing its assumptions does not pay off. <em>Statistical Papers</em>. 2011;52:219–231. doi:<a href="https://doi.org/10.1007/s00362-009-0224-x">10.1007/s00362-009-0224-x</a></div>
 </div>
 <div id="ref-Shatz2024" class="csl-entry">
-<div class="csl-left-margin">401. </div><div class="csl-right-inline">Shatz I. Assumption-checking rather than (just) testing: The importance of visualization and effect size in statistical diagnostics. <em>Behavior Research Methods</em>. 2024;56:826–845. doi:<a href="https://doi.org/10.3758/s13428-023-02072-x">10.3758/s13428-023-02072-x</a></div>
+<div class="csl-left-margin">413. </div><div class="csl-right-inline">Shatz I. Assumption-checking rather than (just) testing: The importance of visualization and effect size in statistical diagnostics. <em>Behavior Research Methods</em>. 2024;56:826–845. doi:<a href="https://doi.org/10.3758/s13428-023-02072-x">10.3758/s13428-023-02072-x</a></div>
 </div>
 <div id="ref-Bland2013" class="csl-entry">
-<div class="csl-left-margin">405. </div><div class="csl-right-inline">Bland M. Do Baseline <span>P</span>-Values Follow a Uniform Distribution in Randomised Trials? <em>PLoS ONE</em>. 2013;8(10):e76010. doi:<a href="https://doi.org/10.1371/journal.pone.0076010">10.1371/journal.pone.0076010</a></div>
+<div class="csl-left-margin">417. </div><div class="csl-right-inline">Bland M. Do Baseline <span>P</span>-Values Follow a Uniform Distribution in Randomised Trials? <em>PLoS ONE</em>. 2013;8(10):e76010. doi:<a href="https://doi.org/10.1371/journal.pone.0076010">10.1371/journal.pone.0076010</a></div>
 </div>
 <div id="ref-bland2011" class="csl-entry">
-<div class="csl-left-margin">414. </div><div class="csl-right-inline">Bland JM, Altman DG. Comparisons within randomised groups can be very misleading. <em>BMJ</em>. 2011;342:d561. doi:<a href="https://doi.org/10.1136/bmj.d561">10.1136/bmj.d561</a></div>
+<div class="csl-left-margin">426. </div><div class="csl-right-inline">Bland JM, Altman DG. Comparisons within randomised groups can be very misleading. <em>BMJ</em>. 2011;342:d561. doi:<a href="https://doi.org/10.1136/bmj.d561">10.1136/bmj.d561</a></div>
 </div>
 <div id="ref-bland2011trials" class="csl-entry">
-<div class="csl-left-margin">415. </div><div class="csl-right-inline">Bland JM, Altman DG. Comparisons against baseline within randomised groups are often used and can be highly misleading. <em>Trials</em>. 2011;12:264. doi:<a href="https://doi.org/10.1186/1745-6215-12-264">10.1186/1745-6215-12-264</a></div>
+<div class="csl-left-margin">427. </div><div class="csl-right-inline">Bland JM, Altman DG. Comparisons against baseline within randomised groups are often used and can be highly misleading. <em>Trials</em>. 2011;12:264. doi:<a href="https://doi.org/10.1186/1745-6215-12-264">10.1186/1745-6215-12-264</a></div>
 </div>
 <div id="ref-Westreich2013" class="csl-entry">
-<div class="csl-left-margin">455. </div><div class="csl-right-inline">Westreich D, Greenland S. The Table 2 Fallacy: Presenting and Interpreting Confounder and Modifier Coefficients. <em>American Journal of Epidemiology</em>. 2013;177(4):292–298. doi:<a href="https://doi.org/10.1093/aje/kws412">10.1093/aje/kws412</a></div>
+<div class="csl-left-margin">467. </div><div class="csl-right-inline">Westreich D, Greenland S. The Table 2 Fallacy: Presenting and Interpreting Confounder and Modifier Coefficients. <em>American Journal of Epidemiology</em>. 2013;177(4):292–298. doi:<a href="https://doi.org/10.1093/aje/kws412">10.1093/aje/kws412</a></div>
 </div>
 <div id="ref-Sherry2023" class="csl-entry">
-<div class="csl-left-margin">457. </div><div class="csl-right-inline">Sherry AD, Msaouel P, McCaw ZR, et al. Prevalence and implications of significance testing for baseline covariate imbalance in randomised cancer clinical trials: The <span>Table 1 Fallacy</span>. <em>European Journal of Cancer</em>. 2023;194:113357. doi:<a href="https://doi.org/10.1016/j.ejca.2023.113357">10.1016/j.ejca.2023.113357</a></div>
+<div class="csl-left-margin">469. </div><div class="csl-right-inline">Sherry AD, Msaouel P, McCaw ZR, et al. Prevalence and implications of significance testing for baseline covariate imbalance in randomised cancer clinical trials: The <span>Table 1 Fallacy</span>. <em>European Journal of Cancer</em>. 2023;194:113357. doi:<a href="https://doi.org/10.1016/j.ejca.2023.113357">10.1016/j.ejca.2023.113357</a></div>
 </div>
 <div id="ref-heckman2022" class="csl-entry">
-<div class="csl-left-margin">514. </div><div class="csl-right-inline">Heckman MG, Davis JM, Crowson CS. Post Hoc Power Calculations: An Inappropriate Method for Interpreting the Findings of a Research Study. <em>The Journal of Rheumatology</em>. 2022;49(8):867–870. doi:<a href="https://doi.org/10.3899/jrheum.211115">10.3899/jrheum.211115</a></div>
+<div class="csl-left-margin">530. </div><div class="csl-right-inline">Heckman MG, Davis JM, Crowson CS. Post Hoc Power Calculations: An Inappropriate Method for Interpreting the Findings of a Research Study. <em>The Journal of Rheumatology</em>. 2022;49(8):867–870. doi:<a href="https://doi.org/10.3899/jrheum.211115">10.3899/jrheum.211115</a></div>
 </div>
 <div id="ref-hoenig2001" class="csl-entry">
-<div class="csl-left-margin">515. </div><div class="csl-right-inline">Hoenig JM, Heisey DM. The Abuse of Power. <em>The American Statistician</em>. 2001;55(1):19–24. doi:<a href="https://doi.org/10.1198/000313001300339897">10.1198/000313001300339897</a></div>
+<div class="csl-left-margin">531. </div><div class="csl-right-inline">Hoenig JM, Heisey DM. The Abuse of Power. <em>The American Statistician</em>. 2001;55(1):19–24. doi:<a href="https://doi.org/10.1198/000313001300339897">10.1198/000313001300339897</a></div>
 </div>
 <div id="ref-roberts1999" class="csl-entry">
-<div class="csl-left-margin">551. </div><div class="csl-right-inline">Roberts C, Torgerson DJ. Understanding controlled trials: Baseline imbalance in randomised controlled trials. <em>BMJ</em>. 1999;319(7203):185–185. doi:<a href="https://doi.org/10.1136/bmj.319.7203.185">10.1136/bmj.319.7203.185</a></div>
+<div class="csl-left-margin">567. </div><div class="csl-right-inline">Roberts C, Torgerson DJ. Understanding controlled trials: Baseline imbalance in randomised controlled trials. <em>BMJ</em>. 1999;319(7203):185–185. doi:<a href="https://doi.org/10.1136/bmj.319.7203.185">10.1136/bmj.319.7203.185</a></div>
 </div>
 <div id="ref-vickers2001b" class="csl-entry">
-<div class="csl-left-margin">552. </div><div class="csl-right-inline">Vickers AJ. The use of percentage change from baseline as an outcome in a controlled trial is statistically inefficient: a simulation study. <em>BMC Medical Research Methodology</em>. 2001;1(1). doi:<a href="https://doi.org/10.1186/1471-2288-1-6">10.1186/1471-2288-1-6</a></div>
+<div class="csl-left-margin">568. </div><div class="csl-right-inline">Vickers AJ. The use of percentage change from baseline as an outcome in a controlled trial is statistically inefficient: a simulation study. <em>BMC Medical Research Methodology</em>. 2001;1(1). doi:<a href="https://doi.org/10.1186/1471-2288-1-6">10.1186/1471-2288-1-6</a></div>
 </div>
 <div id="ref-Dales1978" class="csl-entry">
-<div class="csl-left-margin">676. </div><div class="csl-right-inline">DALES LG, URY HK. An Improper Use of Statistical Significance Testing in Studying Covariables. <em>International Journal of Epidemiology</em>. 1978;7(4):373–376. doi:<a href="https://doi.org/10.1093/ije/7.4.373">10.1093/ije/7.4.373</a></div>
+<div class="csl-left-margin">688. </div><div class="csl-right-inline">DALES LG, URY HK. An Improper Use of Statistical Significance Testing in Studying Covariables. <em>International Journal of Epidemiology</em>. 1978;7(4):373–376. doi:<a href="https://doi.org/10.1093/ije/7.4.373">10.1093/ije/7.4.373</a></div>
 </div>
 <div id="ref-lavori1983" class="csl-entry">
-<div class="csl-left-margin">677. </div><div class="csl-right-inline">Lavori PW, Louis TA, Bailar JC, Polansky M. Designs for Experiments <span></span> Parallel Comparisons of Treatment. <em>New England Journal of Medicine</em>. 1983;309(21):1291–1299. doi:<a href="https://doi.org/10.1056/nejm198311243092105">10.1056/nejm198311243092105</a></div>
+<div class="csl-left-margin">689. </div><div class="csl-right-inline">Lavori PW, Louis TA, Bailar JC, Polansky M. Designs for Experiments <span></span> Parallel Comparisons of Treatment. <em>New England Journal of Medicine</em>. 1983;309(21):1291–1299. doi:<a href="https://doi.org/10.1056/nejm198311243092105">10.1056/nejm198311243092105</a></div>
 </div>
 <div id="ref-altman1990" class="csl-entry">
-<div class="csl-left-margin">679. </div><div class="csl-right-inline">Altman DG, Doré CJ. Randomisation and baseline comparisons in clinical trials. <em>The Lancet</em>. 1990;335(8682):149–153. doi:<a href="https://doi.org/10.1016/0140-6736(90)90014-v">10.1016/0140-6736(90)90014-v</a></div>
+<div class="csl-left-margin">691. </div><div class="csl-right-inline">Altman DG, Doré CJ. Randomisation and baseline comparisons in clinical trials. <em>The Lancet</em>. 1990;335(8682):149–153. doi:<a href="https://doi.org/10.1016/0140-6736(90)90014-v">10.1016/0140-6736(90)90014-v</a></div>
 </div>
 <div id="ref-gruijters2020" class="csl-entry">
-<div class="csl-left-margin">680. </div><div class="csl-right-inline">Gruijters SLK. Baseline comparisons and covariate fishing: Bad statistical habits we should have broken yesterday. julho 2020. <a href="http://dx.doi.org/10.31234/osf.io/qftwg">http://dx.doi.org/10.31234/osf.io/qftwg.</a></div>
+<div class="csl-left-margin">692. </div><div class="csl-right-inline">Gruijters SLK. Baseline comparisons and covariate fishing: Bad statistical habits we should have broken yesterday. julho 2020. <a href="http://dx.doi.org/10.31234/osf.io/qftwg">http://dx.doi.org/10.31234/osf.io/qftwg.</a></div>
 </div>
 <div id="ref-pijls2022" class="csl-entry">
-<div class="csl-left-margin">681. </div><div class="csl-right-inline">Pijls BG. The Table I Fallacy: P Values in Baseline Tables of Randomized Controlled Trials. <em>Journal of Bone and Joint Surgery</em>. 2022;104(16):e71. doi:<a href="https://doi.org/10.2106/jbjs.21.01166">10.2106/jbjs.21.01166</a></div>
+<div class="csl-left-margin">693. </div><div class="csl-right-inline">Pijls BG. The Table I Fallacy: P Values in Baseline Tables of Randomized Controlled Trials. <em>Journal of Bone and Joint Surgery</em>. 2022;104(16):e71. doi:<a href="https://doi.org/10.2106/jbjs.21.01166">10.2106/jbjs.21.01166</a></div>
 </div>
 <div id="ref-AguirreUrretaHu2019" class="csl-entry">
-<div class="csl-left-margin">682. </div><div class="csl-right-inline">Aguirre-Urreta MI, Hu J. Detecting Common Method Bias: Performance of the <span>Harman</span>’s Single-Factor Test. <em>The DATA BASE for Advances in Information Systems</em>. 2019;50(2):45–70. doi:<a href="https://doi.org/10.1145/3330472.3330477">10.1145/3330472.3330477</a></div>
+<div class="csl-left-margin">694. </div><div class="csl-right-inline">Aguirre-Urreta MI, Hu J. Detecting Common Method Bias: Performance of the <span>Harman</span>’s Single-Factor Test. <em>The DATA BASE for Advances in Information Systems</em>. 2019;50(2):45–70. doi:<a href="https://doi.org/10.1145/3330472.3330477">10.1145/3330472.3330477</a></div>
 </div>
 </div>
             </section>

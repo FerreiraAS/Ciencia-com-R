@@ -10,71 +10,45 @@
 
 <br>
 
-```{r load-caches-producao, echo = FALSE, include = FALSE}
-folders <- list.dirs(file.path("cache/"), full.names = FALSE, recursive = FALSE)
-for(folder in folders){
-  knitr::load_cache(label = folder, path = paste0(file.path("cache", folder), "/"))
-}
-```
+```{r cache-producao, include=FALSE}
+# O cache do knitr guardaria a saída inteira, inclusive falhas parciais.
+# Salva somente referências válidas, indexadas pelo DOI, antes da numeração.
+referencias_categoria <- function(tipo, consultar = rcrossref::cr_cn) {
+  dois <- my_dois_works$external_id_value[my_dois_works$type == tipo]
+  dois <- dois[!is.na(dois) & nzchar(trimws(dois))]
+  if (!length(dois)) return(character())
 
-```{r read-papers, echo = FALSE, warning = FALSE, message = FALSE, fig.align = 'center', results = "asis", out.width = "100%", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-library(dplyr)
+  arquivo <- file.path("cache", paste0("crossref-ama-pt-BR-", tipo, ".rds"))
+  valido <- function(x) {
+    is.character(x) && length(x) == 1L && !is.na(x) &&
+      !inherits(x, "try-error") &&
+      !grepl("^([0-9]+[.] *)?(NULL|NA|N/A|NaN|Error:.*|<(!DOCTYPE|html).*|)$", trimws(x), ignore.case = TRUE)
+  }
+  salvas <- if (file.exists(arquivo)) {
+    tryCatch(readRDS(arquivo), error = function(e) character())
+  } else character()
+  if (!is.character(salvas) || is.null(names(salvas))) salvas <- character()
+  salvas <- salvas[vapply(salvas, valido, logical(1))]
+  pendentes <- setdiff(dois, names(salvas))
 
-my_orcid <- c("0000-0001-7014-2002")
-my_name <- c("Arthur de Sá Ferreira")
-
-options(timeout = 60)
-
-# baixa todos os artigos (com repetições)
-my_works <- rorcid::works(my_orcid) %>%
-  tibble::as_tibble() %>%
-  janitor::clean_names()
-
-# check if has data to continue
-if (!sjmisc::is_empty(my_works)) {
-  my_works %>%
-    dplyr::mutate(created_date_value = anytime::anydate(created_date_value / 1000))
-  
-  # drop empty elements from external_ids_external_id list
-  my_works <-
-    my_works[lapply(my_works$external_ids_external_id, length) > 0,]
-  
-  my_works_ids <- my_works %>%
-    tidyr::unnest(external_ids_external_id) %>%
-    janitor::clean_names()
-  
-  # get ISSN first
-    my_dois_works_issn <-
-    my_works_ids[my_works_ids$external_id_type == 'issn', ]
-  # select put_code and issn
-  my_dois_works_issn <-
-    my_dois_works_issn[, c("put_code", "external_id_value")]
-  # parse issn (if length == 9 remove -)
-  my_dois_works_issn$external_id_value <-
-    gsub("-", "", my_dois_works_issn$external_id_value)
-  # mutate issn string into two columns (strings separated by space)
-  my_dois_works_issn <-
-    tidyr::separate(my_dois_works_issn,
-                    external_id_value,
-                    into = c("ISSN", "issn_2"),
-                    sep = " ")
-  
-  # seleciona os artigos com DOI
-  my_dois_works <-
-    my_works_ids[my_works_ids$external_id_type == 'doi', ]
-  my_dois_works$external_id_value <-
-    tolower(my_dois_works$external_id_value)
-  
-  # remove as repetições pelo DOI
-  my_dois_works <-
-    my_dois_works[!duplicated(my_dois_works[, "external_id_value"]),]
-  
-  # add ISSN by match put_code
-  my_dois_works$ISSN <- my_dois_works_issn$ISSN[match(my_dois_works$put_code,
-                                 my_dois_works_issn$put_code)]
-  
-  # sort by year
-  my_dois_works <- my_dois_works[order(my_dois_works$publication_date_year_value, decreasing = TRUE),]
+  if (length(pendentes)) {
+    resposta <- tryCatch(
+      consultar(dois = pendentes, format = "text",
+                style = "american-medical-association-10th-edition", locale = "pt-BR"),
+      error = function(e) NULL
+    )
+    # Para um único DOI, cr_cn retorna um texto em vez de uma lista.
+    if (length(pendentes) == 1L && !is.list(resposta)) resposta <- list(resposta)
+    if (length(resposta) == length(pendentes) && !("error" %in% names(resposta))) {
+      ok <- vapply(resposta, valido, logical(1))
+      if (any(ok)) {
+        salvas[pendentes[ok]] <- unlist(resposta[ok], use.names = FALSE)
+        dir.create("cache", showWarnings = FALSE)
+        saveRDS(salvas, arquivo)
+      }
+    }
+  }
+  unname(salvas[dois[dois %in% names(salvas)]])
 }
 ```
 
@@ -82,18 +56,8 @@ if (!sjmisc::is_empty(my_works)) {
 
 <br>
 
-```{r journal-article, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "journal-article"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r journal-article, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("journal-article")
 
 # if list elements do not start with "1. " paste number before each citation
 citations <- ifelse(
@@ -111,18 +75,8 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r preprint, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "preprint"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r preprint, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("preprint")
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -133,18 +87,8 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r conference-paper, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "conference-paper"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r conference-paper, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("conference-paper")
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -155,18 +99,8 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r book, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "book"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r book, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("book")
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -177,18 +111,8 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r edited-book, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "edited-book"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r edited-book, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("edited-book")
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -199,18 +123,8 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r book-chapter, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "book-chapter"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r book-chapter, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("book-chapter")
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -221,21 +135,11 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r software, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "software"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r software, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("software")
 
 # paste number (e.g., 1.) before each citation
-citations <- paste0(seq_along(citations), ". ", citations)
+if (length(citations)) citations <- paste0(seq_along(citations), ". ", citations)
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -246,21 +150,11 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r data-set, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "data-set"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r data-set, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("data-set")
 
 # paste number (e.g., 1.) before each citation
-citations <- paste0(seq_along(citations), ". ", citations)
+if (length(citations)) citations <- paste0(seq_along(citations), ". ", citations)
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -271,21 +165,11 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r lecture-speech, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "lecture-speech"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r lecture-speech, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("lecture-speech")
 
 # paste number (e.g., 1.) before each citation
-citations <- paste0(seq_along(citations), ". ", citations)
+if (length(citations)) citations <- paste0(seq_along(citations), ". ", citations)
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -296,21 +180,11 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r public-speech, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "public-speech"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r public-speech, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("public-speech")
 
 # paste number (e.g., 1.) before each citation
-citations <- paste0(seq_along(citations), ". ", citations)
+if (length(citations)) citations <- paste0(seq_along(citations), ". ", citations)
 
 cat(paste0(citations, collapse = "\n\n"))
 ```
@@ -321,21 +195,11 @@ cat(paste0(citations, collapse = "\n\n"))
 
 <br>
 
-```{r other, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = TRUE, cache.path = "cache/", eval = curl::has_internet()}
-citations <- tryCatch(
-  rcrossref::cr_cn(
-    dois = my_dois_works$external_id_value[
-      my_dois_works$type == "other"
-    ],
-    format = "text",
-    style = "american-medical-association-10th-edition",
-    locale = "pt-BR"
-  ),
-  error = function(e) character(0)
-)
+```{r other, echo = FALSE, warning = FALSE, message = FALSE, results = "asis", cache = FALSE, eval = curl::has_internet()}
+citations <- referencias_categoria("other")
 
 # paste number (e.g., 1.) before each citation
-citations <- paste0(seq_along(citations), ". ", citations)
+if (length(citations)) citations <- paste0(seq_along(citations), ". ", citations)
 
 cat(paste0(citations, collapse = "\n\n"))
 ```

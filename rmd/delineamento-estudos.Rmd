@@ -64,126 +64,76 @@
 
 <br>
 
-```{r alocacao-1-1, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Alocação 1:1 entre dois grupos de participantes"}
-allocation_plot <- function(n_left = 6,
-                            lab_title = "Alocação Aleatória (1:1)",
-                            img_path  = "./images/person.svg",
-                            right_split_y = 3,
-                            gap = 0.2,
-                            curve_frac = 0.85) {
-
-  # painéis
-  left_panel  <- data.frame(xmin = 0, xmax = 4,  ymin = 0, ymax = 6.2)
-  right_panel <- data.frame(xmin = 6.8, xmax = 11, ymin = 0, ymax = 6)
-
-  # pessoas no painel esquerdo
-  left_people <- data.frame(
-    x = seq(0.6, 3.4, length.out = n_left),
-    y = rep(3, n_left),
-    id = 1:n_left,
-    image = img_path
-  )
-
-  # alocação aleatória balanceada
-  arms <- sample(rep(c("A","B"), length.out = n_left))
-  ids_A <- left_people$id[arms == "A"]
-  ids_B <- left_people$id[arms == "B"]
-
-  make_row <- function(ids, yval, xmin = 7.7, xmax = 10.3) {
-    xs <- seq(xmin, xmax, length.out = max(3, length(ids)))
-    data.frame(x = xs[seq_along(ids)], y = yval, id = ids, image = img_path)
-  }
-  right_top <- make_row(ids_A, yval = 4.8); right_top$arm <- "A"
-  right_bot <- make_row(ids_B, yval = 1.2); right_bot$arm <- "B"
-  right_people <- rbind(right_top, right_bot)
-
-  # setas: origem, nó e destinos (primeiros de cada fileira)
-  origin <- data.frame(x = left_panel$xmax + 0.2, y = 3.0)
-  node   <- data.frame(x = 5.5, y = 3.0)
-  dest_A <- subset(right_top, id == min(right_top$id))[1, c("x","y")]
-  dest_B <- subset(right_bot, id == min(right_bot$id))[1, c("x","y")]
-
-  # encurtar curvas para não entrar no ícone
-  shorten <- function(x0, y0, x1, y1, frac = 0.85) {
-    data.frame(x = x0 + frac * (x1 - x0),
-               y = y0 + frac * (y1 - y0))
-  }
-  end_A <- shorten(node$x, node$y, dest_A$x, dest_A$y, frac = curve_frac)
-  end_B <- shorten(node$x, node$y, dest_B$x, dest_B$y, frac = curve_frac)
-
-  ggplot2::ggplot() +
-    # painel esquerdo
-    ggplot2::annotate("rect",
-      xmin = left_panel$xmin, xmax = left_panel$xmax,
-      ymin = left_panel$ymin, ymax = left_panel$ymax,
-      fill = "grey90", colour = "black"
-    ) +
-    # painel direito superior
-    ggplot2::annotate("rect",
-      xmin = right_panel$xmin, xmax = right_panel$xmax,
-      ymin = right_split_y + gap/2, ymax = right_panel$ymax,
-      fill = "grey90", colour = "black"
-    ) +
-    # painel direito inferior
-    ggplot2::annotate("rect",
-      xmin = right_panel$xmin, xmax = right_panel$xmax,
-      ymin = right_panel$ymin, ymax = right_split_y - gap/2,
-      fill = "grey85", colour = "black"
-    ) +
-
-    # pessoas
-    ggimage::geom_image(data = left_people,
-                        ggplot2::aes(x, y, image = image), size = 0.08) +
-    ggplot2::geom_text(data = left_people,
-                       ggplot2::aes(x, y, label = id), vjust = 3, size = fonte_mm) +
-    ggimage::geom_image(data = right_people,
-                        ggplot2::aes(x, y, image = image), size = 0.08) +
-    ggplot2::geom_text(data = right_people,
-                       ggplot2::aes(x, y, label = id), vjust = 3, size = fonte_mm) +
-
-    # setas
-    ggplot2::annotate("segment",
-      x = origin$x, y = origin$y,
-      xend = node$x,  yend = node$y,
-      colour = "black", linewidth = 1
-    ) +
-    ggplot2::annotate("curve",
-      x = node$x, y = node$y,
-      xend = end_A$x, yend = end_A$y,
-      curvature = 0.28,
-      arrow = grid::arrow(length = grid::unit(0.25, "inches"), type = "closed"),
-      colour = "black", linewidth = 1
-    ) +
-    ggplot2::annotate("curve",
-      x = node$x, y = node$y,
-      xend = end_B$x, yend = end_B$y,
-      curvature = -0.28,
-      arrow = grid::arrow(length = grid::unit(0.25, "inches"), type = "closed"),
-      colour = "black", linewidth = 1
-    ) +
-
-    # rótulos
-    ggplot2::annotate("text", x = 2, y = 5.6, label = "Amostra", size = fonte_mm) +
-    ggplot2::annotate("text",
-      x = right_panel$xmin + 0.5, y = 5.5,
-      label = "Grupo A", hjust = 0, size = fonte_mm
-    ) +
-    ggplot2::annotate("text",
-      x = right_panel$xmin + 0.5, y = 2.0,
-      label = "Grupo B", hjust = 0, size = fonte_mm
-    ) +
-
-    ggplot2::ggtitle(lab_title) +
-    tema_livro(ggplot2::theme_void()) +
-    ggplot2::theme(
-      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
-      plot.title = ggplot2::element_text(hjust = 0.5, size = fonte_pt),
-      plot.margin = ggplot2::margin(14, 14, 14, 14)
+```{r alocacao-1-1, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Representação esquemática da alocação aleatória de participantes em dois grupos na proporção 1:1.", fig.width = 7, fig.height = 5}
+local({
+  # Alocação balanceada com sorteio reproduzível.
+  set.seed(123)
+  grupo <- sample(rep(c("A","B"),each=5))
+  a <- data.frame(id=1:10,x=0,y=seq(2.7,-2.7,length.out=10),grupo=grupo)
+  b <- a[order(a$grupo,a$id),]
+  b$x <- 8.5
+  b$y <- rep(c(2.55,-2.55),each=5)+rep(seq(1.2,-1.2,length.out=5),2)
+  # Usar o identificador original para ligar cada participante ao seu grupo.
+  linhas <- data.frame(x=.31,y=a$y[b$id],xe=7.45,ye=b$y)
+  pessoas <- function(dados, cor, tamanho) {
+    ggimage::geom_image(
+      data = dados, ggplot2::aes(x = x, y = y),
+      image = "./images/person.svg", colour = cor, size = tamanho
     )
-}
+  }
+  circulo <- function(cx,h,raio,cor){
+    ggforce::geom_circle(ggplot2::aes(x0=cx,y0=h,r=raio),fill=cor,colour="#404040",linewidth=.55)
+  }
+  figura <- ggplot2::ggplot() +
+    circulo(0,0,3.2,"#F8F8F8")+circulo(8.5,2.55,1.9,"#EEEEEE")+circulo(8.5,-2.55,1.9,"#EEEEEE")+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(x,y,xend=xe,yend=ye),linewidth=.32)+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(xe,ye,xend=8.18,yend=ye),linewidth=.32,
+                          arrow=grid::arrow(length=grid::unit(1.3,"mm"),type="closed"))+
+    pessoas(a,"black",.06)+pessoas(b,"black",.06)+
+    ggplot2::geom_text(data=a,ggplot2::aes(x-.57,y,label=id),size=fonte_mm)+
+    ggplot2::geom_text(data=b,ggplot2::aes(x+.57,y,label=id),size=fonte_mm)+
+    ggplot2::annotate("text",x=c(0,8.5,8.5),y=c(3.65,4.87,-.2),label=c("Amostra","Grupo A","Grupo B"),fontface="bold",size=fonte_mm)+
+    ggplot2::annotate("text",x=4.35,y=4,label="Alocação aleatória (1:1)",fontface="italic",size=fonte_mm)+
+    ggplot2::coord_fixed()+tema_livro(ggplot2::theme_void())
+  print(figura)
+})
+```
 
-# exemplo
-allocation_plot(n_left = 10)
+```{r alocacao-1-2, include = TRUE, echo = FALSE, warning = FALSE, message = FALSE, appendix = TRUE, fig.align = 'center', layout='Blank', ph=officer::ph_location_fullsize(), results = "asis", fig.cap = "Representação esquemática da alocação aleatória de participantes em dois grupos na proporção 1:2.", fig.width = 7, fig.height = 5}
+local({
+  # Sortear os participantes mantendo a proporção de uma vaga em A para duas em B.
+  set.seed(123)
+  grupo <- sample(rep(c("A", "B"), times = c(4, 8)))
+  a <- data.frame(id = seq_along(grupo), x = 0,
+                  y = seq(2.97, -2.97, length.out = length(grupo)), grupo = grupo)
+  b <- a[order(a$grupo, a$id), ]
+  b$x <- 8.5
+  b$y <- c(seq(3.88, 2.26, length.out = 4), seq(0, -3.78, length.out = 8))
+
+  # Usar o identificador original para ligar cada participante ao seu grupo.
+  linhas <- data.frame(x=.31,y=a$y[b$id],xe=7.45,ye=b$y)
+  pessoas <- function(dados, cor, tamanho) {
+    ggimage::geom_image(
+      data = dados, ggplot2::aes(x = x, y = y),
+      image = "./images/person.svg", colour = cor, size = tamanho
+    )
+  }
+  circulo <- function(cx,h,raio,cor){
+    ggforce::geom_circle(ggplot2::aes(x0=cx,y0=h,r=raio),fill=cor,colour="#404040",linewidth=.55)
+  }
+  figura <- ggplot2::ggplot() +
+    circulo(0,0,3.5,"#F8F8F8")+circulo(8.5,3.07,1.48,"#EEEEEE")+circulo(8.5,-1.89,2.48,"#EEEEEE")+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(x,y,xend=xe,yend=ye),linewidth=.32)+
+    ggplot2::geom_segment(data=linhas,ggplot2::aes(xe,ye,xend=8.18,yend=ye),linewidth=.32,
+                          arrow=grid::arrow(length=grid::unit(1.3,"mm"),type="closed"))+
+    pessoas(a,"black",.054)+pessoas(b,"black",.054)+
+    ggplot2::geom_text(data=a,ggplot2::aes(x-.57,y,label=id),size=fonte_mm)+
+    ggplot2::geom_text(data=b,ggplot2::aes(x+.57,y,label=id),size=fonte_mm)+
+    ggplot2::annotate("text",x=c(0,8.5,8.5),y=c(3.97,4.98,1.02),label=c("Amostra","Grupo A","Grupo B"),fontface="bold",size=fonte_mm)+
+    ggplot2::annotate("text",x=4.35,y=4.35,label="Alocação aleatória (1:2)",fontface="italic",size=fonte_mm)+
+    ggplot2::coord_fixed()+tema_livro(ggplot2::theme_void())
+  print(figura)
+})
 ```
 
 <br>
@@ -198,7 +148,7 @@ allocation_plot(n_left = 10)
 
 <br>
 
-### A alocação oculta é obrigatória em ensaios clínicos?
+### Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?
 
 -   Em ensaios clínicos aleatorizados, a alocação oculta é considerada um componente essencial da qualidade metodológica.[@mathieu2020]
 
@@ -234,7 +184,7 @@ allocation_plot(n_left = 10)
 
 -   Aberto (*open label*): todos sabem a alocação.[@hochman2005]
 
--   Unicego; apenas os participantes desconhecem a alocação.[@hochman2005]
+-   Unicego: apenas os participantes desconhecem a alocação.[@hochman2005]
 
 -   Duplo-cego: participantes e equipe avaliadora desconhecem a alocação.[@hochman2005]
 
@@ -260,13 +210,17 @@ allocation_plot(n_left = 10)
 
 ### O que é pareamento?
 
--   Pareamento significa que para cada participante de um grupo (por exemplo, com alguma condição clínica), existe um (ou mais) participantes (por exemplo, grupo controle) que possui características iguais ou similares relativas a algumas variáveis de interesse.[@Bland1994]
+-   O pareamento consiste em associar cada participante de um grupo a um ou mais participantes de outro grupo com características iguais ou semelhantes em relação a variáveis de interesse.[@Bland1994]
 
--   As variáveis escolhidas para pareamento devem ter relação com as variáveis de desfecho, mas não são de interesse elas mesmas.[@Bland1994]
+-   As variáveis de pareamento devem estar associadas ao desfecho, sem constituir o objeto principal da investigação.[@Bland1994]
 
--   O ajuste por pareamento deve ser incluído nas análises estatísticas mesmo que as variáveis de pareamento não sejam consideradas prognósticas ou confundidores na amostra estudada.[@Bland1994]
+-   A análise estatística deve considerar o pareamento, mesmo que as variáveis utilizadas não sejam consideradas prognósticas ou de confusão na amostra estudada.[@Bland1994]
 
--   A ausência de evidência estatística de diferença entre grupos não é considerada pareamento.[@Bland1994]
+-   A ausência de diferenças estatisticamente significativas entre os grupos não caracteriza pareamento.[@Bland1994]
+
+-   Quando o número de casos é limitado, a inclusão de mais controles por caso pode aumentar o poder estatístico.[@setia2008]
+
+-   A proporção de até quatro controles por caso (1:4) constitui uma referência prática, embora proporções maiores possam ser necessárias em determinadas circunstâncias.[@setia2008; @pang1999]
 
 <br>
 
@@ -276,7 +230,7 @@ allocation_plot(n_left = 10)
 
 ### O que é aleatorização?
 
--   Aleatorização é o processo de distribuição dos participantes nos diferentes grupos do estudo por meio de um mecanismo imprevisível, garantindo que todos tenham a mesma probabilidade de serem alocados a qualquer grupo.[@hochman2005]
+-   A aleatorização consiste na distribuição dos participantes entre os grupos do estudo por meio de um mecanismo aleatório.[@hochman2005]
 
 -   Os principais objetivos da aleatorização são minimizar vieses de seleção, balancear variáveis conhecidas e desconhecidas entre os grupos, assegurar comparabilidade amostral e fortalecer a validade interna da pesquisa.[@hochman2005]
 
@@ -284,7 +238,7 @@ allocation_plot(n_left = 10)
 
 ### Quais são os métodos de aleatorização?
 
--   Sorteio simples: cada participante tem a mesma probabilidade de ser alocado a qualquer grupo, sem restrições.[@hochman2005]
+-   Sorteio simples: cada participante é alocado independentemente dos demais, conforme as probabilidades previamente estabelecidas para cada grupo.[@hochman2005; @hopewell2025]
 
 -   Tabelas de números aleatórios: uso de tabelas pré-geradas de números aleatórios para determinar a alocação.[@hochman2005]
 
@@ -298,17 +252,27 @@ allocation_plot(n_left = 10)
 
 ### Quais são as limitações da aleatorização simples?
 
-- A aleatorização simples, embora metodologicamente correta, pode gerar desequilíbrio numérico entre os grupos, especialmente em estudos com amostras pequenas.[@shibasaki2018]
+-   A aleatorização simples, embora metodologicamente correta, pode gerar desequilíbrio numérico entre os grupos, especialmente em estudos com amostras pequenas.[@shibasaki2018]
 
-- A probabilidade de equilíbrio perfeito (1:1) é baixa, independentemente do tamanho da amostra.[@shibasaki2018]
+-   A probabilidade de equilíbrio perfeito (1:1) é baixa, independentemente do tamanho da amostra.[@shibasaki2018]
 
-- Em amostras pequenas ($n \leq 60$), esse desequilíbrio pode reduzir o poder estatístico, aumentando o risco de erro do tipo II.[@shibasaki2018]
+-   Em amostras pequenas ($n \leq 60$), esse desequilíbrio pode reduzir o poder estatístico, aumentando o risco de erro do tipo II.[@shibasaki2018]
 
-- À medida que o tamanho amostral cresce, o impacto do desequilíbrio no poder estatístico diminui substancialmente.[@shibasaki2018]
+-   À medida que o tamanho amostral cresce, o impacto do desequilíbrio no poder estatístico diminui substancialmente.[@shibasaki2018]
 
-- Em amostras pequenas ($n \leq 60$ participantes), recomenda-se a utilização de aleatorização em blocos ou métodos que restrinjam o desequilíbrio.[@shibasaki2018]
+-   Em amostras pequenas ($n \leq 60$ participantes), recomenda-se a utilização de aleatorização em blocos ou métodos que restrinjam o desequilíbrio.[@shibasaki2018]
 
 -   Em amostras maiores ($n > 60$), a aleatorização simples tende a ser aceitável, pois o desequilíbrio raramente compromete o poder estatístico de forma relevante.[@shibasaki2018]
+
+<br>
+
+### Quando utilizar proporções desiguais de alocação?
+
+-   A alocação desigual pode reduzir o custo total da pesquisa sem comprometer o poder estatístico planejado.[@torgerson1997]
+
+-   Quando os custos das intervenções diferem, a alocação de mais participantes ao grupo de menor custo pode aumentar a eficiência econômica do estudo.[@torgerson1997]
+
+-   A eficiência econômica da alocação desigual depende da possibilidade de ampliar o tamanho amostral total.[@torgerson1997]
 
 <br>
 
@@ -318,143 +282,25 @@ allocation_plot(n_left = 10)
 
 ### Como podem ser classificados os estudos científicos?
 
--   Estudos científicos podem ser classificados em *básicos*, *observacionais*, *experimentais*, *acurácia diagnóstica*, *propriedades psicométricas*, *avaliação econômica* e *revisões de literatura*:[@Grant2009; @Süt2014; @Souza2017; @reeves2017; @echevarría-guanilo2019; @Chassé2019; @Chidambaram2019; @Erdemir2020; @Yang2021; @chipman2022]
+-   Os estudos científicos podem ser classificados em *estudos básicos*[@Sut2014], *estudos de simulação computacional*[@erdemir2020; @chipman2022], *estudos observacionais*[@Chidambaram2019], *estudos quase-experimentais*[@reeves2017], *estudos experimentais*[@Sut2014; @Chidambaram2019], *estudos de desempenho de classificação*[@Chasse2019; @Yang2021], *estudos de propriedades psicométricas*[@Souza2017; @echevarria-guanilo2019], *estudos de avaliação econômica*[@Sut2014] e *estudos de revisão*[@Grant2009].
 
--   *Estudos básicos*[@Süt2014; @Chidambaram2019]
+-   Os *estudos básicos* incluem pesquisas em genética e biologia celular, experimentos com animais e desenvolvimento de métodos[@Sut2014].
 
-    -   Genética
+-   Os *estudos de simulação computacional* utilizam modelos para representar sistemas e processos[@erdemir2020] e permitem comparar cenários em experimentos planejados[@chipman2022].
 
-    -   Celular
+-   Os *estudos de propriedades psicométricas* avaliam a validade dos instrumentos de medida[@Souza2017] e a concordância e a confiabilidade das medidas[@echevarria-guanilo2019].
 
-    -   Experimentos com animais
+-   Os *estudos de desempenho de classificação* podem adotar delineamentos transversais ou de caso-controle[@Chasse2019]. Os estudos comparativos podem ser totalmente pareados, parcialmente pareados com subgrupo aleatório ou não aleatório, ou não pareados com alocação aleatória ou não aleatória[@Yang2021].
 
-    -   Desenvolvimento de métodos
+-   Os *estudos observacionais* podem ser descritivos, como estudos de caso, séries de casos e estudos transversais[@Sut2014], ou analíticos, como estudos transversais, de caso-controle e de coorte prospectiva ou retrospectiva[@Chidambaram2019]. Os estudos de caso-controle aninhado e de caso-coorte utilizam dados de uma coorte[@Chidambaram2019].
 
--   *Estudos de simulação computacional*[@Erdemir2020; @chipman2022]
+-   Os *estudos quase-experimentais* incluem ensaios controlados quase aleatorizados e séries temporais interrompidas, com ou sem grupo controle[@reeves2017]. Entre os métodos utilizados estão a estimação por variáveis instrumentais, a regressão descontínua e o método de diferenças em diferenças[@reeves2017].
 
--   *Estudos de propriedades psicométricas*[@Souza2017; @echevarría-guanilo2019]
+-   Os *estudos experimentais* incluem ensaios clínicos de fases I a IV, ensaios de campo e ensaios comunitários[@Sut2014; @Chidambaram2019]. Os ensaios clínicos podem ser controlados com ou sem aleatorização, autocontrolados, cruzados ou fatoriais[@Sut2014; @Chidambaram2019].
 
-    -   Validade
+-   Os *estudos de avaliação econômica* incluem análises de custo, de minimização de custos, de custo-utilidade, de custo-efetividade e de custo-benefício[@Sut2014].
 
-    -   Concordância
-
-    -   Confiabilidade
-
--   *Estudos de desempenho de classificação*[@Chassé2019; @Yang2021]
-
-    -   Transversal
-
-    -   Caso-Controle
-
-    -   Comparativo
-
-    -   Totalmente pareado
-
-    -   Parcialmente pareado com subgrupo aleatório
-
-    -   Parcialmente pareado com subgrupo não aleatório
-
-    -   Não pareado aleatório
-
-    -   Não pareado não aleatório
-
--   *Estudos observacionais*[@Süt2014; @Chidambaram2019]
-
-    -   Descritivo
-
-        -   Estudo de caso
-
-        -   Série de casos
-
-        -   Transversal
-
-    -   Analítico
-
-        -   Transversal
-
-        -   Caso-Controle
-
-            -   Caso-Controle aninhado
-
-            -   Caso-Coorte
-
-    -   Coorte prospectiva ou retrospectiva
-
--   *Estudos quase-experimentais*[@reeves2017]
-
-    -   Quase-aleatorizado controlado
-
-    -   Estimação de variável instrumental
-
-    -   Descontinuidade de regressão
-
-    -   Série temporal interrompida
-
-    -   Série temporal interrompida controlada
-
-    -   Diferença
-
--   *Estudos experimentais*[@Süt2014; @Chidambaram2019]
-
-    -   Fases I a IV
-
-        -   Aleatorizado controlado
-
-        -   Não-aleatorizado controlado
-
-        -   Autocontrolado
-
-        -   Cruzado
-
-        -   Fatorial
-
-    -   Campo
-
-    -   Comunitário
-
--   *Estudos de avaliação econômica*[@Süt2014]
-
-    -   Análise de custo
-
-    -   Análise de minimização de custo
-
-    -   Análise de custo-utilidade
-
-    -   Análise de custo-efetividade
-
-    -   Análise de custo-benefício
-
--   *Estudos de revisão*[@Grant2009]
-
-    -   Estado-da-arte
-
-    -   Narrativa
-
-    -   Crítica
-
-    -   Mapeamento
-
-    -   Escopo
-
-    -   Busca e revisão sistemática
-
-    -   Sistematizada
-
-    -   Sistemática
-
-        -   Meta-análise
-
-        -   Bibliométrica.[@donthu2021; @lim2023]
-
-    -   Sistemática qualitativa
-
-    -   Mista
-
-    -   Visão geral
-
-    -   Rápida
-
-    -   Guarda-chuva
+-   Os *estudos de revisão* incluem revisões do estado da arte, narrativas, críticas, de mapeamento, de escopo, sistematizadas e sistemáticas, com ou sem meta-análise[@Grant2009]. Também incluem revisões sistemáticas qualitativas, mistas, rápidas e guarda-chuva, visões gerais e estudos de busca e revisão sistemática[@Grant2009], além de análises bibliométricas[@donthu2021; @lim2023].
 
 <br>
 

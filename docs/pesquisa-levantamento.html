@@ -88,6 +88,34 @@
 <meta name="DOIs" content="doi:10.5281/zenodo.8320232"/>
 <meta name="bepress_citation_doi" content="doi:10.5281/zenodo.8320232"/>
 <meta name="rft_id" content="doi:10.5281/zenodo.8320232"/>
+<!-- Complementa as opções de código do GitBook em _output.yml. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function configurarCodigo() {
+    const blocos = document.querySelectorAll(".page-inner details.chunk-details");
+    if (!blocos.length) return;
+    for (const bloco of blocos) {
+      const titulo = bloco.querySelector(".chunk-summary-text");
+      if (bloco.querySelector("pre.r") && titulo && titulo.textContent === "Code") titulo.textContent = "R Script";
+    }
+    if (blocos.length < 2 || document.querySelector(".page-inner .controles-codigo")) return;
+    const controles = document.createElement("div");
+    controles.className = "controles-codigo";
+    for (const abrir of [true, false]) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = abrir ? "Mostrar todos os códigos" : "Ocultar todos os códigos";
+      botao.addEventListener("click", function () {
+        for (const bloco of blocos) bloco.open = abrir;
+      });
+      controles.appendChild(botao);
+    }
+    blocos[0].before(controles);
+  }
+  configurarCodigo();
+  if (window.gitbook) window.gitbook.events.bind("page.change", configurarCodigo);
+});
+</script>
 
 
 <style type="text/css">
@@ -240,22 +268,24 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="2.3.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.1</b> O que é pesquisa de métodos mistos?</a></li>
 <li class="chapter" data-level="2.3.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#m%C3%A9todos-mistos-significam-misturar-paradigmas-epistemol%C3%B3gicos"><i class="fa fa-check"></i><b>2.3.2</b> Métodos mistos significam misturar paradigmas epistemológicos?</a></li>
-<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-desenho-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do desenho de métodos mistos?</a></li>
-<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.4</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-principais-dimens%C3%B5es-do-delineamento-de-uma-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.3</b> Quais são as principais dimensões do delineamento de uma pesquisa de métodos mistos?</a></li>
+<li class="chapter" data-level="2.3.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-combinar-m%C3%A9todos-quantitativos-e-qualitativos"><i class="fa fa-check"></i><b>2.3.4</b> Por que combinar métodos quantitativos e qualitativos?</a></li>
+<li class="chapter" data-level="2.3.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-delineamentos-centrais-em-pesquisa-de-m%C3%A9todos-mistos"><i class="fa fa-check"></i><b>2.3.5</b> Quais são os delineamentos centrais em pesquisa de métodos mistos?</a></li>
 </ul></li>
-<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multi-métodos</a>
+<li class="chapter" data-level="2.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4</b> Pesquisa multimétodos</a>
 <ul>
-<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multi-métodos?</a></li>
-<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multi-m%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multi-métodos?</a></li>
+<li class="chapter" data-level="2.4.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.1</b> O que é pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-%C3%A9-o-principal-objetivo-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.2</b> Qual é o principal objetivo da pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#qual-a-diferen%C3%A7a-essencial-entre-m%C3%A9todos-mistos-e-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.3</b> Qual a diferença essencial entre métodos mistos e multimétodos?</a></li>
+<li class="chapter" data-level="2.4.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quando-utilizar-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.4</b> Quando utilizar pesquisa multimétodos?</a></li>
+<li class="chapter" data-level="2.4.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-pesquisa-multim%C3%A9todos"><i class="fa fa-check"></i><b>2.4.5</b> Quais são as limitações da pesquisa multimétodos?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pesquisa-explorat%C3%B3ria-vs.-confirmat%C3%B3ria"><i class="fa fa-check"></i><b>2.5</b> Pesquisa exploratória vs. confirmatória</a>
 <ul>
 <li class="chapter" data-level="2.5.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-s%C3%A3o-pesquisas-explorat%C3%B3rias-e-confirmat%C3%B3rias"><i class="fa fa-check"></i><b>2.5.1</b> O que são pesquisas exploratórias e confirmatórias?</a></li>
 <li class="chapter" data-level="2.5.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#por-que-a-dicotomia-%C3%A9-limitada"><i class="fa fa-check"></i><b>2.5.2</b> Por que a dicotomia é limitada?</a></li>
-<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.3</b> Quais são as melhores práticas de transparência?</a></li>
+<li class="chapter" data-level="2.5.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-aumentar-o-rigor-dos-testes-confirmat%C3%B3rios"><i class="fa fa-check"></i><b>2.5.3</b> Como aumentar o rigor dos testes confirmatórios?</a></li>
+<li class="chapter" data-level="2.5.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-as-melhores-pr%C3%A1ticas-de-transpar%C3%AAncia"><i class="fa fa-check"></i><b>2.5.4</b> Quais são as melhores práticas de transparência?</a></li>
 </ul></li>
 <li class="chapter" data-level="2.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#pr%C3%A9-registro"><i class="fa fa-check"></i><b>2.6</b> Pré-registro</a>
 <ul>
@@ -276,10 +306,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.9.1" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.1</b> O que é generalização?</a></li>
 <li class="chapter" data-level="2.9.2" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-estat%C3%ADstica"><i class="fa fa-check"></i><b>2.9.2</b> O que é generalização estatística?</a></li>
 <li class="chapter" data-level="2.9.3" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-generaliza%C3%A7%C3%A3o-anal%C3%ADtica"><i class="fa fa-check"></i><b>2.9.3</b> O que é generalização analítica?</a></li>
-<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.4</b> Quais são os mitos mais comuns sobre generalização?</a></li>
-<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.5</b> Generalizações são conclusões definitivas?</a></li>
-<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.6</b> Como a replicação contribui para a generalização?</a></li>
-<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
+<li class="chapter" data-level="2.9.4" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#o-que-%C3%A9-transferibilidade"><i class="fa fa-check"></i><b>2.9.4</b> O que é transferibilidade?</a></li>
+<li class="chapter" data-level="2.9.5" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#quais-s%C3%A3o-os-mitos-mais-comuns-sobre-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.5</b> Quais são os mitos mais comuns sobre generalização?</a></li>
+<li class="chapter" data-level="2.9.6" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#generaliza%C3%A7%C3%B5es-s%C3%A3o-conclus%C3%B5es-definitivas"><i class="fa fa-check"></i><b>2.9.6</b> Generalizações são conclusões definitivas?</a></li>
+<li class="chapter" data-level="2.9.7" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-a-replica%C3%A7%C3%A3o-contribui-para-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.7</b> Como a replicação contribui para a generalização?</a></li>
+<li class="chapter" data-level="2.9.8" data-path="pensamento-metodologico.html"><a href="pensamento-metodologico.html#como-revis%C3%B5es-sistem%C3%A1ticas-e-meta-an%C3%A1lises-ampliam-a-generaliza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>2.9.8</b> Como revisões sistemáticas e meta-análises ampliam a generalização?</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="pensamento-causal.html"><a href="pensamento-causal.html"><i class="fa fa-check"></i><b>3</b> <strong>Pensamento causal</strong></a>
@@ -1898,7 +1929,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.2.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.1</b> O que é alocação?</a></li>
 <li class="chapter" data-level="54.2.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-tipos-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.2.2</b> Quais são os tipos de alocação?</a></li>
 <li class="chapter" data-level="54.2.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aloca%C3%A7%C3%A3o-oculta-allocation-concealment"><i class="fa fa-check"></i><b>54.2.3</b> O que é alocação oculta (allocation concealment)?</a></li>
-<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#a-aloca%C3%A7%C3%A3o-oculta-%C3%A9-obrigat%C3%B3ria-em-ensaios-cl%C3%ADnicos"><i class="fa fa-check"></i><b>54.2.4</b> A alocação oculta é obrigatória em ensaios clínicos?</a></li>
+<li class="chapter" data-level="54.2.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#qual-%C3%A9-a-import%C3%A2ncia-da-aloca%C3%A7%C3%A3o-oculta-em-ensaios-cl%C3%ADnicos-aleatorizados"><i class="fa fa-check"></i><b>54.2.4</b> Qual é a importância da alocação oculta em ensaios clínicos aleatorizados?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#mascaramento"><i class="fa fa-check"></i><b>54.3</b> Mascaramento</a>
 <ul>
@@ -1917,6 +1948,7 @@ div.csl-indent {
 <li class="chapter" data-level="54.5.1" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#o-que-%C3%A9-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.1</b> O que é aleatorização?</a></li>
 <li class="chapter" data-level="54.5.2" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-os-m%C3%A9todos-de-aleatoriza%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.2</b> Quais são os métodos de aleatorização?</a></li>
 <li class="chapter" data-level="54.5.3" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quais-s%C3%A3o-as-limita%C3%A7%C3%B5es-da-aleatoriza%C3%A7%C3%A3o-simples"><i class="fa fa-check"></i><b>54.5.3</b> Quais são as limitações da aleatorização simples?</a></li>
+<li class="chapter" data-level="54.5.4" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#quando-utilizar-propor%C3%A7%C3%B5es-desiguais-de-aloca%C3%A7%C3%A3o"><i class="fa fa-check"></i><b>54.5.4</b> Quando utilizar proporções desiguais de alocação?</a></li>
 </ul></li>
 <li class="chapter" data-level="54.6" data-path="delineamento-estudos.html"><a href="delineamento-estudos.html#taxonomia-de-estudos"><i class="fa fa-check"></i><b>54.6</b> Taxonomia de estudos</a>
 <ul>
@@ -3025,15 +3057,15 @@ div.csl-indent {
 <div id="que-erros-podem-ocorrer-entre-a-definição-da-população-alvo-e-a-obtenção-da-amostra" class="section level3 hasAnchor" number="60.1.1">
 <h3><span class="header-section-number">60.1.1</span> Que erros podem ocorrer entre a definição da população-alvo e a obtenção da amostra?<a href="pesquisa-levantamento.html#que-erros-podem-ocorrer-entre-a-defini%C3%A7%C3%A3o-da-popula%C3%A7%C3%A3o-alvo-e-a-obten%C3%A7%C3%A3o-da-amostra" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O erro de cobertura ocorre quando o cadastro amostral não corresponde à população-alvo. Por exemplo, uma lista de usuários com endereço eletrônico exclui quem utiliza o serviço e não tem e-mail.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>O erro de amostragem decorre da seleção de parte das pessoas do cadastro. Mesmo em um sorteio aleatório, a proporção de usuários satisfeitos na amostra planejada pode diferir da proporção no cadastro.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>O erro de não resposta pode ocorrer quando os selecionados que respondem diferem dos que não respondem quanto à característica investigada. Por exemplo, a satisfação pode ser superestimada se os usuários satisfeitos tiverem maior probabilidade de responder.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>O erro de cobertura ocorre quando o cadastro amostral não corresponde à população-alvo. Por exemplo, uma lista de usuários com endereço eletrônico exclui quem utiliza o serviço e não tem e-mail.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>O erro de amostragem decorre da seleção de parte das pessoas do cadastro. Mesmo em um sorteio aleatório, a proporção de usuários satisfeitos na amostra planejada pode diferir da proporção no cadastro.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>O erro de não resposta pode ocorrer quando os selecionados que respondem diferem dos que não respondem quanto à característica investigada. Por exemplo, a satisfação pode ser superestimada se os usuários satisfeitos tiverem maior probabilidade de responder.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:selecao-levantamento"></span>
-<img src="Ciencia-com-R_files/figure-html/selecao-levantamento-1.png" alt="Da população-alvo à amostra obtida. Os ícones ilustram a composição dos grupos e não quantificam os erros." width="672" />
+<img src="Ciencia-com-R_files/figure-html/selecao-levantamento-1.png" alt="Representação esquemática das etapas de seleção da população-alvo à amostra obtida e dos erros de cobertura, amostragem e não resposta. Os ícones ilustram a composição dos grupos e não quantificam os erros." width="672" />
 <p class="caption">
-Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a composição dos grupos e não quantificam os erros.
+Figura 60.1: Representação esquemática das etapas de seleção da população-alvo à amostra obtida e dos erros de cobertura, amostragem e não resposta. Os ícones ilustram a composição dos grupos e não quantificam os erros.
 </p>
 </div>
 <p><br></p>
@@ -3041,8 +3073,8 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="como-avaliar-se-a-amostra-representa-a-população-alvo" class="section level3 hasAnchor" number="60.1.2">
 <h3><span class="header-section-number">60.1.2</span> Como avaliar se a amostra representa a população-alvo?<a href="pesquisa-levantamento.html#como-avaliar-se-a-amostra-representa-a-popula%C3%A7%C3%A3o-alvo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Compare a distribuição de características como idade, escolaridade e renda na amostra com a distribuição dessas características na população-alvo.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Mesmo que as distribuições sejam semelhantes, participantes e não participantes podem diferir quanto a características não observadas, como o interesse pelo tema do levantamento.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Compare a distribuição de características como idade, escolaridade e renda na amostra com a distribuição dessas características na população-alvo.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Mesmo que as distribuições sejam semelhantes, participantes e não participantes podem diferir quanto a características não observadas, como o interesse pelo tema do levantamento.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3053,46 +3085,46 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="o-que-é-aquiescência-em-um-questionário" class="section level3 hasAnchor" number="60.2.1">
 <h3><span class="header-section-number">60.2.1</span> O que é aquiescência em um questionário?<a href="pesquisa-levantamento.html#o-que-%C3%A9-aquiesc%C3%AAncia-em-um-question%C3%A1rio" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>É a tendência a concordar com afirmações independentemente do conteúdo.<span class="citation"><sup><a href="#ref-Revilla2014">121</a></sup></span></li>
+<li>É a tendência a concordar com afirmações independentemente do conteúdo.<span class="citation"><sup><a href="#ref-Revilla2014">136</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-responder-a-uma-afirmação-pode-exigir-mais-esforço-do-que-responder-a-uma-pergunta-direta" class="section level3 hasAnchor" number="60.2.2">
 <h3><span class="header-section-number">60.2.2</span> Por que responder a uma afirmação pode exigir mais esforço do que responder a uma pergunta direta?<a href="pesquisa-levantamento.html#por-que-responder-a-uma-afirma%C3%A7%C3%A3o-pode-exigir-mais-esfor%C3%A7o-do-que-responder-a-uma-pergunta-direta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Além de formar uma opinião sobre o tema, o participante precisa traduzi-la em um grau de concordância com a afirmação.<span class="citation"><sup><a href="#ref-Revilla2014">121</a></sup></span></li>
+<li>Além de formar uma opinião sobre o tema, o participante precisa traduzi-la em um grau de concordância com a afirmação.<span class="citation"><sup><a href="#ref-Revilla2014">136</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-perguntar-diretamente-sobre-a-qualidade-de-um-serviço" class="section level3 hasAnchor" number="60.2.3">
 <h3><span class="header-section-number">60.2.3</span> Como perguntar diretamente sobre a qualidade de um serviço?<a href="pesquisa-levantamento.html#como-perguntar-diretamente-sobre-a-qualidade-de-um-servi%C3%A7o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Pode-se perguntar “Como você avalia o serviço?” e oferecer opções de “muito ruim” a “muito bom”.<span class="citation"><sup><a href="#ref-Revilla2014">121</a></sup></span></li>
+<li>Pode-se perguntar “Como você avalia o serviço?” e oferecer opções de “muito ruim” a “muito bom”.<span class="citation"><sup><a href="#ref-Revilla2014">136</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-evitar-duas-perguntas-em-uma-só" class="section level3 hasAnchor" number="60.2.4">
 <h3><span class="header-section-number">60.2.4</span> Por que evitar duas perguntas em uma só?<a href="pesquisa-levantamento.html#por-que-evitar-duas-perguntas-em-uma-s%C3%B3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>A pergunta “Como você avalia a rapidez e a cordialidade do atendimento?” admite uma única resposta para duas características que podem receber avaliações diferentes.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Pergunte separadamente “Como você avalia a rapidez do atendimento?” e “Como você avalia a cordialidade da equipe?”.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>A pergunta “Como você avalia a rapidez e a cordialidade do atendimento?” admite uma única resposta para duas características que podem receber avaliações diferentes.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Pergunte separadamente “Como você avalia a rapidez do atendimento?” e “Como você avalia a cordialidade da equipe?”.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="quando-apresentar-uma-pergunta-aberta-antes-de-uma-pergunta-fechada" class="section level3 hasAnchor" number="60.2.5">
 <h3><span class="header-section-number">60.2.5</span> Quando apresentar uma pergunta aberta antes de uma pergunta fechada?<a href="pesquisa-levantamento.html#quando-apresentar-uma-pergunta-aberta-antes-de-uma-pergunta-fechada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Para identificar o que o participante menciona espontaneamente, pergunte “O que mais influenciou sua avaliação do serviço?” antes de apresentar uma lista de possíveis motivos.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Se a lista for apresentada primeiro, o participante poderá mencionar aspectos sugeridos pelas opções de resposta.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Para identificar o que o participante menciona espontaneamente, pergunte “O que mais influenciou sua avaliação do serviço?” antes de apresentar uma lista de possíveis motivos.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Se a lista for apresentada primeiro, o participante poderá mencionar aspectos sugeridos pelas opções de resposta.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="a-ordem-das-opções-de-resposta-pode-influenciar-a-escolha" class="section level3 hasAnchor" number="60.2.6">
 <h3><span class="header-section-number">60.2.6</span> A ordem das opções de resposta pode influenciar a escolha?<a href="pesquisa-levantamento.html#a-ordem-das-op%C3%A7%C3%B5es-de-resposta-pode-influenciar-a-escolha" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>O efeito de primazia ocorre quando o participante tende a escolher uma das primeiras opções. O efeito de recência ocorre quando tende a escolher uma das últimas.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Quando as opções não têm uma ordem natural, como os motivos para escolher um serviço, pode-se variar aleatoriamente a ordem de apresentação entre os participantes.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Em uma escala de “muito ruim” a “muito bom”, preserve a sequência das categorias.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>O efeito de primazia ocorre quando o participante tende a escolher uma das primeiras opções. O efeito de recência ocorre quando tende a escolher uma das últimas.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Quando as opções não têm uma ordem natural, como os motivos para escolher um serviço, pode-se variar aleatoriamente a ordem de apresentação entre os participantes.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Em uma escala de “muito ruim” a “muito bom”, preserve a sequência das categorias.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3103,31 +3135,31 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="como-verificar-se-os-participantes-interpretam-a-pergunta-como-previsto" class="section level3 hasAnchor" number="60.3.1">
 <h3><span class="header-section-number">60.3.1</span> Como verificar se os participantes interpretam a pergunta como previsto?<a href="pesquisa-levantamento.html#como-verificar-se-os-participantes-interpretam-a-pergunta-como-previsto" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Durante uma entrevista cognitiva, peça a pessoas da população-alvo que expliquem como entenderam a pergunta e como escolheram a resposta.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Por exemplo, ao avaliar a rapidez do atendimento, o participante considerou o tempo de espera, a duração da consulta ou ambos?<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Durante uma entrevista cognitiva, peça a pessoas da população-alvo que expliquem como entenderam a pergunta e como escolheram a resposta.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Por exemplo, ao avaliar a rapidez do atendimento, o participante considerou o tempo de espera, a duração da consulta ou ambos?<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-aplicar-o-questionário-completo-a-um-grupo-pequeno-antes-de-ampliar-a-coleta" class="section level3 hasAnchor" number="60.3.2">
 <h3><span class="header-section-number">60.3.2</span> Por que aplicar o questionário completo a um grupo pequeno antes de ampliar a coleta?<a href="pesquisa-levantamento.html#por-que-aplicar-o-question%C3%A1rio-completo-a-um-grupo-pequeno-antes-de-ampliar-a-coleta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Uma aplicação inicial em pequena escala permite verificar se cada resposta encaminha o participante às perguntas previstas e se o sistema registra os dados corretamente.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></li>
+<li>Uma aplicação inicial em pequena escala permite verificar se cada resposta encaminha o participante às perguntas previstas e se o sistema registra os dados corretamente.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-investigar-o-abandono-do-questionário" class="section level3 hasAnchor" number="60.3.3">
 <h3><span class="header-section-number">60.3.3</span> Como investigar o abandono do questionário?<a href="pesquisa-levantamento.html#como-investigar-o-abandono-do-question%C3%A1rio" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Calcule a proporção de participantes que iniciaram o questionário e não o concluíram. Identifique as páginas em que as interrupções se concentraram e verifique se houve falhas técnicas.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Compare as características disponíveis de quem interrompeu o preenchimento com as de quem o concluiu. Em levantamentos com grupos experimentais, compare também as proporções de abandono entre os grupos.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Calcule a proporção de participantes que iniciaram o questionário e não o concluíram. Identifique as páginas em que as interrupções se concentraram e verifique se houve falhas técnicas.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Compare as características disponíveis de quem interrompeu o preenchimento com as de quem o concluiu. Em levantamentos com grupos experimentais, compare também as proporções de abandono entre os grupos.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="respostas-iguais-em-vários-itens-consecutivos-indicam-desatenção" class="section level3 hasAnchor" number="60.3.4">
 <h3><span class="header-section-number">60.3.4</span> Respostas iguais em vários itens consecutivos indicam desatenção?<a href="pesquisa-levantamento.html#respostas-iguais-em-v%C3%A1rios-itens-consecutivos-indicam-desaten%C3%A7%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em uma série de itens com a mesma escala, pode-se contar o maior número de respostas idênticas consecutivas. A interpretação dessa contagem depende do conteúdo e da ordem dos itens.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Examine também o tempo de preenchimento e a coerência das respostas antes de atribuir a repetição à desatenção.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Em uma série de itens com a mesma escala, pode-se contar o maior número de respostas idênticas consecutivas. A interpretação dessa contagem depende do conteúdo e da ordem dos itens.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Examine também o tempo de preenchimento e a coerência das respostas antes de atribuir a repetição à desatenção.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3138,17 +3170,17 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="como-estimar-o-efeito-do-tempo-de-espera-sobre-a-avaliação-de-um-serviço" class="section level3 hasAnchor" number="60.4.1">
 <h3><span class="header-section-number">60.4.1</span> Como estimar o efeito do tempo de espera sobre a avaliação de um serviço?<a href="pesquisa-levantamento.html#como-estimar-o-efeito-do-tempo-de-espera-sobre-a-avalia%C3%A7%C3%A3o-de-um-servi%C3%A7o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Apresente aos participantes versões de uma breve descrição de um atendimento (vinheta). Varie apenas o tempo de espera, por exemplo, 10 ou 40 minutos, e distribua as versões aleatoriamente entre os participantes.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Compare a proporção de avaliações favoráveis entre os grupos. A diferença estima o efeito do tempo de espera informado sobre a avaliação do atendimento hipotético.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Apresente aos participantes versões de uma breve descrição de um atendimento (vinheta). Varie apenas o tempo de espera, por exemplo, 10 ou 40 minutos, e distribua as versões aleatoriamente entre os participantes.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Compare a proporção de avaliações favoráveis entre os grupos. A diferença estima o efeito do tempo de espera informado sobre a avaliação do atendimento hipotético.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-estimar-a-frequência-de-um-comportamento-sensível-sem-perguntar-diretamente-quem-o-adotou" class="section level3 hasAnchor" number="60.4.2">
 <h3><span class="header-section-number">60.4.2</span> Como estimar a frequência de um comportamento sensível sem perguntar diretamente quem o adotou?<a href="pesquisa-levantamento.html#como-estimar-a-frequ%C3%AAncia-de-um-comportamento-sens%C3%ADvel-sem-perguntar-diretamente-quem-o-adotou" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Em um experimento de lista, distribua os participantes aleatoriamente entre dois grupos. Apresente ao primeiro uma lista de comportamentos e ao segundo a mesma lista acrescida do comportamento sensível.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Peça a cada participante que informe apenas quantos comportamentos se aplicam a ele, sem indicar quais.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
-<li><p>Subtraia a média do primeiro grupo da média do segundo. Se os participantes informarem as contagens corretamente e o item adicional não alterar as respostas aos demais itens, a diferença estima a prevalência do comportamento sensível.<span class="citation"><sup><a href="#ref-Stantcheva2022">534</a></sup></span></p></li>
+<li><p>Em um experimento de lista, distribua os participantes aleatoriamente entre dois grupos. Apresente ao primeiro uma lista de comportamentos e ao segundo a mesma lista acrescida do comportamento sensível.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Peça a cada participante que informe apenas quantos comportamentos se aplicam a ele, sem indicar quais.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
+<li><p>Subtraia a média do primeiro grupo da média do segundo. Se os participantes informarem as contagens corretamente e o item adicional não alterar as respostas aos demais itens, a diferença estima a prevalência do comportamento sensível.<span class="citation"><sup><a href="#ref-Stantcheva2022">550</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3159,47 +3191,47 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="o-que-é-a-não-resposta-a-um-item" class="section level3 hasAnchor" number="60.5.1">
 <h3><span class="header-section-number">60.5.1</span> O que é a não resposta a um item?<a href="pesquisa-levantamento.html#o-que-%C3%A9-a-n%C3%A3o-resposta-a-um-item" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li>Ocorre quando o participante responde ao levantamento, mas deixa de fornecer uma informação solicitada em uma pergunta que se aplica a ele.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></li>
+<li>Ocorre quando o participante responde ao levantamento, mas deixa de fornecer uma informação solicitada em uma pergunta que se aplica a ele.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-funciona-a-imputação-pelo-método-hot-deck" class="section level3 hasAnchor" number="60.5.2">
 <h3><span class="header-section-number">60.5.2</span> Como funciona a imputação pelo método <em>hot deck</em>?<a href="pesquisa-levantamento.html#como-funciona-a-imputa%C3%A7%C3%A3o-pelo-m%C3%A9todo-hot-deck" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Substitui-se a resposta ausente de um participante (receptor) pela resposta observada de outro participante do mesmo levantamento (doador) com características semelhantes.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
-<li><p>Por exemplo, se um participante não informou como avalia o serviço, pode-se atribuir a ele a avaliação de outro usuário com perfil semelhante de utilização do serviço.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
+<li><p>Substitui-se a resposta ausente de um participante (receptor) pela resposta observada de outro participante do mesmo levantamento (doador) com características semelhantes.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
+<li><p>Por exemplo, se um participante não informou como avalia o serviço, pode-se atribuir a ele a avaliação de outro usuário com perfil semelhante de utilização do serviço.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-selecionar-os-possíveis-doadores" class="section level3 hasAnchor" number="60.5.3">
 <h3><span class="header-section-number">60.5.3</span> Como selecionar os possíveis doadores?<a href="pesquisa-levantamento.html#como-selecionar-os-poss%C3%ADveis-doadores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Priorize as características que ajudam a prever a resposta ao item. Uma característica que ajuda a prever quem deixa de responder pode ter pouca relação com a resposta que se deseja imputar.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
-<li><p>Agrupe os participantes em classes de acordo com essas características. Quanto mais critérios de classificação forem combinados, maior o risco de formar classes com poucos doadores ou sem doadores.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
+<li><p>Priorize as características que ajudam a prever a resposta ao item. Uma característica que ajuda a prever quem deixa de responder pode ter pouca relação com a resposta que se deseja imputar.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
+<li><p>Agrupe os participantes em classes de acordo com essas características. Quanto mais critérios de classificação forem combinados, maior o risco de formar classes com poucos doadores ou sem doadores.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="qual-é-a-diferença-entre-a-imputação-aleatória-e-a-determinística" class="section level3 hasAnchor" number="60.5.4">
 <h3><span class="header-section-number">60.5.4</span> Qual é a diferença entre a imputação aleatória e a determinística?<a href="pesquisa-levantamento.html#qual-%C3%A9-a-diferen%C3%A7a-entre-a-imputa%C3%A7%C3%A3o-aleat%C3%B3ria-e-a-determin%C3%ADstica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Na imputação aleatória, sorteia-se um doador entre os participantes elegíveis.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
-<li><p>Na imputação determinística pelo método do vizinho mais próximo, seleciona-se o doador com a menor distância em relação ao receptor, segundo o critério de semelhança adotado.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
+<li><p>Na imputação aleatória, sorteia-se um doador entre os participantes elegíveis.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
+<li><p>Na imputação determinística pelo método do vizinho mais próximo, seleciona-se o doador com a menor distância em relação ao receptor, segundo o critério de semelhança adotado.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="como-utilizar-a-média-predita-para-selecionar-doadores" class="section level3 hasAnchor" number="60.5.5">
 <h3><span class="header-section-number">60.5.5</span> Como utilizar a média predita para selecionar doadores?<a href="pesquisa-levantamento.html#como-utilizar-a-m%C3%A9dia-predita-para-selecionar-doadores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Ajuste um modelo de regressão com os dados dos participantes que responderam ao item e obtenha os valores preditos para os possíveis doadores e para o receptor.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
-<li><p>Selecione um doador com valor predito próximo ao do receptor. Para a imputação, utilize a resposta observada do doador.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
+<li><p>Ajuste um modelo de regressão com os dados dos participantes que responderam ao item e obtenha os valores preditos para os possíveis doadores e para o receptor.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
+<li><p>Selecione um doador com valor predito próximo ao do receptor. Para a imputação, utilize a resposta observada do doador.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
 <div id="por-que-considerar-a-incerteza-da-imputação-no-cálculo-do-erro-padrão" class="section level3 hasAnchor" number="60.5.6">
 <h3><span class="header-section-number">60.5.6</span> Por que considerar a incerteza da imputação no cálculo do erro-padrão?<a href="pesquisa-levantamento.html#por-que-considerar-a-incerteza-da-imputa%C3%A7%C3%A3o-no-c%C3%A1lculo-do-erro-padr%C3%A3o" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p>Tratar as respostas imputadas como se tivessem sido observadas pode subestimar o erro-padrão e produzir intervalos de confiança excessivamente estreitos.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
-<li><p>Para incorporar essa incerteza, pode-se utilizar a imputação múltipla ou métodos de reamostragem que levem em conta o procedimento de imputação.<span class="citation"><sup><a href="#ref-Andridge2010">535</a></sup></span></p></li>
+<li><p>Tratar as respostas imputadas como se tivessem sido observadas pode subestimar o erro-padrão e produzir intervalos de confiança excessivamente estreitos.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
+<li><p>Para incorporar essa incerteza, pode-se utilizar a imputação múltipla ou métodos de reamostragem que levem em conta o procedimento de imputação.<span class="citation"><sup><a href="#ref-Andridge2010">551</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3210,10 +3242,10 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <div id="quais-diretrizes-orientam-o-relato-de-pesquisas-por-levantamento" class="section level3 hasAnchor" number="60.6.1">
 <h3><span class="header-section-number">60.6.1</span> Quais diretrizes orientam o relato de pesquisas por levantamento?<a href="pesquisa-levantamento.html#quais-diretrizes-orientam-o-relato-de-pesquisas-por-levantamento" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ul>
-<li><p><em>A Consensus-BasedChecklist for Reporting of Survey Studies (CROSS)</em>.<span class="citation"><sup><a href="#ref-sharma2021">536</a></sup></span></p></li>
-<li><p><em>AAPOR Reporting Guidelines for Survey Studies</em>.<span class="citation"><sup><a href="#ref-pitt2021">537</a></sup></span></p></li>
-<li><p><em>SURGE (The SUrvey Reporting GuidelinE)</em>.<span class="citation"><sup><a href="#ref-grimshaw2014">538</a></sup></span></p></li>
-<li><p><em>Improving the quality of Web surveys: the Checklist for Reporting Results of Internet E-Surveys (CHERRIES)</em>.<span class="citation"><sup><a href="#ref-eysenbach2004">539</a></sup></span></p></li>
+<li><p><em>A Consensus-BasedChecklist for Reporting of Survey Studies (CROSS)</em>.<span class="citation"><sup><a href="#ref-sharma2021">552</a></sup></span></p></li>
+<li><p><em>AAPOR Reporting Guidelines for Survey Studies</em>.<span class="citation"><sup><a href="#ref-pitt2021">553</a></sup></span></p></li>
+<li><p><em>SURGE (The SUrvey Reporting GuidelinE)</em>.<span class="citation"><sup><a href="#ref-grimshaw2014">554</a></sup></span></p></li>
+<li><p><em>Improving the quality of Web surveys: the Checklist for Reporting Results of Internet E-Surveys (CHERRIES)</em>.<span class="citation"><sup><a href="#ref-eysenbach2004">555</a></sup></span></p></li>
 </ul>
 <p><br></p>
 </div>
@@ -3222,7 +3254,7 @@ Figura 60.1: Da população-alvo à amostra obtida. Os ícones ilustram a compos
 <h2><span class="header-section-number">60.7</span> Pacotes<a href="pesquisa-levantamento.html#pacotes-35" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><br></p>
 <div class="infobox Rlogo">
-<p>O pacote <em>surveysd</em><span class="citation"><sup><a href="#ref-surveysd">540</a></sup></span> fornece a função <code>cpp_mean</code> para calcular médias aritméticas ou geométricas de dados.</p>
+<p>O pacote <em>surveysd</em><span class="citation"><sup><a href="#ref-surveysd">556</a></sup></span> fornece a função <code>cpp_mean</code> para calcular médias aritméticas ou geométricas de dados.</p>
 </div>
 <p><br></p>
 <style>
@@ -3257,28 +3289,28 @@ Ferreira, Arthur de Sá. Ciência com R: Perguntas e respostas para pesquisadore
 <h3><strong>Referências</strong><a href="referencias.html#referencias" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body">
 <div id="ref-Revilla2014" class="csl-entry">
-<div class="csl-left-margin">121. </div><div class="csl-right-inline">Revilla MA, Saris WE, Krosnick JA. Choosing the Number of Categories in Agree–Disagree Scales. <em>Sociological Methods &amp; Research</em>. 2014;43(1):73–97. doi:<a href="https://doi.org/10.1177/0049124113509605">10.1177/0049124113509605</a></div>
+<div class="csl-left-margin">136. </div><div class="csl-right-inline">Revilla MA, Saris WE, Krosnick JA. Choosing the Number of Categories in Agree–Disagree Scales. <em>Sociological Methods &amp; Research</em>. 2014;43(1):73–97. doi:<a href="https://doi.org/10.1177/0049124113509605">10.1177/0049124113509605</a></div>
 </div>
 <div id="ref-Stantcheva2022" class="csl-entry">
-<div class="csl-left-margin">534. </div><div class="csl-right-inline">Stantcheva S. How to Run Surveys: A Guide to Creating Your Own Identifying Variation and Revealing the Invisible. outubro 2022.</div>
+<div class="csl-left-margin">550. </div><div class="csl-right-inline">Stantcheva S. How to Run Surveys: A Guide to Creating Your Own Identifying Variation and Revealing the Invisible. outubro 2022.</div>
 </div>
 <div id="ref-Andridge2010" class="csl-entry">
-<div class="csl-left-margin">535. </div><div class="csl-right-inline">Andridge RR, Little RJA. A Review of Hot Deck Imputation for Survey Non-response. <em>International Statistical Review</em>. 2010;78(1):40–64. doi:<a href="https://doi.org/10.1111/j.1751-5823.2010.00103.x">10.1111/j.1751-5823.2010.00103.x</a></div>
+<div class="csl-left-margin">551. </div><div class="csl-right-inline">Andridge RR, Little RJA. A Review of Hot Deck Imputation for Survey Non-response. <em>International Statistical Review</em>. 2010;78(1):40–64. doi:<a href="https://doi.org/10.1111/j.1751-5823.2010.00103.x">10.1111/j.1751-5823.2010.00103.x</a></div>
 </div>
 <div id="ref-sharma2021" class="csl-entry">
-<div class="csl-left-margin">536. </div><div class="csl-right-inline">Sharma A, Minh Duc NT, Luu Lam Thang T, et al. A Consensus-Based Checklist for Reporting of Survey Studies (CROSS). <em>Journal of General Internal Medicine</em>. 2021;36(10):3179–3187. doi:<a href="https://doi.org/10.1007/s11606-021-06737-1">10.1007/s11606-021-06737-1</a></div>
+<div class="csl-left-margin">552. </div><div class="csl-right-inline">Sharma A, Minh Duc NT, Luu Lam Thang T, et al. A Consensus-Based Checklist for Reporting of Survey Studies (CROSS). <em>Journal of General Internal Medicine</em>. 2021;36(10):3179–3187. doi:<a href="https://doi.org/10.1007/s11606-021-06737-1">10.1007/s11606-021-06737-1</a></div>
 </div>
 <div id="ref-pitt2021" class="csl-entry">
-<div class="csl-left-margin">537. </div><div class="csl-right-inline">Pitt SC, Schwartz TA, Chu D. AAPOR Reporting Guidelines for Survey Studies. <em>JAMA Surgery</em>. abril 2021. doi:<a href="https://doi.org/10.1001/jamasurg.2021.0543">10.1001/jamasurg.2021.0543</a></div>
+<div class="csl-left-margin">553. </div><div class="csl-right-inline">Pitt SC, Schwartz TA, Chu D. AAPOR Reporting Guidelines for Survey Studies. <em>JAMA Surgery</em>. abril 2021. doi:<a href="https://doi.org/10.1001/jamasurg.2021.0543">10.1001/jamasurg.2021.0543</a></div>
 </div>
 <div id="ref-grimshaw2014" class="csl-entry">
-<div class="csl-left-margin">538. </div><div class="csl-right-inline">Grimshaw J. SURGE (The SUrvey Reporting GuidelinE). <em>Guidelines for Reporting Health Research: A User’s Manual</em>. julho 2014:206–213. doi:<a href="https://doi.org/10.1002/9781118715598.ch20">10.1002/9781118715598.ch20</a></div>
+<div class="csl-left-margin">554. </div><div class="csl-right-inline">Grimshaw J. SURGE (The SUrvey Reporting GuidelinE). <em>Guidelines for Reporting Health Research: A User’s Manual</em>. julho 2014:206–213. doi:<a href="https://doi.org/10.1002/9781118715598.ch20">10.1002/9781118715598.ch20</a></div>
 </div>
 <div id="ref-eysenbach2004" class="csl-entry">
-<div class="csl-left-margin">539. </div><div class="csl-right-inline">Eysenbach G. Improving the Quality of Web Surveys: The Checklist for Reporting Results of Internet E-Surveys (CHERRIES). <em>Journal of Medical Internet Research</em>. 2004;6(3):e34. doi:<a href="https://doi.org/10.2196/jmir.6.3.e34">10.2196/jmir.6.3.e34</a></div>
+<div class="csl-left-margin">555. </div><div class="csl-right-inline">Eysenbach G. Improving the Quality of Web Surveys: The Checklist for Reporting Results of Internet E-Surveys (CHERRIES). <em>Journal of Medical Internet Research</em>. 2004;6(3):e34. doi:<a href="https://doi.org/10.2196/jmir.6.3.e34">10.2196/jmir.6.3.e34</a></div>
 </div>
 <div id="ref-surveysd" class="csl-entry">
-<div class="csl-left-margin">540. </div><div class="csl-right-inline">Gussenbauer J, Kowarik A, Vattheuer E, Cillia G de. <em>surveysd: Survey Standard Error Estimation for Cumulated Estimates and their Differences in Complex Panel Designs</em>.; 2026. doi:<a href="https://doi.org/10.32614/CRAN.package.surveysd">10.32614/CRAN.package.surveysd</a></div>
+<div class="csl-left-margin">556. </div><div class="csl-right-inline">Gussenbauer J, Kowarik A, Vattheuer E, Cillia G de. <em>surveysd: Survey Standard Error Estimation for Cumulated Estimates and their Differences in Complex Panel Designs</em>.; 2026. doi:<a href="https://doi.org/10.32614/CRAN.package.surveysd">10.32614/CRAN.package.surveysd</a></div>
 </div>
 </div>
             </section>
